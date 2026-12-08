@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Wayfold">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=add,apparel,arrow_forward,backpack,badge,battery_charging_full,beach_access,bed,bedtime,brush,camping,check,checkroom,child_care,clean_hands,close,confirmation_number,content_cut,cookie,delete,dentistry,directions_boat,directions_car,edit,electrical_services,exercise,expand_more,eyeglasses,flag,flashlight_on,flight,headphones,history,id_card,ios_share,key,laptop_mac,luggage,medical_services,medication,menu_book,more_horiz,north_east,outdoor_grill,pest_control,photo_camera,pill,pool,power,sell,settings,smartphone,soap,stay_current_portrait,steps,styler,toys,train,umbrella,undo,wallet,watch,water_bottle,water_drop,wb_sunny,work&display=block" rel="stylesheet">
 <style>
 /* VOICE everyday travel tool: calm, soft, quick to the thumb
    IDEA a boarding pass in a travel wallet: soft paper-grey page, white cards, one vivid pass
@@ -44,7 +45,7 @@ button:active{transform:scale(.96)}
 .pri{background:var(--btn);border-color:var(--btn);color:var(--btnInk)}
 .band{padding:clamp(14px,3vw,28px) max(4vw,16px,env(safe-area-inset-left))}
 .wrap{max-width:720px;margin:0 auto}
-svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .round{width:44px;height:44px;padding:0;display:inline-grid;place-items:center;flex:none}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes drop{0%{opacity:0;transform:translateY(-6px)}100%{opacity:1;transform:none}}
@@ -64,7 +65,7 @@ svg.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;str
 .tabs button span{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .3s var(--ease)}
 .tabs button[aria-pressed=true]{background:#fff;color:#17171a}
 .tabs button[aria-pressed=true] span{max-width:120px}
-.tabs svg.ic{width:22px;height:22px}
+.tabs .ic{width:22px;height:22px}
 main.band{padding-bottom:150px}
 .note{font-size:14px;color:var(--mute);margin:0}
 .toast{position:fixed;left:50%;width:max-content;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--btn);color:var(--btnInk);border-radius:22px;padding:8px 8px 8px 18px;display:flex;gap:12px;align-items:center;z-index:9;max-width:min(440px,calc(100% - 32px));box-shadow:0 12px 30px -10px rgba(0,0,0,.4);animation:toastin .25s var(--ease);font-size:15px}
@@ -77,13 +78,13 @@ main.band{padding-bottom:150px}
   <div class="wrap">
     <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#2f6bff"/><path d="M50 37v-5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v5" fill="none" stroke="#0f2a7a" stroke-width="7" stroke-linecap="round"/><rect x="26" y="38" width="68" height="52" rx="13" fill="#fff7e6"/><rect x="41" y="38" width="7" height="52" fill="#ffb24a"/><rect x="72" y="38" width="7" height="52" fill="#ffb24a"/><path d="M52 64l7 7 12-13" fill="none" stroke="#2f6bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wayfold</span></div>
     <span class="ctitle" id="ctitle" aria-hidden="true"></span>
-    <button class="round" id="appr-btn" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1 2.5 1 2.5-2.4 1.4-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4 1-2.5-1-2.5 2.4-1.4.6-2.7 2.7.6z"/></svg></button>
+    <button class="round" id="appr-btn" aria-label="Settings"><span class="ic ms" aria-hidden="true"><x-g>settings</x-g></span></button>
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Sections">
-  <button id="tab-trip" data-view="trip" aria-label="Trip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-1a2 2 0 0 0 0-4z"/><path d="M15 7v10" stroke-dasharray="2 2"/></svg><span>Trip</span></button>
-  <button id="tab-closet" data-view="closet" aria-label="My stuff"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="7" width="16" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 12h16"/></svg><span>My stuff</span></button>
-  <button id="tab-history" data-view="history" aria-label="Past trips"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v5l3 2"/><circle cx="12" cy="12" r="8.5"/></svg><span>Past trips</span></button>
+  <button id="tab-trip" data-view="trip" aria-label="Trip"><span class="ic ms" aria-hidden="true"><x-g>confirmation_number</x-g></span><span>Trip</span></button>
+  <button id="tab-closet" data-view="closet" aria-label="My stuff"><span class="ic ms" aria-hidden="true"><x-g>luggage</x-g></span><span>My stuff</span></button>
+  <button id="tab-history" data-view="history" aria-label="Past trips"><span class="ic ms" aria-hidden="true"><x-g>history</x-g></span><span>Past trips</span></button>
 </nav>
 
 <style>
@@ -118,7 +119,7 @@ main.band{padding-bottom:150px}
 .ppl{font-size:13px;color:rgba(255,255,255,.8);margin:12px 0 0}
 .strip{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:6px 6px 6px 18px;margin-top:16px;font-size:15px}
 .strip button{background:#fff;color:#17171a;border:0;display:inline-flex;align-items:center;gap:8px;padding:0 6px 0 16px}
-.strip button i svg.ic,.go i svg.ic{width:18px;height:18px;stroke-width:2.4}
+.strip button i .ic,.go i .ic{width:18px;height:18px;stroke-width:2.4}
 .strip button i,.go i{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--btnInk);color:var(--btn);font-style:normal;font-size:18px}
 .strip button i{background:#17171a;color:#fff}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 20px}
@@ -152,9 +153,9 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .main .sub{display:block;font-size:13px;font-weight:500;color:var(--mute);letter-spacing:0}
 .qty{font-size:13px;color:var(--mute);background:var(--card2);border-radius:999px;padding:2px 9px;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 .ring{width:28px;height:28px;border-radius:50%;border:2px solid var(--field);flex:none;display:grid;place-items:center;transition:background-color .2s,border-color .2s}
-.ring svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none}
+.ring .ic{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none}
 .done .ring{background:var(--tc);border-color:var(--tc)}
-.done .ring svg{stroke:#fff}
+.done .ring .ic{stroke:#fff}
 .pop .ring{animation:pop .4s var(--spring)}
 .more{width:44px;height:44px;min-height:44px;padding:0;font-size:20px;line-height:1;border:0;background:transparent;color:var(--mute);display:grid;place-items:center}
 .it.tag{background:var(--acc);color:var(--accInk);position:relative;padding-left:20px}
@@ -205,7 +206,7 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .heads button{background:var(--card2);border-color:transparent}
 .ttag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px 4px 6px;font-size:13px;font-weight:800;margin-bottom:12px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .ttag i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#fff;color:var(--tc)}
-.ttag svg.ic{width:14px;height:14px;stroke-width:2.2}
+.ttag .ic{width:14px;height:14px;stroke-width:2.2}
 .types{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:8px}
 .types button{display:grid;justify-items:center;gap:6px;border-radius:18px;padding:10px 2px;min-height:0;background:var(--card2);border:2px solid transparent;font-size:12px;font-weight:700;color:var(--ink)}
 .types button i{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--tc) 16%,var(--surface));color:var(--tc);transition:background-color .2s,color .2s}
@@ -237,7 +238,7 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .hero .fields b{color:var(--ink)}
 .hero .from2{margin:8px 0 0;font-size:14px;color:var(--mute);font-weight:600}
 .hero .mover{position:absolute;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff;box-shadow:0 4px 12px -2px color-mix(in srgb,var(--tc) 60%,transparent);transition:left .45s var(--ease)}
-.hero .mover svg.ic{width:20px;height:20px;stroke-width:2}
+.hero .mover .ic{width:20px;height:20px;stroke-width:2}
 .hero .prog{position:relative;height:30px;margin:20px 18px 4px}
 .hero .prog .end{position:absolute;right:-14px;top:50%;margin-top:-14px;width:28px;height:28px;color:var(--tc)}
 .hero .prog::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:3px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
@@ -277,12 +278,12 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .swbg .swl{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:700;letter-spacing:-.01em;
   opacity:calc(.35 + var(--p,0)*.65);transform:scale(calc(.9 + var(--p,0)*.1));transform-origin:left center}
 .swbg.l .swl{transform-origin:right center;flex-direction:row-reverse}
-.swbg svg{width:18px;height:18px;flex:none}
+.swbg .ic{width:18px;height:18px;flex:none}
 .swbg.on{color:#fff}
 .swbg.on.pack{background:var(--tc)}
 .swbg.on.undo{background:light-dark(#5d6170,#4a4e5a)}
 .swbg.on.del{background:light-dark(#d2452a,#b83c22)}
-.swbg.on svg{animation:pop .32s var(--spring)}
+.swbg.on .ic{animation:pop .32s var(--spring)}
 dialog .grab{cursor:grab;touch-action:none;padding:8px 40px;margin:-4px auto -6px;width:auto;height:auto;background:none;display:grid;place-items:center}
 dialog .grab::before{content:'';width:40px;height:5px;border-radius:3px;background:var(--line)}
 dialog.drag{transition:none}
@@ -381,16 +382,16 @@ dialog b{font-weight:800}
 .leave li button{width:100%;min-height:68px;margin-bottom:10px;font-size:20px;text-align:left;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:0 18px}
 .leave li button[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .leave li button b{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:inline-grid;place-items:center;flex:none}
-.leave li button b svg.ic{width:16px;height:16px;stroke-width:3}
+.leave li button b .ic{width:16px;height:16px;stroke-width:3}
 .leave li button[aria-pressed=true] b{animation:pop .4s var(--spring)}
 .leave .close{background:rgba(255,255,255,.1);border:0;color:#fff}
 .leave .prep{color:var(--acc)}
 .leave .pf button{background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
 .leave .pf button[aria-pressed=true]{background:var(--acc);color:var(--accInk)}
-.leave li button svg.ic{width:26px;height:26px;opacity:.85}
+.leave li button .ic{width:26px;height:26px;opacity:.85}
 .leave li button .who{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;opacity:.8;margin-left:auto}
 .leave.kidv li button{min-height:96px;font-size:26px;border-radius:28px}
-.leave.kidv li button svg.ic{width:44px;height:44px;stroke-width:1.6}
+.leave.kidv li button .ic{width:44px;height:44px;stroke-width:1.6}
 .leave.kidv li button b{width:40px;height:40px;font-size:22px}
 .leave .kit{border-style:dashed}
 
@@ -594,6 +595,12 @@ body{letter-spacing:-.012em}
 .hero .stubrow p{font-size:14px}
 .hero .phase button{padding:0 11px;font-size:13.5px}
 .tabs button{font-size:13.5px;padding:0 13px}
+
+/* Material Symbols: the glyph fills its box, so existing .ic width/height rules size it */
+.ms{display:inline-block;container-type:size;position:relative;vertical-align:middle;overflow:visible;flex:none}
+.ms>x-g{position:absolute;inset:0;display:grid;place-items:center;font-family:'Material Symbols Rounded';font-style:normal;font-weight:normal;font-size:112cqh;line-height:1;letter-spacing:normal;text-transform:none;white-space:nowrap;direction:ltr;font-feature-settings:'liga';-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;font-variation-settings:'FILL' 0,'wght' 450,'GRAD' 0,'opsz' 24;user-select:none;pointer-events:none;overflow:hidden}
+.badge .ms>x-g,.tabs [aria-pressed=true] .ms>x-g,.ttag .ms>x-g,.types button .ms>x-g,.tbadge .ms>x-g,.mover .ms>x-g,.swbg .ms>x-g{font-variation-settings:'FILL' 1,'wght' 450,'GRAD' 0,'opsz' 24}
+.ring .ms>x-g,.leave li button b .ms>x-g{font-variation-settings:'FILL' 0,'wght' 700,'GRAD' 0,'opsz' 20}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -660,49 +667,20 @@ const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
 const fmt=s=>parse(s).toLocaleDateString(undefined,{month:'short',day:'numeric'});
 const daysTo=s=>Math.round((parse(s)-parse(ymd(new Date())))/864e5);
 const kc=k=>KITS[k]||KITS.Other;
-const ICON={Clothes:'<path d="M8 4L3.5 7l2 3.2L8 9v11h8V9l2.5 1.2 2-3.2L16 4c-.7 1.5-2.1 2.4-4 2.4S8.7 5.5 8 4z"/>',
- Toiletries:'<path d="M5 20l8.5-8.5"/><rect x="12" y="3.5" width="5" height="10" rx="1.6" transform="rotate(45 14.5 8.5)"/>',
- Tech:'<path d="M9 3v5M15 3v5M7 8h10v3a5 5 0 0 1-10 0zM12 16v5"/>',
- Documents:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16.5h6"/>',
- Health:'<path d="M10.6 20.4a5 5 0 0 1-7-7l6.8-6.8a5 5 0 0 1 7 7z"/><path d="M7 10l7 7"/>',
- Sport:'<path d="M3 17h18v-1.6c0-1.4-1-2.1-3-2.6l-4-1-2.2-3.3H8.4L7 11H3zM3 17v2.5h18V17"/>',
- Kids:'<circle cx="12" cy="5.5" r="2.6"/><path d="M7.5 11l4.5-1.5 4.5 1.5M12 9.5v5.5M12 15l-3 5.5M12 15l3 5.5"/>',
- Beach:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
- Outdoors:'<path d="M3 20L12 4l9 16z"/><path d="M12 4v4M8.5 20l3.5-6 3.5 6"/>',
- Cruise:'<path d="M3 15l2 5h14l2-5z"/><path d="M6 15V9h12v6M12 9V4M9.5 6h5"/>',
- Work:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M9 7V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2M3 13h18"/>',
- Car:'<path d="M4 15.5V12l2.2-5h11.6L20 12v3.5z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>',
- Other:'<path d="M3.5 12V4.5H11l9.5 9.5-7 7z"/><circle cx="7.6" cy="8.6" r="1.4"/>'};
-const ITEM_ICON=[[/wallet/i,'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10.5h18M16 15h2"/>'],
- [/\bkeys?\b/i,'<circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 7l2.5 2.5M13.8 9.2l2 2"/>'],
- [/shoe|sneaker|boot|flip-flop|sandal/i,'<path d="M3 17v-6.5l4 1 3-3.5 3 3 5.5 1.6A3.5 3.5 0 0 1 21 16v1z"/><path d="M3 17h18v2.5H3z"/>'],
- [/jacket|coat|hoodie|sweater/i,'<path d="M8.5 3.5L12 6l3.5-2.5 4.5 3V20h-5v-7l-3-6.5L9 13v7H4V6.5z"/>'],
- [/sunglasses|glasses|contacts/i,'<circle cx="6.5" cy="14" r="3.5"/><circle cx="17.5" cy="14" r="3.5"/><path d="M10 14h4M3 13l1.8-5.5M21 13l-1.8-5.5"/>'],
- [/laptop/i,'<rect x="5" y="5" width="14" height="10" rx="1.5"/><path d="M3 18.5h18"/>'],
- [/phone|charger|cable/i,'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>'],
- [/earbud|headphone|airpod/i,'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6.5" rx="1.5"/><rect x="17" y="14" width="4" height="6.5" rx="1.5"/>'],
- [/power bank|batter/i,'<rect x="6" y="4" width="12" height="17" rx="2.5"/><path d="M10 2.5h4M13 9l-2.5 4h3L11 17"/>'],
- [/ticket|boarding/i,'<path d="M3 9a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v6a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2z"/><path d="M14.5 7v10" stroke-dasharray="2 2"/>'],
- [/medic|pill|pain reliever|vitamin|tablets/i,'<rect x="2.8" y="8.8" width="18.4" height="6.4" rx="3.2" transform="rotate(-45 12 12)"/><path d="M9.7 9.7l4.6 4.6"/>'],
- [/hat\b|cap\b/i,'<path d="M3 16.5c0-1.5 4-2.5 9-2.5s9 1 9 2.5-4 2.5-9 2.5-9-1-9-2.5z"/><path d="M7 14.5V10a5 5 0 0 1 10 0v4.5"/>'],
- [/bottle/i,'<path d="M10 2.5h4v3l2 2.5V20a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 8 20V8l2-2.5z"/><path d="M8 12h8"/>'],
- [/watch/i,'<rect x="7" y="7" width="10" height="10" rx="3"/><path d="M9 7l.5-4h5L15 7M9 17l.5 4h5l.5-4M12 10v2.5l1.5 1"/>'],
- [/notebook|book|pen\b/i,'<path d="M5 4h11a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2z"/><path d="M5 18a2 2 0 0 1 2-2h11M9 8h5"/>'],
- [/sunscreen|lotion/i,'<path d="M9 3h6v3H9zM8 6h8l1 14a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 7 20z"/><path d="M10 12h4"/>'],
- [/swim/i,'<path d="M6 4v5c0 2 2.5 3 6 3s6-1 6-3V4M6 12l1 8h3l2-4 2 4h3l1-8"/>'],
- [/badge|lanyard/i,'<rect x="6" y="8" width="12" height="13" rx="2"/><path d="M9 8l3-5 3 5M9.5 17h5"/><circle cx="12" cy="13" r="1.6"/>'],
- [/toothbrush|toothpaste|razor|hairbrush|comb/i,null]];
-const iconFor=(k,n)=>{if(n){for(const [re,sv] of ITEM_ICON){if(re.test(n)){if(sv)return sv;break}}}return ICON[k]||ICON.Other};
-const ic=(k,n)=>`<span class="badge" aria-hidden="true" style="--k:${kc(k)}"><svg class="ic" viewBox="0 0 24 24">${iconFor(k,n)}</svg></span>`;
-const icBare=(k,n)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${iconFor(k,n)}</svg>`;
-const CHECK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+const KMS={Clothes:'apparel',Toiletries:'soap',Tech:'power',Documents:'id_card',Health:'medication',Sport:'exercise',Kids:'child_care',Beach:'beach_access',Outdoors:'camping',Cruise:'directions_boat',Car:'directions_car',Work:'work',Other:'sell'};
+const IMS=[[/wallet/i,'wallet'],[/\bkeys?\b/i,'key'],[/shoe|sneaker|boot|flip-flop|sandal/i,'steps'],[/jacket|coat|hoodie|sweater/i,'checkroom'],[/sunglasses|glasses|contacts/i,'eyeglasses'],[/laptop/i,'laptop_mac'],[/phone|charger|cable/i,'smartphone'],[/earbud|headphone|airpod/i,'headphones'],[/power bank|batter/i,'battery_charging_full'],[/ticket|boarding/i,'confirmation_number'],[/passport|\bid\b/i,'id_card'],[/medic|pill|pain reliever|vitamin|tablets/i,'pill'],[/bottle/i,'water_bottle'],[/watch/i,'watch'],[/notebook|book|pen\b/i,'menu_book'],[/sunscreen|lotion/i,'wb_sunny'],[/swim/i,'pool'],[/badge|lanyard/i,'badge'],[/tent/i,'camping'],[/sleeping bag|sleeping pad|pillow/i,'bed'],[/headlamp|flashlight/i,'flashlight_on'],[/stove/i,'outdoor_grill'],[/bug spray/i,'pest_control'],[/first aid/i,'medical_services'],[/snack/i,'cookie'],[/toy/i,'toys'],[/wipes/i,'clean_hands'],[/umbrella/i,'umbrella'],[/camera/i,'photo_camera'],[/toothbrush|toothpaste/i,'dentistry'],[/razor/i,'content_cut'],[/hairbrush|comb/i,'brush'],[/deodorant|shampoo/i,'soap'],[/sleepwear|pajama/i,'bedtime'],[/pants|jeans|shorts|underwear|socks|t-shirt|shirt|clothes|outfit/i,'apparel'],[/power strip|plug|adapter/i,'electrical_services'],[/mount/i,'stay_current_portrait'],[/license|registration/i,'badge'],[/day bag|dry bag|bag/i,'backpack'],[/water filter/i,'water_drop'],[/hat\b/i,'styler']];
+const iconFor=(k,n)=>{if(n){for(const [re,nm] of IMS){if(re.test(n))return nm}}return KMS[k]||KMS.Other};
+const ic=(k,n)=>`<span class="badge" aria-hidden="true" style="--k:${kc(k)}"><span class="ic ms"><x-g>${iconFor(k,n)}</x-g></span></span>`;
+const icBare=(k,n)=>`<span class="ic ms" aria-hidden="true"><x-g>${iconFor(k,n)}</x-g></span>`;
+const CHECK='<span class="ic ms" aria-hidden="true"><x-g>check</x-g></span>';
 const TYPES={flight:{n:'Flight',c:'#2f6bff',p:'<path d="M10.5 3.6v5.9L3 13.8v2.1l7.5-2.1v4.5L8.2 19.8v1.6l3.8-1 3.8 1v-1.6l-2.3-1.5v-4.5l7.5 2.1v-2.1l-7.5-4.3V3.6a1.5 1.5 0 0 0-3 0z"/>'},
  road:{n:'Road trip',c:'#f05a28',p:'<path d="M4 15.5V12l2.2-5h11.6L20 12v3.5z"/><path d="M4 12h16"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/>'},
  camp:{n:'Camping',c:'#6f9e12',p:'<path d="M3 20L12 4l9 16z"/><path d="M12 4v4M8.5 20l3.5-6 3.5 6"/>'},
  train:{n:'Train',c:'#9a3d8f',p:'<rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 10h12M9 21l1.5-4M15 21l-1.5-4"/><circle cx="9.5" cy="13.5" r=".6"/><circle cx="14.5" cy="13.5" r=".6"/>'},
  cruise:{n:'Cruise',c:'#0ea08f',p:'<path d="M3 15l2 5h14l2-5z"/><path d="M6 15V9h12v6M12 9V4M9.5 6h5"/>'}};
 const tOf=t=>TYPES[t&&t.type]||TYPES.flight;
-const tIcon=(type,style='')=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"${style?` style="${style}"`:''}>${(TYPES[type]||TYPES.flight).p}</svg>`;
+const TMS={flight:'flight',road:'directions_car',camp:'camping',train:'train',cruise:'directions_boat'};
+const tIcon=(type,style='')=>`<span class="ic ms" aria-hidden="true"${style?` style="${style}"`:''}><x-g>${TMS[type]||'flight'}</x-g></span>`;
 const PLANE='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.5 12c0-.8-.7-1.3-1.5-1.3h-5.2L10 3H7.8l2.6 7.7H5.6L4 8.5H2.2l1.1 3.5-1.1 3.5H4l1.6-2.2h4.8L7.8 21H10l4.8-7.7H20c.8 0 1.5-.5 1.5-1.3z"/></svg>';
 const CODES={'charlotte':'CLT','atlanta':'ATL','austin':'AUS','baltimore':'BWI','charleston':'CHS','cincinnati':'CVG','cleveland':'CLE','columbus':'CMH','detroit':'DTW','fort lauderdale':'FLL','indianapolis':'IND','jacksonville':'JAX','kansas city':'MCI','memphis':'MEM','milwaukee':'MKE','minneapolis':'MSP','new york':'NYC','oakland':'OAK','phoenix':'PHX','pittsburgh':'PIT','portland':'PDX','raleigh':'RDU','richmond':'RIC','sacramento':'SMF','salt lake city':'SLC','san antonio':'SAT','san jose':'SJC','savannah':'SAV','st louis':'STL','tampa':'TPA','tucson':'TUS','west palm beach':'PBI','anchorage':'ANC','boise':'BOI','albuquerque':'ABQ','buffalo':'BUF','hartford':'BDL','louisville':'SDF','new orleans':'MSY','norfolk':'ORF','omaha':'OMA','dublin':'DUB','madrid':'MAD','barcelona':'BCN','lisbon':'LIS','amsterdam':'AMS','berlin':'BER','munich':'MUC','vancouver':'YVR','montreal':'YUL','nassau':'NAS','san juan':'SJU','punta cana':'PUJ','reykjavik':'KEF','new york':'NYC','new york city':'NYC','los angeles':'LAX','san francisco':'SFO','las vegas':'LAS','chicago':'CHI','washington':'WAS','washington dc':'WAS','boston':'BOS','miami':'MIA','orlando':'MCO','atlanta':'ATL','dallas':'DFW','houston':'HOU','seattle':'SEA','denver':'DEN','nashville':'BNA','new orleans':'MSY','san diego':'SAN','philadelphia':'PHL','london':'LON','paris':'PAR','tokyo':'TYO','rome':'ROM','toronto':'YTO','mexico city':'MEX','cancun':'CUN','honolulu':'HNL'};
 const code=s=>{s=String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').split(',')[0].trim();const m=CODES[s.toLowerCase().replace(/[.,]/g,'')];if(m)return m;if(/^[A-Za-z]{3}$/.test(s))return s.toUpperCase();const w=s.replace(/[^A-Za-z ]/g,'').split(/\s+/).filter(Boolean);if(!w.length)return '---';if(w.length>1)return (w[0][0]+w[1][0]+(w[1][1]||w[0][1]||'')).toUpperCase();return w[0].slice(0,3).toUpperCase().padEnd(3,'-')};
@@ -861,50 +839,50 @@ function refocus(k){
 
 const MARK='<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#2f6bff"/><path d="M50 37v-5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v5" fill="none" stroke="#0f2a7a" stroke-width="5" stroke-linecap="round"/><rect x="28" y="38" width="64" height="50" rx="12" fill="#fff7e6"/><rect x="42" y="38" width="5" height="50" fill="#ffb24a"/><rect x="73" y="38" width="5" height="50" fill="#ffb24a"/><path d="M53 64l6 6 11-12" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function welcomeHTML(){return `<div class="welcome"><div class="wmark">${MARK}</div><h1>Wayfold</h1><p class="wl">Pack for any trip. Next time, pack less.</p>
-  <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></form></div>`}
+  <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></form></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
   const pre=['Clothes','Toiletries','Tech','Documents','Health'];
   return `<div class="thead"><div><h1>What do you usually bring?</h1><p>Dark ones are in. Tap to change.</p></div></div>
   <div class="chips" id="st-kits">${Object.keys(STARTER).map(k=>`<label><input type="checkbox" value="${k}"${pre.includes(k)?' checked':''}>${icBare(k)}${k} <small>${STARTER[k].length}</small></label>`).join('')}</div>
-  <p><button class="pri go" data-act="start">Next: plan a trip <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></p>
+  <p><button class="pri go" data-act="start">Next: plan a trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></p>
 `;
 }
 
 function tripHTML(){
   const t=cur();
-  if(!t)return '<div class="empty"><h2>Where to next?</h2><p><button class="pri go" data-act="new">Plan a trip <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></p></div>';
+  if(!t)return '<div class="empty"><h2>Where to next?</h2><p><button class="pri go" data-act="new">Plan a trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></p></div>';
   const d=daysTo(t.start),over=d+(+t.nights||0)<0,when=d>1?'In '+d+' days':d===1?'Tomorrow':d===0?'Today':over?'Back home':'Away';
   const trips=open(),out=lastOut(t);
   const n=t.items.length,k=t.items.filter(i=>i.stage==='packed').length,rv=t.items.filter(i=>i.stage==='packed'),pct=t.phase==='review'?100:n?k/n*100:0;
   const from=t.from||S.prefs.home||'Home';
-  const ty=t.type||'flight',EDIT=`<button class="edit share" data-act="share" aria-label="Share packing list"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12v6.5a2 2 0 002 2h10a2 2 0 002-2V12"/></svg></button><button class="edit" data-act="edit" aria-label="Edit trip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></button>`;
+  const ty=t.type||'flight',EDIT=`<button class="edit share" data-act="share" aria-label="Share packing list"><span class="ic ms" aria-hidden="true"><x-g>ios_share</x-g></span></button><button class="edit" data-act="edit" aria-label="Edit trip"><span class="ic ms" aria-hidden="true"><x-g>edit</x-g></span></button>`;
   const TAG=`<span class="ttag" style="--tc:${tOf(t).c}"><i>${tIcon(ty)}</i>${tOf(t).n}</span>`;
   const FIELDS=`<div class="fields"><div><span class="lab">Departs</span><b>${fmt(t.start)}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">${ty==='flight'?'Boarding':ty==='cruise'?'Sailing':'Setting off'}</span><b>${when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
   const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
   const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rv.filter(i=>i.verdict==='no').length}</b> didn’t get used`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> packed`}</p><div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}<!--strip-->`;
   const FROMLINE=ty==='camp'?'':(t.from||ty==='road'&&S.prefs.home)?`<p class="from2">${ty==='cruise'?'Departs from ':ty==='train'?'Leaving from ':'From '}${esc(t.from||S.prefs.home)}</p>`:'';
-  const AR='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>';
+  const AR='<span class="ic ms" aria-hidden="true"><x-g>north_east</x-g></span>';
   const SCENES={"flight": "<circle cx=\"352\" cy=\"30\" r=\"12\" fill=\"var(--ip)\"/><path d=\"M369.0 30.0L376.0 30.0M365.8 40.0L371.4 44.1M357.3 46.2L359.4 52.8M346.7 46.2L344.6 52.8M338.2 40.0L332.6 44.1M335.0 30.0L328.0 30.0M338.2 20.0L332.6 15.9M346.7 13.8L344.6 7.2M357.3 13.8L359.4 7.2M365.8 20.0L371.4 15.9\" stroke=\"var(--ip)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><g transform=\"translate(196 22) scale(0.9)\" fill=\"var(--ip)\"><rect x=\"0\" y=\"10\" width=\"50\" height=\"11\" rx=\"5.5\"/><circle cx=\"17\" cy=\"11\" r=\"9\"/><circle cx=\"31\" cy=\"8\" r=\"11\"/></g><g transform=\"translate(286 52) scale(0.7)\" fill=\"var(--ip)\"><rect x=\"0\" y=\"10\" width=\"50\" height=\"11\" rx=\"5.5\"/><circle cx=\"17\" cy=\"11\" r=\"9\"/><circle cx=\"31\" cy=\"8\" r=\"11\"/></g><g fill=\"none\" stroke=\"var(--il)\" stroke-opacity=\".55\" stroke-width=\"1.1\" stroke-linecap=\"round\"><path d=\"M236 40q4-5 8 0q4-5 8 0\"/><path d=\"M258 52q3-4 6 0q3-4 6 0\"/></g><path d=\"M332 150V74h14v76z\" fill=\"var(--ip)\"/><path d=\"M324 74l4-14h22l4 14z\" fill=\"var(--ip)\"/><path d=\"M236 150v-26h150v26z\" fill=\"var(--ip)\"/><path d=\"M150 150h60M226 150h40M282 150h40\" stroke=\"var(--is)\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-dasharray=\"14 12\"/><path d=\"M120 150H400\" stroke=\"var(--il)\" stroke-opacity=\".3\" stroke-width=\"1.2\"/><g transform=\"rotate(-9 290 104)\"><path d=\"M206 96l-14-30h18l26 30z\" fill=\"var(--ia)\"/><rect x=\"200\" y=\"94\" width=\"160\" height=\"24\" rx=\"12\" fill=\"var(--iw)\"/><path d=\"M200 106h160v6a6 6 0 0 1-6 6H212a12 12 0 0 1-12-12z\" fill=\"var(--ia)\"/><path d=\"M340 98h10a10 10 0 0 1 8 6h-18z\" fill=\"var(--is)\"/><circle cx=\"232\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"243\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"254\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"265\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"276\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"287\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"298\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"309\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"320\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><circle cx=\"331\" cy=\"102\" r=\"2.4\" fill=\"var(--is)\"/><path d=\"M262 110l-30 32h20l38-32z\" fill=\"var(--iad)\"/><rect x=\"246\" y=\"118\" width=\"22\" height=\"9\" rx=\"4.5\" fill=\"var(--is)\"/><path d=\"M210 98l-22-8h12l20 8z\" fill=\"var(--iad)\"/></g>", "road": "<circle cx=\"354\" cy=\"28\" r=\"12\" fill=\"var(--ip)\"/><path d=\"M371.0 28.0L378.0 28.0M367.8 38.0L373.4 42.1M359.3 44.2L361.4 50.8M348.7 44.2L346.6 50.8M340.2 38.0L334.6 42.1M337.0 28.0L330.0 28.0M340.2 18.0L334.6 13.9M348.7 11.8L346.6 5.2M359.3 11.8L361.4 5.2M367.8 18.0L373.4 13.9\" stroke=\"var(--ip)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><g transform=\"translate(200 24) scale(0.8)\" fill=\"var(--ip)\"><rect x=\"0\" y=\"10\" width=\"50\" height=\"11\" rx=\"5.5\"/><circle cx=\"17\" cy=\"11\" r=\"9\"/><circle cx=\"31\" cy=\"8\" r=\"11\"/></g><g fill=\"none\" stroke=\"var(--il)\" stroke-opacity=\".55\" stroke-width=\"1.1\" stroke-linecap=\"round\"><path d=\"M260 36q4-5 8 0q4-5 8 0\"/><path d=\"M282 48q3-4 6 0q3-4 6 0\"/></g><path d=\"M140 150Q210 104 280 122T400 110V150z\" fill=\"var(--ip)\"/><path d=\"M182 106L192.164 125.8H187.544L195.86 141.2H190.316L200.48 150H163.52L173.684 141.2H168.14L176.456 125.8H171.836z\" fill=\"var(--ip)\"/><path d=\"M384 92L397.398 118.1H391.308L402.27 138.4H394.962L408.36 150H359.64L373.038 138.4H365.73L376.692 118.1H370.602z\" fill=\"var(--ip)\"/><path d=\"M206 150V100h4v50z\" fill=\"var(--is)\"/><rect x=\"190\" y=\"88\" width=\"36\" height=\"16\" rx=\"3\" fill=\"var(--is)\"/><path d=\"M196 96h20\" stroke=\"var(--iw)\" stroke-width=\"2\" stroke-linecap=\"round\"/><path d=\"M120 150H400\" stroke=\"var(--il)\" stroke-opacity=\".3\" stroke-width=\"1.2\"/><rect x=\"282\" y=\"68\" width=\"54\" height=\"14\" rx=\"4\" fill=\"var(--iad)\"/><path d=\"M296 68v14M320 68v14\" stroke=\"var(--is)\" stroke-width=\"2\"/><path d=\"M262 106l20-24h58l24 24z\" fill=\"var(--ia)\"/><path d=\"M274 104l13-16h22v16zM314 88h23l16 16h-39z\" fill=\"var(--is)\"/><rect x=\"232\" y=\"104\" width=\"160\" height=\"32\" rx=\"12\" fill=\"var(--ia)\"/><rect x=\"232\" y=\"120\" width=\"160\" height=\"6\" fill=\"var(--iad)\"/><path d=\"M311 106v26\" stroke=\"var(--iad)\" stroke-width=\"1.5\"/><rect x=\"296\" y=\"112\" width=\"10\" height=\"3\" rx=\"1.5\" fill=\"var(--iad)\"/><rect x=\"320\" y=\"112\" width=\"10\" height=\"3\" rx=\"1.5\" fill=\"var(--iad)\"/><circle cx=\"386\" cy=\"112\" r=\"3.5\" fill=\"var(--iw)\"/><rect x=\"232\" y=\"110\" width=\"6\" height=\"7\" rx=\"2\" fill=\"var(--iad)\"/><circle cx=\"268\" cy=\"138\" r=\"14\" fill=\"var(--idk)\"/><circle cx=\"268\" cy=\"138\" r=\"6.3\" fill=\"var(--iw)\"/><circle cx=\"356\" cy=\"138\" r=\"14\" fill=\"var(--idk)\"/><circle cx=\"356\" cy=\"138\" r=\"6.3\" fill=\"var(--iw)\"/>", "camp": "<circle cx=\"352\" cy=\"28\" r=\"12\" fill=\"var(--ip)\"/><path d=\"M369.0 28.0L376.0 28.0M365.8 38.0L371.4 42.1M357.3 44.2L359.4 50.8M346.7 44.2L344.6 50.8M338.2 38.0L332.6 42.1M335.0 28.0L328.0 28.0M338.2 18.0L332.6 13.9M346.7 11.8L344.6 5.2M357.3 11.8L359.4 5.2M365.8 18.0L371.4 13.9\" stroke=\"var(--ip)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><g transform=\"translate(206 26) scale(0.8)\" fill=\"var(--ip)\"><rect x=\"0\" y=\"10\" width=\"50\" height=\"11\" rx=\"5.5\"/><circle cx=\"17\" cy=\"11\" r=\"9\"/><circle cx=\"31\" cy=\"8\" r=\"11\"/></g><g transform=\"translate(290 48) scale(0.6)\" fill=\"var(--ip)\"><rect x=\"0\" y=\"10\" width=\"50\" height=\"11\" rx=\"5.5\"/><circle cx=\"17\" cy=\"11\" r=\"9\"/><circle cx=\"31\" cy=\"8\" r=\"11\"/></g><g fill=\"none\" stroke=\"var(--il)\" stroke-opacity=\".55\" stroke-width=\"1.1\" stroke-linecap=\"round\"><path d=\"M250 36q4-5 8 0q4-5 8 0\"/><path d=\"M272 48q3-4 6 0q3-4 6 0\"/></g><path d=\"M176 86L190.784 114.8H184.064L196.16 137.2H188.096L202.88 150H149.12L163.904 137.2H155.84L167.936 114.8H161.216z\" fill=\"var(--ip)\"/><path d=\"M214 68L232.942 104.9H224.332L239.82999999999998 133.6H229.498L248.44 150H179.56L198.502 133.6H188.17000000000002L203.668 104.9H195.058z\" fill=\"var(--ip)\"/><path d=\"M392 58L413.252 99.4H403.592L420.98 131.6H409.388L430.64 150H353.36L374.612 131.6H363.02L380.408 99.4H370.748z\" fill=\"var(--ip)\"/><path d=\"M354 46L376.0 92.8H366.0L384.0 129.2H372.0L394 150H314L336.0 129.2H324.0L342.0 92.8H332.0z\" fill=\"var(--is)\"/><path d=\"M120 150H400\" stroke=\"var(--il)\" stroke-opacity=\".3\" stroke-width=\"1.2\"/><path d=\"M222 150l54-82 54 82z\" fill=\"var(--ia)\"/><path d=\"M276 68l54 82h-26z\" fill=\"var(--iad)\" opacity=\".55\"/><path d=\"M262 150l14-38 14 38z\" fill=\"var(--iad)\"/><path d=\"M276 112l-6 38\" stroke=\"var(--iw)\" stroke-opacity=\".5\" stroke-width=\"1.5\"/><path d=\"M222 150l-14 0M330 150h14M276 68l-50 82M276 68l50 82\" stroke=\"var(--il)\" stroke-opacity=\".35\" stroke-width=\"1\"/><path d=\"M318 150v-34\" stroke=\"var(--is)\" stroke-width=\"2.5\"/><path d=\"M312 116h12\" stroke=\"var(--is)\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><circle cx=\"318\" cy=\"124\" r=\"10\" fill=\"var(--ia)\" opacity=\".25\"/><rect x=\"313\" y=\"118\" width=\"10\" height=\"12\" rx=\"3\" fill=\"var(--is)\"/><rect x=\"315.5\" y=\"120.5\" width=\"5\" height=\"7\" rx=\"1.5\" fill=\"var(--ia)\"/>", "train": "<circle cx=\"352\" cy=\"28\" r=\"12\" fill=\"var(--ip)\"/><path d=\"M369.0 28.0L376.0 28.0M365.8 38.0L371.4 42.1M357.3 44.2L359.4 50.8M346.7 44.2L344.6 50.8M338.2 38.0L332.6 42.1M335.0 28.0L328.0 28.0M338.2 18.0L332.6 13.9M346.7 11.8L344.6 5.2M357.3 11.8L359.4 5.2M365.8 18.0L371.4 13.9\" stroke=\"var(--ip)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><g transform=\"translate(210 22) scale(0.8)\" fill=\"var(--ip)\"><rect x=\"0\" y=\"10\" width=\"50\" height=\"11\" rx=\"5.5\"/><circle cx=\"17\" cy=\"11\" r=\"9\"/><circle cx=\"31\" cy=\"8\" r=\"11\"/></g><g fill=\"none\" stroke=\"var(--il)\" stroke-opacity=\".55\" stroke-width=\"1.1\" stroke-linecap=\"round\"><path d=\"M262 40q4-5 8 0q4-5 8 0\"/><path d=\"M284 52q3-4 6 0q3-4 6 0\"/></g><g fill=\"var(--ip)\"><path d=\"M170 150V104h22v46zM196 150V84h18v66zM218 150V112h16v38zM238 150V92h20v58zM262 150V76h16v74zM282 150V100h22v50zM308 150V88h16v62zM328 150V108h20v42zM352 150V80h18v70zM374 150V96h26v54z\"/></g><path d=\"M196 150V96\" stroke=\"var(--is)\" stroke-width=\"3\"/><path d=\"M190 96h12\" stroke=\"var(--is)\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"196\" cy=\"90\" r=\"5\" fill=\"var(--is)\"/><path d=\"M120 150H400\" stroke=\"var(--is)\" stroke-width=\"3\"/><path d=\"M130 154h260\" stroke=\"var(--is)\" stroke-width=\"2\" stroke-dasharray=\"3 9\"/><rect x=\"214\" y=\"96\" width=\"88\" height=\"42\" rx=\"8\" fill=\"var(--ia)\"/><rect x=\"214\" y=\"96\" width=\"88\" height=\"8\" rx=\"4\" fill=\"var(--iad)\"/><rect x=\"222\" y=\"108\" width=\"16\" height=\"13\" rx=\"3\" fill=\"var(--is)\"/><rect x=\"244\" y=\"108\" width=\"16\" height=\"13\" rx=\"3\" fill=\"var(--is)\"/><rect x=\"266\" y=\"108\" width=\"16\" height=\"13\" rx=\"3\" fill=\"var(--is)\"/><rect x=\"214\" y=\"126\" width=\"88\" height=\"5\" fill=\"var(--iad)\"/><path d=\"M302 120h6\" stroke=\"var(--is)\" stroke-width=\"3\"/><path d=\"M308 96h56c16 0 28 12 30 28v14h-86z\" fill=\"var(--ia)\"/><rect x=\"308\" y=\"96\" width=\"60\" height=\"8\" rx=\"4\" fill=\"var(--iad)\"/><path d=\"M352 106h10c10 0 17 7 19 16h-29z\" fill=\"var(--is)\"/><rect x=\"318\" y=\"108\" width=\"18\" height=\"13\" rx=\"3\" fill=\"var(--is)\"/><rect x=\"308\" y=\"126\" width=\"86\" height=\"5\" fill=\"var(--iad)\"/><circle cx=\"388\" cy=\"132\" r=\"3\" fill=\"var(--iw)\"/><circle cx=\"230\" cy=\"142\" r=\"7\" fill=\"var(--idk)\"/><circle cx=\"230\" cy=\"142\" r=\"3.15\" fill=\"var(--iw)\"/><circle cx=\"252\" cy=\"142\" r=\"7\" fill=\"var(--idk)\"/><circle cx=\"252\" cy=\"142\" r=\"3.15\" fill=\"var(--iw)\"/><circle cx=\"266\" cy=\"142\" r=\"7\" fill=\"var(--idk)\"/><circle cx=\"266\" cy=\"142\" r=\"3.15\" fill=\"var(--iw)\"/><circle cx=\"288\" cy=\"142\" r=\"7\" fill=\"var(--idk)\"/><circle cx=\"288\" cy=\"142\" r=\"3.15\" fill=\"var(--iw)\"/><circle cx=\"324\" cy=\"142\" r=\"7\" fill=\"var(--idk)\"/><circle cx=\"324\" cy=\"142\" r=\"3.15\" fill=\"var(--iw)\"/><circle cx=\"346\" cy=\"142\" r=\"7\" fill=\"var(--idk)\"/><circle cx=\"346\" cy=\"142\" r=\"3.15\" fill=\"var(--iw)\"/><circle cx=\"370\" cy=\"142\" r=\"7\" fill=\"var(--idk)\"/><circle cx=\"370\" cy=\"142\" r=\"3.15\" fill=\"var(--iw)\"/>", "cruise": "<circle cx=\"352\" cy=\"28\" r=\"12\" fill=\"var(--ip)\"/><path d=\"M369.0 28.0L376.0 28.0M365.8 38.0L371.4 42.1M357.3 44.2L359.4 50.8M346.7 44.2L344.6 50.8M338.2 38.0L332.6 42.1M335.0 28.0L328.0 28.0M338.2 18.0L332.6 13.9M346.7 11.8L344.6 5.2M357.3 11.8L359.4 5.2M365.8 18.0L371.4 13.9\" stroke=\"var(--ip)\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><g transform=\"translate(200 24) scale(0.8)\" fill=\"var(--ip)\"><rect x=\"0\" y=\"10\" width=\"50\" height=\"11\" rx=\"5.5\"/><circle cx=\"17\" cy=\"11\" r=\"9\"/><circle cx=\"31\" cy=\"8\" r=\"11\"/></g><g fill=\"none\" stroke=\"var(--il)\" stroke-opacity=\".55\" stroke-width=\"1.1\" stroke-linecap=\"round\"><path d=\"M256 30q4-5 8 0q4-5 8 0\"/><path d=\"M278 42q3-4 6 0q3-4 6 0\"/></g><path d=\"M150 142q30-24 66 0z\" fill=\"var(--ip)\"/><path d=\"M186 134q-2-26 8-40\" fill=\"none\" stroke=\"var(--ip)\" stroke-width=\"4\" stroke-linecap=\"round\"/><g fill=\"var(--ip)\"><path d=\"M194 94q-18-6-28 6q14-4 28-6z\"/><path d=\"M194 94q16-10 30 0q-16-2-30 0z\"/><path d=\"M194 94q-4-16-20-18q12 6 20 18z\"/><path d=\"M194 94q8-14 24-12q-14 4-24 12z\"/></g><rect x=\"314\" y=\"58\" width=\"22\" height=\"30\" rx=\"3\" fill=\"var(--ia)\"/><rect x=\"314\" y=\"58\" width=\"22\" height=\"7\" rx=\"3\" fill=\"var(--iad)\"/><rect x=\"262\" y=\"76\" width=\"110\" height=\"18\" rx=\"4\" fill=\"var(--iw)\"/><rect x=\"244\" y=\"92\" width=\"142\" height=\"20\" rx=\"4\" fill=\"var(--iw)\"/><rect x=\"270\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"282\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"294\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"306\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"318\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"330\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"342\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"354\" y=\"81\" width=\"8\" height=\"6\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"252\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"264\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"276\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"288\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"300\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"312\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"324\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"336\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"348\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"360\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><rect x=\"372\" y=\"98\" width=\"8\" height=\"7\" rx=\"1.5\" fill=\"var(--is)\"/><path d=\"M224 110h172l-16 32H242z\" fill=\"var(--ia)\"/><path d=\"M230 122h160l-3 6H233z\" fill=\"var(--iad)\"/><circle cx=\"250\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"264\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"278\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"292\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"306\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"320\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"334\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"348\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"362\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><circle cx=\"376\" cy=\"116\" r=\"2.2\" fill=\"var(--iw)\"/><g fill=\"none\" stroke=\"var(--ia)\" stroke-opacity=\".55\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M130 148q8-4 16 0t16 0 16 0 16 0 16 0 16 0\"/><path d=\"M240 150q8-4 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0\"/></g>"};
   const SIGNICON={flight:'<path d="M5 12h14M13 6l6 6-6 6"/>',road:'<path d="M5 12h14M13 6l6 6-6 6"/>',train:'<path d="M5 12h14M13 6l6 6-6 6"/>',cruise:'<path d="M5 12h14M13 6l6 6-6 6"/>'};
   const PROG={flight:'route',road:'asphalt',camp:'trail',train:'rails',cruise:'wake'}[ty]||'route';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${esc(t.from||S.prefs.home)} · ${esc(code(t.from||S.prefs.home))} → ${esc(code(t.name))}</p>`:''):FROMLINE;
-  const END=`<svg class="end ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4M6 4h11l-3 4 3 4H6"/></svg>`;
+  const END=`<span class="ic ms end" aria-hidden="true"><x-g>flag</x-g></span>`;
   const hero=()=>`<section class="hero ${ty}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}<div class="stage"><svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${SCENES[ty]||SCENES.flight}</svg><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div>${FLINE}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   ${trips.filter(x=>x.id!==t.id&&x.phase==='pack'&&[0,1].includes(daysTo(x.start))&&lastOut(x).length).map(x=>`<div class="heads"><span><b>${esc(x.name)}</b> · ${daysTo(x.start)?'tomorrow':'today'}</span><button data-act="goto" data-tid="${esc(x.id)}">Open</button></div>`).join('')}
-  <div class="ctl">${trips.length>1?`<button class="swbtn" data-act="trips" aria-haspopup="dialog"><span>${trips.length} trips</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>`:''}${t.phase!=='review'?'<button class="foldall" data-act="foldall" data-v="trip">Collapse all</button>':''}<button class="new" data-act="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New trip</button></div>`;
+  <div class="ctl">${trips.length>1?`<button class="swbtn" data-act="trips" aria-haspopup="dialog"><span>${trips.length} trips</span><span class="ic ms" aria-hidden="true"><x-g>expand_more</x-g></span></button>`:''}${t.phase!=='review'?'<button class="foldall" data-act="foldall" data-v="trip">Collapse all</button>':''}<button class="new" data-act="new"><span class="ic ms" aria-hidden="true"><x-g>add</x-g></span>New trip</button></div>`;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
   let strip='';
-  if(out.length&&(d===0||d===1))strip=`<div class="strip"><span><b>Leaving ${d===0?'today':'tomorrow'}</b></span><button data-act="leave">Final call <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>`;
-  else if(over)strip=`<div class="strip"><span><b>Back home?</b></span><button data-act="phase" data-v="review">Review <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>`;
+  if(out.length&&(d===0||d===1))strip=`<div class="strip"><span><b>Leaving ${d===0?'today':'tomorrow'}</b></span><button data-act="leave">Final call <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></div>`;
+  else if(over)strip=`<div class="strip"><span><b>Back home?</b></span><button data-act="phase" data-v="review">Review <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></div>`;
   return head.replace('<!--strip-->',strip)+packHTML(t);
 }
 
 function itemRow(i,hint,cls=''){
   const o=openId===i.id;
-  return `<li class="it ${cls}${i.last&&i.stage==='pack'?' tag':''}${popId===i.id?' pop':''}" data-id="${esc(i.id)}"><button class="main" data-act="adv" aria-label="${esc(i.name)}${i.qty>1?' ×'+i.qty:''}, ${i.stage==='packed'?'packed. Tap to unpack':i.stage==='get'?'needs buying or prep. Tap when ready':'tap when packed'}">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${(()=>{const w='',bg=i.bag?'Lives in your bag':'';return w||bg?`<span class="sub">${[w,bg].filter(Boolean).join(' · ')}</span>`:''})()}</span>${i.qty>1?`<span class="qty">${i.qty}</span>`:''}<span class="ring">${i.stage==='packed'?CHECK:''}</span></button><button class="more" data-act="more" aria-label="Options for ${esc(i.name)}" aria-expanded="${o}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg></button>
+  return `<li class="it ${cls}${i.last&&i.stage==='pack'?' tag':''}${popId===i.id?' pop':''}" data-id="${esc(i.id)}"><button class="main" data-act="adv" aria-label="${esc(i.name)}${i.qty>1?' ×'+i.qty:''}, ${i.stage==='packed'?'packed. Tap to unpack':i.stage==='get'?'needs buying or prep. Tap when ready':'tap when packed'}">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${(()=>{const w='',bg=i.bag?'Lives in your bag':'';return w||bg?`<span class="sub">${[w,bg].filter(Boolean).join(' · ')}</span>`:''})()}</span>${i.qty>1?`<span class="qty">${i.qty}</span>`:''}<span class="ring">${i.stage==='packed'?CHECK:''}</span></button><button class="more" data-act="more" aria-label="Options for ${esc(i.name)}" aria-expanded="${o}"><span class="ic ms" aria-hidden="true"><x-g>more_horiz</x-g></span></button>
   ${o?`<div class="opts"><span class="stepper" role="group" aria-label="Quantity"><button data-act="qty" data-v="-1" aria-label="Fewer">−</button><span aria-live="polite">${i.qty||1}</span><button data-act="qty" data-v="1" aria-label="More">+</button></span>
   ${i.stage!=='get'?'<button data-act="set" data-v="get">Still need to get</button>':''}${i.stage==='packed'?'<button data-act="set" data-v="pack">Unpack</button>':''}
   <button data-act="lasttog" aria-pressed="${!!i.last}">Pack last</button>${people(cur()).length>1?`<select data-act="setwho" aria-label="Who is this for"><option value="">Shared</option>${people(cur()).map(p=>`<option value="${esc(p.id)}"${i.who===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button data-act="rm" class="danger">Remove</button></div>`:''}</li>`;
@@ -929,11 +907,11 @@ function rows(t,items,hint,cls=''){
   return [...by.values()].map(g=>g.length>1||g[0].who?groupRow(t,g,hint,cls):itemRow(g[0],hint,cls)).join('');
 }
 function groupRow(t,g,hint,cls){const i=g[0],tot=g.reduce((a,x)=>a+(x.qty||1),0),names=g.map(x=>pName(t,x.who)).filter(Boolean);
-  return `<li class="it ${cls}${i.last&&i.stage==='pack'?' tag':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="adv" aria-label="${esc(i.name)} for ${esc(names.join(', '))}">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}<span class="sub">${esc(names.join(' · '))}</span></span>${tot>1?`<span class="qty">${tot}</span>`:''}<span class="ring">${i.stage==='packed'?CHECK:''}</span></button><button class="more" data-act="more" aria-label="Options for ${esc(i.name)}" aria-expanded="${openId===i.id}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18" cy="12" r="1.4" fill="currentColor"/></svg></button>
+  return `<li class="it ${cls}${i.last&&i.stage==='pack'?' tag':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="adv" aria-label="${esc(i.name)} for ${esc(names.join(', '))}">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}<span class="sub">${esc(names.join(' · '))}</span></span>${tot>1?`<span class="qty">${tot}</span>`:''}<span class="ring">${i.stage==='packed'?CHECK:''}</span></button><button class="more" data-act="more" aria-label="Options for ${esc(i.name)}" aria-expanded="${openId===i.id}"><span class="ic ms" aria-hidden="true"><x-g>more_horiz</x-g></span></button>
   ${openId===i.id?`<div class="opts">${i.stage!=='get'?'<button data-act="gset" data-v="get">Still need to get</button>':''}${i.stage==='packed'?'<button data-act="gset" data-v="pack">Unpack</button>':''}<button data-act="glast" aria-pressed="${!!i.last}">Pack last</button>${g.length>1?g.map(x=>`<button data-act="gdrop" data-v="${esc(x.id)}">Not for ${esc(pName(t,x.who))}</button>`).join(''):''}${i.who?`<button data-act="pf1" data-v="${esc(i.who)}">Quantities per person</button>`:''}<button data-act="grm" class="danger">${g.length>1?'Remove for everyone':'Remove'}</button></div>`:''}</li>`}
 function buyHTML(t,open){
   const w=t.wish||[];
-  return sec('buynext',open,'Buy for next time','',`<ul class="list">${w.map((x,n)=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}</span></span><button class="more" data-act="rmwish" data-n="${n}" aria-label="Remove ${esc(x.name)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join('')}</ul>
+  return sec('buynext',open,'Buy for next time','',`<ul class="list">${w.map((x,n)=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}</span></span><button class="more" data-act="rmwish" data-n="${n}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><x-g>close</x-g></span></button></li>`).join('')}</ul>
   <form class="add" data-act="addwish"><input type="text" id="w-name" list="names" placeholder="e.g. Sunscreen" maxlength="40" required aria-label="Item to buy for next time" autocomplete="off">${kitSelect('w-kit','Other')}<button class="pri" type="submit">Add</button></form>`);
 }
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(ready&&view==='trip')render()});
@@ -966,7 +944,7 @@ function reviewHTML(t){
   ${sec('rv-items',true,'Anything you didn’t use?','',`<p class="note rvhint">Tap anything that stayed in the bag.</p><ul class="list">${rvGroups(t,it).map(g=>{const i=g[0],no=g.every(x=>x.verdict==='no'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li class="it ${no?'off':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="verdict" aria-pressed="${no}">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${nm.length&&people(t).length>1?`<span class="sub">${esc(nm.join(' · '))}</span>`:''}</span><span class="vd">${no?'Didn’t use':'Used'}</span></button></li>`}).join('')||'<li class="note">Nothing packed</li>'}</ul>`)}
   ${buyHTML(t,true)}
   ${(()=>{const nx=open().filter(x=>x.id!==t.id&&gapDays(tripEnd(t),x.start)>=0&&gapDays(tripEnd(t),x.start)<=2)[0];return nx?`<div class="heads"><span><b>Next:</b> ${esc(nx.name)} · ${fmt(nx.start)}</span><button data-act="goto" data-tid="${esc(nx.id)}">Open</button></div>`:''})()}
-  ${daysTo(t.start)>0?`<p class="note">You can finish this trip once it starts on ${fmt(t.start)}</p>`:it.length?'<button class="pri go wide" data-act="finish">Finish trip <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button>':'<p class="note">Pack at least one item to finish</p>'}`;
+  ${daysTo(t.start)>0?`<p class="note">You can finish this trip once it starts on ${fmt(t.start)}</p>`:it.length?'<button class="pri go wide" data-act="finish">Finish trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button>':'<p class="note">Pack at least one item to finish</p>'}`;
 }
 
 function closetHTML(){
@@ -992,12 +970,12 @@ function historyHTML(){
   ${used.length>1?`<div class="pf" role="group" aria-label="Show trip type"><button data-act="hf" data-v="all" aria-pressed="${hf==='all'}">All</button>${used.map(k=>`<button data-act="hf" data-v="${k}" aria-pressed="${hf===k}" style="display:inline-flex;align-items:center;gap:6px">${tIcon(k,'width:16px;height:16px;color:'+TYPES[k].c)}${TYPES[k].n}</button>`).join('')}</div>`:''}
   ${!all.length?'<div class="empty"><h2>No past trips</h2><p class="note">Finished trips end up here, ready to copy.</p></div>':''}
   ${done.length?'<ul class="hcards">'+done.map(t=>{const s=stat(t),ty=tOf(t),k=t.type||'flight';return `<li class="hcard" style="--tc:${ty.c}">
-    <div class="hc-top"><span class="ttag"><i>${tIcon(k)}</i>${ty.n}</span><button class="hc-x" data-act="rmtrip" data-tid="${esc(t.id)}" aria-label="Remove ${esc(t.name)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="hc-top"><span class="ttag"><i>${tIcon(k)}</i>${ty.n}</span><button class="hc-x" data-act="rmtrip" data-tid="${esc(t.id)}" aria-label="Remove ${esc(t.name)}"><span class="ic ms" aria-hidden="true"><x-g>close</x-g></span></button></div>
     <h3>${esc(t.name)}</h3>
     <div class="fields"><div><span class="lab">Went</span><b>${fmt(t.start)}, ${parse(t.start).getFullYear()}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">Used</span><b>${s.u} of ${s.n}</b></div></div>
     ${s.n?`<div class="hc-bar" role="img" aria-label="${s.pct}% of packed items used"><i style="width:${s.pct}%"></i></div>`:''}
     ${s.skip.length?`<div class="hc-skip"><span class="lab">Didn’t use</span><p>${s.skip.map(x=>`<span>${esc(x)}</span>`).join('')}</p></div>`:''}
-    <button class="hc-like" data-act="like" data-tid="${esc(t.id)}">Pack like this <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>`}).join('')+'</ul>':''}`;
+    <button class="hc-like" data-act="like" data-tid="${esc(t.id)}">Pack like this <span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></button></li>`}).join('')+'</ul>':''}`;
 }
 
 /* ---------- leaving now ---------- */
@@ -1012,8 +990,8 @@ function renderLeave(){
   <h2 id="lv-h">${left?'Final call':'All set'}</h2>
   <p>${left?'Grab these right before you leave.':'Nothing left to grab.'}${other?` ${other} item${other>1?'s':''} on your main list still unpacked.`:''}</p>${prep.length?`<p class="prep">Still to buy or prep: ${prep.map(i=>esc(i.name)).join(', ')}</p>`:''}
   ${pfBar(t,'lv')}
-  <ul>${(sel==='all'?rvGroups(t,items):items.map(i=>[i])).map(g=>{const i=g[0],on=g.every(x=>x.stage==='packed'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button data-act="lvtog" aria-pressed="${on}"><b>${on?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</b>${icBare(i.kit,i.name)}<span class="lvn">${esc(i.name)}${g.length>1?`<small>${esc(listNames(nm))}</small>`:nm.length&&people(t).length>1?`<small>${esc(nm[0])}</small>`:''}</span></button></li>`}).join('')}
-  ${bagN&&sel==='all'?`<li><button class="kit" data-act="kitok" aria-pressed="${!!t.kitOk}"><b>${t.kitOk?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</b>Travel bag checked (${bagN} item${bagN>1?'s':''})</button></li>`:''}</ul>
+  <ul>${(sel==='all'?rvGroups(t,items):items.map(i=>[i])).map(g=>{const i=g[0],on=g.every(x=>x.stage==='packed'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button data-act="lvtog" aria-pressed="${on}"><b>${on?'<span class="ic ms" aria-hidden="true"><x-g>check</x-g></span>':''}</b>${icBare(i.kit,i.name)}<span class="lvn">${esc(i.name)}${g.length>1?`<small>${esc(listNames(nm))}</small>`:nm.length&&people(t).length>1?`<small>${esc(nm[0])}</small>`:''}</span></button></li>`}).join('')}
+  ${bagN&&sel==='all'?`<li><button class="kit" data-act="kitok" aria-pressed="${!!t.kitOk}"><b>${t.kitOk?'<span class="ic ms" aria-hidden="true"><x-g>check</x-g></span>':''}</b>Travel bag checked (${bagN} item${bagN>1?'s':''})</button></li>`:''}</ul>
 </div>`;
 }
 
@@ -1056,7 +1034,7 @@ $('#f-type').addEventListener('click',e=>{const b=e.target.closest('[data-type]'
   const nb=$(`#f-type [data-type="${dType}"]`);if(nb)nb.focus()});
 $('#f-tip').addEventListener('click',e=>{if(e.target.id!=='f-addkit')return;const k=tKits(dType).find(k=>STARTER[k]&&!S.closet.items.some(i=>i.kit===k));if(!k)return;STARTER[k].forEach(r=>{if(!S.closet.items.some(x=>x.name.toLowerCase()===r[0].toLowerCase()))S.closet.items.push(mkItem(k,r))});put('closet');
   const keep=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value);$('#f-kits').innerHTML=kitsHTML();setKits([...keep,k]);drawTypes();preview()});
-function drawPeople(){$('#f-people').innerHTML=dPeople.map((p,n)=>`<span>${esc(p.name)}${p.kid?' <small>(kid)</small>':''}${dPeople.length>1?`<button type="button" data-prm="${n}" aria-label="Remove ${esc(p.name)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`:''}</span>`).join('');if(!editId)preview()}
+function drawPeople(){$('#f-people').innerHTML=dPeople.map((p,n)=>`<span>${esc(p.name)}${p.kid?' <small>(kid)</small>':''}${dPeople.length>1?`<button type="button" data-prm="${n}" aria-label="Remove ${esc(p.name)}"><span class="ic ms" aria-hidden="true"><x-g>close</x-g></span></button>`:''}</span>`).join('');if(!editId)preview()}
 $('#f-del').addEventListener('click',()=>{const id=editId,tr=S.trips[id];if(!tr)return;dlg.close();delete S.trips[id];put('trip_'+id);const prevCur=S.prefs.cur;const nx=open()[0];S.prefs.cur=nx?nx.id:null;put('prefs');pf='all';render();
   toast('Deleted '+tr.name,()=>{S.trips[id]=tr;S.prefs.cur=prevCur;put('trip_'+id);put('prefs')})});
 $('#f-paddk').addEventListener('click',()=>{if(!$('#f-pname').value.trim()){$('#f-pname').focus();return}$('#f-pkid').checked=true;$('#f-padd').click()});
@@ -1160,7 +1138,7 @@ document.addEventListener('click',e=>{
   if(a==='ics'&&t)return ics(t);
   if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Wayfold: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='trips'){const ts=open().sort((x,y)=>x.start<y.start?-1:1),cid=(cur()||{}).id;
-    $('#tlist').innerHTML=ts.map(x=>{const n=x.items.length,k=x.items.filter(i=>i.stage==='packed').length,d=daysTo(x.start);return `<li><button data-act="goto" data-tid="${esc(x.id)}" aria-current="${x.id===cid}" style="--tc:${tOf(x).c}"><span class="tbadge">${tIcon(x.type||'flight','width:20px;height:20px')}</span><span class="tl-n"><b>${esc(x.name)}</b><small>${fmt(x.start)} · ${d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':'under way'} · ${k} of ${n} packed</small></span>${x.id===cid?'<svg class="ic tl-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button></li>`}).join('');
+    $('#tlist').innerHTML=ts.map(x=>{const n=x.items.length,k=x.items.filter(i=>i.stage==='packed').length,d=daysTo(x.start);return `<li><button data-act="goto" data-tid="${esc(x.id)}" aria-current="${x.id===cid}" style="--tc:${tOf(x).c}"><span class="tbadge">${tIcon(x.type||'flight','width:20px;height:20px')}</span><span class="tl-n"><b>${esc(x.name)}</b><small>${fmt(x.start)} · ${d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':'under way'} · ${k} of ${n} packed</small></span>${x.id===cid?'<span class="ic ms tl-c" aria-hidden="true"><x-g>check</x-g></span>':''}</button></li>`}).join('');
     const d=$('#tripsd');d.showModal?d.showModal():d.setAttribute('open','');return}
   if(a==='goto'){if(b.closest('#tripsd'))$('#tripsd').close();S.prefs.cur=b.dataset.tid;pf='all';put('prefs');view='trip';render();window.scrollTo(0,0);return}
   if(a==='pf'){pf=b.dataset.v;render();return}
@@ -1237,7 +1215,7 @@ function applyTheme(){if(themePref==='auto'){if(origTheme)root.dataset.theme=ori
 $('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd')e.target.close()});
 const appr=$('#appr');
 $('#appr-btn').addEventListener('click',()=>{const bt=$('#appr-btn'),r=bt.getBoundingClientRect(),L={auto:'Match phone',light:'Light',dark:'Dark'};
-  ctxRow=null;ctx.innerHTML=`<div class="dim clear"></div><div class="menu apm" role="menu" aria-label="Settings"><p class="mh">Appearance</p>${['auto','light','dark'].map(m=>`<button role="menuitemradio" aria-checked="${themePref===m}" data-mode="${m}">${L[m]}${themePref===m?'<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}<button role="menuitem" data-set="1" class="msep">Settings and backup</button></div>`;
+  ctxRow=null;ctx.innerHTML=`<div class="dim clear"></div><div class="menu apm" role="menu" aria-label="Settings"><p class="mh">Appearance</p>${['auto','light','dark'].map(m=>`<button role="menuitemradio" aria-checked="${themePref===m}" data-mode="${m}">${L[m]}${themePref===m?'<span class="ic ms on" aria-hidden="true"><x-g>check</x-g></span>':''}</button>`).join('')}<button role="menuitem" data-set="1" class="msep">Settings and backup</button></div>`;
   ctx.hidden=false;const m=ctx.querySelector('.menu');m.style.top=(r.bottom+8)+'px';m.style.left=Math.max(16,r.right-m.offsetWidth)+'px';m.style.transformOrigin='top right';$('main').inert=true;
   m.querySelector('[aria-checked=true]').focus({preventScroll:true})});
 $('#appr-done').addEventListener('click',()=>appr.close());
@@ -1251,9 +1229,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 /* ---------- gestures ---------- */
 let swallow=false;
 document.addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault()}},true);
-const SWICON={pack:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
-  undo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/></svg>',
-  del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 002 2h6a2 2 0 002-2l1-12M9 7V4h6v3"/></svg>'};
+const SWICON={pack:'<span class="ic ms"><x-g>check</x-g></span>',undo:'<span class="ic ms"><x-g>undo</x-g></span>',del:'<span class="ic ms"><x-g>delete</x-g></span>'};
 /* backdrop behind a swiped row; follows the row's height while it collapses, then removes itself */
 function backdrop(li){const b=document.createElement('li');b.className='swbg';b.setAttribute('aria-hidden','true');li.parentNode.appendChild(b);
   const track=()=>{if(!b.isConnected)return;if(!li.isConnected||!li.classList.contains('sw')&&!li.classList.contains('leaving')&&!li.classList.contains('packing')){b.remove();return}
@@ -1336,7 +1312,7 @@ function ctxMenu(r){const k={id:r.dataset.id,cid:r.dataset.cid},key=k.id||k.cid,
   const items=opts.map((b,n)=>({n,label:b.textContent.trim(),danger:b.classList.contains('danger'),on:b.getAttribute('aria-pressed')}));
   openId=null;render();if(!items.length)return;ctxRow=k;
   ghost.classList.remove('hold','lp','sw','pop');ghost.classList.add('ghost');ghost.querySelectorAll('.opts').forEach(x=>x.remove());Object.assign(ghost.style,{left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',height:rect.height+'px'});
-  ctx.innerHTML=`<div class="dim"></div><div class="menu" role="menu">${items.map(x=>`<button role="menuitem" data-n="${x.n}" class="${x.danger?'danger':''}">${esc(x.label)}${x.on==='true'?'<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}<button role="menuitem" data-n="more">More options…</button></div>`;
+  ctx.innerHTML=`<div class="dim"></div><div class="menu" role="menu">${items.map(x=>`<button role="menuitem" data-n="${x.n}" class="${x.danger?'danger':''}">${esc(x.label)}${x.on==='true'?'<span class="ic ms on" aria-hidden="true"><x-g>check</x-g></span>':''}</button>`).join('')}<button role="menuitem" data-n="more">More options…</button></div>`;
   ctx.insertBefore(ghost,ctx.querySelector('.menu'));ctx.hidden=false;
   const m=ctx.querySelector('.menu'),mh=m.offsetHeight,below=rect.bottom+10+mh<innerHeight-90;
   m.style.left=Math.min(Math.max(16,rect.left+12),innerWidth-m.offsetWidth-16)+'px';

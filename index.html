@@ -75,9 +75,9 @@ main.band{padding-bottom:150px}
 </style>
 <header class="top band">
   <div class="wrap">
-    <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="8" width="24" height="19" rx="7" fill="var(--acc)"/><path d="M10.5 8V6a3 3 0 0 1 3-3h3a3 3 0 0 1 3 3v2" fill="none" stroke="var(--ink)" stroke-width="2.2"/><path d="M9 15.5h12M9 20h7" stroke="var(--accInk)" stroke-width="2.2" stroke-linecap="round"/></svg><span>Packwise</span></div>
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#2f6bff"/><path d="M50 37v-5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v5" fill="none" stroke="#0f2a7a" stroke-width="7" stroke-linecap="round"/><rect x="26" y="38" width="68" height="52" rx="13" fill="#fff7e6"/><rect x="41" y="38" width="7" height="52" fill="#ffb24a"/><rect x="72" y="38" width="7" height="52" fill="#ffb24a"/><path d="M52 64l7 7 12-13" fill="none" stroke="#2f6bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Packwise</span></div>
     <span class="ctitle" id="ctitle" aria-hidden="true"></span>
-    <button class="round" id="appr-btn" aria-label="Appearance"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    <button class="round" id="appr-btn" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1 2.5 1 2.5-2.4 1.4-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4 1-2.5-1-2.5 2.4-1.4.6-2.7 2.7.6z"/></svg></button>
   </div>
 </header>
 <nav class="tabs" id="tabs" aria-label="Sections">
@@ -553,6 +553,39 @@ details.sec .add{margin:0 0 12px}
 #f-del{margin-right:auto;padding:0 4px}
 .txt.danger,#f-del{color:light-dark(#c0341b,#ff8a70)}
 .farow{text-align:right;margin:-8px 0 2px}
+
+/* journey */
+.welcome{min-height:calc(100dvh - 200px);display:flex;flex-direction:column;justify-content:center;padding:8px 4px 40px}
+.wmark svg{width:96px;height:96px;border-radius:24px;box-shadow:0 18px 40px -14px rgba(47,107,255,.6);animation:pop .6s var(--spring) both}
+.welcome h1{font-size:44px;letter-spacing:-.03em;margin:28px 0 6px}
+.welcome .wl{font-size:19px;color:var(--mute);margin:0 0 40px;max-width:22ch}
+.wform{display:grid;gap:10px}
+.wform label{font-weight:700;font-size:15px}
+.wform input{min-height:54px;border:0;border-radius:16px;padding:0 16px;background:var(--surface);box-shadow:var(--shadow);font-size:17px;color:var(--ink)}
+.wform .go{margin-top:14px}
+.coach{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--tc) 10%,var(--surface));border-radius:20px;padding:14px 12px 14px 16px;margin:0 0 12px;box-shadow:var(--shadow)}
+.coach p{margin:0;font-size:14.5px;line-height:1.4}
+.coach button{flex:none;min-height:44px;border:0;border-radius:999px;background:var(--btn);color:var(--btnInk);padding:0 16px;font-weight:700}
+.lasthint{margin:-2px 0 10px}
+.install{display:grid;grid-template-columns:auto 1fr;gap:12px 14px;align-items:center;background:var(--surface);border-radius:24px;padding:16px;margin:24px 0 0;box-shadow:var(--shadow)}
+.imark svg{width:48px;height:48px;border-radius:12px;display:block}
+.install b{font-size:16px}.install p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.ibtns{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.ibtns button{min-height:44px}
+#ctx .menu .mh{margin:0;padding:10px 16px 4px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+#ctx .menu .msep{box-shadow:0 -6px 0 -5.5px var(--line),0 -.5px 0 var(--line);margin-top:6px}
+#setd .sheet>label{display:grid;gap:6px;font-weight:700;font-size:14px;color:var(--mute)}
+#setd input[type=text]{min-height:52px;border:0;border-radius:16px;padding:0 16px;background:var(--card2);font-size:16px;color:var(--ink)}
+.sgrp{display:grid;gap:8px}
+.sgrp b{font-size:14px;color:var(--mute)}
+.sgrp .note{margin:-2px 0 4px}
+.sgrp button{min-height:50px;justify-content:flex-start;text-align:left;border-radius:16px;background:var(--card2);border:0;padding:0 16px;font-weight:700;color:var(--ink)}
+.sgrp button.danger{color:light-dark(#c0341b,#ff8a70)}
+.hcard .fields{grid-template-columns:1.45fr .8fr 1fr}
+.brand svg{border-radius:8px}
+.prev input{flex:none;width:22px;height:22px;margin:0}
+.pvn{display:grid;line-height:1.25;min-width:0}
+.pvn small{font-size:13px}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -577,6 +610,13 @@ details.sec .add{margin:0 0 12px}
 </dialog>
 <datalist id="names"></datalist>
 <div id="ctx" hidden></div>
+<dialog id="setd" aria-labelledby="setd-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="setd-h" tabindex="-1" autofocus>Settings</h2>
+  <label>Your name<input type="text" id="s-name" maxlength="20" placeholder="Me" autocomplete="given-name"></label>
+  <div class="sgrp"><b>Your data</b><p class="note" id="s-count"></p>
+    <button type="button" id="s-backup">Save a backup</button>
+    <button type="button" id="s-restore">Restore from a backup</button><input type="file" id="s-file" accept="application/json,.json" hidden>
+    <button type="button" id="s-reset" class="danger">Start over</button></div>
+  <div class="btns"><button class="pri" type="button" id="s-done">Done</button></div></div></dialog>
 <dialog id="tripsd" aria-labelledby="tripsd-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="tripsd-h" tabindex="-1" autofocus>Your trips</h2><ul class="tlist" id="tlist"></ul></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
   <div><b>Mode</b><div class="seg" id="modes" role="group" aria-label="Mode" style="margin-top:8px"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div></div>
@@ -668,6 +708,7 @@ const offWhy=(i,n,ty)=>{if(i.buy)return '';const T=TYPES[ty]?TYPES[ty].n.toLower
   if(i.lastT&&i.lastT[ty]===false)return 'unused last '+T+' trip';
   if(rare(i,n))return 'rarely used';return ''};
 const ME={id:'p0',name:'Me',kid:false};
+const syncMe=()=>{ME.name=(S&&S.prefs&&S.prefs.name)||'Me'};
 const people=t=>t&&t.people&&t.people.length?t.people:[ME];
 const pName=(t,id)=>{const p=people(t).find(x=>x.id===id);return p?p.name:''};
 const isPersonal=c=>c.personal??(['Clothes','Sport'].includes(c.kit)||PERSONAL.test(c.name));
@@ -713,7 +754,7 @@ function fromDocs(list){
   return s;
 }
 function loadLocal(){try{const ks=JSON.parse(localStorage.getItem('pw:keys')||'[]');if(!ks.length)return;S=fromDocs(ks.map(k=>{const r=localStorage.getItem('pw:'+k);return[k,r?JSON.parse(r):null]}))}catch(e){}}
-function fallback(){col=null;if(!dl)dl={save:({filename,data})=>new Promise(res=>{const u=URL.createObjectURL(new Blob([data],{type:'text/calendar'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);res()})};loadLocal();ready=true;render.n=0;render()}
+function fallback(){col=null;if(!dl)dl={save:({filename,data})=>new Promise(res=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.json')?'application/json':'text/calendar'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);res()})};loadLocal();ready=true;render.n=0;render()}
 async function boot(){
   const timer=setTimeout(()=>{if(!ready)fallback()},10000);
   try{
@@ -758,9 +799,26 @@ function leaveRow(li,cb,hold=0){if(!li||matchMedia('(prefers-reduced-motion: red
   setTimeout(()=>{li.style.height=li.offsetHeight+'px';li.offsetHeight;li.classList.add('leaving');li.style.height='0px';setTimeout(cb,230)},hold)}
 function allPacked(){const h=$('#app .hero');if(h){h.classList.remove('cheer');void h.offsetWidth;h.classList.add('cheer')}toast('Everything’s packed')}
 let lastPct={};
+function saveUI(){if(!ready)return;try{localStorage.setItem('pw:ui',JSON.stringify({view,pf,y:Math.round(scrollY),cur:S.prefs.cur||null,ts:Date.now()}))}catch(x){}}
+{let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(saveUI,400)},{passive:true});addEventListener('pagehide',saveUI);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveUI();else welcomeBack(true)})}
+function restoreUI(){if(restoreUI.done||!ready)return;restoreUI.done=true;let u=null;try{u=JSON.parse(localStorage.getItem('pw:ui')||'null')}catch(x){}
+  if(!u)return;if(['trip','closet','history'].includes(u.view))view=u.view;if(u.pf)pf=u.pf;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(u.y&&(!u.cur||u.cur===S.prefs.cur))window.scrollTo(0,u.y);welcomeBack(false,u.ts)}))}
+function welcomeBack(fromHidden,ts){let u=null;try{u=JSON.parse(localStorage.getItem('pw:ui')||'null')}catch(x){}
+  const last=ts||(u&&u.ts)||0;if(!last||Date.now()-last<10*60*1000)return;const t=cur();if(!t||view!=='trip'||!$('#toast').hidden)return;
+  const d=daysTo(t.start),over=d+(+t.nights||0)<0,left=t.items.filter(i=>i.stage!=='packed').length,lastLeft=t.items.filter(i=>i.last&&i.stage==='pack').length;
+  if(t.phase==='review')return toast('Back from '+t.name+'? Mark what you didn’t use.');
+  if(over)return toast('Back from '+t.name+'?',null,{label:'Review',fn:()=>{const b=$('#app [data-act=phase][data-v=review]');if(b)b.click()}});
+  const when=d>1?'leaving in '+d+' days':d===1?'leaving tomorrow':d===0?'leaving today':'away';
+  if(!left)return toast(t.name+' · all packed · '+when);
+  toast(t.name+' · '+left+' left · '+when,null,(d===0||d===1)&&lastLeft?{label:'Final call',fn:()=>{const b=$('#app [data-act=leave]');if(b)b.click()}}:null)}
 function syncFold(){const fa=document.querySelector('#app .foldall[data-v=trip]');if(!fa)return;const ds=[...document.querySelectorAll('#app details.sec')];fa.hidden=ds.length<2;fa.textContent=ds.some(d=>d.open)?'Collapse all':'Expand all'}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#app details.sec'))syncFold()},true);
+function setName(v){v=(v||'').trim().slice(0,20);S.prefs.name=v||undefined;if(!v)delete S.prefs.name;const nm=v||'Me';
+  Object.values(S.trips).forEach(t=>{(t.people||[]).forEach(p=>{if(p.id==='p0'&&p.name!==nm){p.name=nm;put('trip_'+t.id)}})});
+  (S.prefs.people||[]).forEach(p=>{if(p.id==='p0')p.name=nm});syncMe();put('prefs')}
 function render(){
+  syncMe();restoreUI();
   {const ct=cur();document.documentElement.dataset.type=(ct&&ct.type)||'flight'}
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
   const app=$('#app'),ae=document.activeElement;let fk=null;
@@ -793,7 +851,11 @@ function refocus(k){
   if(el)el.focus({preventScroll:true});
 }
 
+const MARK='<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#2f6bff"/><path d="M50 37v-5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v5" fill="none" stroke="#0f2a7a" stroke-width="5" stroke-linecap="round"/><rect x="28" y="38" width="64" height="50" rx="12" fill="#fff7e6"/><rect x="42" y="38" width="5" height="50" fill="#ffb24a"/><rect x="73" y="38" width="5" height="50" fill="#ffb24a"/><path d="M53 64l6 6 11-12" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function welcomeHTML(){return `<div class="welcome"><div class="wmark">${MARK}</div><h1>Packwise</h1><p class="wl">Pack for any trip. Next time, pack less.</p>
+  <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></form></div>`}
 function startHTML(){
+  if(!S.prefs.welcomed)return welcomeHTML();
   const pre=['Clothes','Toiletries','Tech','Documents','Health'];
   return `<div class="thead"><div><h1>What do you usually bring?</h1><p>Dark ones are in. Tap to change.</p></div></div>
   <div class="chips" id="st-kits">${Object.keys(STARTER).map(k=>`<label><input type="checkbox" value="${k}"${pre.includes(k)?' checked':''}>${icBare(k)}${k} <small>${STARTER[k].length}</small></label>`).join('')}</div>
@@ -866,6 +928,11 @@ function buyHTML(t,open){
   return sec('buynext',open,'Buy for next time','',`<ul class="list">${w.map((x,n)=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}</span></span><button class="more" data-act="rmwish" data-n="${n}" aria-label="Remove ${esc(x.name)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`).join('')}</ul>
   <form class="add" data-act="addwish"><input type="text" id="w-name" list="names" placeholder="e.g. Sunscreen" maxlength="40" required aria-label="Item to buy for next time" autocomplete="off">${kitSelect('w-kit','Other')}<button class="pri" type="submit">Add</button></form>`);
 }
+let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(ready&&view==='trip')render()});
+const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function installHTML(){let framed=false;try{framed=window.top!==window}catch(x){framed=true}
+  if(standalone()||framed||S.prefs.noInstall)return '';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  return `<div class="install"><span class="imark">${MARK}</span><div><b>Put Packwise on your home screen</b><p>${bip?'Opens like an app and works offline.':ios?'Tap Share, then Add to Home Screen.':'Use your browser menu, then Add to Home Screen.'}</p></div><div class="ibtns">${bip?'<button class="pri" data-act="install">Install</button>':''}<button data-act="noinstall">Not now</button></div></div>`}
 function packHTML(t){
   const T=t;t={...t,items:t.items.filter(i=>forWho(T,i))};
   const get=t.items.filter(i=>i.stage==='get'),to=t.items.filter(i=>i.stage==='pack'&&!i.last),last=t.items.filter(i=>i.stage==='pack'&&i.last),pk=t.items.filter(i=>i.stage==='packed');
@@ -873,10 +940,13 @@ function packHTML(t){
   let h=turnHTML(T)+(away?buyHTML(T,true):'')+pfBar(T);
   if(get.length)h+=sec('get',true,'Buy or prep',get.length,`<p class="note">${(()=>{const bb=addDays(t.start,-1),dd=daysTo(bb);return daysTo(t.start)<=0?'Pick up when you can':dd<=0?'Buy today':'Buy by '+fmt(bb)})()} · <button class="copy" data-act="shop">Copy shopping list</button></p><ul class="list">${rows(T,get,'Ready')}</ul>`);
   const ADD=`<form class="add" data-act="additem"><input type="text" id="ai-name" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="pri" type="submit">Add</button></form>`;
-  h+=sec('pack',true,'To pack',to.length,ADD+`<ul class="list">${rows(T,to,'Pack')||'<li class="note">All packed</li>'}</ul>${to.length>1?`<p class="sa"><button class="txt" data-act="packall" data-lbl="Pack all ${to.length}">Pack all ${to.length}</button></p>`:''}`);
-  if(last.length||pk.some(i=>i.last))h+=sec('last',true,'Pack last',last.length,`${dl?'<p class="note"><button class="copy" data-act="ics">Add to calendar</button></p>':''}<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>${last.length&&!(d0=>d0===0||d0===1)(daysTo(t.start))?'<p style="margin-top:4px"><button data-act="leave">Open final call</button></p>':''}`);
+  if(!S.prefs.coach&&T.items.filter(i=>i.stage==='packed').length>=3){S.prefs.coach=1;put('prefs')}
+  const COACH=!S.prefs.coach&&to.length?`<div class="coach"><p><b>Tap the circle</b> when something’s in your bag. Swipe right to pack, left to remove. Hold a row for more.</p><button data-act="coachok">Got it</button></div>`:'';
+  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||'<li class="note">All packed</li>'}</ul>${to.length>1?`<p class="sa"><button class="txt" data-act="packall" data-lbl="Pack all ${to.length}">Pack all ${to.length}</button></p>`:''}`);
+  if(last.length||pk.some(i=>i.last))h+=sec('last',true,'Pack last',last.length,`${!S.prefs.lastTip&&last.length?'<p class="note lasthint">These wait until the day you leave. Final call brings them up.</p>':''}${dl?'<p class="note"><button class="copy" data-act="ics">Add to calendar</button></p>':''}<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>${last.length&&!(d0=>d0===0||d0===1)(daysTo(t.start))?'<p style="margin-top:4px"><button data-act="leave">Open final call</button></p>':''}`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
   if(!away)h+=buyHTML(T,(T.wish||[]).length>0);
+  h+=installHTML();
   return h;
 }
 
@@ -1015,8 +1085,8 @@ function preview(){
   const ks=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value),n=$('#f-nights').value;
   $('#f-prev').innerHTML=S.closet.items.filter(i=>ks.includes(i.kit)).map(i=>{const st=statFor(i,n),kidC=dPeople.some(p=>p.kid)&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)&&ks.includes('Kids')),np=dPeople.length>1?(i.kit==='Kids'&&dPeople.some(p=>p.kid)?dPeople.filter(p=>p.kid).length:(i.me||MEONLY.test(i.name))?1:isPersonal(i)?dPeople.filter(p=>!(kidC&&p.kid&&i.kit==='Clothes'&&i.perNight)).length:1):1;
     const why=offWhy(i,n,dType);
-    return `<label><input type="checkbox" value="${esc(i.id)}" ${why||unticked.has(i.id)?'':'checked'}>${ic(i.kit,i.name)}${esc(i.name)}${qtyFor(i,n)>1?' <small>· '+qtyFor(i,n)+'</small>':''}${np>1?` <small>· for ${np} people</small>`:''}${lastHint.has(i.id)&&!why?' <small>· not ticked last time</small>':''}${i.bag?' <small>· in your bag</small>':''}${i.buy?' <small>· to buy</small>':''}${why?` <small>· ${why}</small>`:''}</label>`}).join('')||'<span class="note">Nothing here yet</span>';
-  const left=S.closet.items.filter(i=>ks.includes(i.kit)&&offWhy(i,n,dType));
+    return `<label><input type="checkbox" value="${esc(i.id)}" ${why||unticked.has(i.id)?'':'checked'}>${ic(i.kit,i.name)}<span class="pvn">${esc(i.name)}${(()=>{const m=[qtyFor(i,n)>1?'×'+qtyFor(i,n):'',np>1?'for '+np+' people':'',lastHint.has(i.id)&&!why?'not ticked last time':'',i.bag?'in your bag':'',i.buy?'to buy':'',why].filter(Boolean);return m.length?`<small>${m.join(' · ')}</small>`:''})()}</span></label>`}).join('')||'<span class="note">Nothing here yet</span>';
+  const left=S.closet.items.filter(i=>ks.includes(i.kit)&&/^not for/.test(offWhy(i,n,dType)));
   $('#f-left').textContent=left.length?'Not needed for this '+TYPES[dType].n.toLowerCase()+(dType==='camp'?' trip':'')+': '+left.map(i=>i.name).join(', '):'';
 }
 document.addEventListener('change',e=>{if(e.target.closest('#f-prev')){const x=e.target;if(x.checked)unticked.delete(x.value);else unticked.add(x.value)}});
@@ -1069,8 +1139,11 @@ document.addEventListener('click',e=>{
     ks.forEach(k=>STARTER[k].forEach(r=>{if(!S.closet.items.some(x=>x.name.toLowerCase()===r[0].toLowerCase()))S.closet.items.push(mkItem(k,r))}));
     S.prefs.lastKits=ks;put('closet');put('prefs');render();openNew();return}
   if(a==='new')return openNew();
+  if(a==='coachok'){S.prefs.coach=1;put('prefs');render();return}
+  if(a==='noinstall'){S.prefs.noInstall=1;put('prefs');render();return}
+  if(a==='install'&&bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;render()});return}
   if(a==='foldall'){const ds=[...document.querySelectorAll(b.dataset.v==='trip'?'#app details.sec':'details[data-fold^=kit-]')],to=!ds.some(x=>x.open);ds.forEach(x=>{fold[x.dataset.fold]=to});try{localStorage.setItem('pw:fold',JSON.stringify(fold))}catch(x){}render();return}
-  if(a==='leave'&&t){hideToast();lvTrip=t.id;lvWho=pf;lv.hidden=false;$('header').inert=true;$('main').inert=true;renderLeave();lv.querySelector('button').focus();return}
+  if(a==='leave'&&t){hideToast();if(!S.prefs.lastTip){S.prefs.lastTip=1;put('prefs')}lvTrip=t.id;lvWho=pf;lv.hidden=false;$('header').inert=true;$('main').inert=true;renderLeave();lv.querySelector('button').focus();return}
   if(a==='leaveclose'){closeLeave();return}
   if(a==='edit'&&t)return openEdit(t);
   if(a==='share'&&t)return shareTrip(t);
@@ -1101,7 +1174,7 @@ document.addEventListener('click',e=>{
   if(a==='phase'&&t){t.phase=b.dataset.v;openId=null;put(tk);render()}
   else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
   else if(a==='adv'&&it&&!li.matches('.packing,.leaving')){if(it.stage==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}const was=it.stage;it.stage=NEXT[it.stage]||'pack';openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked()};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
-  else if(a==='more'){const id=it?it.id:c?c.id:null;openId=openId===id?null:id;render();if(openId&&!S.prefs.swTip&&!S.prefs.swiped){S.prefs.swTip=1;put('prefs');toast(view==='trip'?'Tip: swipe right to pack, left to remove':'Tip: swipe left to delete')}}
+  else if(a==='more'){const id=it?it.id:c?c.id:null;openId=openId===id?null:id;render()}
   else if(a==='qty'&&it){it.qty=Math.max(1,(it.qty||1)+(+b.dataset.v));put(tk);render()}
   else if(a==='set'&&it){it.stage=b.dataset.v;openId=null;put(tk);render()}
   else if(a==='lasttog'&&it){it.last=!it.last;put(tk);render()}
@@ -1137,6 +1210,7 @@ function closeLeave(now){if(lv.hidden||lv.classList.contains('out'))return;const
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!lv.hidden)closeLeave()});
 document.addEventListener('submit',e=>{
   const f=e.target.closest('form[data-act]');if(!f)return;e.preventDefault();const a=f.dataset.act,t=cur();
+  if(a==='welcome'){setName($('#w-me').value);S.prefs.welcomed=1;put('prefs');render.n=0;render();window.scrollTo(0,0);return}
   if(a==='additem'&&t){const name=$('#ai-name').value.trim();if(!name)return;
     let c=S.closet.items.find(x=>x.name.toLowerCase()===name.toLowerCase());
     const who=$('#ai-who')?$('#ai-who').value:'';
@@ -1155,7 +1229,7 @@ function applyTheme(){if(themePref==='auto'){if(origTheme)root.dataset.theme=ori
 $('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd')e.target.close()});
 const appr=$('#appr');
 $('#appr-btn').addEventListener('click',()=>{const bt=$('#appr-btn'),r=bt.getBoundingClientRect(),L={auto:'Match phone',light:'Light',dark:'Dark'};
-  ctxRow=null;ctx.innerHTML=`<div class="dim clear"></div><div class="menu apm" role="menu" aria-label="Appearance">${['auto','light','dark'].map(m=>`<button role="menuitemradio" aria-checked="${themePref===m}" data-mode="${m}">${L[m]}${themePref===m?'<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`;
+  ctxRow=null;ctx.innerHTML=`<div class="dim clear"></div><div class="menu apm" role="menu" aria-label="Settings"><p class="mh">Appearance</p>${['auto','light','dark'].map(m=>`<button role="menuitemradio" aria-checked="${themePref===m}" data-mode="${m}">${L[m]}${themePref===m?'<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}<button role="menuitem" data-set="1" class="msep">Settings and backup</button></div>`;
   ctx.hidden=false;const m=ctx.querySelector('.menu');m.style.top=(r.bottom+8)+'px';m.style.left=Math.max(16,r.right-m.offsetWidth)+'px';m.style.transformOrigin='top right';$('main').inert=true;
   m.querySelector('[aria-checked=true]').focus({preventScroll:true})});
 $('#appr-done').addEventListener('click',()=>appr.close());
@@ -1262,13 +1336,34 @@ function ctxMenu(r){const k={id:r.dataset.id,cid:r.dataset.cid},key=k.id||k.cid,
   $('header').inert=true;$('main').inert=true;m.querySelector('button').focus({preventScroll:true})}
 function closeCtx(){if(ctx.hidden)return;const wasApm=!!ctx.querySelector('.apm'),k=ctxRow;ctx.hidden=true;ctx.innerHTML='';$('header').inert=false;$('main').inert=false;
   const f=wasApm?$('#appr-btn'):k&&document.querySelector(rowSel(k)+' .main');if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
-ctx.addEventListener('click',e=>{const mb=e.target.closest('button[data-mode]');if(mb){themePref=mb.dataset.mode;try{localStorage.setItem('pw:theme',themePref)}catch(x){}applyTheme();closeCtx();$('#appr-btn').focus({preventScroll:true});return}
+ctx.addEventListener('click',e=>{if(e.target.closest('button[data-set]')){closeCtx();openSettings();return}const mb=e.target.closest('button[data-mode]');if(mb){themePref=mb.dataset.mode;try{localStorage.setItem('pw:theme',themePref)}catch(x){}applyTheme();closeCtx();$('#appr-btn').focus({preventScroll:true});return}
   const b=e.target.closest('button[data-n]');const k=ctxRow;if(!b){closeCtx();return}closeCtx();if(!k)return;
   const key=k.id||k.cid;openId=key;render();if(b.dataset.n==='more')return;
   const nr=document.querySelector(rowSel(k)),opts=nr?[...nr.querySelectorAll('.opts button')].filter(x=>!x.closest('.stepper')):[],tb=opts[+b.dataset.n];
   if(!tb){openId=null;render();return}
   const act=tb.dataset.act;tb.click();if(!['rm','grm','rmc','gdrop','cren','pf1'].includes(act)&&openId===key){openId=null;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ctx.hidden)closeCtx()});
+
+/* settings and backup */
+const setd=$('#setd');
+function openSettings(){$('#s-name').value=S.prefs.name||'';const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} things in My stuff · ${n} trip${n===1?'':'s'} · saved on this device`;
+  const r=$('#s-reset');r.textContent='Start over';delete r.dataset.sure;setd.showModal?setd.showModal():setd.setAttribute('open','')}
+$('#s-done').addEventListener('click',()=>setd.close());
+setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
+setd.addEventListener('close',()=>{const v=$('#s-name').value.trim();if(v!==(S.prefs.name||'')){setName(v);render()}});
+function backupData(){return JSON.stringify({app:'packwise',version:1,saved:new Date().toISOString(),closet:S.closet,trips:S.trips,prefs:S.prefs},null,1)}
+$('#s-backup').addEventListener('click',async()=>{const name='Packwise backup '+ymd(new Date())+'.json',data=backupData();
+  try{if(dl){await dl.save({filename:name,data});toast('Backup saved')}else{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup saved')}}catch(e){toast('Couldn’t save the backup')}});
+$('#s-restore').addEventListener('click',()=>$('#s-file').click());
+$('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='packwise'||!d.closet||!d.trips)throw 0;
+    Object.keys(S.trips).forEach(id=>{if(!d.trips[id]){delete S.trips[id];put('trip_'+id)}});
+    const theme=S.prefs.theme;S.closet={items:d.closet.items||[]};S.trips=d.trips;S.prefs=Object.assign({},d.prefs||{});
+    put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
+    toast('Restored '+Object.keys(S.trips).length+' trips and '+S.closet.items.length+' things')}catch(x){toast('That file isn’t a Packwise backup')}});
+$('#s-reset').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to erase everything';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='Start over'}},4000);return}
+  Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');try{localStorage.removeItem('pw:ui')}catch(x){}
+  setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0)});
 /* drag sheets down to close */
 (()=>{let d=null,y0=0,dy=0,t0=0;
   document.addEventListener('pointerdown',e=>{const g=e.target.closest('dialog .grab');if(!g)return;d=g.closest('dialog');y0=e.clientY;dy=0;t0=performance.now();d.classList.add('drag');try{g.setPointerCapture(e.pointerId)}catch(x){}});

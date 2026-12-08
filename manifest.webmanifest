@@ -1,6 +1,6 @@
 {
-  "name": "Packwise",
-  "short_name": "Packwise",
+  "name": "Wayfold",
+  "short_name": "Wayfold",
   "description": "Pack for every trip without forgetting the last-minute things.",
   "start_url": "./",
   "scope": "./",

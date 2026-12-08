@@ -1,5 +1,5 @@
-// Packwise offline cache: app shell first, network for everything else.
-const CACHE = 'packwise-v1';
+// Wayfold offline cache: app shell first, network for everything else.
+const CACHE = 'wayfold-v1';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

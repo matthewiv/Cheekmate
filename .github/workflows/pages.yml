@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Stamp the offline cache with this build
-        run: sed -i "s/packwise-v1/packwise-${GITHUB_SHA::8}/" sw.js
+        run: sed -i "s/wayfold-v1/wayfold-${GITHUB_SHA::8}/" sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

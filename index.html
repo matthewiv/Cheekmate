@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Packwise</title>
+<title>Wayfold</title>
 <meta name="description" content="Pack for every trip without forgetting the last-minute things.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Packwise">
+<meta name="apple-mobile-web-app-title" content="Wayfold">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
 <style>
@@ -75,7 +75,7 @@ main.band{padding-bottom:150px}
 </style>
 <header class="top band">
   <div class="wrap">
-    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#2f6bff"/><path d="M50 37v-5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v5" fill="none" stroke="#0f2a7a" stroke-width="7" stroke-linecap="round"/><rect x="26" y="38" width="68" height="52" rx="13" fill="#fff7e6"/><rect x="41" y="38" width="7" height="52" fill="#ffb24a"/><rect x="72" y="38" width="7" height="52" fill="#ffb24a"/><path d="M52 64l7 7 12-13" fill="none" stroke="#2f6bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Packwise</span></div>
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="30" fill="#2f6bff"/><path d="M50 37v-5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v5" fill="none" stroke="#0f2a7a" stroke-width="7" stroke-linecap="round"/><rect x="26" y="38" width="68" height="52" rx="13" fill="#fff7e6"/><rect x="41" y="38" width="7" height="52" fill="#ffb24a"/><rect x="72" y="38" width="7" height="52" fill="#ffb24a"/><path d="M52 64l7 7 12-13" fill="none" stroke="#2f6bff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wayfold</span></div>
     <span class="ctitle" id="ctitle" aria-hidden="true"></span>
     <button class="round" id="appr-btn" aria-label="Settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2.8l1.6 2.3 2.7-.6.6 2.7 2.4 1.4-1 2.5 1 2.5-2.4 1.4-.6 2.7-2.7-.6L12 21.2l-1.6-2.3-2.7.6-.6-2.7-2.4-1.4 1-2.5-1-2.5 2.4-1.4.6-2.7 2.7.6z"/></svg></button>
   </div>
@@ -860,7 +860,7 @@ function refocus(k){
 }
 
 const MARK='<svg viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#2f6bff"/><path d="M50 37v-5a6 6 0 0 1 6-6h8a6 6 0 0 1 6 6v5" fill="none" stroke="#0f2a7a" stroke-width="5" stroke-linecap="round"/><rect x="28" y="38" width="64" height="50" rx="12" fill="#fff7e6"/><rect x="42" y="38" width="5" height="50" fill="#ffb24a"/><rect x="73" y="38" width="5" height="50" fill="#ffb24a"/><path d="M53 64l6 6 11-12" fill="none" stroke="#2f6bff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function welcomeHTML(){return `<div class="welcome"><div class="wmark">${MARK}</div><h1>Packwise</h1><p class="wl">Pack for any trip. Next time, pack less.</p>
+function welcomeHTML(){return `<div class="welcome"><div class="wmark">${MARK}</div><h1>Wayfold</h1><p class="wl">Pack for any trip. Next time, pack less.</p>
   <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></form></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
@@ -940,7 +940,7 @@ let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installHTML(){let framed=false;try{framed=window.top!==window}catch(x){framed=true}
   if(standalone()||framed||S.prefs.noInstall)return '';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  return `<div class="install"><span class="imark">${MARK}</span><div><b>Put Packwise on your home screen</b><p>${bip?'Opens like an app and works offline.':ios?'Tap Share, then Add to Home Screen.':'Use your browser menu, then Add to Home Screen.'}</p></div><div class="ibtns">${bip?'<button class="pri" data-act="install">Install</button>':''}<button data-act="noinstall">Not now</button></div></div>`}
+  return `<div class="install"><span class="imark">${MARK}</span><div><b>Put Wayfold on your home screen</b><p>${bip?'Opens like an app and works offline.':ios?'Tap Share, then Add to Home Screen.':'Use your browser menu, then Add to Home Screen.'}</p></div><div class="ibtns">${bip?'<button class="pri" data-act="install">Install</button>':''}<button data-act="noinstall">Not now</button></div></div>`}
 function packHTML(t){
   const T=t;t={...t,items:t.items.filter(i=>forWho(T,i))};
   const get=t.items.filter(i=>i.stage==='get'),to=t.items.filter(i=>i.stage==='pack'&&!i.last),last=t.items.filter(i=>i.stage==='pack'&&i.last),pk=t.items.filter(i=>i.stage==='packed');
@@ -1023,10 +1023,10 @@ async function ics(t){
   const pk=t.items.filter(i=>i.last).map(i=>i.name).join(', ');
   const st=(d,h)=>d.replace(/-/g,'')+'T'+h+'0000';
   const ev=(id,day,h,sum,desc,alarm)=>['BEGIN:VEVENT','UID:'+t.id+'-'+id+'@packwise','DTSTAMP:'+st(ymd(new Date()),'12'),'DTSTART:'+st(day,h),'DTEND:'+st(day,String(+h+1).padStart(2,'0')),'SUMMARY:'+sum,'DESCRIPTION:'+desc.replace(/[,;]/g,m=>'\\'+m),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sum,'TRIGGER:-PT'+alarm+'M','END:VALARM','END:VEVENT'].join('\r\n');
-  const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Packwise//EN',
-    ev('eve',addDays(t.start,-1),'19','Pack for '+t.name,'Open Packwise and work through To pack.',0),
+  const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wayfold//EN',
+    ev('eve',addDays(t.start,-1),'19','Pack for '+t.name,'Open Wayfold and work through To pack.',0),
     ev('out',t.start,'07','Pack last: '+t.name,'Before you leave: '+(pk||'your pack last items'),0),'END:VCALENDAR'].join('\r\n');
-  try{await dl.save({filename:'Packwise '+t.name.replace(/[^A-Za-z0-9 _-]/g,'')+'.ics',data});toast('Calendar file saved')}catch(e){toast('Not saved')}
+  try{await dl.save({filename:'Wayfold '+t.name.replace(/[^A-Za-z0-9 _-]/g,'')+'.ics',data});toast('Calendar file saved')}catch(e){toast('Not saved')}
 }
 
 /* ---------- new trip ---------- */
@@ -1158,7 +1158,7 @@ document.addEventListener('click',e=>{
   if(a==='markall'&&t){t.items.forEach(i=>{if(i.stage!=='packed')i.stage='packed'});put(tk);render();return}
   if(a==='lvtog'){const lt=S.trips[lvTrip],lr=b.closest('[data-id]'),id=lr.dataset.id,x=lt&&lt.items.find(i=>i.id===id);if(x){const ids=(lr.dataset.ids||id).split(','),g=lt.items.filter(i=>ids.includes(i.id)),to=g.every(i=>i.stage==='packed')?'pack':'packed';g.forEach(i=>{i.stage=to});put('trip_'+lt.id);renderLeave();maybeAutoClose(lt);const nb=lv.querySelector(`[data-id="${CSS.escape(id)}"] button`);if(nb)nb.focus()}return}
   if(a==='ics'&&t)return ics(t);
-  if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Packwise: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
+  if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Wayfold: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='trips'){const ts=open().sort((x,y)=>x.start<y.start?-1:1),cid=(cur()||{}).id;
     $('#tlist').innerHTML=ts.map(x=>{const n=x.items.length,k=x.items.filter(i=>i.stage==='packed').length,d=daysTo(x.start);return `<li><button data-act="goto" data-tid="${esc(x.id)}" aria-current="${x.id===cid}" style="--tc:${tOf(x).c}"><span class="tbadge">${tIcon(x.type||'flight','width:20px;height:20px')}</span><span class="tl-n"><b>${esc(x.name)}</b><small>${fmt(x.start)} · ${d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':'under way'} · ${k} of ${n} packed</small></span>${x.id===cid?'<svg class="ic tl-c" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button></li>`}).join('');
     const d=$('#tripsd');d.showModal?d.showModal():d.setAttribute('open','');return}
@@ -1177,7 +1177,7 @@ document.addEventListener('click',e=>{
   if(a==='like'){const src=S.trips[b.dataset.tid];if(src)openNew(src);return}
   if(a==='lvwho'){lvWho=b.dataset.v;renderLeave();const nb=lv.querySelector(`[data-act=lvwho][data-v="${CSS.escape(lvWho)}"]`);if(nb)nb.focus();return}
   if(a==='kitok'){const lt=S.trips[lvTrip];if(lt){lt.kitOk=!lt.kitOk;put('trip_'+lt.id);renderLeave();maybeAutoClose(lt);const nb=lv.querySelector('[data-act=kitok]');if(nb)nb.focus()}return}
-  if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='Packwise shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
+  if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='Wayfold shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='phase'&&t){t.phase=b.dataset.v;openId=null;put(tk);render()}
   else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
@@ -1359,16 +1359,16 @@ function openSettings(){$('#s-name').value=S.prefs.name||'';const n=Object.keys(
 $('#s-done').addEventListener('click',()=>setd.close());
 setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
 setd.addEventListener('close',()=>{const v=$('#s-name').value.trim();if(v!==(S.prefs.name||'')){setName(v);render()}});
-function backupData(){return JSON.stringify({app:'packwise',version:1,saved:new Date().toISOString(),closet:S.closet,trips:S.trips,prefs:S.prefs},null,1)}
-$('#s-backup').addEventListener('click',async()=>{const name='Packwise backup '+ymd(new Date())+'.json',data=backupData();
+function backupData(){return JSON.stringify({app:'wayfold',version:1,saved:new Date().toISOString(),closet:S.closet,trips:S.trips,prefs:S.prefs},null,1)}
+$('#s-backup').addEventListener('click',async()=>{const name='Wayfold backup '+ymd(new Date())+'.json',data=backupData();
   try{if(dl){await dl.save({filename:name,data});toast('Backup saved')}else{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup saved')}}catch(e){toast('Couldn’t save the backup')}});
 $('#s-restore').addEventListener('click',()=>$('#s-file').click());
 $('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  try{const d=JSON.parse(await f.text());if(d.app!=='packwise'||!d.closet||!d.trips)throw 0;
+  try{const d=JSON.parse(await f.text());if(!['packwise','wayfold'].includes(d.app)||!d.closet||!d.trips)throw 0;
     Object.keys(S.trips).forEach(id=>{if(!d.trips[id]){delete S.trips[id];put('trip_'+id)}});
     const theme=S.prefs.theme;S.closet={items:d.closet.items||[]};S.trips=d.trips;S.prefs=Object.assign({},d.prefs||{});
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
-    toast('Restored '+Object.keys(S.trips).length+' trips and '+S.closet.items.length+' things')}catch(x){toast('That file isn’t a Packwise backup')}});
+    toast('Restored '+Object.keys(S.trips).length+' trips and '+S.closet.items.length+' things')}catch(x){toast('That file isn’t a Wayfold backup')}});
 $('#s-reset').addEventListener('click',e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to erase everything';setTimeout(()=>{if(b.dataset.sure){delete b.dataset.sure;b.textContent='Start over'}},4000);return}
   Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');try{localStorage.removeItem('pw:ui')}catch(x){}
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0)});

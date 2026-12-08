@@ -552,6 +552,7 @@ details.sec .add{margin:0 0 12px}
 .plank.xl{font-size:21px;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:7px;padding-bottom:7px}
 #f-del{margin-right:auto;padding:0 4px}
 .txt.danger,#f-del{color:light-dark(#c0341b,#ff8a70)}
+.farow{text-align:right;margin:-8px 0 2px}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -757,6 +758,8 @@ function leaveRow(li,cb,hold=0){if(!li||matchMedia('(prefers-reduced-motion: red
   setTimeout(()=>{li.style.height=li.offsetHeight+'px';li.offsetHeight;li.classList.add('leaving');li.style.height='0px';setTimeout(cb,230)},hold)}
 function allPacked(){const h=$('#app .hero');if(h){h.classList.remove('cheer');void h.offsetWidth;h.classList.add('cheer')}toast('Everything’s packed')}
 let lastPct={};
+function syncFold(){const fa=document.querySelector('#app .foldall[data-v=trip]');if(!fa)return;const ds=[...document.querySelectorAll('#app details.sec')];fa.hidden=ds.length<2;fa.textContent=ds.some(d=>d.open)?'Collapse all':'Expand all'}
+document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#app details.sec'))syncFold()},true);
 function render(){
   {const ct=cur();document.documentElement.dataset.type=(ct&&ct.type)||'flight'}
   document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view));
@@ -775,6 +778,7 @@ function render(){
   if(mv&&fill&&tid){const to=parseFloat(mv.style.left)||0,from=lastPct[tid];lastPct[tid]=to;
     if(from!=null&&from!==to&&!matchMedia('(prefers-reduced-motion: reduce)').matches){mv.style.transition=fill.style.transition='none';mv.style.left=from+'%';fill.style.width=from+'%';mv.offsetWidth;mv.style.transition=fill.style.transition='';requestAnimationFrame(()=>{mv.style.left=to+'%';fill.style.width=to+'%'})}}
   if(fk)refocus(fk);
+  syncFold();
   if(window.syncTitle)syncTitle();
 }
 function refocus(k){
@@ -820,7 +824,7 @@ function tripHTML(){
   const hero=()=>`<section class="hero ${ty}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}<div class="stage"><svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${SCENES[ty]||SCENES.flight}</svg><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div>${FLINE}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   ${trips.filter(x=>x.id!==t.id&&x.phase==='pack'&&[0,1].includes(daysTo(x.start))&&lastOut(x).length).map(x=>`<div class="heads"><span><b>${esc(x.name)}</b> · ${daysTo(x.start)?'tomorrow':'today'}</span><button data-act="goto" data-tid="${esc(x.id)}">Open</button></div>`).join('')}
-  <div class="ctl">${trips.length>1?`<button class="swbtn" data-act="trips" aria-haspopup="dialog"><span>${trips.length} trips</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>`:''}<button class="new" data-act="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New trip</button></div>`;
+  <div class="ctl">${trips.length>1?`<button class="swbtn" data-act="trips" aria-haspopup="dialog"><span>${trips.length} trips</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button>`:''}${t.phase!=='review'?'<button class="foldall" data-act="foldall" data-v="trip">Collapse all</button>':''}<button class="new" data-act="new"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>New trip</button></div>`;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
   let strip='';
   if(out.length&&(d===0||d===1))strip=`<div class="strip"><span><b>Leaving ${d===0?'today':'tomorrow'}</b></span><button data-act="leave">Final call <i aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></button></div>`;
@@ -1065,7 +1069,7 @@ document.addEventListener('click',e=>{
     ks.forEach(k=>STARTER[k].forEach(r=>{if(!S.closet.items.some(x=>x.name.toLowerCase()===r[0].toLowerCase()))S.closet.items.push(mkItem(k,r))}));
     S.prefs.lastKits=ks;put('closet');put('prefs');render();openNew();return}
   if(a==='new')return openNew();
-  if(a==='foldall'){const ds=[...document.querySelectorAll('details[data-fold^=kit-]')],to=!ds.some(x=>x.open);ds.forEach(x=>{fold[x.dataset.fold]=to});try{localStorage.setItem('pw:fold',JSON.stringify(fold))}catch(x){}render();return}
+  if(a==='foldall'){const ds=[...document.querySelectorAll(b.dataset.v==='trip'?'#app details.sec':'details[data-fold^=kit-]')],to=!ds.some(x=>x.open);ds.forEach(x=>{fold[x.dataset.fold]=to});try{localStorage.setItem('pw:fold',JSON.stringify(fold))}catch(x){}render();return}
   if(a==='leave'&&t){hideToast();lvTrip=t.id;lvWho=pf;lv.hidden=false;$('header').inert=true;$('main').inert=true;renderLeave();lv.querySelector('button').focus();return}
   if(a==='leaveclose'){closeLeave();return}
   if(a==='edit'&&t)return openEdit(t);

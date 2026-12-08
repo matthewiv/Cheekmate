@@ -451,6 +451,9 @@ input.bad{box-shadow:inset 0 0 0 2px light-dark(#c0341b,#ff8a70)}
 .hc-like .ic{width:20px;height:20px;color:var(--tc)}
 .hcard .ttag{background:var(--surface);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;margin:0}
 .hcard .ttag i{background:var(--tc);color:#fff}
+dialog h2:focus{outline:none}
+.seg button{position:relative}
+.seg button:focus-visible{z-index:1;outline-offset:-3px}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -474,7 +477,7 @@ input.bad{box-shadow:inset 0 0 0 2px light-dark(#c0341b,#ff8a70)}
   </form>
 </dialog>
 <datalist id="names"></datalist>
-<dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h">Appearance</h2>
+<dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
   <div><b>Mode</b><div class="seg" id="modes" role="group" aria-label="Mode" style="margin-top:8px"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div></div>
     <div class="btns"><button class="pri" id="appr-done">Done</button></div></div></dialog>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>

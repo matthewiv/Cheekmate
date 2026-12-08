@@ -537,6 +537,15 @@ input.ren{font:inherit;font-weight:700;width:100%;min-height:36px;border:0;borde
 @keyframes menuin{from{opacity:0;transform:scale(.85)}}
 .padd input[type=text]{flex-basis:100%}
 .padd button{flex:1}
+
+/* round 4 */
+.hero .stubrow{flex-wrap:wrap;justify-content:space-between;gap:12px 10px}
+.hero .phase{flex-basis:auto;max-width:none;flex:none}
+.hero .phase button{padding:0 13px;font-size:14px}
+.hero .stubrow p{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctx .dim.clear{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+#ctx .apm{min-width:200px}
+details.sec .add{margin:0 0 12px}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -851,8 +860,8 @@ function packHTML(t){
   const away=daysTo(T.start)<0;
   let h=turnHTML(T)+(away?buyHTML(T,true):'')+pfBar(T);
   if(get.length)h+=sec('get',true,'Buy or prep',get.length,`<p class="note">${(()=>{const bb=addDays(t.start,-1),dd=daysTo(bb);return daysTo(t.start)<=0?'Pick up when you can':dd<=0?'Buy today':'Buy by '+fmt(bb)})()} · <button class="copy" data-act="shop">Copy shopping list</button></p><ul class="list">${rows(T,get,'Ready')}</ul>`);
-  h+=sec('pack',true,'To pack',to.length,`<ul class="list">${rows(T,to,'Pack')||'<li class="note">All packed</li>'}</ul>${to.length>1?`<p class="sa"><button class="txt" data-act="packall" data-lbl="Pack all ${to.length}">Pack all ${to.length}</button></p>`:''}`);
-  h+=`<form class="add" data-act="additem"><input type="text" id="ai-name" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="pri" type="submit">Add</button></form>`;
+  const ADD=`<form class="add" data-act="additem"><input type="text" id="ai-name" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="pri" type="submit">Add</button></form>`;
+  h+=sec('pack',true,'To pack',to.length,ADD+`<ul class="list">${rows(T,to,'Pack')||'<li class="note">All packed</li>'}</ul>${to.length>1?`<p class="sa"><button class="txt" data-act="packall" data-lbl="Pack all ${to.length}">Pack all ${to.length}</button></p>`:''}`);
   if(last.length||pk.some(i=>i.last))h+=sec('last',true,'Pack last',last.length,`${dl?'<p class="note"><button class="copy" data-act="ics">Add to calendar</button></p>':''}<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>${last.length&&!(d0=>d0===0||d0===1)(daysTo(t.start))?'<p style="margin-top:4px"><button data-act="leave">Open final call</button></p>':''}`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
   if(!away)h+=buyHTML(T,(T.wish||[]).length>0);
@@ -888,7 +897,7 @@ function historyHTML(){
   const done=all.filter(t=>hf==='all'||(t.type||'flight')===hf);
   const stat=t=>{const it=t.items.filter(i=>i.stage==='packed'),u=it.filter(i=>i.verdict!=='no').length;return{n:it.length,u,pct:it.length?Math.round(u/it.length*100):0,skip:[...new Set(it.filter(i=>i.verdict==='no').map(i=>i.name))]}};
   const counted=done.filter(t=>stat(t).n),avg=counted.length?Math.round(counted.reduce((a,t)=>a+stat(t).pct,0)/counted.length):0;
-  return `<div class="thead"><div><h1>Past trips</h1>${done.length?`<p>${avg}% of packed items used on average${hf!=='all'?' on '+TYPES[hf].n.toLowerCase()+' trips':''}</p>`:''}</div></div>
+  return `<div class="thead"><div><h1>Past trips</h1></div></div>
   ${used.length>1?`<div class="pf" role="group" aria-label="Show trip type"><button data-act="hf" data-v="all" aria-pressed="${hf==='all'}">All</button>${used.map(k=>`<button data-act="hf" data-v="${k}" aria-pressed="${hf===k}" style="display:inline-flex;align-items:center;gap:6px">${tIcon(k,'width:16px;height:16px;color:'+TYPES[k].c)}${TYPES[k].n}</button>`).join('')}</div>`:''}
   ${!all.length?'<div class="empty"><h2>No past trips</h2><p class="note">Finished trips end up here, ready to copy.</p></div>':''}
   ${done.length?'<ul class="hcards">'+done.map(t=>{const s=stat(t),ty=tOf(t),k=t.type||'flight';return `<li class="hcard" style="--tc:${ty.c}">
@@ -1128,7 +1137,10 @@ function applyTheme(){if(themePref==='auto'){if(origTheme)root.dataset.theme=ori
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));}
 $('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd')e.target.close()});
 const appr=$('#appr');
-$('#appr-btn').addEventListener('click',()=>{applyTheme();appr.showModal?appr.showModal():appr.setAttribute('open','')});
+$('#appr-btn').addEventListener('click',()=>{const bt=$('#appr-btn'),r=bt.getBoundingClientRect(),L={auto:'Match phone',light:'Light',dark:'Dark'};
+  ctxRow=null;ctx.innerHTML=`<div class="dim clear"></div><div class="menu apm" role="menu" aria-label="Appearance">${['auto','light','dark'].map(m=>`<button role="menuitemradio" aria-checked="${themePref===m}" data-mode="${m}">${L[m]}${themePref===m?'<svg class="ic on" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</button>`).join('')}</div>`;
+  ctx.hidden=false;const m=ctx.querySelector('.menu');m.style.top=(r.bottom+8)+'px';m.style.left=Math.max(16,r.right-m.offsetWidth)+'px';m.style.transformOrigin='top right';$('main').inert=true;
+  m.querySelector('[aria-checked=true]').focus({preventScroll:true})});
 $('#appr-done').addEventListener('click',()=>appr.close());
 appr.addEventListener('click',e=>{if(e.target===appr)appr.close()});
 appr.addEventListener('close',()=>$('#appr-btn').focus());
@@ -1232,7 +1244,8 @@ function ctxMenu(r){const k={id:r.dataset.id,cid:r.dataset.cid},key=k.id||k.cid,
   if(below)m.style.top=(rect.bottom+10)+'px';else{m.classList.add('up');m.style.top=Math.max(16,rect.top-10-mh)+'px'}
   $('header').inert=true;$('main').inert=true;m.querySelector('button').focus({preventScroll:true})}
 function closeCtx(){if(ctx.hidden)return;ctx.hidden=true;ctx.innerHTML='';$('header').inert=false;$('main').inert=false}
-ctx.addEventListener('click',e=>{const b=e.target.closest('button[data-n]');const k=ctxRow;if(!b){closeCtx();return}closeCtx();if(!k)return;
+ctx.addEventListener('click',e=>{const mb=e.target.closest('button[data-mode]');if(mb){themePref=mb.dataset.mode;try{localStorage.setItem('pw:theme',themePref)}catch(x){}applyTheme();closeCtx();$('#appr-btn').focus({preventScroll:true});return}
+  const b=e.target.closest('button[data-n]');const k=ctxRow;if(!b){closeCtx();return}closeCtx();if(!k)return;
   const key=k.id||k.cid;openId=key;render();if(b.dataset.n==='more')return;
   const nr=document.querySelector(rowSel(k)),opts=nr?[...nr.querySelectorAll('.opts button')].filter(x=>!x.closest('.stepper')):[],tb=opts[+b.dataset.n];
   if(!tb){openId=null;render();return}

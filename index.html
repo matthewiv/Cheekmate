@@ -14,7 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Packwise">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday travel tool: calm, soft, quick to the thumb
    IDEA a boarding pass in a travel wallet: soft paper-grey page, white cards, one vivid pass
@@ -34,7 +34,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 html{scroll-padding-bottom:140px}
-body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'Plus Jakarta Sans',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'Sora',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-weight:800;letter-spacing:-.025em;line-height:1.05;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:44px;padding:0 18px;font-weight:700;transition:transform .15s var(--ease),background-color .2s,color .2s,box-shadow .2s}
@@ -95,7 +95,7 @@ main.band{padding-bottom:150px}
 .pass .hd{padding:20px 22px 16px}
 .pass .lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);display:block;margin-bottom:3px}
 .route{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.route .code{font:800 clamp(42px,11vw,58px)/1 'Plus Jakarta Sans',sans-serif;letter-spacing:-.03em}
+.route .code{font:800 clamp(42px,11vw,58px)/1 'Sora',sans-serif;letter-spacing:-.03em}
 .route .city{font-size:14px;color:rgba(255,255,255,.82);display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
 .route .r{text-align:right}
 .route>svg{width:30px;height:30px;color:#fff;margin-bottom:20px;flex:none}
@@ -586,6 +586,14 @@ details.sec .add{margin:0 0 12px}
 .prev input{flex:none;width:22px;height:22px;margin:0}
 .pvn{display:grid;line-height:1.25;min-width:0}
 .pvn small{font-size:13px}
+
+/* Sora is wide: tighten spacing so nothing truncates */
+body{letter-spacing:-.012em}
+.types button{font-size:11px;letter-spacing:-.025em;white-space:nowrap;padding:10px 2px}
+.hero .stubrow p b{font-size:20px}
+.hero .stubrow p{font-size:14px}
+.hero .phase button{padding:0 11px;font-size:13.5px}
+.tabs button{font-size:13.5px;padding:0 13px}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">

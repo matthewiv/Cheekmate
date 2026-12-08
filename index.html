@@ -141,7 +141,7 @@ details.sec>summary .st{font-size:20px;font-weight:800;letter-spacing:-.02em;dis
 details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .foldall{border:0;background:none;color:var(--hi);min-height:44px;padding:0 4px;font-size:14px}
 .list{list-style:none;margin:0;padding:0}
-#app.enter :is(.thead,.pass,.hero,.ctl,.turn,.heads,.banner,.pf,.add,.empty,.chips label,details.sec>summary,.list,.foldall,.go){animation:drop .22s var(--ease) both}
+#app.enter :is(.thead,.pass,.hero,.ctl,.turn,.heads,.banner,.pf,.add,.empty,.chips label,details.sec>summary,.list,.hcard,.foldall,.go){animation:drop .22s var(--ease) both}
 .it{display:flex;align-items:center;gap:2px;margin-bottom:8px;flex-wrap:wrap;background:var(--surface);border-radius:22px;padding:6px;box-shadow:var(--shadow);transition:transform .15s var(--ease)}
 .it:has(.main:active){transform:scale(.985)}
 .main{flex:1 1 200px;display:flex;align-items:center;gap:12px;text-align:left;min-height:52px;background:transparent;border:0;border-radius:16px;padding:0 10px 0 4px;font-weight:700;letter-spacing:-.01em}
@@ -430,6 +430,27 @@ input.bad{box-shadow:inset 0 0 0 2px light-dark(#c0341b,#ff8a70)}
 #f-kits label.add-k::before{content:'+';font-weight:800;margin-right:-2px}
 .txt.sure{color:light-dark(#c0341b,#ff8a70)}
 .tabs[hidden]{display:none}
+
+/* past trip cards */
+.hcards{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.hcard{--hb:light-dark(color-mix(in srgb,var(--tc) 9%,#fff),color-mix(in srgb,var(--tc) 13%,#17181d));background:var(--hb);border-radius:30px;padding:18px 20px 20px;box-shadow:var(--shadow)}
+.hc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px -4px 0 -2px}
+.hc-x{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--mute);box-shadow:var(--shadow)}
+.hc-x .ic{width:18px;height:18px}
+.hcard h3{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:18px 0 0;overflow-wrap:anywhere}
+.hcard .lab{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:4px}
+.hcard .fields{margin-top:20px;gap:12px}
+.hcard .fields b{color:var(--ink);display:block}
+.hcard .fields small{display:block;font-size:13px;color:var(--mute);margin-top:2px;font-variant-numeric:tabular-nums}
+.hc-bar{height:6px;border-radius:3px;margin-top:18px;background:color-mix(in srgb,var(--tc) 16%,var(--surface));overflow:hidden}
+.hc-bar i{display:block;height:100%;border-radius:3px;background:var(--tc)}
+.hc-skip{margin-top:20px}
+.hc-skip p{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.hc-skip p span{background:var(--surface);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600}
+.hc-like{margin-top:22px;width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 20px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font-size:16px;font-weight:700;box-shadow:var(--shadow)}
+.hc-like .ic{width:20px;height:20px;color:var(--tc)}
+.hcard .ttag{background:var(--surface);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none;margin:0}
+.hcard .ttag i{background:var(--tc);color:#fff}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -615,7 +636,7 @@ function render(){
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
   $('#names').innerHTML=S.closet.items.map(i=>`<option value="${esc(i.name)}">`).join('');
   if(entering&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    let i=0;app.querySelectorAll('.thead,.pass,.hero,.ctl,.turn,.heads,.banner,.pf,.add,.empty,.chips label,details.sec>summary,.list,.foldall,.go').forEach(el=>{if(el.closest('details:not([open])')&&el.tagName!=='SUMMARY')return;el.style.animationDelay=Math.min(i++*16,120)+'ms'});
+    let i=0;app.querySelectorAll('.thead,.pass,.hero,.ctl,.turn,.heads,.banner,.pf,.add,.empty,.chips label,details.sec>summary,.list,.hcard,.foldall,.go').forEach(el=>{if(el.closest('details:not([open])')&&el.tagName!=='SUMMARY')return;el.style.animationDelay=Math.min(i++*16,120)+'ms'});
     void app.offsetWidth;app.classList.add('enter');clearTimeout(render.t);render.t=setTimeout(()=>app.classList.remove('enter'),450)}
   const mv=app.querySelector('.hero .mover'),fill=app.querySelector('.hero .prog i'),tid=(cur()||{}).id;
   if(mv&&fill&&tid){const to=parseFloat(mv.style.left)||0,from=lastPct[tid];lastPct[tid]=to;
@@ -751,7 +772,13 @@ function historyHTML(){
   return `<div class="thead"><div><h1>Past trips</h1>${done.length?`<p>${avg}% of packed items used on average${hf!=='all'?' on '+TYPES[hf].n.toLowerCase()+' trips':''}</p>`:''}</div></div>
   ${used.length>1?`<div class="pf" role="group" aria-label="Show trip type"><button data-act="hf" data-v="all" aria-pressed="${hf==='all'}">All</button>${used.map(k=>`<button data-act="hf" data-v="${k}" aria-pressed="${hf===k}" style="display:inline-flex;align-items:center;gap:6px">${tIcon(k,'width:16px;height:16px;color:'+TYPES[k].c)}${TYPES[k].n}</button>`).join('')}</div>`:''}
   ${!all.length?'<div class="empty"><h2>No past trips</h2><p class="note">Finished trips end up here, ready to copy.</p></div>':''}
-  ${done.length?'<ul class="list hist">'+done.map(t=>{const s=stat(t),ty=tOf(t);return `<li class="it" style="--tc:${ty.c}"><span class="main"><span class="tbadge">${tIcon(t.type||'flight','width:22px;height:22px')}</span><span class="nm">${esc(t.name)}<span class="sub">${ty.n} · ${fmt(t.start)}, ${parse(t.start).getFullYear()} · ${+t.nights||0} night${t.nights==1?'':'s'} · used ${s.u} of ${s.n} packed${s.skip.length?'<br>Didn\'t use '+s.skip.map(esc).join(', '):''}</span></span></span><button class="like" data-act="like" data-tid="${esc(t.id)}">Pack like this</button><button class="more" data-act="rmtrip" data-tid="${esc(t.id)}" aria-label="Remove ${esc(t.name)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></li>`}).join('')+'</ul>':''}`;
+  ${done.length?'<ul class="hcards">'+done.map(t=>{const s=stat(t),ty=tOf(t),k=t.type||'flight';return `<li class="hcard" style="--tc:${ty.c}">
+    <div class="hc-top"><span class="ttag"><i>${tIcon(k)}</i>${ty.n}</span><button class="hc-x" data-act="rmtrip" data-tid="${esc(t.id)}" aria-label="Remove ${esc(t.name)}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <h3>${esc(t.name)}</h3>
+    <div class="fields"><div><span class="lab">Went</span><b>${fmt(t.start)}</b><small>${parse(t.start).getFullYear()}</small></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">Used</span><b>${s.u} of ${s.n}</b></div></div>
+    ${s.n?`<div class="hc-bar" role="img" aria-label="${s.pct}% of packed items used"><i style="width:${s.pct}%"></i></div>`:''}
+    ${s.skip.length?`<div class="hc-skip"><span class="lab">Didn’t use</span><p>${s.skip.map(x=>`<span>${esc(x)}</span>`).join('')}</p></div>`:''}
+    <button class="hc-like" data-act="like" data-tid="${esc(t.id)}">Pack like this <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></li>`}).join('')+'</ul>':''}`;
 }
 
 /* ---------- leaving now ---------- */

@@ -629,6 +629,14 @@ header.top.bare{visibility:hidden}
 .ctl .foldall{color:var(--mute)}
 .sgrp button{display:flex;align-items:center;gap:12px}.sgrp button .ic{width:20px;height:20px;color:var(--mute)}
 .sgrp button.danger .ic{color:inherit}
+
+/* count shows only while a section is collapsed */
+details.sec>summary .cnt{font-size:15px;font-weight:700;color:var(--mute);display:inline-flex;align-items:center;font-variant-numeric:tabular-nums}
+details.sec>summary .cnt::before{content:'·';margin-right:6px;opacity:.7}
+details.sec[open]>summary .cnt{display:none}
+details.sec>summary .cnt.done{color:var(--tc)}
+details.sec>summary .cnt.done .ic{width:18px;height:18px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -742,7 +750,9 @@ function makeItems(t,closetItems){const ps=people(t),kids=ps.filter(p=>p.kid),ou
 
 let fold={};try{fold=JSON.parse(localStorage.getItem('pw:fold')||'{}')}catch(e){}
 const isOpen=(k,def)=>k in fold?fold[k]:def;
-const sec=(k,def,title,count,body,cls='')=>`<details class="sec ${cls}" data-fold="${k}"${isOpen(k,def)?' open':''}><summary><span class="st">${title}</span></summary>${body}</details>`;
+const sec=(k,def,title,count,body,cls='')=>{const todo=['pack','last','get'].includes(k),c=typeof count==='number'?count:null;
+  const tag=c===null?'':c>0?`<span class="cnt">${c}</span>`:todo?'<span class="cnt done"><span class="ic ms" aria-hidden="true"><x-g>check</x-g></span><span class="vh">done</span></span>':'';
+  return `<details class="sec ${cls}" data-fold="${k}"${isOpen(k,def)?' open':''}><summary><span class="st">${title}</span>${tag}</summary>${body}</details>`};
 let S={closet:{items:[]},trips:{},prefs:{cur:null}},view='trip',ready=false,col=null,undo=null,pending=0,openId=null,dl=null;
 
 /* ---------- storage ---------- */
@@ -940,7 +950,7 @@ function groupRow(t,g,hint,cls){const i=g[0],tot=g.reduce((a,x)=>a+(x.qty||1),0)
   ${openId===i.id?`<div class="opts">${i.stage!=='get'?'<button data-act="gset" data-v="get">Still need to get</button>':''}${i.stage==='packed'?'<button data-act="gset" data-v="pack">Unpack</button>':''}<button data-act="glast" aria-pressed="${!!i.last}">Pack last</button>${g.length>1?g.map(x=>`<button data-act="gdrop" data-v="${esc(x.id)}">Not for ${esc(pName(t,x.who))}</button>`).join(''):''}${i.who?`<button data-act="pf1" data-v="${esc(i.who)}">Quantities per person</button>`:''}<button data-act="grm" class="danger">${g.length>1?'Remove for everyone':'Remove'}</button></div>`:''}</li>`}
 function buyHTML(t,open){
   const w=t.wish||[];
-  return sec('buynext',open,'Buy for next time','',`<ul class="list">${w.map((x,n)=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}</span></span><button class="more" data-act="rmwish" data-n="${n}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><x-g>close</x-g></span></button></li>`).join('')}</ul>
+  return sec('buynext',open,'Buy for next time',(t.wish||[]).length,`<ul class="list">${w.map((x,n)=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}</span></span><button class="more" data-act="rmwish" data-n="${n}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><x-g>close</x-g></span></button></li>`).join('')}</ul>
   <form class="add" data-act="addwish"><input type="text" id="w-name" list="names" placeholder="e.g. Sunscreen" maxlength="40" required aria-label="Item to buy for next time" autocomplete="off">${kitSelect('w-kit','Other')}<button class="pri" type="submit">Add</button></form>`);
 }
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(ready&&view==='trip')render()});

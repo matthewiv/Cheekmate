@@ -253,6 +253,8 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .hero .phase button{color:var(--mute)}
 .hero .phase button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
 .hero .ppl{color:var(--mute)}
+.hero .fcall{flex:none;border:0;display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 5px 0 18px;border-radius:999px;background:color-mix(in srgb,var(--tc) 80%,#000);color:#fff;font:inherit;font-weight:700;font-size:15px}
+.hero .fcall i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#fff;color:color-mix(in srgb,var(--tc) 80%,#000);font-style:normal}.hero .fcall i .ic{width:18px;height:18px}
 .hero .strip{background:var(--surface);color:var(--ink);box-shadow:var(--shadow);backdrop-filter:none;-webkit-backdrop-filter:none}
 .hero .strip button{background:var(--tc);color:#fff}
 .hero .strip button i{background:#fff;color:var(--tc)}
@@ -928,7 +930,7 @@ function tripHTML(){
   const FIELDS=k>0&&t.phase==='pack'&&!over?`<p class="fline"><span class="ms ic" aria-hidden="true"><x-g>event</x-g></span>${fmt(t.start)} · ${+t.nights||0} night${t.nights==1?'':'s'} · <b>${when}</b></p>`:`<div class="fields"><div><span class="lab">Departs</span><b>${fmt(t.start)}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">${over?'Trip':ty==='flight'?'Boarding':ty==='cruise'?'Sailing':'Setting off'}</span><b>${over?'Ended '+fmt(tripEnd(t)):when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
   const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
-  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rv.filter(i=>i.verdict==='no').length}</b> didn’t get used`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>packed</span>`}</p><div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}<!--strip-->`;
+  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rv.filter(i=>i.verdict==='no').length}</b> didn’t get used`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0?`<button class="fcall" data-act="leave">Final call <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}<!--strip-->`;
   const FROMLINE=ty==='camp'?'':(t.from||ty==='road'&&S.prefs.home)?`<p class="from2">${ty==='cruise'?'Departs from ':ty==='train'?'Leaving from ':'From '}${esc(t.from||S.prefs.home)}</p>`:'';
   const AR='<span class="ic ms" aria-hidden="true"><x-g>north_east</x-g></span>';
   const HC=t.phase==='review'?rvC(t):(n?(k/n).toFixed(3):0),HPOS={flight:'translate(302 97) rotate(-7) scale(.42) translate(-60 -98)',road:'translate(311 68) scale(.42) translate(-60 -98)',camp:'translate(279 150) scale(.5) translate(-60 -98)',train:'translate(262 97) scale(.42) translate(-60 -98)',cruise:'translate(290 77) scale(.42) translate(-60 -98)'};
@@ -943,8 +945,7 @@ function tripHTML(){
   <div class="ctl">${trips.length>1?`<button class="swbtn" data-act="trips" aria-haspopup="dialog"><span>${trips.length} trips</span><span class="ic ms" aria-hidden="true"><x-g>expand_more</x-g></span></button>`:''}${t.phase!=='review'?'<button class="foldall" data-act="foldall" data-v="trip">Collapse all</button>':''}<button class="new" data-act="new"><span class="ic ms" aria-hidden="true"><x-g>add</x-g></span>New trip</button></div>`;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
   let strip='';
-  if(out.length&&(d===0||d===1))strip=`<div class="strip"><span><b>Leaving ${d===0?'today':'tomorrow'}</b></span><button data-act="leave">Final call <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></div>`;
-  else if(over)strip=`<div class="strip"><span><b>Back home?</b></span><button data-act="phase" data-v="review">Review <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></div>`;
+  if(over)strip=`<div class="strip"><span><b>Back home?</b></span><button data-act="phase" data-v="review">Review <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><x-g>arrow_forward</x-g></span></i></button></div>`;
   return head.replace('<!--strip-->',strip)+packHTML(t);
 }
 

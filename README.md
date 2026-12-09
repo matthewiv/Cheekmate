@@ -25,3 +25,8 @@ Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.ym
 1. Installable web app (this release)
 2. Shared trips with live sync (Supabase) — see `supabase/`
 3. App Store and Google Play builds (Capacitor) with a one-time Cheekmate Plus purchase
+
+## Notes for the phone apps
+- Fonts and icons are built into `index.html`, so the app needs no network to look right (works in Capacitor's WebView too).
+- Colours use CSS `light-dark()`, so set the iOS deployment target to **iOS 17.5 or later**.
+- The Android back button closes the top sheet or screen first (the app keeps its own history for open sheets).

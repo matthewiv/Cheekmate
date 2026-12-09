@@ -1,7 +1,7 @@
 {
-  "name": "Wayfold",
-  "short_name": "Wayfold",
-  "description": "Pack for every trip without forgetting the last-minute things.",
+  "name": "Cheekmate",
+  "short_name": "Cheekmate",
+  "description": "Your packing buddy. Pack for every trip without forgetting the last-minute things.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

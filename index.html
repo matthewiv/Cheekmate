@@ -21,13 +21,13 @@
    TYPE Plus Jakarta Sans 800 display + 500 text, tabular numbers
    LAYOUT one column to 720px, floating pill tab bar, forms in bottom sheets */
 :root{color-scheme:light dark;interpolate-size:allow-keywords;
- --bg:light-dark(#f2f1ee,#0e0f12);--surface:light-dark(#ffffff,#1a1b20);--card2:light-dark(#f6f5f2,#23242a);--ink:light-dark(#17171a,#f2f2f4);--mute:light-dark(#696a71,#9c9da6);--line:light-dark(#e6e4df,#2b2c33);--field:light-dark(#8e8c86,#7a7b84);
- --btn:light-dark(#17171a,#f2f2f4);--btnInk:light-dark(#ffffff,#17171a);--shadow:0 1px 2px rgba(20,20,30,.04),0 8px 24px -12px rgba(20,20,30,.12);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.5,.5,1)}
+ --bg:light-dark(#f2f1ee,#0e0f12);--surface:light-dark(#ffffff,#1f2026);--card2:light-dark(#f6f5f2,#292a31);--ink:light-dark(#17171a,#f2f2f4);--mute:light-dark(#696a71,#9c9da6);--line:light-dark(#e6e4df,#2b2c33);--field:light-dark(#8e8c86,#7a7b84);
+ --btn:light-dark(#17171a,#f2f2f4);--btnInk:light-dark(#ffffff,#17171a);--shadow:0 1px 2px rgba(20,20,30,.04),0 8px 24px -12px rgba(20,20,30,.12);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.3,1.25,.5,1);--ease-in:cubic-bezier(.4,0,1,1);--fling:cubic-bezier(.25,.6,.4,1);--t1:.12s;--t2:.2s;--t3:.3s;--t4:.45s;--shadow-float:0 16px 40px -12px rgba(0,0,0,.42);--r1:10px;--r2:16px;--r3:24px;--r4:30px;--ham:#f5a55a}
 :root,:root[data-type=flight]{--tc:#2f6bff;--pass:linear-gradient(155deg,#5b95ff 0%,#2f6bff 38%,#1b3fb0 72%,#0f2366 100%);--acc:#9dc0ff;--accInk:#0b2466;--hi:light-dark(#2457e0,#9dc0ff);--focus:light-dark(#2457e0,#9dc0ff)}
-:root[data-type=road]{--tc:#f05a28;--pass:linear-gradient(155deg,#ff8a55,#f05a28 45%,#a3300f);--acc:#ffb08a;--accInk:#4a1605;--hi:light-dark(#c4421a,#ffb08a);--focus:light-dark(#c4421a,#ffb08a)}
-:root[data-type=camp]{--tc:#6f9e12;--pass:linear-gradient(155deg,#a6d33a,#6f9e12 45%,#38530a);--acc:#c9ea5e;--accInk:#243300;--hi:light-dark(#567d0c,#c9ea5e);--focus:light-dark(#567d0c,#c9ea5e)}
-:root[data-type=train]{--tc:#9a3d8f;--pass:linear-gradient(155deg,#c463b6,#9a3d8f 45%,#561f50);--acc:#ecb2e2;--accInk:#3d0f37;--hi:light-dark(#8a3380,#ecb2e2);--focus:light-dark(#8a3380,#ecb2e2)}
-:root[data-type=cruise]{--tc:#0ea08f;--pass:linear-gradient(155deg,#3fd1bd,#0ea08f 45%,#07564e);--acc:#7fe6d4;--accInk:#053d36;--hi:light-dark(#0b7e71,#7fe6d4);--focus:light-dark(#0b7e71,#7fe6d4)}
+:root[data-type=road]{--tc:#e2702a;--pass:linear-gradient(155deg,#ffa15c,#e2702a 45%,#94400f);--acc:#ffc28f;--accInk:#4a2105;--hi:light-dark(#a9520f,#ffc28f);--focus:light-dark(#a9520f,#ffc28f)}
+:root[data-type=camp]{--tc:#6f9e12;--pass:linear-gradient(155deg,#a6d33a,#6f9e12 45%,#38530a);--acc:#c9ea5e;--accInk:#243300;--hi:light-dark(#4f730a,#c9ea5e);--focus:light-dark(#4f730a,#c9ea5e)}
+:root[data-type=train]{--tc:light-dark(#9a3d8f,#b04fa3);--pass:linear-gradient(155deg,#c463b6,#9a3d8f 45%,#561f50);--acc:#ecb2e2;--accInk:#3d0f37;--hi:light-dark(#8a3380,#ecb2e2);--focus:light-dark(#8a3380,#ecb2e2)}
+:root[data-type=cruise]{--tc:#0ea08f;--pass:linear-gradient(155deg,#3fd1bd,#0ea08f 45%,#07564e);--acc:#7fe6d4;--accInk:#053d36;--hi:light-dark(#0a7568,#7fe6d4);--focus:light-dark(#0a7568,#7fe6d4)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
@@ -318,7 +318,7 @@ dialog.drag{transition:none}
 .ring{width:26px;height:26px}
 .it.packing .ring{background:var(--tc);border-color:var(--tc);animation:pop .35s var(--spring)}
 .it.packing .ring::after{content:'';width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
-.it.leaving{overflow:hidden;opacity:0;padding-top:0;padding-bottom:0;transition:height .23s var(--ease),opacity .18s,padding .23s var(--ease)}
+.list .it.leaving,.it.leaving{overflow:hidden;opacity:0;padding-top:0;padding-bottom:0;transition:height .23s var(--ease),opacity .18s,padding .23s var(--ease)}
 .hist .it{border-left:0}
 .hist .tbadge{align-self:flex-start;margin-top:4px}
 .vd{background:none;color:var(--mute);padding:0;box-shadow:none;font-weight:700}
@@ -402,7 +402,7 @@ dialog b{font-weight:800}
 .lvham .earR,.wmark .earR{transform-box:view-box;transform-origin:82px 47px;animation:earR 7.7s 4.1s infinite}
 @keyframes earL{0%,88%,100%{transform:none}91%{transform:rotate(-8deg)}94%{transform:rotate(2deg)}97%{transform:none}}
 @keyframes earR{0%,90%,100%{transform:none}93%{transform:rotate(8deg)}96%{transform:rotate(-2deg)}98%{transform:none}}
-@media (prefers-reduced-motion:reduce){.lvham .eyes,.lvham .earL,.lvham .earR,.wmark .earL,.wmark .earR{animation:none}}.lvham.cheer svg{animation:chomp .6s var(--spring)}
+@media (prefers-reduced-motion:reduce){.lvham .eyes,.lvham .earL,.lvham .earR,.wmark .earL,.wmark .earR{animation:none}}
 .conf{position:absolute;left:50%;top:45%;width:0;height:0;pointer-events:none}
 .conf b{position:absolute;width:11px;height:16px;border-radius:3px;background:var(--c1,#ffb24a);opacity:0;animation:conf 1.5s cubic-bezier(.2,.7,.3,1) .15s forwards}
 .conf b:nth-child(1){--x:-90px;--y:-70px;--r:200deg;--c1:#ffb24a}.conf b:nth-child(2){--x:-60px;--y:-110px;--r:-160deg;--c1:#ff9aa6}.conf b:nth-child(3){--x:-20px;--y:-130px;--r:120deg;--c1:#7fd3ff}.conf b:nth-child(4){--x:25px;--y:-125px;--r:-200deg;--c1:#ffd23f}.conf b:nth-child(5){--x:65px;--y:-105px;--r:160deg;--c1:#9be38a}.conf b:nth-child(6){--x:95px;--y:-60px;--r:-140deg;--c1:#ff9aa6}.conf b:nth-child(7){--x:-110px;--y:-20px;--r:220deg;--c1:#7fd3ff}.conf b:nth-child(8){--x:110px;--y:-15px;--r:-220deg;--c1:#ffb24a}.conf b:nth-child(9){--x:-75px;--y:30px;--r:140deg;--c1:#ffd23f}.conf b:nth-child(10){--x:80px;--y:35px;--r:-120deg;--c1:#9be38a}.conf b:nth-child(11){--x:-35px;--y:-90px;--r:260deg;--c1:#fff}.conf b:nth-child(12){--x:40px;--y:-80px;--r:-260deg;--c1:#fff}
@@ -427,7 +427,7 @@ dialog b{font-weight:800}
 .leave li button[aria-pressed=true]{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
 .leave li button b{width:30px;height:30px;border-radius:50%;border:2px solid currentColor;display:inline-grid;place-items:center;flex:none}
 .leave li button b .ic{width:16px;height:16px;stroke-width:3}
-.leave li button[aria-pressed=true] b{animation:pop .4s var(--spring)}
+.leave li.just button[aria-pressed=true] b{animation:pop .35s var(--spring)}
 .leave .close{background:rgba(255,255,255,.1);border:0;color:#fff}
 .leave .prep{color:var(--acc)}
 .leave .pf button{background:rgba(255,255,255,.08);color:#fff;box-shadow:none}
@@ -515,7 +515,7 @@ header.top .wrap{position:relative}
 header.top.titled .ctitle{opacity:1;transform:translateY(-50%)}
 header.top.titled .brand>span{opacity:0}
 .hero .edit.share{right:66px}
-.list .it{transition:transform .25s var(--ease),background-color .15s}
+.list .it:not(.leaving){transition:transform .25s var(--ease),background-color .15s}
 .list .it.hold:not(.sw){transform:scale(.975);transition:transform .35s var(--ease)}
 .list .it.lp{animation:lp .35s var(--spring)}
 @keyframes lp{0%{transform:scale(.975)}60%{transform:scale(1.01)}100%{transform:none}}
@@ -603,9 +603,9 @@ details.sec .add{margin:0 0 12px}
 /* journey */
 .bmark{display:inline-flex}.bmark svg{width:30px;height:30px;border-radius:8px}
 .hamb{display:flex;align-items:center;gap:16px;background:var(--surface);border-radius:24px;padding:14px 20px 14px 12px;margin:4px 0 18px;box-shadow:var(--shadow)}.hamb svg{width:128px;height:98px;flex:none;overflow:visible}.hamb p{margin:0;font-size:15px;display:flex;flex-direction:column;gap:4px}.hamb p b{font-size:20px;line-height:1.2;font-weight:800;letter-spacing:-.01em}.hamb p span{color:var(--mute);font-size:14px}
-.sham{transform-box:fill-box;transform-origin:50% 100%}.hero.cheer .sham{animation:chomp .5s var(--spring)}
+.sham{transform-box:fill-box;transform-origin:50% 100%}
 .ck{transform-box:fill-box;transform-origin:center;transition:transform .55s var(--spring)}
-.sham.chomp{animation:chomp .5s var(--spring)}
+
 @keyframes chomp{0%{transform:scale(1)}35%{transform:scale(1.12,.92)}100%{transform:scale(1)}}
 .wmark{width:128px;height:110px}.wmark svg{width:100%;height:100%;overflow:visible}
 .wmark .ck{animation:stuff 2.6s var(--ease) .3s both}
@@ -695,6 +695,97 @@ details.sec>summary .cnt.done{color:var(--tc)}
 details.sec>summary .cnt.done .ic{width:18px;height:18px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 details.sec>summary .cnt{position:relative;top:1px;line-height:1}
+
+/* ===== polish pass: one set of spacing, type, components and contrast ===== */
+/* contrast */
+::placeholder{color:var(--mute);opacity:1}
+.tag .ring{border-color:var(--hi)}
+.hero .prog:not(.asphalt) i{background:var(--hi)}
+.hero .prog::before{border-top-color:color-mix(in srgb,var(--ink) 45%,transparent)}
+:root[data-type=road]{--is:light-dark(#46525c,#3d4650)}
+.hero .prog.asphalt i{background:color-mix(in srgb,var(--acc) 75%,transparent)}
+.leave .lvn small{opacity:1}
+.hero .phase button{color:light-dark(#55565c,var(--mute))}
+.hero .phase button[aria-pressed=true]{color:#17171a}
+dialog input,dialog select,.add input,.wform input{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--field) 70%,transparent)}
+/* dark cards lift off the page */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .list,:root:not([data-theme=light]) .hero,:root:not([data-theme=light]) .hamb,:root:not([data-theme=light]) .coach{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow)}}
+:root[data-theme=dark] .list,:root[data-theme=dark] .hero,:root[data-theme=dark] .hamb,:root[data-theme=dark] .coach{box-shadow:inset 0 1px 0 rgba(255,255,255,.05),var(--shadow)}
+
+/* spacing: 4 / 8 / 12 / 16 / 24 / 32 */
+.stage{height:104px}
+.hero .prog{margin:12px 18px 4px}
+.hero .stubrow{margin-top:12px}
+.hero .ttag{margin-bottom:8px}
+.ctl{margin:-12px 0 0}
+.ctl:empty{display:none}
+details.sec{margin-bottom:24px}
+details.sec>summary{margin-bottom:4px}
+#app details.sec:not([open])>summary{margin-bottom:0}
+.pf{padding:0 0 12px}
+.leave .wrap{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.leave .gate{margin:0 -16px;padding-left:16px;padding-right:16px}
+dialog form,.sheet{padding-left:20px;padding-right:20px}
+.btns{margin-left:-20px;margin-right:-20px;padding-left:20px;padding-right:20px}
+.hamb{margin:0 0 16px}
+.sa{margin:4px 0 0}
+.opts{gap:8px;padding:4px 4px 8px}
+main.band{padding-bottom:112px;scroll-padding-bottom:112px}
+html{scroll-padding-bottom:112px}
+.leave li button{margin-bottom:8px}
+.leave .syn{gap:8px}
+.leave .lvmain{margin-top:8px}
+.leave .lvh{margin:24px 0 12px}
+
+/* type: Display / Title / Heading / Subhead / Body / Small / Caption / Label */
+details.sec>summary .st{font-weight:800;line-height:1.25}
+.main .nm{font-weight:600}
+.types button{font-size:12px;font-weight:600;letter-spacing:0}
+.lab,.hero .lab,.hcard .lab,.pass .lab{font-size:12px;letter-spacing:.06em}
+.main .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.empty h2{font-size:20px}
+.fline b{font-weight:800}
+.chips small{font-size:13px;font-variant-numeric:tabular-nums}
+details.sec>summary .cnt{font-size:13px;font-weight:600}
+.brand>span{font-size:17px}
+#w-me,dialog input[type=text],dialog input[type=number],dialog input[type=date]{font-size:16px;font-weight:500}
+.leave .lvn small{font-size:13px;font-weight:500;line-height:1.35}
+.leave li button{font-size:18px}
+.phase button,.opts button{font-size:14px;font-weight:600}
+@media (max-width:370px){.hero .stubrow p span{position:static;width:auto;height:auto;clip-path:none;font-size:13px}}
+
+/* components: 3 button styles, 2 heights, radii 10/16/24/30, one floating shadow */
+#f-del{background:none!important;min-height:44px;box-shadow:none}
+#toast #undo{min-height:44px;border:0;background:color-mix(in srgb,var(--btnInk) 16%,transparent);padding:0 16px;border-radius:999px}
+.pedit span button{min-width:44px;min-height:44px}
+.top .round{border-color:transparent}
+#f-padd,#f-paddk{background:var(--card2);border-color:transparent;box-shadow:none}
+.go{min-height:52px}
+.hero .fcall{min-height:44px}
+.badge,.tbadge,.tlist .tbadge,.types i,.prev .badge{border-radius:12px}
+.list,.coach,#toast{border-radius:var(--r3)}
+.leave .syn>div,.leave .syn .tile{border-radius:var(--r2)}
+.tabs,#toast,.menu,#ctx .ghost{box-shadow:var(--shadow-float)}
+#ctx .ghost{border-radius:var(--r3)}
+.tabs .ic,.leave .close .ic,.lvmain .ic{width:20px;height:20px}
+.go i .ic,.fcall i .ic{width:20px;height:20px}
+.swbtn .ic{width:16px;height:16px}.ttag .ic{width:16px;height:16px}
+.ren{box-shadow:none}
+button:disabled{opacity:.4;pointer-events:none}
+@media (hover:hover){.btns button:not(.pri):hover,.like:hover,.sgrp:hover{filter:brightness(.97)}.txt:hover,.foldall:hover,.copy:hover{text-decoration:underline}}
+/* Final call matches the rest of the app */
+.leave .pf button[aria-pressed=true]{background:#fff;color:#17171a}
+.leave li button{border-color:transparent}
+.leave .close{background:rgba(255,255,255,.08)}
+.leave .lvgo button{min-height:52px;font-size:16px;background:#292a31}
+.leave .lvgo button.go2{background:var(--ham);color:#2a1600}
+.leave .lvgo button.ghost{background:#0e0f12}
+
+/* motion: 120 / 200 / 300 / 450ms */
+.toast.swap>span{animation:fadeUp var(--t2) var(--ease)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.vd,.phase button,.pvd button{transition:background-color var(--t1),color var(--t1),box-shadow var(--t1)}
+.ck{transition:transform var(--t4) var(--ease)!important}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -905,7 +996,7 @@ document.addEventListener('focusout',e=>{if(e.target.id==='ren')setTimeout(()=>{
 function skipOffer(t,it,c1){if(!c1)return null;const ty=t.type||'flight';
   if(it.who&&people(t).length>1){const nm=pName(t,it.who);return (c1.noW||[]).includes(it.who)?null:{label:'Don’t add for '+nm,fn:()=>{c1.noW=[...(c1.noW||[]),it.who];put('closet');toast('Won’t add for '+nm)}}}
   return (c1.noT||[]).includes(ty)?null:{label:'Not on '+TPLURAL[ty],fn:()=>{c1.noT=[...(c1.noT||[]),ty];put('closet');toast('Won’t suggest on '+TPLURAL[ty])}}}
-function toast(msg,fn,a2){undo=fn||null;alt=a2||null;const t=$('#toast');t.innerHTML='<span></span>'+(a2?'<button id="alt">'+esc(a2.label)+'</button>':'')+(fn?'<button id="undo">Undo</button>':'');t.firstChild.textContent=msg;t.classList.remove('out');t.style.transform=t.style.opacity='';t.hidden=false;clearTimeout(tt);tt=setTimeout(hideToast,alt||fn?6000:3800)}
+function toast(msg,fn,a2){undo=fn||null;alt=a2||null;const t=$('#toast'),was=!t.hidden;t.innerHTML='<span></span>'+(a2?'<button id="alt">'+esc(a2.label)+'</button>':'')+(fn?'<button id="undo">Undo</button>':'');t.firstChild.textContent=msg;t.classList.remove('out');if(was){t.classList.remove('swap');void t.offsetWidth;t.classList.add('swap')}t.style.transform=t.style.opacity='';t.hidden=false;clearTimeout(tt);tt=setTimeout(hideToast,alt||fn?6000:3800)}
 function hideToast(){const t=$('#toast');undo=null;if(t.hidden)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){t.hidden=true;return}
   t.classList.add('out');setTimeout(()=>{t.classList.remove('out');t.hidden=true;t.style.transform=t.style.opacity=''},180)}
 function fadeList(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;$('#app').querySelectorAll('.list').forEach(l=>l.animate([{opacity:.3},{opacity:1}],{duration:150,easing:'ease-out'}))}
@@ -934,7 +1025,7 @@ function fitPlank(){const st=document.querySelector('#app .stage'),pk=st&&st.que
 addEventListener('resize',()=>{clearTimeout(fitPlank.t);fitPlank.t=setTimeout(fitPlank,120)});
 function growCheeks(root){root.querySelectorAll('[data-key]').forEach(hc=>{const key=hc.dataset.key,to=+hc.dataset.c,from=lastC[key];lastC[key]=to;
   if(from==null||from===to)return;if(RM()){hc.style.setProperty('--c',to);return}
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{hc.style.setProperty('--c',to);if(to>from){hc.classList.remove('chomp');void hc.getBBox;hc.classList.add('chomp');setTimeout(()=>hc.classList.remove('chomp'),560)}}))})}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{hc.style.setProperty('--c',to);if(false){setTimeout(()=>hc.classList.remove('chomp'),560)}}))})}
 function saveUI(){if(!ready)return;try{localStorage.setItem('pw:ui',JSON.stringify({view,pf,y:Math.round(scrollY),cur:S.prefs.cur||null,ts:Date.now()}))}catch(x){}}
 {let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(saveUI,400)},{passive:true});addEventListener('pagehide',saveUI);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveUI();else welcomeBack(true)})}
 function restoreUI(){if(restoreUI.done||!ready)return;restoreUI.done=true;if(S.closet.items.length){S.prefs.sessions=(S.prefs.sessions||0)+1;put('prefs')}let u=null;try{u=JSON.parse(localStorage.getItem('pw:ui')||'null')}catch(x){}
@@ -963,7 +1054,9 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   if(!ready){app.innerHTML='<div class="skel" aria-label="Loading"><div class="sk sk-hero"></div><div class="sk sk-h"></div><div class="sk sk-list"><i></i><i></i><i></i><i></i><i></i></div></div>';return}
   {const fresh=!S.closet.items.length&&!Object.keys(S.trips).length;$('#tabs').hidden=fresh;$('header.top').classList.toggle('bare',fresh&&!S.prefs.welcomed);if(fresh){app.innerHTML=startHTML();return}}
   const entering=!render.n;render.n=(render.n||0)+1;app.classList.remove('enter');
+  const h0=(app.querySelector('.hero')||{}).offsetHeight||0,y0=scrollY,sameView=render.lastView===view;render.lastView=view;
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
+  {const hr=app.querySelector('.hero');if(sameView&&hr&&h0&&y0>hr.offsetTop+h0-40){const d=hr.offsetHeight-h0;if(d)scrollTo(0,y0+d)}}
   $('#names').innerHTML=S.closet.items.map(i=>`<option value="${esc(i.name)}">`).join('');
   if(entering&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
     let i=0;app.querySelectorAll('.thead,.pass,.hero,.ctl,.turn,.heads,.banner,.pf,.add,.empty,.chips label,details.sec>summary,.list,.hcard,.foldall,.go').forEach(el=>{if(el.closest('details:not([open])')&&el.tagName!=='SUMMARY')return;el.style.animationDelay=Math.min(i++*16,120)+'ms'});
@@ -1140,7 +1233,9 @@ function historyHTML(){
 
 /* ---------- leaving now ---------- */
 const lv=$('#leave');let lvTrip=null,lvT;
-function renderLeave(){
+let lvJust=null;
+const tap=()=>{try{if(navigator.vibrate&&!RM())navigator.vibrate(8)}catch(x){}};
+function renderLeave(){const sw=lv.querySelector('.wrap'),sy=sw?sw.scrollTop:0;
   const t=S.trips[lvTrip];if(!t){lv.hidden=true;return}
   const sel=people(t).some(p=>p.id===lvWho)||lvWho==='shared'?lvWho:'all',fw=i=>sel==='all'||(sel==='shared'?!i.who:i.who===sel),kid=(people(t).find(p=>p.id===sel)||{}).kid;
   lv.classList.toggle('kidv',!!kid);document.documentElement.dataset.type=t.type||'flight';
@@ -1168,6 +1263,7 @@ function renderLeave(){
   ${bagN&&sel==='all'?`<li><button class="kit" data-act="kitok" aria-pressed="${!!t.kitOk}"><b>${t.kitOk?CHK:''}</b>Travel bag checked (${bagN} item${bagN>1?'s':''})</button></li>`:''}</ul>
   <div class="lvgo">${done?'<button class="go2" data-act="outdoor">I’m out the door</button>':doneHere&&sel==='all'&&everyOther.length?'<button data-act="leaveclose">Back to my list</button><button class="ghost" data-act="outdoor">Leave without them</button>':'<button data-act="leaveclose">Back to my list</button>'}</div>
 </div></div>`;
+  {const w=lv.querySelector('.wrap');if(w&&sy)w.scrollTop=sy;if(lvJust){const r=lv.querySelector(`li[data-id="${CSS.escape(lvJust)}"]`);if(r)r.classList.add('just')}lvJust=null}
   growCheeks(lv);
   if(arrive&&!cheer){const w=lv.querySelector('.wrap');if(w)w.scrollTo({top:0,behavior:RM()?'auto':'smooth'})}
   if(cheer){const w=lv.querySelector('.wrap');if(w)w.scrollTo({top:0,behavior:RM()?'auto':'smooth'});if(navigator.vibrate)try{navigator.vibrate([20,40,30])}catch(x){}}
@@ -1324,7 +1420,7 @@ document.addEventListener('click',e=>{
   if(a==='lefthome'&&t){t.leftHome=true;put(tk);render();toast('Marked as left at home',()=>{t.leftHome=false;put(tk);render()});return}
   if(a==='verdict1'&&t){const x=t.items.find(i=>i.id===b.dataset.v);if(x){x.verdict=x.verdict==='no'?'used':'no';put(tk);render()}return}
   if(a==='markall'&&t){const was=t.items.filter(i=>i.stage==='pack').map(i=>[i,i.stage]);was.forEach(([i])=>i.stage='packed');put(tk);render();toast('Marked '+was.length+' as taken',()=>{was.forEach(([i,st])=>i.stage=st);put(tk);render()});return}
-  if(a==='lvtog'){const lt=S.trips[lvTrip],lr=b.closest('[data-id]'),id=lr.dataset.id,x=lt&&lt.items.find(i=>i.id===id);if(x){const ids=(lr.dataset.ids||id).split(','),g=lt.items.filter(i=>ids.includes(i.id)),to=g.every(i=>i.stage==='packed')?'pack':'packed';g.forEach(i=>{i.stage=to});put('trip_'+lt.id);renderLeave();maybeAutoClose(lt);const nb=lv.querySelector(`[data-id="${CSS.escape(id)}"] button`);if(nb)nb.focus({preventScroll:true})}return}
+  if(a==='lvtog'){const lt=S.trips[lvTrip],lr=b.closest('[data-id]'),id=lr.dataset.id,x=lt&&lt.items.find(i=>i.id===id);if(x){const ids=(lr.dataset.ids||id).split(','),g=lt.items.filter(i=>ids.includes(i.id)),to=g.every(i=>i.stage==='packed')?'pack':'packed';g.forEach(i=>{i.stage=to});put('trip_'+lt.id);lvJust=id;tap();renderLeave();maybeAutoClose(lt);const nb=lv.querySelector(`[data-id="${CSS.escape(id)}"] button`);if(nb)nb.focus({preventScroll:true})}return}
   if(a==='ics'&&t)return ics(t);
   if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Cheekmate: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='trips'){const ts=open().sort((x,y)=>x.start<y.start?-1:1),cid=(cur()||{}).id;
@@ -1348,8 +1444,8 @@ document.addEventListener('click',e=>{
   if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='Cheekmate shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='phase'&&t){hideToast();t.phase=b.dataset.v;if(t.phase==='review')t.wasRv=true;openId=null;put(tk);render()}
-  else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
-  else if(a==='adv'&&it&&!li.matches('.packing,.leaving')){if(it.stage==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}const was=it.stage;it.stage=NEXT[it.stage]||'pack';openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked()};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
+  else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){tap();const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
+  else if(a==='adv'&&it&&!li.matches('.packing,.leaving')){tap();if(it.stage==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}const was=it.stage;it.stage=NEXT[it.stage]||'pack';openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked()};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
   else if(a==='more'){const id=it?it.id:c?c.id:null;openId=openId===id?null:id;render()}
   else if(a==='qty'&&it){it.qty=Math.max(1,(it.qty||1)+(+b.dataset.v));const c0=S.closet.items.find(x=>x.id===it.ref);if(c0){if(c0.perNight)c0.qd=it.qty-((+t.nights||0)+1);else if(!/formal/i.test(c0.name))c0.qn=it.qty;put('closet')}put(tk);render()}
   else if(a==='set'&&it){it.stage=b.dataset.v;openId=null;put(tk);render()}

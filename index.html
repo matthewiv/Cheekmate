@@ -1043,6 +1043,9 @@ header.top.fresh #new-btn{visibility:hidden}
 .hero .fline{display:none}
 .hero .stubrow{margin-top:14px}
 .hero .ppl{display:none}
+#tripsd .sheet:focus{outline:none}
+#tripsd .tlist{padding:3px;margin:-3px}
+#tripsd .tlist button:focus-visible{outline-offset:-3px}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -1077,7 +1080,7 @@ header.top.fresh #new-btn{visibility:hidden}
     <button type="button" id="s-reset" class="danger"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-restart_alt"/></svg></span>Start over</button></div>
   <div class="sgrp sabout"><b>About</b><p class="note">Cheekmate 1.0 (web). Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p></div>
 </div></dialog>
-<dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet"><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
+<dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
   <div><b>Mode</b><div class="seg" id="modes" role="group" aria-label="Mode" style="margin-top:8px"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div></div>
     <div class="btns"><button class="pri" id="appr-done">Done</button></div></div></dialog>
@@ -1713,7 +1716,7 @@ document.addEventListener('click',e=>{
   if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Cheekmate: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='trips'){const ts=open().sort((x,y)=>x.start<y.start?-1:1),cid=(cur()||{}).id;
     $('#tlist').innerHTML=ts.map(x=>{const n=x.items.length,k=x.items.filter(i=>i.stage==='packed').length,d=daysTo(x.start);return `<li><button data-act="goto" data-tid="${esc(x.id)}" aria-current="${x.id===cid}" style="--tc:${tOf(x).c}"><span class="tbadge">${tIcon(x.type||'flight','width:20px;height:20px')}</span><span class="tl-n"><b>${esc(x.name)}</b><small>${fmt(x.start)} · ${d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':'under way'} · ${k} of ${n} packed</small></span>${x.id===cid?'<span class="ic ms tl-c" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>':''}</button></li>`}).join('');
-    const d=$('#tripsd');$('#tpick').setAttribute('aria-expanded','true');d.showModal?d.showModal():d.setAttribute('open','');const c=d.querySelector('[aria-current=true]')||d.querySelector('button');if(c)c.focus({preventScroll:true});return}
+    const d=$('#tripsd');$('#tpick').setAttribute('aria-expanded','true');d.showModal?d.showModal():d.setAttribute('open','');if(window.__kbd){const c=d.querySelector('[aria-current=true]')||d.querySelector('button');if(c)c.focus({preventScroll:true})}else{const sh=d.querySelector('.sheet');sh.tabIndex=-1;sh.focus({preventScroll:true})}return}
   if(a==='goto'){if(b.closest('#tripsd'))$('#tripsd').close();S.prefs.cur=b.dataset.tid;pf='all';put('prefs');view='trip';render();window.scrollTo(0,0);return}
   if(a==='pf'){pf=b.dataset.v;render();return}
   if(li&&li.dataset.ids&&t&&['gset','glast','gdrop','grm'].includes(a)){const ids=li.dataset.ids.split(','),grp=t.items.filter(x=>ids.includes(x.id)),before=t.items.slice();
@@ -1787,6 +1790,7 @@ const root=document.documentElement,origTheme=root.dataset.theme;let themePref='
 function themeBar(){const lvOpen=document.getElementById('leave')&&!document.getElementById('leave').hidden;if(lvOpen)return;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.orig==null)m.dataset.orig=m.content;m.content=themePref==='light'?'#f2f1ee':themePref==='dark'?'#0e0f12':m.dataset.orig})}
 function applyTheme(){themeBar();if(themePref==='auto'){if(origTheme)root.dataset.theme=origTheme;else delete root.dataset.theme;root.style.removeProperty('color-scheme')}else{if(root.dataset.theme!==themePref)root.dataset.theme=themePref;if(root.style.colorScheme!==themePref)root.style.setProperty('color-scheme',themePref)}
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));}
+addEventListener('keydown',()=>{window.__kbd=true},true);addEventListener('pointerdown',()=>{window.__kbd=false},true);
 $('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd'||e.target.closest('.tl-new'))$('#tripsd').close()});$('#tripsd').addEventListener('close',()=>$('#tpick').setAttribute('aria-expanded','false'));
 const appr=$('#appr');
 $('#appr-btn').addEventListener('click',()=>openSettings());

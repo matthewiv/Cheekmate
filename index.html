@@ -910,6 +910,12 @@ dialog.asheet[open]{animation:asup .25s var(--ease)}
 .ios #tripform .fdel{order:99;justify-self:center;margin-top:8px}
 /* toast buttons full size */
 #toast button{min-height:44px}
+
+/* tab bar in the hamster's orange */
+#tabs.tabs{background:var(--ham);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 12px 32px -10px rgba(120,60,0,.45),inset 0 0 0 1px rgba(255,255,255,.25)}
+#tabs.tabs button{color:#5a2e06}
+#tabs.tabs button[aria-selected=true]{background:#fff3e2;color:#2a1600}
+#tabs.tabs button:focus-visible{outline-color:#2a1600}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">

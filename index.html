@@ -981,6 +981,16 @@ body[data-view=trip] .ctitle{display:none}
 #f-type button[aria-checked=true] .tc-ok{opacity:1;transform:none}
 #f-type.types button[aria-checked=true] i{background:var(--tc);color:#fff}
 @media(max-width:340px){#f-type.types{grid-template-columns:minmax(0,1fr)}}
+
+/* trip sheet: date and nights fields match on iPhone, and the solo person chip keeps its padding */
+dialog input[type=date],dialog input[type=number]{-webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;width:100%;min-width:0;height:52px;min-height:52px;margin:0;border:0;outline-offset:0;line-height:normal;text-align:left}
+dialog input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+dialog input[type=date]::-webkit-datetime-edit{padding:0}
+dialog input[type=number]{-moz-appearance:textfield}
+dialog input[type=number]::-webkit-inner-spin-button,dialog input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+dialog input:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.pedit span{min-height:40px}
+.pedit span:not(:has(button)){padding:4px 16px}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">

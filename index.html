@@ -835,6 +835,22 @@ button[aria-label*="didn’t use"] .vd{color:light-dark(#c0341b,#ff8a70)}
 .leave .lvgo button.pass2 .stub{flex:none;width:64px;display:grid;place-items:center;border-right:2px dashed rgba(42,22,0,.35)}
 .leave .lvgo button.pass2 .stub .ic{width:24px;height:24px;color:#2a1600}
 .leave .lvgo button.pass2 .pl{flex:1;display:grid;place-items:center;padding-right:16px;font-size:17px;font-weight:800}
+
+/* ===== Final call in the trip's own deep colour instead of near-black ===== */
+.leave{--lvtop:color-mix(in srgb,var(--tc) 72%,#000);--lvbot:color-mix(in srgb,var(--tc) 40%,#000);background:var(--lvbot)}
+.leave .wrap{background:linear-gradient(180deg,var(--lvtop) 0,var(--lvbot) 520px) fixed;background:linear-gradient(180deg,var(--lvtop) 0,var(--lvbot) 70vh)}
+.leave::before{opacity:.22}
+.leave .gate{background:color-mix(in srgb,var(--lvtop) 70%,transparent)}
+.leave .lvgo{background:linear-gradient(transparent,var(--lvbot) 40%)}
+.leave .syn>div,.leave .syn .tile,.leave .lvmain,.leave .close{background:rgba(255,255,255,.12)}
+.leave li button{background:rgba(255,255,255,.1)}
+.leave li button[aria-pressed=true]{background:rgba(255,255,255,.2)}
+.leave li button[aria-pressed=true] b{background:#fff;border-color:#fff;color:var(--lvbot)}
+.leave .lvgo button{background:rgba(255,255,255,.16)}
+.leave .lvgo button.ghost{background:transparent}
+.leave .pf button[aria-pressed=true]{background:#fff;color:var(--lvbot)}
+.leave .lvwarn{background:rgba(0,0,0,.22);color:#ffe2b8}
+.hamsay{color:rgba(255,255,255,.82)}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -1461,7 +1477,7 @@ document.addEventListener('click',e=>{
   if(a==='noinstall'){S.prefs.noInstall=1;put('prefs');render();return}
   if(a==='install'&&bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;render()});return}
   if(a==='foldall'){const ds=[...document.querySelectorAll(b.dataset.v==='trip'?'#app details.sec':'details[data-fold^=kit-]')],to=!ds.some(x=>x.open);ds.forEach(x=>{fold[x.dataset.fold]=to});try{localStorage.setItem('pw:fold',JSON.stringify(fold))}catch(x){}render();return}
-  if(a==='leave'&&t){hideToast();if(!S.prefs.lastTip){S.prefs.lastTip=1;put('prefs')}lvTrip=t.id;lvWho=pf;lv.hidden=false;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{m.dataset.was=m.content;m.content='#0e0f12'});lv.dataset.done='';lv.dataset.dh='';$('header').inert=true;$('main').inert=true;$('#tabs').inert=true;renderLeave();lv.querySelector('button').focus();return}
+  if(a==='leave'&&t){hideToast();if(!S.prefs.lastTip){S.prefs.lastTip=1;put('prefs')}lvTrip=t.id;lvWho=pf;lv.hidden=false;requestAnimationFrame(()=>{const c=getComputedStyle(lv).backgroundColor;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.was==null||m.dataset.was==='')m.dataset.was=m.content;m.content=c})});lv.dataset.done='';lv.dataset.dh='';$('header').inert=true;$('main').inert=true;$('#tabs').inert=true;renderLeave();lv.querySelector('button').focus();return}
   if(a==='leaveclose'){closeLeave();return}
   if(a==='outdoor'){closeLeave();toast('Have a great trip!');return}
   if(a==='lvbuyinfo'){const lt=S.trips[lvTrip];if(lt){const sel=lvWho,fw=i=>sel==='all'||(sel==='shared'?!i.who:i.who===sel);toast('To buy: '+andList([...new Set(lt.items.filter(i=>i.stage==='get'&&fw(i)).map(i=>i.name))]))}return}

@@ -10,7 +10,7 @@ self.addEventListener('activate', e => {
 });
 // Always asks the server for the latest copy (skipping the browser's own cache), with a 3 second limit; the cached copy is used when offline or slow. Only good responses are cached.
 function fresh(e, req) {
-  const net = fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(res => {
+  const net = fetch(new Request(req.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => r.redirected ? r.blob().then(b => new Response(b, { status: r.status, statusText: r.statusText, headers: r.headers })) : r).then(res => {
     if (res && res.ok && res.type === 'basic') {
       const copy = res.clone();
       e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy)));

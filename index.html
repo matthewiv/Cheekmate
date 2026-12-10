@@ -822,6 +822,19 @@ button[aria-label*="didn’t use"] .vd{color:light-dark(#c0341b,#ff8a70)}
 .leave .lvgo button.go2{background:var(--ham);color:#2a1600}
 /* the hamster's few words */
 .hamsay{text-align:center;margin:2px 0 -6px;color:rgba(255,255,255,.7);font-size:14px;font-weight:500}
+
+/* ===== brand: orange means done; boarding-pass send-off; appearance in Settings ===== */
+.pri.done,.banner .pri.done{background:var(--ham);color:#2a1600}
+.go.done i{background:#2a1600;color:var(--ham)}
+.sapp{display:grid;gap:8px;margin:4px 0 8px}.sapp b{font-size:16px}
+#s-modes button{font-weight:600;font-size:14px;color:var(--ink)}
+#s-modes button[aria-pressed=true]{background:var(--surface);box-shadow:var(--shadow)}
+.leave .lvgo button.pass2{display:flex;align-items:stretch;padding:0;border-radius:14px;min-height:60px;overflow:hidden;
+  -webkit-mask:radial-gradient(circle 9px at 64px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 64px 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
+  mask:radial-gradient(circle 9px at 64px 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 9px at 64px 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.leave .lvgo button.pass2 .stub{flex:none;width:64px;display:grid;place-items:center;border-right:2px dashed rgba(42,22,0,.35)}
+.leave .lvgo button.pass2 .stub .ic{width:24px;height:24px;color:#2a1600}
+.leave .lvgo button.pass2 .pl{flex:1;display:grid;place-items:center;padding-right:16px;font-size:17px;font-weight:800}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -848,6 +861,7 @@ button[aria-label*="didn’t use"] .vd{color:light-dark(#c0341b,#ff8a70)}
 <div id="ctx" hidden></div>
 <dialog id="setd" aria-labelledby="setd-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="setd-h" tabindex="-1" autofocus>Settings</h2>
   <label>Your name<input type="text" id="s-name" maxlength="20" placeholder="Me" autocomplete="given-name"></label>
+  <div class="sapp"><b>Appearance</b><div class="seg" id="s-modes" role="group" aria-label="Appearance"><button type="button" data-mode="auto">Automatic</button><button type="button" data-mode="light">Light</button><button type="button" data-mode="dark">Dark</button></div></div>
   <div class="sgrp"><b>Your data</b><p class="note" id="s-count"></p>
     <button type="button" id="s-backup"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-download"/></svg></span>Save a backup</button>
     <button type="button" id="s-restore"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-upload"/></svg></span>Restore from a backup</button><input type="file" id="s-file" accept="application/json,.json" hidden>
@@ -1229,11 +1243,11 @@ function reviewHTML(t){
   const it=t.items.filter(i=>i.stage==='packed'),no=rvGroups(t,it).filter(g=>g.some(x=>x.verdict==='no')).length,un=t.items.filter(i=>i.stage==='pack').length;
   if(daysTo(t.start)>0)return `<div class="empty"><h2>After the trip</h2><p class="note">Come back once you’re home to mark what you didn’t use. Next time’s list gets shorter.</p></div>${buyHTML(t,false)}`;
   const c=rvC(t);
-  return `<div class="hamb"><svg viewBox="0 18 120 92" aria-hidden="true"><g class="sham" data-c="${c}" data-key="${esc(t.id)}b" style="--c:${seedC(t.id+'b',c)}">${HAM({shadow:1})}</g></svg><p><b>${no?`${no} came home unused`:'Nothing unused yet'}</b><span>${no?'I’ll leave those out next time.':'Tap anything that stayed in the bag.'}</span></p></div>${un&&!t.leftHome?`<div class="banner unt"><span>${un} item${un>1?'s weren’t':' wasn’t'} ticked. Did you take ${un>1?'them':'it'}?</span><div class="bb"><button data-act="lefthome">Left at home</button><button class="pri" data-act="markall">Took ${un>1?'them':'it'}</button></div></div>`:''}
+  return `<div class="hamb"><svg viewBox="0 18 120 92" aria-hidden="true"><g class="sham" data-c="${c}" data-key="${esc(t.id)}b" style="--c:${seedC(t.id+'b',c)}">${HAM({shadow:1})}</g></svg><p><b>${no?`${no} came home unused`:'Nothing unused yet'}</b><span>${no?'I’ll leave those out next time.':'Tap anything that stayed in the bag.'}</span></p></div>${un&&!t.leftHome?`<div class="banner unt"><span>${un} item${un>1?'s weren’t':' wasn’t'} ticked. Did you take ${un>1?'them':'it'}?</span><div class="bb"><button data-act="lefthome">Left at home</button><button class="pri done" data-act="markall">Took ${un>1?'them':'it'}</button></div></div>`:''}
   ${sec('rv-items',true,'Anything you didn’t use?','',`<ul class="list">${rvGroups(t,it).map(g=>{const i=g[0],no=g.every(x=>x.verdict==='no'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li class="it ${no?'off':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="verdict" aria-label="${esc(i.name)}: ${no?'didn’t use':g.some(x=>x.verdict==='no')?'partly used':'used'}. Tap to change">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${nm.length&&people(t).length>1&&(g.length===1||!g.some(x=>x.verdict==='no'))?`<span class="sub">${esc(nm.join(' · '))}</span>`:''}</span><span class="vd"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${no?'close':'check'}"/></svg></span>${no?'Didn’t use':g.some(x=>x.verdict==='no')?'Partly used':'Used'}</span></button>${g.length>1&&g.some(x=>x.verdict==='no')?`<div class="pvd">${g.map(x=>`<button data-act="verdict1" data-v="${esc(x.id)}" aria-pressed="${x.verdict==='no'}">${esc(pName(t,x.who))}</button>`).join('')}</div>`:''}</li>`}).join('')||'<li class="note">Nothing was ticked as packed.</li>'}</ul>`)}
   ${buyHTML(t,true)}
   ${(()=>{const nx=open().filter(x=>x.id!==t.id&&gapDays(tripEnd(t),x.start)>=0&&gapDays(tripEnd(t),x.start)<=2)[0];return nx?`<div class="heads"><span><b>Next:</b> ${esc(nx.name)} · ${fmt(nx.start)}</span><button data-act="goto" data-tid="${esc(nx.id)}">Open</button></div>`:''})()}
-  ${daysTo(t.start)>0?`<p class="note">You can finish this trip once it starts on ${fmt(t.start)}</p>`:'<button class="pri go wide" data-act="finish">Finish trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>'}`;
+  ${daysTo(t.start)>0?`<p class="note">You can finish this trip once it starts on ${fmt(t.start)}</p>`:'<button class="pri go wide done" data-act="finish">Finish trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>'}`;
 }
 
 function closetHTML(){
@@ -1298,7 +1312,7 @@ function renderLeave(){const sw=lv.querySelector('.wrap'),sy=sw?sw.scrollTop:0;
   <ul>${rows.map(g=>{const i=g[0],on=g.every(x=>x.stage==='packed'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button data-act="lvtog" aria-pressed="${on}"><b>${on?CHK:''}</b>${icBare(i.kit,i.name)}<span class="lvn">${esc(i.name)}${g.length>1?`<small>${esc(nm.join(' · '))}</small>`:nm.length&&people(t).length>1?`<small>${esc(nm[0])}</small>`:''}</span></button></li>`}).join('')}
   ${prep.map(i=>`<li><button class="buy" data-act="lvbuy" data-id="${esc(i.id)}" aria-pressed="false"><b></b>${icBare(i.kit,i.name)}<span class="lvn">${esc(i.name)}<small>Still to buy or prep. Tap once you have it</small></span></button></li>`).join('')}
   ${bagN&&sel==='all'?`<li><button class="kit" data-act="kitok" aria-pressed="${!!t.kitOk}"><b>${t.kitOk?CHK:''}</b>Travel bag checked (${bagN} item${bagN>1?'s':''})</button></li>`:''}</ul>
-  <div class="lvgo">${done?'<button class="go2" data-act="outdoor">I’m out the door</button>':doneHere&&sel==='all'&&everyOther.length?'<button data-act="leaveclose">Back to my list</button><button class="ghost" data-act="outdoor">Leave without them</button>':'<button class="ghost" data-act="leaveclose">Back to my list</button>'}</div>
+  <div class="lvgo">${done?`<button class="go2 pass2" data-act="outdoor"><span class="stub" aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${TMS[t.type||'flight']||'flight'}"/></svg></span></span><span class="pl">I’m out the door</span></button>`:doneHere&&sel==='all'&&everyOther.length?'<button data-act="leaveclose">Back to my list</button><button class="ghost" data-act="outdoor">Leave without them</button>':'<button class="ghost" data-act="leaveclose">Back to my list</button>'}</div>
 </div></div>`;
   {const w=lv.querySelector('.wrap');if(w&&sy)w.scrollTop=sy;if(lvJust){const r=lv.querySelector(`li[data-id="${CSS.escape(lvJust)}"]`);if(r)r.classList.add('just')}lvJust=null}
   growCheeks(lv);
@@ -1538,10 +1552,9 @@ function applyTheme(){themeBar();if(themePref==='auto'){if(origTheme)root.datase
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));}
 $('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd')e.target.close()});
 const appr=$('#appr');
-$('#appr-btn').addEventListener('click',()=>{const bt=$('#appr-btn'),r=bt.getBoundingClientRect(),L={auto:'Automatic',light:'Light',dark:'Dark'};
-  ctxRow=null;ctx.innerHTML=`<div class="dim clear"></div><div class="menu apm" role="menu" aria-label="Settings"><p class="mh">Appearance</p>${['auto','light','dark'].map(m=>`<button role="menuitemradio" aria-checked="${themePref===m}" data-mode="${m}">${L[m]}${themePref===m?'<span class="ic ms on" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>':''}</button>`).join('')}<button role="menuitem" data-set="1" class="msep">Settings and backup</button></div>`;
-  ctx.hidden=false;const m=ctx.querySelector('.menu');m.style.top=(r.bottom+8)+'px';m.style.left=Math.max(16,r.right-m.offsetWidth)+'px';m.style.transformOrigin='top right';$('main').inert=true;
-  m.querySelector('[aria-checked=true]').focus({preventScroll:true})});
+$('#appr-btn').addEventListener('click',()=>openSettings());
+const syncModes=()=>document.querySelectorAll('#s-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));
+$('#s-modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setTheme(b.dataset.mode);syncModes()});
 $('#appr-done').addEventListener('click',()=>appr.close());
 appr.addEventListener('click',e=>{if(e.target===appr)appr.close()});
 appr.addEventListener('close',()=>$('#appr-btn').focus());
@@ -1664,7 +1677,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!ctx.hidde
 
 /* settings and backup */
 const setd=$('#setd');
-function openSettings(){$('#s-name').value=S.prefs.name||'';const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} items in My stuff · ${n} trip${n===1?'':'s'} · saved on this device`;
+function openSettings(){$('#s-name').value=S.prefs.name||'';syncModes();const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} items in My stuff · ${n} trip${n===1?'':'s'} · saved on this device`;
   const r=$('#s-reset');r.lastChild.textContent='Start over';delete r.dataset.sure;setd.showModal?setd.showModal():setd.setAttribute('open','')}
 $('#s-done').addEventListener('click',()=>setd.close());
 setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});

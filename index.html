@@ -226,7 +226,7 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .hint2[hidden]{display:none}
 .clash{margin:-6px 0 0;font-size:0.875rem;font-weight:600;color:light-dark(#b3361b,#ff8a70)}
 .clash[hidden]{display:none}
-.hero{--hb:light-dark(color-mix(in srgb,var(--tc) 9%,#fff),color-mix(in srgb,var(--tc) 13%,#17181d));--ip:light-dark(color-mix(in srgb,var(--tc) 10%,#e4e2dd),color-mix(in srgb,var(--tc) 14%,#2a2c33));--is:light-dark(#46525c,#8d9aa6);--ia:var(--tc);--iad:color-mix(in srgb,var(--tc) 70%,#000);--iw:light-dark(#ffffff,#e8edf2);--idk:light-dark(#2b3138,#0d0f13);--il:light-dark(#2b3138,#c9d1d9);
+.hero{--hb:light-dark(#fff,color-mix(in srgb,var(--tc) 13%,#17181d));--ip:light-dark(color-mix(in srgb,var(--tc) 10%,#e4e2dd),color-mix(in srgb,var(--tc) 14%,#2a2c33));--is:light-dark(#46525c,#8d9aa6);--ia:var(--tc);--iad:color-mix(in srgb,var(--tc) 70%,#000);--iw:light-dark(#ffffff,#e8edf2);--idk:light-dark(#2b3138,#0d0f13);--il:light-dark(#2b3138,#c9d1d9);
  background:var(--hb);color:var(--ink);border-radius:30px;margin:6px 0 16px;position:relative;overflow:hidden;padding:18px 20px 20px;box-shadow:var(--shadow)}
 .hero>*{position:relative;z-index:1}
 .hero .lab{font-size:0.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);display:block;margin-bottom:3px}
@@ -480,7 +480,7 @@ input.bad{box-shadow:inset 0 0 0 2px light-dark(#c0341b,#ff8a70)}
 
 /* past trip cards */
 .hcards{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.hcard{--hb:light-dark(color-mix(in srgb,var(--tc) 9%,#fff),color-mix(in srgb,var(--tc) 13%,#17181d));background:var(--hb);border-radius:30px;padding:18px 20px 20px;box-shadow:var(--shadow)}
+.hcard{--hb:light-dark(#fff,color-mix(in srgb,var(--tc) 13%,#17181d));background:var(--hb);border-radius:30px;padding:18px 20px 20px;box-shadow:var(--shadow)}
 .hc-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px -4px 0 -2px}
 .hc-x{width:44px;height:44px;min-height:44px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--mute);box-shadow:var(--shadow)}
 .hc-x .ic{width:18px;height:18px}
@@ -913,6 +913,9 @@ dialog.asheet[open]{animation:asup .25s var(--ease)}
 
 /* tab bar: dark, with the selected tab in the hamster's orange */
 #tabs.tabs button[aria-selected=true]{background:var(--ham);color:#2a1600}
+
+/* white trip card in light mode: chips sit on a soft grey so they still read */
+.hero.hero .ttag,.hero.hero .edit::before{background:light-dark(var(--card2),var(--surface));box-shadow:light-dark(none,var(--shadow))}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">

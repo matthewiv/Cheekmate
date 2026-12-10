@@ -1666,7 +1666,7 @@ const themeObs=new MutationObserver(()=>{if(themePref!=='auto'&&(root.dataset.th
 function setTheme(m){themePref=m;try{localStorage.setItem('pw:theme',m)}catch(x){}if(S&&S.prefs&&S.prefs.theme!==m){S.prefs.theme=m;put('prefs')}applyTheme()}
 applyTheme();
 document.addEventListener('touchstart',()=>{},{passive:true});
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))addEventListener('load',()=>{const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(reg=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')reg.update().catch(()=>{})})}).catch(()=>{});let done=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had||done)return;done=true;try{flushSaves()}catch(e){}location.reload()})});
 /* ---------- gestures ---------- */
 let swallow=false;
 document.addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault()}},true);

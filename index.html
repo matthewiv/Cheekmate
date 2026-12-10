@@ -75,9 +75,10 @@ button:active{transform:scale(.96)}
 <header class="top band">
   <div class="wrap">
     <div class="brand"><span class="bmark"></span><span>Cheekmate</span></div>
-    <span class="ctitle" id="ctitle" aria-hidden="true"></span>
-    <button class="round" id="new-btn" data-act="new" aria-label="New trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button>
     <button class="round" id="appr-btn" aria-label="Settings"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-settings"/></svg></span></button>
+    <span class="ctitle" id="ctitle" aria-hidden="true"></span>
+    <button class="tpick" id="tpick" data-act="trips" aria-haspopup="dialog" hidden><span class="tp-dot" aria-hidden="true"></span><span class="tp-n"></span><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-expand_more"/></svg></span></button>
+    <button class="round" id="new-btn" data-act="new" aria-label="New trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button>
   </div>
 </header>
 
@@ -930,6 +931,37 @@ dialog.asheet[open]{animation:asup .25s var(--ease)}
 :root{--tabgap:max(14px,calc(env(safe-area-inset-bottom) - 8px))}
 .tabs{bottom:var(--tabgap)}
 .toast{bottom:calc(var(--tabgap) + 78px)}
+
+/* header: settings left, trip picker in the middle, + right */
+header.top .wrap{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:8px}
+header.top .brand{display:none}
+header.top.bare .wrap{display:flex}header.top.bare .brand{display:flex}
+#appr-btn{grid-column:1;grid-row:1}
+#new-btn{grid-column:3;grid-row:1;margin:0}
+body:not([data-view=trip]) #new-btn{display:grid;visibility:hidden}
+.ctitle{left:60px;right:60px;text-align:center}
+body[data-view=trip] .ctitle{display:none}
+.tpick{grid-column:2;grid-row:1;justify-self:center;display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:44px;padding:0 12px 0 14px;border:0;border-radius:999px;background:var(--surface);color:var(--ink);font:inherit;font-size:1rem;font-weight:800;letter-spacing:-.01em;box-shadow:var(--shadow)}
+.tpick[hidden]{display:none}
+.tpick .tp-dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--tc)}
+.tpick .tp-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpick .ic{flex:none;width:20px;height:20px;color:var(--mute);transition:transform .25s var(--ease)}
+.tpick[aria-expanded=true] .ic{transform:rotate(180deg)}
+.tpick:active{transform:scale(.97)}
+/* trip list drops down from the header */
+#tripsd{width:min(380px,calc(100% - 24px));margin:calc(max(14px,env(safe-area-inset-top)) + 54px) auto auto;border-radius:24px;transform:translateY(-8px) scale(.97);transform-origin:top center;box-shadow:var(--shadow-float)}
+#tripsd[open]{transform:none}
+@starting-style{#tripsd[open]{opacity:0;transform:translateY(-8px) scale(.97)}}
+#tripsd::backdrop{background:rgba(10,10,14,0)}
+#tripsd[open]::backdrop{background:rgba(10,10,14,.18)}
+#tripsd .sheet{padding:8px;gap:6px}
+#tripsd .tlist{gap:4px}
+#tripsd .tlist button{min-height:60px;background:transparent;border-radius:18px}
+#tripsd .tlist button[aria-current=true]{background:color-mix(in srgb,var(--tc) 10%,var(--surface));box-shadow:none}
+#tripsd .tl-c{color:var(--tc)}
+.tl-new{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;padding:0 14px 0 19px;border:0;border-top:1px solid var(--line);border-radius:0 0 18px 18px;background:transparent;color:var(--ink);font:inherit;font-weight:700;font-size:1rem}
+.tl-new .ic{width:22px;height:22px}
+@media(hover:hover){#tripsd .tlist button:hover,.tl-new:hover{background:var(--card2)}}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -964,7 +996,7 @@ dialog.asheet[open]{animation:asup .25s var(--ease)}
     <button type="button" id="s-reset" class="danger"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-restart_alt"/></svg></span>Start over</button></div>
   <div class="sgrp sabout"><b>About</b><p class="note">Cheekmate 1.0 (web). Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p></div>
 </div></dialog>
-<dialog id="tripsd" aria-labelledby="tripsd-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="tripsd-h" tabindex="-1" autofocus>Your trips</h2><ul class="tlist" id="tlist"></ul></div></dialog>
+<dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet"><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
   <div><b>Mode</b><div class="seg" id="modes" role="group" aria-label="Mode" style="margin-top:8px"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div></div>
     <div class="btns"><button class="pri" id="appr-done">Done</button></div></div></dialog>
@@ -1198,7 +1230,7 @@ function setName(v){v=(v||'').trim().slice(0,20);S.prefs.name=v||undefined;if(!v
 function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   syncMe();restoreUI();
   {const ct=cur();document.documentElement.dataset.type=(ct&&ct.type)||'flight'}
-  document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.view===view);b.setAttribute('aria-pressed',b.dataset.view===view)});document.body.dataset.view=view;
+  document.querySelectorAll('#tabs button').forEach(b=>{b.setAttribute('aria-selected',b.dataset.view===view);b.setAttribute('aria-pressed',b.dataset.view===view)});document.body.dataset.view=view;{const tp=$('#tpick'),ct=cur&&cur();tp.hidden=!(view==='trip'&&ct);if(ct&&view==='trip'){tp.querySelector('.tp-n').textContent=ct.name;tp.style.setProperty('--tc',tOf(ct).c);tp.setAttribute('aria-label',ct.name+', switch trip')}}
   const app=$('#app'),ae=document.activeElement;let fk=null;
   {const om=app.querySelector('.hero .mover'),tid0=(cur()||{}).id;if(om&&tid0&&om.parentNode.offsetWidth)lastPct[tid0]=parseFloat(getComputedStyle(om).left)/om.parentNode.offsetWidth*100}
   if(ae&&ae!==document.body&&app.contains(ae)){const row=ae.closest('[data-id],[data-cid]'),sib=row&&(row.nextElementSibling||row.previousElementSibling);fk={id:row&&(row.dataset.id||row.dataset.cid),sib:sib&&(sib.dataset.id||sib.dataset.cid),act:ae.dataset.act,v:ae.dataset.v,fid:ae.id}}
@@ -1274,7 +1306,7 @@ function tripHTML(){
   const hero=()=>`<section class="hero ${ty}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}<div class="stage"><svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${SCENES[ty]||SCENES.flight}</svg><svg class="art ham" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g transform="${HPOS[ty]||HPOS.flight}"><g class="sham" data-c="${HC}" data-key="${esc(t.id)}s${t.phase}" style="--c:${seedC(t.id+'s'+t.phase,HC)}">${HAM()}</g></g></svg><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div>${FLINE}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   ${trips.filter(x=>x.id!==t.id&&x.phase==='pack'&&[0,1].includes(daysTo(x.start))&&lastOut(x).length).map(x=>`<div class="heads"><span><b>${esc(x.name)}</b> · ${daysTo(x.start)?'tomorrow':'today'}</span><button data-act="goto" data-tid="${esc(x.id)}">Open</button></div>`).join('')}
-  <div class="ctl">${trips.length>1?`<button class="swbtn" data-act="trips" aria-haspopup="dialog"><span>${trips.length} trips</span><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-expand_more"/></svg></span></button>`:''}</div>`;
+  `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
   let strip='';
   /* the Packing/Review toggle on the card covers getting to Review; on a start day that shows the toggle, keep a way into Final call */
@@ -1592,7 +1624,7 @@ document.addEventListener('click',e=>{
   if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Cheekmate: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='trips'){const ts=open().sort((x,y)=>x.start<y.start?-1:1),cid=(cur()||{}).id;
     $('#tlist').innerHTML=ts.map(x=>{const n=x.items.length,k=x.items.filter(i=>i.stage==='packed').length,d=daysTo(x.start);return `<li><button data-act="goto" data-tid="${esc(x.id)}" aria-current="${x.id===cid}" style="--tc:${tOf(x).c}"><span class="tbadge">${tIcon(x.type||'flight','width:20px;height:20px')}</span><span class="tl-n"><b>${esc(x.name)}</b><small>${fmt(x.start)} · ${d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':'under way'} · ${k} of ${n} packed</small></span>${x.id===cid?'<span class="ic ms tl-c" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>':''}</button></li>`}).join('');
-    const d=$('#tripsd');d.showModal?d.showModal():d.setAttribute('open','');return}
+    const d=$('#tripsd');$('#tpick').setAttribute('aria-expanded','true');d.showModal?d.showModal():d.setAttribute('open','');const c=d.querySelector('[aria-current=true]')||d.querySelector('button');if(c)c.focus({preventScroll:true});return}
   if(a==='goto'){if(b.closest('#tripsd'))$('#tripsd').close();S.prefs.cur=b.dataset.tid;pf='all';put('prefs');view='trip';render();window.scrollTo(0,0);return}
   if(a==='pf'){pf=b.dataset.v;render();return}
   if(li&&li.dataset.ids&&t&&['gset','glast','gdrop','grm'].includes(a)){const ids=li.dataset.ids.split(','),grp=t.items.filter(x=>ids.includes(x.id)),before=t.items.slice();
@@ -1666,7 +1698,7 @@ const root=document.documentElement,origTheme=root.dataset.theme;let themePref='
 function themeBar(){const lvOpen=document.getElementById('leave')&&!document.getElementById('leave').hidden;if(lvOpen)return;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.orig==null)m.dataset.orig=m.content;m.content=themePref==='light'?'#f2f1ee':themePref==='dark'?'#0e0f12':m.dataset.orig})}
 function applyTheme(){themeBar();if(themePref==='auto'){if(origTheme)root.dataset.theme=origTheme;else delete root.dataset.theme;root.style.removeProperty('color-scheme')}else{if(root.dataset.theme!==themePref)root.dataset.theme=themePref;if(root.style.colorScheme!==themePref)root.style.setProperty('color-scheme',themePref)}
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));}
-$('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd')e.target.close()});
+$('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd'||e.target.closest('.tl-new'))$('#tripsd').close()});$('#tripsd').addEventListener('close',()=>$('#tpick').setAttribute('aria-expanded','false'));
 const appr=$('#appr');
 $('#appr-btn').addEventListener('click',()=>openSettings());
 const syncModes=()=>document.querySelectorAll('#s-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));
@@ -1788,7 +1820,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!ctx.hidde
 (()=>{if(window.top!==window)return;let depth=0,skip=0;
   const count=()=>(!ctx.hidden?1:0)+document.querySelectorAll('dialog[open]').length+(!lv.hidden?1:0);
   const top=()=>{if(!ctx.hidden)return closeCtx;const ds=document.querySelectorAll('dialog[open]');if(ds.length){const d=ds[ds.length-1];return()=>d===dlg?closeTripSheet():d.close()}if(!lv.hidden)return()=>closeLeave(true);return null};
-  const sync=()=>{const n=count();try{while(depth<n){history.pushState({cm:depth+1},'');depth++}if(depth>n){skip+=depth-n;history.go(-(depth-n));depth=n}}catch(x){}};
+  let tm=0;const run=()=>{tm=0;if(skip>0){tm=setTimeout(run,30);return}const n=count();try{while(depth<n){history.pushState({cm:depth+1},'');depth++}if(depth>n){skip+=depth-n;history.go(-(depth-n));depth=n}}catch(x){}};const sync=()=>{if(!tm)tm=setTimeout(run,0)};
   new MutationObserver(sync).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open','hidden']});
   addEventListener('popstate',()=>{if(skip>0){skip--;return}if(depth>0){depth--;const f=top();if(f)f()}})})();
 

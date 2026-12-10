@@ -1118,6 +1118,10 @@ body.wel #app.wrap{padding-top:0}
 #leave .lvsky{background:var(--tc)}
 #leave .lvbg>g{display:none}
 #leave .lvham.pics img{filter:none}
+
+/* iPhone draws the date at the top of a fixed-height field; size it by padding so the date sits centred */
+dialog input[type=date],dialog input[type=number]{height:52px;min-height:52px;padding-top:14px;padding-bottom:14px;line-height:24px}
+dialog input[type=date]::-webkit-date-and-time-value{line-height:24px;min-height:24px;margin:0}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">

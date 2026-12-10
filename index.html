@@ -1125,6 +1125,8 @@ dialog input[type=date]::-webkit-date-and-time-value{line-height:24px;min-height
 .welcome.w2 .wscene.vid{background:#CFE3FF}
 .welcome.w2 .wscene.vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 @media (max-height:700px){.welcome.w2 .wscene.vid video{object-position:50% 88%}}
+html.wel,body.wel{background:#CFE3FF}
+body.wel .welcome .wscene{padding-top:env(safe-area-inset-top);box-sizing:content-box}
 </style>
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
@@ -1403,7 +1405,7 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   {const om=app.querySelector('.hero .mover'),tid0=(cur()||{}).id;if(om&&tid0&&om.parentNode.offsetWidth)lastPct[tid0]=parseFloat(getComputedStyle(om).left)/om.parentNode.offsetWidth*100}
   if(ae&&ae!==document.body&&app.contains(ae)){const row=ae.closest('[data-id],[data-cid]'),sib=row&&(row.nextElementSibling||row.previousElementSibling);fk={id:row&&(row.dataset.id||row.dataset.cid),sib:sib&&(sib.dataset.id||sib.dataset.cid),act:ae.dataset.act,v:ae.dataset.v,fid:ae.id}}
   if(!ready){app.innerHTML='<div class="skel" aria-label="Loading"><div class="sk sk-hero"></div><div class="sk sk-h"></div><div class="sk sk-list"><i></i><i></i><i></i><i></i><i></i></div></div>';return}
-  {const fresh=!S.closet.items.length&&!Object.keys(S.trips).length;$('#tabs').hidden=fresh;$('header.top').classList.toggle('bare',fresh&&!S.prefs.welcomed);$('header.top').classList.toggle('fresh',fresh);document.body.classList.toggle('wel',fresh&&!S.prefs.welcomed);if(fresh){app.innerHTML=startHTML();return}}
+  {const fresh=!S.closet.items.length&&!Object.keys(S.trips).length;$('#tabs').hidden=fresh;$('header.top').classList.toggle('bare',fresh&&!S.prefs.welcomed);$('header.top').classList.toggle('fresh',fresh);{const w=fresh&&!S.prefs.welcomed;document.body.classList.toggle('wel',w);document.documentElement.classList.toggle('wel',w);document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(w){if(m.dataset.pre==null)m.dataset.pre=m.content;m.content='#CFE3FF'}else if(m.dataset.pre!=null){m.content=m.dataset.pre;delete m.dataset.pre;try{themeBar()}catch(x){}}})}if(fresh){app.innerHTML=startHTML();return}}
   const entering=!render.n;render.n=(render.n||0)+1;app.classList.remove('enter');
   const h0=(app.querySelector('.hero')||{}).offsetHeight||0,y0=scrollY,sameView=render.lastView===view;render.lastView=view;
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
@@ -1869,7 +1871,7 @@ document.addEventListener('submit',e=>{
 
 /* ---------- theme ---------- */
 const root=document.documentElement,origTheme=root.dataset.theme;let themePref='auto';try{themePref=localStorage.getItem('pw:theme')||'auto'}catch(e){}
-function themeBar(){const lvOpen=document.getElementById('leave')&&!document.getElementById('leave').hidden;if(lvOpen)return;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.orig==null)m.dataset.orig=m.content;m.content=themePref==='light'?'#f2f1ee':themePref==='dark'?'#0e0f12':m.dataset.orig})}
+function themeBar(){const lvOpen=document.getElementById('leave')&&!document.getElementById('leave').hidden;if(lvOpen||document.body.classList.contains('wel'))return;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.orig==null)m.dataset.orig=m.content;m.content=themePref==='light'?'#f2f1ee':themePref==='dark'?'#0e0f12':m.dataset.orig})}
 function applyTheme(){themeBar();if(themePref==='auto'){if(origTheme)root.dataset.theme=origTheme;else delete root.dataset.theme;root.style.removeProperty('color-scheme')}else{if(root.dataset.theme!==themePref)root.dataset.theme=themePref;if(root.style.colorScheme!==themePref)root.style.setProperty('color-scheme',themePref)}
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));}
 addEventListener('keydown',()=>{window.__kbd=true},true);addEventListener('pointerdown',()=>{window.__kbd=false},true);

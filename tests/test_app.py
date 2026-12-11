@@ -14,7 +14,7 @@ from playwright.async_api import async_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, 'tests', 'shots')
 AXE = next((p for p in [os.path.join(ROOT, 'node_modules/axe-core/axe.min.js'), os.environ.get('AXE_JS', '')] if p and os.path.exists(p)), None)
-PORT = 8799
+PORT = int(os.environ.get('PORT', 8799))
 URL = f'http://localhost:{PORT}/index.html'
 fails, passes = [], 0
 
@@ -253,7 +253,7 @@ async def data_safety(b):
 async def features(b):
     print('Features')
     ls = seeded()
-    t = json.loads(ls['pw:trip_t1']); t['wx'] = {'q': 'Chicago', 'on': '2099-01-01', 'src': 'forecast', 'hi': 38, 'lo': 22, 'rain': True, 'snow': True}; ls['pw:trip_t1'] = json.dumps(t)
+    t = json.loads(ls['pw:trip_t1']); t['wx'] = {'q': 'Chicago', 'on': '2099-01-01', 'src': 'forecast', 'hi': 38, 'lo': 22, 'rain': True, 'snow': True}; t['people'][2]['age'] = 'kid'; ls['pw:trip_t1'] = json.dumps(t)
     pg = await page(b, ls)
     check('22–38' in await pg.inner_text('.hero'), 'the trip card shows the weather')
     await pg.click('[data-act=wxadd][data-v="Warm coat"]')
@@ -272,6 +272,7 @@ async def features(b):
     await pg.keyboard.press('Escape')
     await pg.wait_for_timeout(300)
     check(not await pg.is_visible('#ckl'), 'Escape closes the kid list')
+    check(await pg.evaluate("document.activeElement.dataset.act") == 'kidmode', 'focus returns to the button that opened the kid list')
     pg = await page(b, seeded(start=-1))
     await pg.click('[data-act=ckday]')
     await pg.wait_for_timeout(300)

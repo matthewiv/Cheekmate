@@ -286,6 +286,44 @@ async def features(b):
     check(not pg.errors, f'no script errors (features) {pg.errors}')
 
 
+async def round11(b):
+    print('Two windows, retries, older copies, review by person')
+    ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+    await ctx.add_init_script("(()=>{if(localStorage.getItem('pw:keys'))return;const ls=%s;for(const k in ls)localStorage.setItem(k,ls[k])})()" % json.dumps(seeded()))
+    a = await ctx.new_page(); await a.goto(URL); await a.wait_for_timeout(600)
+    c = await ctx.new_page(); await c.goto(URL); await c.wait_for_timeout(600)
+    ids_a = await a.evaluate("[...document.querySelectorAll('.list [data-act=adv]')].map(b=>b.closest('li').dataset.id)")
+    # pack one item in each window within 400 ms
+    await a.click('.list [data-act=adv] >> nth=0')
+    await c.click('.list [data-act=adv] >> nth=1')
+    await a.wait_for_timeout(1500)
+    saved = await a.evaluate("JSON.parse(localStorage.getItem('pw:trip_t1')).items.filter(i=>i.stage==='packed').length")
+    start = sum(1 for n in range(len(json.loads(seeded()['pw:trip_t1'])['items'])) if n % 3 == 0)
+    check(saved >= start + 2, f'quick changes in two windows are both kept ({saved} packed, started with {start})')
+    # a failed save is retried
+    pg = await page(b, seeded())
+    await pg.evaluate("()=>{window.__o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(/^pw:trip_/.test(k))throw new Error('full');return window.__o.call(this,k,v)}}")
+    await pg.click('.list [data-act=adv] >> nth=0')
+    await pg.wait_for_timeout(900)
+    await pg.evaluate("()=>{Storage.prototype.setItem=window.__o}")
+    await pg.click('#sfail [data-act=sretry]')
+    await pg.wait_for_timeout(300)
+    check(not await pg.is_visible('#sfail'), 'Try again saves once there is room')
+    # review: one person on a shared row
+    ls = seeded(start=-6, nights=2)
+    t = json.loads(ls['pw:trip_t1']); [i.update(stage='packed') for i in t['items']]; t['phase'] = 'review'; ls['pw:trip_t1'] = json.dumps(t)
+    pg = await page(b, ls)
+    await pg.wait_for_timeout(400)
+    chips = await pg.query_selector_all('.pvd [data-act=verdict1]')
+    check(len(chips) > 0, 'shared rows in Review show each person')
+    if chips:
+        await chips[0].click()
+        await pg.wait_for_timeout(900)
+        n_no = await pg.evaluate("JSON.parse(localStorage.getItem('pw:trip_t1')||'{}').items?.filter(i=>i.verdict==='no').length")
+        check(n_no == 1, 'marking one person leaves the others as used')
+    check(not pg.errors, f'no script errors (round 11) {pg.errors}')
+
+
 async def main():
     serve()
     async with async_playwright() as p:
@@ -295,6 +333,7 @@ async def main():
         await edge_cases(b)
         await data_safety(b)
         await features(b)
+        await round11(b)
         await b.close()
     if not AXE:
         print('  (accessibility checks skipped: axe-core not installed)')

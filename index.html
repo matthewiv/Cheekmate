@@ -1244,7 +1244,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
 
 
 
-<div id="sfail" class="sfail" role="alert" hidden><span>Changes aren’t saving on this phone.</span><button type="button" data-act="sbackup">Save a backup</button></div>
+<div id="sfail" class="sfail" role="alert" hidden><span>Changes aren’t saving on this phone.</span><button type="button" data-act="sretry">Try again</button><button type="button" data-act="sbackup">Save a backup</button></div>
 <main class="band"><div class="wrap" id="app"><div class="skel" aria-label="Loading"><div class="sk sk-hero"></div><div class="sk sk-h"></div><div class="sk sk-list"><i></i><i></i><i></i><i></i><i></i></div></div></div></main>
 <nav class="tabs" id="tabs" aria-label="Sections">
   <button id="tab-trip" data-view="trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-luggage"/></svg></span><span>Trip</span></button>
@@ -1288,7 +1288,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
     <button type="button" id="s-backup"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-download"/></svg></span>Save a backup</button>
     <button type="button" id="s-restore"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-upload"/></svg></span>Restore from a backup</button><input type="file" id="s-file" accept="application/json,.json" hidden>
     <button type="button" id="s-reset" class="danger"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-restart_alt"/></svg></span>Start over</button></div>
-  <div class="sgrp sabout"><b>About</b><p class="note">Cheekmate 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
+  <div class="sgrp sabout"><b>About</b><p class="note">Cheekmate 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-older" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Get back an older copy</span></button><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
 </div></dialog>
 <dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
@@ -1425,12 +1425,21 @@ async function write(k){
   finally{pending=Math.max(0,pending-1);if(!pending&&heldSnap)applySnap(heldSnap)}
 }
 let saveWarned=0;
-const failKeys=new Set();
+const failKeys=new Set(),lastSaved={};
+/* three-way merge: what we last saved, what this window has now, what the other window saved */
+function mergeVal(base,mine,theirs){if(base===undefined)return mine;if(!mine||!theirs||typeof mine!=='object'||typeof theirs!=='object'||Array.isArray(mine)!==Array.isArray(theirs))return JSON.stringify(mine)!==JSON.stringify(base)?mine:theirs;
+  if(Array.isArray(mine)){const byId=a=>new Map((a||[]).filter(x=>x&&x.id!=null).map(x=>[x.id,x]));if(!mine.every(x=>x&&x.id!=null)||!theirs.every(x=>x&&x.id!=null))return JSON.stringify(mine)!==JSON.stringify(base)?mine:theirs;
+    const B=byId(base),M=byId(mine),T=byId(theirs),out=[];
+    theirs.forEach(x=>{const b=B.get(x.id),m=M.get(x.id);if(m)out.push(b&&JSON.stringify(m)===JSON.stringify(b)?x:m);else if(!b)out.push(x)/* new over there */;else if(JSON.stringify(x)!==JSON.stringify(b))out.push(x)/* changed there, removed here: keep theirs */});
+    mine.forEach(x=>{if(!T.has(x.id)&&!B.has(x.id))out.push(x)/* new here */});return out}
+  const out={};new Set([...Object.keys(mine),...Object.keys(theirs)]).forEach(k=>{const v=mergeVal(base?base[k]:undefined,mine[k],theirs[k]);if(v!==undefined)out[k]=v});return out}
 function saveLocal(k){const v=valOf(k);
-  try{if(v===undefined)localStorage.removeItem('pw:'+k);else localStorage.setItem('pw:'+k,JSON.stringify(v));failKeys.delete(k)}catch(e){failKeys.add(k);errLog('save failed','saveLocal '+k)}
+  try{if(v===undefined){localStorage.removeItem('pw:'+k);delete lastSaved[k]}else{const j=JSON.stringify(v);localStorage.setItem('pw:'+k,j);lastSaved[k]=j}failKeys.delete(k)}catch(e){failKeys.add(k);errLog('save failed','saveLocal '+k)}
   try{const ks=JSON.stringify(allKeys().filter(x=>!failKeys.has(x)&&(x===k||localStorage.getItem('pw:'+x)!=null)));if(localStorage.getItem('pw:keys')!==ks)localStorage.setItem('pw:keys',ks)}catch(e){failKeys.add('keys')}
   if(failKeys.has('keys')&&!failKeys.has(k)){try{localStorage.setItem('pw:keys',JSON.stringify(allKeys().filter(x=>!failKeys.has(x))));failKeys.delete('keys')}catch(e){}}
   setSaveFail(failKeys.size>0)}
+setInterval(()=>{if(failKeys.size&&!col)[...failKeys].filter(k=>k!=='keys').forEach(saveLocal)},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&failKeys.size&&!col)[...failKeys].filter(k=>k!=='keys').forEach(saveLocal)});
 function setSaveFail(on){const b=$('#sfail');if(b&&b.hidden===on)b.hidden=!on}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 /* problems are kept on this device (last 20) so a tester can send them with Report a problem */
@@ -1476,7 +1485,7 @@ function loadLocal(){let ks=[];try{ks=JSON.parse(localStorage.getItem('pw:keys')
   /* find anything saved even if the key list was lost or is out of date */
   try{for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(/^pw:(closet|prefs|trip_[\w-]+)$/.test(k)&&!ks.includes(k.slice(3)))ks.push(k.slice(3))}}catch(e){}
   if(!ks.length)return;badKeys=[];
-  const docs=ks.map(k=>{const r=localStorage.getItem('pw:'+k);if(r==null)return null;try{return[k,JSON.parse(r)]}catch(e){badKeys.push(k);try{localStorage.setItem('pw:bad:'+k,r);localStorage.removeItem('pw:'+k)}catch(x){}errLog('unreadable save','loadLocal '+k);return null}}).filter(Boolean);
+  const docs=ks.map(k=>{const r=localStorage.getItem('pw:'+k);if(r==null)return null;try{const v=[k,JSON.parse(r)];lastSaved[k]=r;return v}catch(e){badKeys.push(k);try{localStorage.setItem('pw:bad:'+k,r);localStorage.removeItem('pw:'+k)}catch(x){}errLog('unreadable save','loadLocal '+k);return null}}).filter(Boolean);
   try{S=fromDocs(docs)}catch(e){errLog(e&&e.message,'fromDocs');return}
   /* a closet that couldn't be read is rebuilt from the trips, and someone with data never sees the starter again */
   const trips=Object.values(S.trips);
@@ -1484,7 +1493,11 @@ function loadLocal(){let ks=[];try{ks=JSON.parse(localStorage.getItem('pw:keys')
   if((trips.length||S.closet.items.length)&&!S.prefs.welcomed){S.prefs.welcomed=1;if(!S.prefs.cur&&trips.length)S.prefs.cur=trips[0].id;queueMicrotask(()=>put('prefs'))}
   if(badKeys.length)setTimeout(()=>toast(badKeys.length===1?'One saved piece couldn’t be read. It’s set aside, not deleted.':badKeys.length+' saved pieces couldn’t be read. They’re set aside, not deleted.'),900)}
 function syncTheme(){try{const m=S&&S.prefs&&S.prefs.theme;if(['auto','light','dark'].includes(m)&&m!==themePref){themePref=m;try{localStorage.setItem('pw:theme',m)}catch(x){}}applyTheme()}catch(x){}}
-addEventListener('storage',e=>{if(col||!ready||!e.key||!/^pw:(closet|prefs|keys|trip_)/.test(e.key))return;if(Object.keys(timers).length)flushSaves();const mine=S.prefs.cur;loadLocal();if(mine&&S.trips[mine])S.prefs.cur=mine;upkeep();render()});
+addEventListener('storage',e=>{if(col||!ready||!e.key||!/^pw:(closet|prefs|keys|trip_)/.test(e.key))return;const mine=S.prefs.cur,wait=Object.keys(timers).filter(k=>timers[k]),local={};wait.forEach(k=>{local[k]=valOf(k);clearTimeout(timers[k]);delete timers[k];pending=Math.max(0,pending-1)});
+  const base={};wait.forEach(k=>{try{base[k]=lastSaved[k]!=null?JSON.parse(lastSaved[k]):undefined}catch(x){}});
+  loadLocal();
+  wait.forEach(k=>{const theirs=valOf(k),m=local[k];if(m===undefined)return;const merged=theirs===undefined?m:mergeVal(base[k],m,theirs);if(k==='closet')S.closet=merged;else if(k==='prefs')S.prefs=merged;else if(k.startsWith('trip_'))S.trips[k.slice(5)]=merged;saveLocal(k)});
+  if(mine&&S.trips[mine])S.prefs.cur=mine;upkeep();render()});
 function fallback(){col=null;if(!dl)dl={save:({filename,data})=>new Promise(res=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.json')?'application/json':'text/calendar'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);res()})};loadLocal();ready=true;syncTheme();upkeep();render.n=0;render()}
 /* remote changes: keep anything still waiting to save, take the rest from the server */
 let heldSnap=null;
@@ -1785,7 +1798,7 @@ function reviewHTML(t){
   if(daysTo(t.start)>0&&!t.outAt)return `<div class="empty"><h2>After the trip</h2><p class="note">Come back once you’re home to mark what you didn’t use. Next time’s list gets shorter.</p></div>${buyHTML(t,false)}`;
   const c=rvC(t);
   return `<div class="hamb"><svg viewBox="0 18 120 92" aria-hidden="true"><g class="sham" data-c="${c}" data-key="${esc(t.id)}b" style="--c:${seedC(t.id+'b',c)}">${HAM({shadow:1})}</g></svg><p><b>${no?`${no} came home unused`:'Nothing unused yet'}</b><span>${no?'I’ll ask about those next time.':'Tap anything that stayed in the bag.'}</span></p></div>${un&&!t.leftHome?`<div class="banner unt"><span>${un} item${un>1?'s weren’t':' wasn’t'} ticked. Did you take ${un>1?'them':'it'}?</span><div class="bb"><button data-act="lefthome">Left at home</button><button class="pri done" data-act="markall">Took ${un>1?'them':'it'}</button></div></div>`:''}
-  ${sec('rv-items',true,'Anything you didn’t use?','',`<ul class="list">${rvGroups(t,it).map(g=>{const i=g[0],no=g.every(x=>x.verdict==='no'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li class="it ${no?'off':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="verdict" aria-label="${esc(i.name)}${nm.length&&people(t).length>1?' ('+esc(nm.join(', '))+')':''}: ${no?'didn’t use':g.some(x=>x.verdict==='no')?'partly used':'used'}. Tap to change">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${nm.length&&people(t).length>1&&(g.length===1||!g.some(x=>x.verdict==='no'))?`<span class="sub">${esc(nm.join(' · '))}</span>`:''}</span><span class="vd"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${no?'close':'check'}"/></svg></span>${no?'Didn’t use':g.some(x=>x.verdict==='no')?'Partly used':'Used'}</span></button>${g.length>1&&g.some(x=>x.verdict==='no')?`<div class="pvd">${g.map(x=>`<button data-act="verdict1" data-v="${esc(x.id)}" aria-pressed="${x.verdict==='no'}">${esc(pName(t,x.who))}</button>`).join('')}</div>`:''}</li>`}).join('')||'<li class="note">Nothing was ticked as packed.</li>'}</ul>`)}
+  ${sec('rv-items',true,'Anything you didn’t use?','',`<ul class="list">${rvGroups(t,it).map(g=>{const i=g[0],no=g.every(x=>x.verdict==='no'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li class="it ${no?'off':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="verdict" aria-label="${esc(i.name)}${nm.length&&people(t).length>1?' ('+esc(nm.join(', '))+')':''}: ${no?'didn’t use':g.some(x=>x.verdict==='no')?'partly used':'used'}. Tap to change">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${nm.length&&people(t).length>1&&(g.length===1||!g.some(x=>x.verdict==='no'))?`<span class="sub">${esc(nm.join(' · '))}</span>`:''}</span><span class="vd"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${no?'close':'check'}"/></svg></span>${no?'Didn’t use':g.some(x=>x.verdict==='no')?'Partly used':'Used'}</span></button>${g.length>1?`<div class="pvd" role="group" aria-label="Who didn’t use it">${g.map(x=>`<button data-act="verdict1" data-v="${esc(x.id)}" aria-pressed="${x.verdict==='no'}">${esc(pName(t,x.who))}</button>`).join('')}</div>`:''}</li>`}).join('')||'<li class="note">Nothing was ticked as packed.</li>'}</ul>`)}
   ${buyHTML(t,true)}
   ${(()=>{const nx=open().filter(x=>x.id!==t.id&&gapDays(tripEnd(t),x.start)>=0&&gapDays(tripEnd(t),x.start)<=2)[0];return nx?`<div class="heads"><span><b>Next:</b> ${esc(nx.name)} · ${fmt(nx.start)}</span><button data-act="goto" data-tid="${esc(nx.id)}">Open</button></div>`:''})()}
   ${daysTo(t.start)>0?`<p class="note">You can finish this trip once it starts on ${fmt(t.start)}</p>`:'<button class="pri go wide done" data-act="finish">Finish trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>'}`;
@@ -2053,6 +2066,7 @@ document.addEventListener('click',e=>{
     S.prefs.lastKits=ks;put('closet');put('prefs');render();openNew();return}
   if(a==='new')return openNew();
   if(a==='sbackup'){$('#s-backup').click();return}
+  if(a==='sretry'){[...failKeys].filter(k=>k!=='keys').forEach(saveLocal);toast(failKeys.size?'Still can’t save. Free up space on this phone, or save a backup.':'Saved');return}
   if(a==='wrestore'){$('#s-file').click();return}
   if(a==='kidmode'){openCk('kid',b.dataset.v,b);return}
   if(a==='ckday'){openCk('day',null,b);return}
@@ -2318,12 +2332,18 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!ctx.hidde
 /* settings and backup */
 const setd=$('#setd');
 function drawHouse(){const ps=S.prefs.people||[],el=$('#s-house');if(!el)return;el.innerHTML=ps.length>1?`<b>Your household</b><p class="note">New trips start with ${esc(andList(ps.map(p=>p.name+(p.kid?' (kid)':''))))}.</p><button type="button" class="hreset" data-act="housereset">Start new trips with just me</button>`:''}
-function openSettings(){$('#s-name').value=S.prefs.name||'';syncModes();drawHouse();const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} items in your closet · ${n} trip${n===1?'':'s'} · saved on this device`;
+function openSettings(){$('#s-name').value=S.prefs.name||'';syncModes();syncOlder();drawHouse();const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} items in your closet · ${n} trip${n===1?'':'s'} · saved on this device`;
   const r=$('#s-reset');r.lastChild.textContent='Start over';delete r.dataset.sure;setd.showModal?setd.showModal():setd.setAttribute('open','')}
 $('#s-x').addEventListener('click',()=>setd.close());
 setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
 setd.addEventListener('close',()=>{const v=$('#s-name').value.trim();if(v!==(S.prefs.name||'')){setName(v);render()}});
 function backupData(){return JSON.stringify({app:'cheekmate',version:1,saved:new Date().toISOString(),closet:S.closet,trips:S.trips,prefs:S.prefs},null,1)}
+function olderCopies(){const out=[];[['pw:before-restore','before your last restore'],['pw:before-reset','before Start over']].forEach(([k,l])=>{try{const r=localStorage.getItem(k);if(r){const d=JSON.parse(r);if(d&&d.trips)out.push({k,l,d})}}catch(x){}});
+  const bad=[];try{for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(/^pw:bad:/.test(k))bad.push(k)}}catch(x){}return{out,bad}}
+function syncOlder(){const b=$('#s-older');if(!b)return;const o=olderCopies();b.hidden=!o.out.length&&!o.bad.length}
+$('#s-older').addEventListener('click',async()=>{const o=olderCopies();
+  if(o.out.length){const c=o.out[0],nt=Object.keys(c.d.trips||{}).length;if(await askSure({title:'Get back an older copy?',msg:`This puts back the copy saved ${c.l} (${nt} trip${nt===1?'':'s'}). What’s here now is kept as a copy too.`,label:'Put it back'})){restoreFrom(c.d,true)}return}
+  if(o.bad.length){const data={app:'cheekmate',setAside:Object.fromEntries(o.bad.map(k=>[k.slice(7),localStorage.getItem(k)]))};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Cheekmate set-aside data.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Saved the set-aside data. Send it with Report a problem.')}});
 $('#s-report').addEventListener('click',async()=>{let l=[];try{l=JSON.parse(localStorage.getItem('pw:errs')||'[]')}catch(x){}
   const txt=['Cheekmate 1.2 problem report',new Date().toString(),navigator.userAgent,'Installed: '+(standalone()?'yes':'no'),'Trips: '+Object.keys(S.trips).length+' · Items: '+S.closet.items.length,'',l.length?l.map(e=>e.t+' ['+e.v+'] '+e.m+' @ '+e.w).join('\n'):'No errors recorded.','','What happened:'].join('\n');
   try{if(navigator.share){await navigator.share({title:'Cheekmate problem report',text:txt});return}}catch(x){if(x&&x.name==='AbortError')return}
@@ -2331,18 +2351,19 @@ $('#s-report').addEventListener('click',async()=>{let l=[];try{l=JSON.parse(loca
 $('#s-backup').addEventListener('click',async()=>{const name='Cheekmate backup '+ymd(new Date())+'.json',data=backupData();
   try{if(dl){await dl.save({filename:name,data});toast('Backup saved')}else{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup saved')}}catch(e){toast('Couldn’t save the backup')}});
 $('#s-restore').addEventListener('click',()=>$('#s-file').click());
-$('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
-  let d;try{d=JSON.parse(await f.text());const okObj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!d||!['packwise','wayfold','cheekmate'].includes(d.app)||!okObj(d.closet)||!Array.isArray(d.closet.items)||!okObj(d.trips)||!Object.values(d.trips).every(okObj)||(!d.closet.items.length&&!Object.keys(d.trips).length))throw 0;
+$('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let raw;try{raw=JSON.parse(await f.text())}catch(x){toast('That file isn’t a Cheekmate backup');return}restoreFrom(raw,false)});
+async function restoreFrom(d0,older){
+  let d=d0;try{const okObj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!d||!['packwise','wayfold','cheekmate'].includes(d.app)||!okObj(d.closet)||!Array.isArray(d.closet.items)||!okObj(d.trips)||!Object.values(d.trips).every(okObj)||(!d.closet.items.length&&!Object.keys(d.trips).length))throw 0;
     d=fromDocs([['closet',d.closet],['prefs',d.prefs||{}],...Object.entries(d.trips).map(([id,t])=>['trip_'+id,t])]);if(!d.closet.items.length&&!Object.values(d.trips).some(t=>t.items.length))throw 0;}catch(x){toast('That file isn’t a Cheekmate backup');return}
   const nowT=Object.keys(S.trips).length,nowI=S.closet.items.length,newT=Object.keys(d.trips).length,newI=d.closet.items.length;
-  if(nowT||nowI){if(!(await askSure({title:'Replace what’s here?',msg:`Your ${nowT} trip${nowT===1?'':'s'} and ${nowI} items are replaced by the ${newT} trip${newT===1?'':'s'} and ${newI} items in this file. You can undo right after.`,label:'Replace'})))return}
+  if((nowT||nowI)&&!older){if(!(await askSure({title:'Replace what’s here?',msg:`Your ${nowT} trip${nowT===1?'':'s'} and ${nowI} items are replaced by the ${newT} trip${newT===1?'':'s'} and ${newI} items in this file. You can undo right after.`,label:'Replace'})))return}
   try{localStorage.setItem('pw:before-restore',JSON.stringify(backupData()))}catch(x){}
   const keep={closet:S.closet,trips:Object.assign({},S.trips),prefs:S.prefs};
   try{
     Object.keys(S.trips).forEach(id=>{if(!d.trips[id]){delete S.trips[id];put('trip_'+id)}});
     S.closet=d.closet;S.trips=d.trips;S.prefs=Object.assign({},d.prefs);
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
-    $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;d.prefs.welcomed=1;S.prefs.welcomed=1;put('prefs');toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'),(nowT||nowI)?()=>{Object.keys(S.trips).forEach(id=>{if(!keep.trips[id]){delete S.trips[id];put('trip_'+id)}});S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Put back what you had')}:null)}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}});
+    $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;d.prefs.welcomed=1;S.prefs.welcomed=1;put('prefs');toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'),(nowT||nowI)?()=>{Object.keys(S.trips).forEach(id=>{if(!keep.trips[id]){delete S.trips[id];put('trip_'+id)}});S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Put back what you had')}:null)}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}}
 $('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;try{localStorage.setItem('pw:before-reset',JSON.stringify(backupData()))}catch(x){}
   Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,0)});

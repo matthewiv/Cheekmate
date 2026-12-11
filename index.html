@@ -1441,6 +1441,26 @@ button.remind .ic{color:var(--tc)}
 .cked{margin-right:auto;border:0;background:none;min-height:44px;padding:0 6px;font-weight:600;color:var(--ink)}
 #leave .wrap{padding-bottom:calc(140px + env(safe-area-inset-bottom))}
 @media (max-width:380px){.hero.slim .stage{height:56px}.hero.slim .from2,.hero.slim .wxl{display:none}}
+/* round 2 native fixes */
+.swbg.on.skip{background:#8e8e93}
+details.sec>summary .st{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
+.hero .fcall{border-radius:14px;min-height:50px;justify-content:center;padding:0 18px}
+.hero .fcall i{display:none}
+.onb .otop .round,.onb .otop button.round{border:0!important;background:transparent!important;box-shadow:none!important;width:44px}
+.otop .round .ic{width:24px;height:24px}
+#f-type.types button[aria-checked=true]{background:var(--ink);border-color:var(--ink)}
+#f-type.types button[aria-checked=true] .tc-n{color:var(--surface)}
+#f-type .tc-ok{display:none}
+#tripform input:not([type=checkbox]):not([type=radio]),#setd input[type=text]{border:0;background:var(--card2);border-radius:12px}
+#tripform input:focus,#setd input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--tc)}
+.add input{border-radius:12px}
+#cheers{background:var(--tc);-webkit-backdrop-filter:none;backdrop-filter:none}
+#cheers .chc{background:transparent;color:#fff;width:min(360px,100%)}
+#cheers .chart{width:220px;height:202px}
+#cheers h2{font-size:2.125rem;color:#fff}
+#cheers p{color:rgba(255,255,255,.85);text-wrap:balance}
+#cheers .chbtn button{background:rgba(255,255,255,.2);color:#fff}
+#cheers .chbtn .pri{background:#f5a55a;color:#17171a}
 </style>
 </head>
 <body>
@@ -1768,7 +1788,7 @@ function allPacked(){const h=$('#app .hero');if(h){h.classList.remove('cheer');v
   const t=cur();if(!t){toast('Everything’s packed');return}const n=t.items.length,np=people(t).length,back=document.activeElement;
   const d=document.createElement('div');d.id='cheers';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','cheers-h');
   const bits=Array.from({length:14},(_,i)=>`<i style="--a:${i*360/14}deg;--d:${70+((i*37)%50)}px;--k:${['#f5a55a','#FCAAAA','#FBAE58','#9dc0ff','#c9ea5e','#ffc2d6'][i%6]}"></i>`).join('');
-  d.innerHTML=`<div class="chc"><div class="chart"><span class="chb" aria-hidden="true">${bits}</span><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg></div><h2 id="cheers-h">Cheeks full.</h2><p>${esc(t.name)} · ${n} item${n===1?'':'s'} packed${np>1?' for '+np+' people':''}</p><div class="chbtn"><button type="button" data-ch="share">Share</button><button type="button" class="pri" data-ch="ok">Done</button></div></div>`;
+  d.innerHTML=`<div class="chc"><div class="chart"><span class="chb" aria-hidden="true">${bits}</span><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg></div><h2 id="cheers-h">Cheeks full.</h2><p>${esc(t.name)} · ${n} packed${np>1?' · '+np+' people':''}</p><div class="chbtn"><button type="button" data-ch="share">Share</button><button type="button" class="pri" data-ch="ok">Done</button></div></div>`;
   document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));try{if(navigator.vibrate&&!RM())navigator.vibrate([18,60,28])}catch(x){}
   const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),250);document.removeEventListener('keydown',kd,true);if(back&&back.isConnected)back.focus({preventScroll:true})};
   const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
@@ -1977,7 +1997,7 @@ function onbFinish(){const o=ONB;setName(o.name);syncMe();S.prefs.welcomed=1;
   put('closet');put('prefs');put('trip_'+t.id);ONB=null;view='trip';pf='all';delete $('#app').dataset.onb;render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,30)}
 document.addEventListener('submit',e=>{if(e.target.matches('[data-onb-form]')){e.preventDefault();e.stopPropagation();if(!ONB)ONB=onbNew();onbGo(1)}},true);
 document.addEventListener('input',e=>{if(!ONB||!e.target.closest('.onb'))return;const id=e.target.id,v=e.target.value;
-  if(id==='o-dest'){ONB.dest=v;if(!ONB.typeSet){const g=guessType(v);if(g&&g!==ONB.type){ONB.type=g;ONB.kits=null;onbTBox()}}const b=$('.onb [data-onb=next]');if(b)b.disabled=!(v.trim()&&ONB.type)}else if(id==='o-start'){if(v){ONB.start=v;onbDates()}}else if(id==='o-from')ONB.from=v;else if(id==='o-name')ONB.name=v});
+  if(id==='o-dest'){ONB.dest=v;if(!ONB.typeSet){const g=guessType(v);if(g&&g!==ONB.type){ONB.type=g;ONB.kits=null;onbTBox();const sel=$('.otype2 [aria-checked=true]');if(sel){const r=sel.getBoundingClientRect(),f=$('.onb .ofoot');if(f&&r.bottom>f.getBoundingClientRect().top)sel.scrollIntoView({block:'center',behavior:RM()?'auto':'smooth'})}}}const b=$('.onb [data-onb=next]');if(b)b.disabled=!(v.trim()&&ONB.type)}else if(id==='o-start'){if(v){ONB.start=v;onbDates()}}else if(id==='o-from')ONB.from=v;else if(id==='o-name')ONB.name=v});
 document.addEventListener('keydown',e=>{if(!ONB||e.key!=='Enter'||!e.target.closest('.onb'))return;if(e.target.id==='o-pname'){e.preventDefault();const b=$('.onb [data-onb=padd][data-v=adult]');b&&b.click()}else if(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();const b=$('.onb [data-onb=next]');if(b&&!b.disabled)b.click()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-onb]');if(!b||!ONB||!b.closest('.onb'))return;e.stopPropagation();const o=ONB,a=b.dataset.onb;
   if(a==='next'){if(o.step===3)return onbFinish();return onbGo(o.step+1)}
@@ -2010,7 +2030,7 @@ function tripHTML(){
   const n=t.items.length,k=t.items.filter(i=>i.stage==='packed').length,rv=t.items.filter(i=>i.stage==='packed'),pct=(t.phase==='review'&&(daysTo(t.start)<=0||t.outAt))||(daysTo(t.start)+(+t.nights||0)<0)?100:n?k/n*100:0;
   const from=t.from||S.prefs.home||'Home';
   const ty=t.type||'flight',EDIT=`<button class="edit share" data-act="share" aria-label="Share packing list"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span></button><button class="edit" data-act="edit" aria-label="Edit trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-edit"/></svg></span></button>`;
-  const TAG='';const TAG0=`<span class="ttag" style="--tc:${tOf(t).c}"><i>${tIcon(ty)}</i>${tOf(t).n}</span>`;
+  const TAG=`<span class="ttag" style="--tc:${tOf(t).c}"><i>${tIcon(ty)}</i>${tOf(t).n}</span>`;
   const FIELDS=`<p class="fline"><span class="ms ic" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span><span>${fmt(t.start)} · ${+t.nights||0} night${t.nights==1?'':'s'} · <b>${over?'Ended '+fmt(tripEnd(t)):when}</b></span></p>`+`<div class="fields"><div><span class="lab">Departs</span><b>${fmt(t.start)}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">${over?'Trip':TRIP_TYPES[ty].go}</span><b>${over?'Ended '+fmt(tripEnd(t)).replace(' ','\u00a0'):when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
   const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
@@ -2499,7 +2519,7 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
 /* ---------- gestures ---------- */
 let swallow=false;
 document.addEventListener('click',e=>{if(swallow){swallow=false;e.stopPropagation();e.preventDefault()}},true);
-const SWICON={pack:'<span class="ic ms"><svg class="mi"><use href="#m-check"/></svg></span>',undo:'<span class="ic ms"><svg class="mi"><use href="#m-undo"/></svg></span>',del:'<span class="ic ms"><svg class="mi"><use href="#m-delete"/></svg></span>'};
+const SWICON={skip:'<span class="ic ms"><svg class="mi"><use href="#m-close"/></svg></span>',pack:'<span class="ic ms"><svg class="mi"><use href="#m-check"/></svg></span>',undo:'<span class="ic ms"><svg class="mi"><use href="#m-undo"/></svg></span>',del:'<span class="ic ms"><svg class="mi"><use href="#m-delete"/></svg></span>'};
 /* backdrop behind a swiped row; follows the row's height while it collapses, then removes itself */
 function backdrop(li){const b=document.createElement('li');b.className='swbg';b.setAttribute('aria-hidden','true');li.parentNode.appendChild(b);
   const track=()=>{if(!b.isConnected)return;if(!li.isConnected||!li.classList.contains('sw')&&!li.classList.contains('leaving')&&!li.classList.contains('packing')){b.remove();return}
@@ -2516,7 +2536,7 @@ function backdrop(li){const b=document.createElement('li');b.className='swbg';b.
     const canR=!!row.dataset.id&&view==='trip',canL=true;
     dx=mx>0?(canR?mx:mx*.2):(canL?mx:mx*.2);
     const lim=TH();if(Math.abs(dx)>lim)dx=Math.sign(dx)*(lim+(Math.abs(dx)-lim)*.35);
-    const d=dx>0?1:-1,kind=d>0?(row.querySelector('.done')||row.classList.contains('done')?'undo':'pack'):'del';
+    const d=dx>0?1:-1,kind=d>0?(row.querySelector('.done')||row.classList.contains('done')?'undo':'pack'):row.dataset.cid?'del':'skip';
     if(bg.dataset.k!==kind){bg.dataset.k=kind;bg.className='swbg '+kind+(d<0?' l':'');bg.innerHTML=`<span class="swl">${SWICON[kind]}<span>${kind==='pack'?'Pack':kind==='undo'?'Unpack':row.dataset.cid?'Delete':'Not this trip'}</span></span>`}
     row.style.setProperty('--dx',dx+'px');bg.style.setProperty('--w',Math.abs(dx)+'px');bg.style.setProperty('--p',Math.min(1,Math.abs(dx)/lim).toFixed(3));
     const armed=Math.abs(dx)>=lim*.85;if(navigator.vibrate){if(armed&&dir!==d)navigator.vibrate(8);else if(!armed&&dir)navigator.vibrate(4)}row.classList.toggle('armed',armed);bg.classList.toggle('on',armed);dir=armed?d:0});
@@ -2597,7 +2617,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ck.hidden){e.preve
 function drawCk(first){const t=cur();if(!t||!ckMode)return;const it=ckItems(t),k=it.filter(x=>x.done).length,n=it.length,all=n&&k===n,c=n?k/n:0;
   const who=ckMode==='kid'?pName(t,ckWho):'';const title=ckMode==='kid'?`${esc(who)}’s list`:ckMode==='day'?'Day bag':'Checkout sweep';
   const sub=all?(ckMode==='kid'?`All packed, ${esc(who)}!`:ckMode==='day'?'Bag’s ready. Have a great day.':'All clear. Nothing left behind.'):ckMode==='kid'?`${k} of ${n} packed`:ckMode==='day'?`${k} of ${n} in the bag`:`${k} of ${n} checked`;
-  const html=`<div class="ckw"><div class="ckhd">${ckMode!=='kid'?`<button class="cked" data-ck="edit" aria-pressed="${ck.classList.contains('edit')}">${ck.classList.contains('edit')?'Done':'Edit'}</button>`:''}<button class="ckx" data-ck="close" aria-label="Close"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></div>
+  const html=`<div class="ckw"><div class="ckhd">${ckMode!=='kid'?`<button class="cked" data-ck="edit" aria-pressed="${ck.classList.contains('edit')}">${ck.classList.contains('edit')?'Done':'Edit'}</button>`:''}<button class="ckx" data-ck="close" aria-label="Close" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></div>
     <div class="ckham${all?' all':''}"><svg viewBox="0 0 120 110" aria-hidden="true"><g class="ckc" data-key="ck-${ckMode}-${ckWho||''}" data-c="${all?1:(c*.85).toFixed(3)}" style="--c:${seedC('ck-'+ckMode+'-'+(ckWho||''),all?1:(c*.85).toFixed(3))}">${HAM({shadow:1})}</g></svg></div>
     <h2>${title}</h2><p class="cks" role="status">${sub}</p>
     <ul class="ckg">${it.map(x=>`<li><button data-ck="tog" data-v="${esc(x.id)}" aria-pressed="${x.done}"><span class="ckic">${icBare(x.kit,x.name)}</span><span class="ckn">${esc(x.name)}${x.qty>1?`<small>×${x.qty}</small>`:''}</span><span class="ckok" aria-hidden="true">${CHECK}</span></button>${ckMode!=='kid'?`<button class="ckrm" data-ck="rm" data-v="${esc(x.id)}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button>`:''}</li>`).join('')}</ul>

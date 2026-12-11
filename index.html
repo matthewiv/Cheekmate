@@ -1080,16 +1080,16 @@ body.wel #app.wrap{padding-top:0}
 /* iPhone draws the date at the top of a fixed-height field; size it by padding so the date sits centred */
 dialog input[type=date],dialog input[type=number]{height:52px;min-height:52px;padding-top:14px;padding-bottom:14px;line-height:24px}
 dialog input[type=date]::-webkit-date-and-time-value{line-height:24px;min-height:24px;margin:0}
-.welcome.w2 .wscene.vid{background:#CFE3FF}
+.welcome.w2 .wscene.vid{background:#FFFFFF}
 .welcome.w2 .wscene.vid video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 @media (max-height:700px){
   .welcome.w2 .wscene.vid video{object-position:50% 88%}
 }
-html.wel,body.wel{background:#CFE3FF}
+html.wel,body.wel{background:#FFFFFF}
 body.wel .welcome .wscene{padding-top:env(safe-area-inset-top);box-sizing:content-box}
 /* welcome: one soft blue from top to bottom, always light */
-.welcome.w2{color-scheme:light;background:#CFE3FF}
-.welcome.w2 .wsheet{background:#CFE3FF;color:#17171a;margin-top:0;border-radius:0}
+.welcome.w2{color-scheme:light;background:#FFFFFF}
+.welcome.w2 .wsheet{background:#FFFFFF;color:#17171a;margin-top:0;border-radius:0}
 .welcome.w2 .wsheet h1{color:#17171a}
 .welcome.w2 .wsheet .wl{color:#4b5b74}
 .welcome.w2 .wform label{color:#2b3a52}
@@ -1276,27 +1276,14 @@ body.onbo #app{padding-top:0}
 .coach.hello svg{width:48px;height:44px;flex:none}
 .coach.hello p{margin:0;flex:1}
 
-/* setup steps: Stuffy in a sky up top, a white sheet below (like Heading out) */
+/* setup steps: white page like Heading out's sheet, grey fields */
 body.onbo{background:var(--surface)}
-body.onbo #app{padding:0!important;margin:0 auto!important;max-width:none!important;width:100%}
-body.onbo main.band{padding:0!important;max-width:none!important}
-.onb{padding:0;min-height:100dvh}
-.osky{position:relative;background:light-dark(#CFE3FF,#16233F);padding:calc(10px + env(safe-area-inset-top)) 16px 0;height:calc(236px + env(safe-area-inset-top));display:flex;flex-direction:column;align-items:center;overflow:hidden}
-.osky .otop{width:100%;max-width:560px;margin:0;position:relative;z-index:2}
-.osky .otop .round{background:light-dark(#fff,rgba(255,255,255,.12))}
-.osky .ostep{color:light-dark(#3d5a85,#a9b8d4)}
-.osky .odots i{background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.18))}
-.osky .odots i.on{background:#f5a55a}
-.osky img{display:block;height:186px;width:auto;margin-top:-10px;object-fit:contain}
-.osheet{position:relative;z-index:1;margin-top:-26px;background:var(--surface);border-radius:28px 28px 0 0;padding:26px 20px 0;flex:1;display:flex;flex-direction:column;width:100%;max-width:600px;margin-left:auto;margin-right:auto}
+.onb .otop .round{background:var(--card2)}
+.osheet{flex:1;display:flex;flex-direction:column}
 .osheet .ofield input[type=text],.osheet .ofield input[type=date],.osheet .ostep2{background:var(--card2);border-color:transparent}
 .osheet .ostep2 button{background:var(--surface)}
-.osheet .oppl li{background:var(--card2)}
-.osheet .olist>div{background:var(--card2)}
-.osheet .pages button{background:var(--card2)}
-.osheet .ofoot{background:linear-gradient(transparent,var(--surface) 30%);padding-left:0;padding-right:0}
-.onb .ohi{margin-bottom:14px}
-.onb h1{margin-bottom:18px}
+.osheet .oppl li,.osheet .olist>div,.osheet .pages button{background:var(--card2)}
+.osheet .ofoot{background:linear-gradient(transparent,var(--surface) 30%)}
 /* welcome at night: deep navy */
 html.wdark.wel,html.wdark body.wel{background:#16233F}
 html.wdark .welcome.w2,html.wdark .welcome.w2 .wsheet,html.wdark .welcome.w2 .wscene.vid{background:#16233F;color-scheme:dark}
@@ -1693,7 +1680,7 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   {const om=app.querySelector('.hero .mover'),tid0=(cur()||{}).id;if(om&&tid0&&om.parentNode.offsetWidth)lastPct[tid0]=parseFloat(getComputedStyle(om).left)/om.parentNode.offsetWidth*100}
   if(ae&&ae!==document.body&&app.contains(ae)){const row=ae.closest('[data-id],[data-cid]'),sib=row&&(row.nextElementSibling||row.previousElementSibling);fk={id:row&&(row.dataset.id||row.dataset.cid),sib:sib&&(sib.dataset.id||sib.dataset.cid),act:ae.dataset.act,v:ae.dataset.v,fid:ae.id}}
   if(!ready){app.innerHTML='<div class="skel" aria-label="Loading"><div class="sk sk-hero"></div><div class="sk sk-h"></div><div class="sk sk-list"><i></i><i></i><i></i><i></i><i></i></div></div>';return}
-  {const fresh=!S.closet.items.length&&!Object.keys(S.trips).length;$('#tabs').hidden=fresh;$('header.top').classList.toggle('bare',fresh);$('header.top').classList.toggle('fresh',fresh);{const w=fresh&&!S.prefs.welcomed&&(!ONB||ONB.step===0);document.body.classList.toggle('wel',w);document.documentElement.classList.toggle('wel',w);document.documentElement.classList.toggle('wdark',w&&isDark());document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(w){if(m.dataset.pre==null)m.dataset.pre=m.content;m.content=isDark()?'#16233F':'#CFE3FF'}else if(m.dataset.pre!=null){m.content=m.dataset.pre;delete m.dataset.pre;try{themeBar()}catch(x){}}})}if(fresh){if(!ONB)ONB=onbNew();if(ONB.step===0&&S.prefs.welcomed)ONB.step=1;if(app.querySelector('.onb,.welcome')&&app.dataset.onb===String(ONB.step))return;app.innerHTML=onbHTML();app.dataset.onb=ONB.step;document.body.classList.toggle('onbo',ONB.step>0);return}}
+  {const fresh=!S.closet.items.length&&!Object.keys(S.trips).length;$('#tabs').hidden=fresh;$('header.top').classList.toggle('bare',fresh);$('header.top').classList.toggle('fresh',fresh);{const w=fresh&&!S.prefs.welcomed&&(!ONB||ONB.step===0);document.body.classList.toggle('wel',w);document.documentElement.classList.toggle('wel',w);document.documentElement.classList.toggle('wdark',w&&isDark());document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(w){if(m.dataset.pre==null)m.dataset.pre=m.content;m.content=isDark()?'#16233F':'#FFFFFF'}else if(m.dataset.pre!=null){m.content=m.dataset.pre;delete m.dataset.pre;try{themeBar()}catch(x){}}})}if(fresh){if(!ONB)ONB=onbNew();if(ONB.step===0&&S.prefs.welcomed)ONB.step=1;if(app.querySelector('.onb,.welcome')&&app.dataset.onb===String(ONB.step))return;app.innerHTML=onbHTML();app.dataset.onb=ONB.step;document.body.classList.toggle('onbo',ONB.step>0);return}}
   document.body.classList.remove('onbo');
   const entering=!render.n;render.n=(render.n||0)+1;app.classList.remove('enter');
   const h0=(app.querySelector('.hero')||{}).offsetHeight||0,y0=scrollY,sameView=render.lastView===view;render.lastView=view;
@@ -1747,7 +1734,7 @@ const MARK=`<svg viewBox="0 0 120 120" aria-hidden="true" style="--c:.6"><rect w
 document.querySelector('.bmark').innerHTML=MARK;
 const WVID='media/welcome.mp4',WPOST='media/welcome.jpg',WVID_D='media/welcome-dark.mp4',WPOST_D='media/welcome-dark.jpg';
 const isDark=()=>themePref==='dark'||(themePref!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
-matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(document.body.classList.contains('wel')){const v=$('#app .wscene video');if(v){v.poster=isDark()?WPOST_D:WPOST;v.src=isDark()?WVID_D:WVID;v.play().catch(()=>{})}document.documentElement.classList.toggle('wdark',isDark());document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=isDark()?'#16233F':'#CFE3FF')}});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(document.body.classList.contains('wel')){const v=$('#app .wscene video');if(v){v.poster=isDark()?WPOST_D:WPOST;v.src=isDark()?WVID_D:WVID;v.play().catch(()=>{})}document.documentElement.classList.toggle('wdark',isDark());document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=isDark()?'#16233F':'#FFFFFF')}});
 
 /* ---------- weather: forecast inside two weeks, otherwise last year's weather on the same dates ---------- */
 const WXF=/^en-US/.test(navigator.language||'en-US');
@@ -1802,12 +1789,11 @@ function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
     ${o.ppl.length?`<ul class="oppl">${o.ppl.map((p,n)=>`<li><span>${esc(p.name)}${p.kid?` <small>${AGEN[ageOf(p)].toLowerCase()}</small>`:''}</span><button type="button" data-onb="prm" data-v="${n}" aria-label="Remove ${esc(p.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></li>`).join('')}</ul>`:''}
     <div class="ofield"><span>Anyone else?</span><input type="text" id="o-pname" maxlength="20" placeholder="Their name" autocomplete="off"><div class="pages" role="group" aria-label="Add as">${[['adult','Adult'],['baby','Baby'],['toddler','Toddler'],['kid','Kid 5+']].map(([v,l])=>`<button type="button" data-onb="padd" data-v="${v}">${l}</button>`).join('')}</div></div>`+next(o.ppl.length?'Next':'Just me for now',true);
   if(st===4){const it=onbItems(),n=Object.values(it).reduce((a,b)=>a+b.length,0),np=1+o.ppl.length,on=new Set(o.kits||onbKits());
-    body=`<div class="ohi"><div><h1 tabindex="-1">Here’s your list</h1><p>Stuffy picked <b>${n} things</b> for ${esc(o.dest||'your trip')}${np>1?`, for all ${np} of you`:''}.</p></div></div>
+    body=`<div class="ohi"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.55">${HAM()}</g></svg><div><h1 tabindex="-1">Here’s your list</h1><p>Stuffy picked <b>${n} things</b> for ${esc(o.dest||'your trip')}${np>1?`, for all ${np} of you`:''}.</p></div></div>
     <div class="chips okits">${Object.keys(STARTER).filter(k=>on.has(k)||!['Work','Sport','Car','Cruise','Theme park','Outdoors','Beach','Kids'].includes(k)||tKits(o.type).includes(k)).map(k=>`<label><input type="checkbox" data-onb="kit" value="${k}"${on.has(k)?' checked':''}>${icBare(k)}${k}</label>`).join('')}<button type="button" class="txt" data-onb="morekits">More groups</button></div>
     <div class="olist">${Object.entries(it).map(([k,L])=>`<div><b>${ic(k,'')}${k}</b><p>${L.map(esc).join(', ')}</p></div>`).join('')||'<p class="note">Pick a group above.</p>'}</div>
     <p class="onote">You can add, remove or change anything once you start.</p>`+next('Start packing',n>0)}
-  const sky=`<div class="osky">${top}<img src="${st===4?SUIT1:SUIT0}" alt="" width="370" height="560"></div>`;
-  return `<div class="onb" data-step="${st}">${sky}<div class="osheet">${body}</div></div>`}
+  return `<div class="onb" data-step="${st}">${top}<div class="osheet">${body}</div></div>`}
 function onbGo(st){ONB.step=st;const app=$('#app');document.body.classList.toggle('onbo',st>0);app.innerHTML=onbHTML();app.dataset.onb=st;document.body.classList.toggle('wel',st===0);document.documentElement.classList.toggle('wel',st===0);window.scrollTo(0,0);setTimeout(()=>{const h=app.querySelector('h1');if(h&&st>0)h.focus({preventScroll:true})},30);if(st===0)render()}
 function onbFinish(){const o=ONB;setName(o.name);syncMe();S.prefs.welcomed=1;
   const kits=o.kits||onbKits();kits.forEach(k=>{STARTER[k].forEach(r=>{if(!S.closet.items.some(x=>x.name.toLowerCase()===r[0].toLowerCase()))S.closet.items.push(mkItem(k,r))})});

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Stuffy</title>
-<meta name="description" content="Your packing buddy. Pack for every trip without forgetting the last-minute things.">
+<meta name="description" content="Your packing pal. Pack for every trip without forgetting the last-minute things.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1804,7 +1804,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-onb]');if(
   if(a==='morekits'){o.showAll=1;const box=$('.okits');if(box){const on=new Set(o.kits||onbKits());box.innerHTML=Object.keys(STARTER).map(k=>`<label><input type="checkbox" data-onb="kit" value="${k}"${on.has(k)?' checked':''}>${icBare(k)}${k}</label>`).join('')}return}},true);
 document.addEventListener('change',e=>{const x=e.target;if(!ONB||!x.matches('.onb [data-onb=kit]'))return;const on=new Set(ONB.kits||onbKits());if(x.checked)on.add(x.value);else on.delete(x.value);ONB.kits=[...on];const y=scrollY;const all=ONB.showAll;onbGo(4);if(all){const m=$('.onb [data-onb=morekits]');m&&m.click()}window.scrollTo(0,y)});
 document.addEventListener('keydown',e=>{if(!ONB||ONB.step!==2||!e.target.matches('.otypes [role=radio]'))return;const keys={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in keys))return;e.preventDefault();const ks=Object.keys(TYPES),i=ks.indexOf(ONB.type||'flight');ONB.type=ks[(i+keys[e.key]+ks.length)%ks.length];onbGo(2);const nb=$(`.otypes [data-v="${ONB.type}"]`);nb&&nb.focus()});
-function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet"><h1>Stuffy</h1><p class="wl">Your packing buddy</p>
+function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet"><h1>Stuffy</h1><p class="wl">Your packing pal</p>
   <p class="wcrew">Packing solo or for the whole crew</p><form class="wform" data-onb-form="go"><button class="pri go wide" type="submit">Plan my first trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></form>${(()=>{try{return localStorage.getItem('pw:before-reset')}catch(x){return null}})()?'<button class="txt wrestore" data-act="wolder">Get back what you just erased</button>':''}<button class="txt wrestore" data-act="wrestore">I have a backup</button></div></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();

@@ -1,7 +1,7 @@
 {
   "name": "Stuffy: Family Packing List",
   "short_name": "Stuffy",
-  "description": "Your packing buddy. Pack for every trip without forgetting the last-minute things.",
+  "description": "Your packing pal. Pack for every trip without forgetting the last-minute things.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

@@ -567,7 +567,7 @@ input.ren{font:inherit;font-weight:700;width:100%;min-height:36px;border:0;borde
 details.sec .add{margin:0 0 12px}
 /* bug hunt fixes */
 .plank.lg{font-size:1.625rem}
-.plank.xl{font-size:1.3125rem;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:7px;padding-bottom:0;max-height:calc(2.4em + 7px);border-bottom:7px solid transparent;background-clip:padding-box}
+.plank.xl{font-size:1.3125rem;line-height:1.12;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;padding-top:7px;padding-bottom:0;max-height:calc(2.4em + 7px);border-bottom:7px solid transparent;background-clip:padding-box}
 #f-del{margin-right:auto;padding:0 4px}
 .txt.danger,#f-del{color:light-dark(#c0341b,#ff8a70)}
 /* journey */
@@ -1102,6 +1102,7 @@ body.wel .welcome .wscene{padding-top:env(safe-area-inset-top);box-sizing:conten
 #leave .pf button[aria-pressed=true]{background:var(--tc);color:#fff}
 #leave .lvham.pics img{filter:drop-shadow(0 1px 0 rgba(0,0,0,.08)) drop-shadow(0 6px 10px rgba(0,0,0,.10))}
 .qty.each{white-space:nowrap}
+.wrestore{display:block;margin:14px auto 0;color:inherit;opacity:.75;font-weight:600}
 /* ---- plan to 4.5, phase 1 ---- */
 /* the count keeps its line; the button moves under it when there's no room */
 .hero .stubrow p{flex:none;white-space:nowrap}
@@ -1131,6 +1132,70 @@ body.wel header.top::after{display:none}
 .hero .remind{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;min-height:44px;white-space:nowrap;padding:0 12px;border:1.5px dashed color-mix(in srgb,var(--tc,var(--hi)) 45%,transparent);background:transparent;color:var(--ink);font-size:0.9375rem;font-weight:600;border-radius:999px;font-size:0.875rem}
 .hero .remind .ic{width:20px;height:20px;color:var(--tc,var(--hi))}
 .hero p.remind.on{border:0;margin:10px 0 0;min-height:0;color:var(--mute);font-weight:600;justify-content:flex-start;font-size:0.875rem}
+
+/* round 9 */
+:where(summary>h2.st){margin:0;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:inherit}
+#ctx{z-index:40}
+.vias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.vias button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;font-weight:600}
+.vias button[aria-checked=true]{background:var(--ink);color:var(--bg)}
+#f-via-w[hidden]{display:none}
+.add #w-who{max-width:110px}
+/* people chips that run off the edge fade out so you can tell they scroll */
+.pf.fadeR{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+/* Final call at night: the trip colour, toned down */
+@media (prefers-color-scheme:dark){html:not([data-theme=light]) #leave .lvsky{background:color-mix(in srgb,var(--tc) 55%,#0e1320)}}
+html[data-theme=dark] #leave .lvsky{background:color-mix(in srgb,var(--tc) 55%,#0e1320)}
+
+/* cheeks puff on each tick */
+@keyframes puff{0%{transform:none}35%{transform:scale(1.07,.95)}70%{transform:scale(.98,1.02)}100%{transform:none}}
+.puff{animation:puff .5s var(--ease,ease) both;transform-box:fill-box;transform-origin:50% 100%}
+/* everything packed */
+.list .full{list-style:none;display:grid;justify-items:center;gap:6px;padding:18px 16px 20px;text-align:center}
+.list .full svg{width:120px;height:110px}
+.list .full p{margin:0;color:var(--ink);font-size:1.0625rem}
+.list .full .pri{margin-top:6px;background:#f5a55a;color:#17171a;border:0;min-height:48px;padding:0 28px;font-weight:700}
+.emham{display:block;width:120px;height:110px;margin:0 auto 6px}
+/* weather */
+.wxl{display:flex;align-items:center;gap:6px;margin:2px 0 0;color:var(--mute);font-size:0.875rem;font-weight:600}
+.wxl .ic{width:18px;height:18px}
+.wxp{margin:0 0 14px;padding:12px 14px;border-radius:var(--r3,18px);background:var(--surface)}
+.wxp>p{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:0.9375rem}
+.wxp>p .ic{width:22px;height:22px;color:var(--hi)}
+.wxb{display:flex;flex-wrap:wrap;gap:8px}
+.wxb button{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:600;font-size:0.875rem}
+.wxb button .ic{width:18px;height:18px}
+.wxb button.txt{background:none;padding:0 8px;opacity:.75}
+/* trip underway */
+.hero .awayb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.hero .awayb button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:999px;font-weight:700;font-size:0.875rem;white-space:nowrap;padding:0 10px;background:color-mix(in srgb,var(--tc,var(--hi)) 12%,var(--surface));color:var(--ink)}
+.hero .awayb .ic{width:20px;height:20px;color:var(--tc,var(--hi))}
+.kidgo{margin:0 0 12px}
+.kidgo button{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;border-radius:999px;font-weight:700;background:var(--surface)}
+.kidgo .ic{width:22px;height:22px;color:var(--hi)}
+/* big-tile checklist */
+.ckl{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;-webkit-overflow-scrolling:touch}
+.ckl[hidden]{display:none}
+body.ckon{overflow:hidden}
+.ckw{max-width:560px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom))}
+.ckhd{display:flex;justify-content:flex-end}
+.ckx{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--surface)}
+.ckham{display:grid;place-items:center;margin-top:-10px}
+.ckham svg{width:150px;height:138px}
+.ckham.yay svg{animation:puff .6s ease 2}
+.ckl h2{margin:4px 0 2px;text-align:center;font-size:1.75rem;letter-spacing:-.02em}
+.cks{margin:0 0 18px;text-align:center;color:var(--mute);font-weight:600}
+.ckg{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ckg button{position:relative;width:100%;min-height:112px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:14px 10px;border-radius:22px;background:var(--surface);color:var(--ink);font-weight:700;font-size:1.0625rem;text-align:center;line-height:1.2;border:2px solid transparent;transition:background .2s,border-color .2s}
+.ckg .ckic .ic{width:36px;height:36px;color:var(--hi)}
+.ckg .ckn small{display:block;font-size:0.8125rem;color:var(--mute);font-weight:600;margin-top:2px}
+.ckg .ckok{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);color:transparent}
+.ckg button[aria-pressed=true]{background:color-mix(in srgb,#f5a55a 22%,var(--surface));border-color:#f5a55a}
+.ckg button[aria-pressed=true] .ckok{background:#f5a55a;border-color:#f5a55a;color:#17171a}
+.ckg button[aria-pressed=true] .ckn{opacity:.7}
+.ckadd{margin-top:14px}
+.ckdone{margin:20px 0 0}
+.ckdone .pri{width:100%;min-height:52px;background:#f5a55a;color:#17171a;border:0;font-weight:700;font-size:1.0625rem}
 /* welcome at night: deep navy */
 html.wdark.wel,html.wdark body.wel{background:#16233F}
 html.wdark .welcome.w2,html.wdark .welcome.w2 .wsheet,html.wdark .welcome.w2 .wscene.vid{background:#16233F;color-scheme:dark}
@@ -1171,12 +1236,14 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
 
 
 <div id="leave" class="leave" hidden role="dialog" aria-modal="true" aria-labelledby="lv-h"></div>
+<div id="ckl" class="ckl" hidden role="dialog" aria-modal="true" aria-label="Checklist"></div>
 <dialog id="dlg" aria-labelledby="dlg-h">
   <form id="tripform" method="dialog" novalidate>
     <div class="grab" aria-hidden="true"></div>
     <h2 id="dlg-h">Plan a trip</h2>
     <div><b>Type of trip</b><div class="types" id="f-type" role="radiogroup" aria-label="Type of trip"></div></div>
     <p class="hint2" id="f-tip" hidden></p>
+    <div id="f-via-w" hidden><b>Getting there</b><div class="vias" id="f-via" role="radiogroup" aria-label="Getting there"></div></div>
     <div class="row2"><label id="f-from-l"><span id="f-from-t">Leaving from</span><input type="text" id="f-from" maxlength="40" placeholder="e.g. Orlando"></label><label>Going to<input type="text" id="f-name" required maxlength="40" placeholder="e.g. Chicago"><span class="err" id="f-name-err" hidden>Where are you headed?</span></label></div>
     <div class="row2 dates">
       <label>Leaving on<input type="date" id="f-start" required></label>
@@ -1201,7 +1268,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
     <button type="button" id="s-backup"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-download"/></svg></span>Save a backup</button>
     <button type="button" id="s-restore"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-upload"/></svg></span>Restore from a backup</button><input type="file" id="s-file" accept="application/json,.json" hidden>
     <button type="button" id="s-reset" class="danger"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-restart_alt"/></svg></span>Start over</button></div>
-  <div class="sgrp sabout"><b>About</b><p class="note">Cheekmate 1.1. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
+  <div class="sgrp sabout"><b>About</b><p class="note">Cheekmate 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
 </div></dialog>
 <dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
@@ -1233,15 +1300,20 @@ const ADULT=/earbuds|headphones|razor|deodorant|work clothes|work badge|business
 const MEONLY=/^$/;const NOONE=/glasses or contacts|^contacts|^glasses$/i;const ALLSHARE=/^snacks?$|road snacks/i;
 /* kids by age: what each age adds, and theme park extras for kids */
 const AGEN={baby:'Baby',toddler:'Toddler',kid:'Kid'};
-const KIDAGE={baby:[['Diapers'],['Bottles'],['Formula or milk'],['Pacifier',1],['Burp cloths'],['Baby carrier'],['Sleep sack']],
-  toddler:[['Diapers or pull-ups'],['Stroller',1],['Sippy cup'],['Bib'],['Night light']],
-  kid:[['Books or tablet'],['Kids headphones'],['Activity book']]};
+const KIDAGE={baby:[['Diapers'],['Bottles'],['Formula or milk'],['Pacifier',1],['Burp cloths'],['Baby carrier'],['Sleep sack'],['Car seat',0,0,['road','flight']],['Swim diapers',0,0,['cruise','park']],['Travel crib']],
+  toddler:[['Diapers or pull-ups'],['Stroller',1],['Sippy cup'],['Bib'],['Night light'],['Car seat',0,0,['road','flight']],['Swim diapers',0,0,['cruise','park']]],
+  kid:[['Books or tablet'],['Kids headphones'],['Activity book'],['Booster seat',0,0,['road']]]};
+/* any kid, any age */
+const KIDALL=[['Kids’ fever medicine'],['Spare outfit for the plane',0,0,['flight']],['Gate-check bag',0,0,['flight']]];
 const KIDPARK=[['Ear protection',['baby','toddler','kid']],['Autograph book',['toddler','kid']],['Stroller',['baby','toddler']]];
 const ageOf=p=>p.kid?(p.age||'kid'):null;
+const BABYSKIP=/underwear|pants|jeans|toothpaste|razor|deodorant|^medications?$|pain reliever|earbuds|headphones|wallet|^phone|laptop|sunglasses/i,TODSKIP=/underwear|razor|deodorant|^medications?$|pain reliever|earbuds|wallet|^phone|laptop/i;
+const fitsPerson=(c,p)=>!p||!p.kid||c.ages||!(ageOf(p)==='baby'?BABYSKIP:ageOf(p)==='toddler'?TODSKIP:/^$/).test(c.name);
 const fitsAge=(c,p)=>!c.ages||(p&&p.kid&&c.ages.includes(ageOf(p)));
 function addKidItems(age,ty){let added=false;const have=n=>S.closet.items.find(x=>x.name.toLowerCase()===n.toLowerCase());
   if(!S.closet.items.some(i=>i.kit==='Kids')){STARTER.Kids.forEach(r=>S.closet.items.push(mkItem('Kids',r)));added=true}
-  (KIDAGE[age]||[]).forEach(r=>{const c=have(r[0]);if(!c){S.closet.items.push(Object.assign(mkItem('Kids',r),{ages:[age],personal:true}));added=true}else if(c.ages&&!c.ages.includes(age))c.ages=[...c.ages,age]});
+  KIDALL.forEach(r=>{const c=have(r[0]);if(!c){S.closet.items.push(Object.assign(mkItem('Kids',r),{ages:['baby','toddler','kid'],personal:r[0]!=='Gate-check bag'}));added=true}});
+  (KIDAGE[age]||[]).forEach(r=>{const c=have(r[0]);if(!c){S.closet.items.push(Object.assign(mkItem('Kids',r),{ages:[age],personal:!/stroller|travel crib/i.test(r[0])}));added=true}else if(c.ages&&!c.ages.includes(age))c.ages=[...c.ages,age]});
   if(ty==='park'&&addStarter('Theme park'))added=true;
   if(ty==='park'||S.closet.items.some(i=>i.kit==='Theme park'))KIDPARK.forEach(([n,ages])=>{if(!ages.includes(age))return;const c=have(n);if(!c){S.closet.items.push(Object.assign(mkItem(n==='Stroller'?'Kids':'Theme park',[n]),{ages,personal:true}));added=true}else if(c.ages&&!c.ages.includes(age))c.ages=[...c.ages,age]});
   put('closet');return added}
@@ -1284,9 +1356,9 @@ const qtyFor=(c,nights)=>{const n=+nights||0;return Math.max(1,c.perNight?n+1+(c
 const bucket=n=>(+n||0)<=2?'s':'l';
 const statFor=(i,n)=>{const b=i.sb&&n!=null?i.sb[bucket(n)]:null;return b&&b[0]>=2?{t:b[0],u:b[1],len:bucket(n)==='s'?'short':'longer'}:{t:i.trips||0,u:i.used||0,len:''}};
 const rare=(i,n)=>{const s=statFor(i,n);return s.t>=2&&s.u/s.t<.34};
-const offWhy=(i,n,ty)=>{if(i.buy)return '';const T=TYPES[ty]?TYPES[ty].n.toLowerCase():'';
+const offWhy=(i,n,ty,via)=>{if(i.buy)return '';const T=TYPES[ty]?TYPES[ty].n.toLowerCase():'',md=tripModes(ty,via===undefined?dVia:via);
   if((i.noT||[]).includes(ty))return 'not for '+T;
-  if(i.types&&!i.types.includes(ty))return 'not for '+T;
+  if(i.types&&!i.types.some(x=>md.includes(x)))return 'not for '+T+(hasVia(ty)?' by '+VIAS[md[1]][0].toLowerCase()+(md[1]==='road'?'':'ing'):'');
   const keep=i.kit==='Clothes'||ESSENTIAL.test(i.name);
   if(!keep&&i.lastT&&i.lastT[ty]===false)return 'unused last '+T+' trip';
   if(!keep&&rare(i,n))return 'rarely used';return ''};
@@ -1304,7 +1376,7 @@ const tripEnd=t=>addDays(t.start,+t.nights||0);
 const gapDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 function makeItems(t,closetItems){const ps=people(t),kids=ps.filter(p=>p.kid),out=[],kidClothes=kids.length&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)),workOn=closetItems.some(c=>/work clothes/i.test(c.name));
   closetItems.forEach(c=>{let q=qtyFor(c,t.nights);if(workOn&&/t-shirt/i.test(c.name))q=Math.min(q,2);const base={ref:c.id,name:c.name,kit:c.kit,last:!!c.last,stage:c.buy?'get':c.bag?'packed':'pack',bag:!!c.bag,qty:q,verdict:null};
-    let who=[''];if(c.ages){who=ps.filter(p=>fitsAge(c,p)).map(p=>p.id);if(!who.length)return}else if(ps.length>1){if(ALLSHARE.test(c.name)||NOONE.test(c.name))who=[''];else if(c.kit==='Kids'&&kids.length)who=kids.map(p=>p.id);else if(c.me)who=[ps[0].id];else if(isPersonal(c)){who=ps.filter(p=>!(p.kid&&(ADULT.test(c.name)||(kidClothes&&c.kit==='Clothes'&&c.perNight)))).map(p=>p.id);if(!who.length)return}}else who=[ps[0].id];
+    let who=[''];if(c.only){who=ps.filter(p=>c.only.includes(p.id)).map(p=>p.id);if(!who.length)who=ps.length>1?[ps[0].id]:['']}else if(c.ages){who=ps.filter(p=>fitsAge(c,p)).map(p=>p.id);if(!who.length)return}else if(ps.length>1){if(ALLSHARE.test(c.name)||NOONE.test(c.name))who=[''];else if(c.kit==='Kids'&&kids.length)who=kids.map(p=>p.id);else if(c.me)who=[ps[0].id];else if(isPersonal(c)){who=ps.filter(p=>fitsPerson(c,p)&&!(p.kid&&(ADULT.test(c.name)||(kidClothes&&c.kit==='Clothes'&&c.perNight)))).map(p=>p.id);if(!who.length)return}}else who=[ps[0].id];
     if(ps.length===1&&!c.ages)who=[''];
     who.filter(w=>!w||!(c.noW||[]).includes(w)).forEach(w=>out.push(Object.assign({id:uid(),who:w},base)))});return out}
 
@@ -1312,7 +1384,7 @@ let fold={};try{fold=JSON.parse(localStorage.getItem('pw:fold')||'{}')}catch(e){
 const isOpen=(k,def)=>k in fold?fold[k]:def;
 const sec=(k,def,title,count,body,cls='')=>{const todo=['pack','last','get'].includes(k),c=typeof count==='number'?count:null;
   const tag=c===null?'':c>0?`<span class="cnt">${c}</span>`:todo?'<span class="cnt done"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span><span class="vh">done</span></span>':'';
-  const fa=k==='pack'&&view==='trip';return `${fa?'<div class="secw">':''}<details class="sec ${cls}" data-fold="${k}"${isOpen(k,def)?' open':''}><summary><span class="st">${title}</span>${tag}</summary>${body}</details>${fa?'<button class="foldall fa-out" data-act="foldall" data-v="trip">Collapse all</button></div>':''}`};
+  const fa=k==='pack'&&view==='trip';return `${fa?'<div class="secw">':''}<details class="sec ${cls}" data-fold="${k}"${isOpen(k,def)?' open':''}><summary><h2 class="st">${title}</h2>${tag}</summary>${body}</details>${fa?'<button class="foldall fa-out" data-act="foldall" data-v="trip">Collapse all</button></div>':''}`};
 let S={closet:{items:[]},trips:{},prefs:{cur:null}},view='trip',ready=false,col=null,undo=null,pending=0,openId=null,dl=null;
 
 /* ---------- storage ---------- */
@@ -1328,14 +1400,16 @@ async function write(k){
   try{
     if(col){if(v===undefined)await col.doc(k).delete();else await col.doc(k).set(JSON.parse(JSON.stringify(v)))}
     else saveLocal(k);
-    if(col)setSaveFail(false)}catch(e){setSaveFail(true)}
+    if(col){failKeys.delete(k);setSaveFail(failKeys.size>0)}}catch(e){failKeys.add(k);setSaveFail(true)}
   finally{pending=Math.max(0,pending-1);if(!pending&&heldSnap)applySnap(heldSnap)}
 }
 let saveWarned=0;
-function saveLocal(k){try{const v=valOf(k);if(v===undefined)localStorage.removeItem('pw:'+k);else localStorage.setItem('pw:'+k,JSON.stringify(v));
-  const ks=JSON.stringify(allKeys());if(localStorage.getItem('pw:keys')!==ks)localStorage.setItem('pw:keys',ks);
-  setSaveFail(false)}
-  catch(e){setSaveFail(true)}}
+const failKeys=new Set();
+function saveLocal(k){const v=valOf(k);
+  try{if(v===undefined)localStorage.removeItem('pw:'+k);else localStorage.setItem('pw:'+k,JSON.stringify(v));failKeys.delete(k)}catch(e){failKeys.add(k);errLog('save failed','saveLocal '+k)}
+  try{const ks=JSON.stringify(allKeys().filter(x=>!failKeys.has(x)&&(x===k||localStorage.getItem('pw:'+x)!=null)));if(localStorage.getItem('pw:keys')!==ks)localStorage.setItem('pw:keys',ks)}catch(e){failKeys.add('keys')}
+  if(failKeys.has('keys')&&!failKeys.has(k)){try{localStorage.setItem('pw:keys',JSON.stringify(allKeys().filter(x=>!failKeys.has(x))));failKeys.delete('keys')}catch(e){}}
+  setSaveFail(failKeys.size>0)}
 function setSaveFail(on){const b=$('#sfail');if(b&&b.hidden===on)b.hidden=!on}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
 /* problems are kept on this device (last 20) so a tester can send them with Report a problem */
@@ -1356,7 +1430,7 @@ function clean(s){
   const str=(v,max=120)=>typeof v==='string'?v.slice(0,max):v==null?'':String(v).slice(0,max),num=(v,d=0)=>Number.isFinite(+v)?+v:d,obj=v=>v&&typeof v==='object'&&!Array.isArray(v),arr=v=>Array.isArray(v)?v:[];
   const kit=k=>Object.prototype.hasOwnProperty.call(KITS,k)?k:'Other',typ=k=>Object.prototype.hasOwnProperty.call(TYPES,k)?k:'flight',day=v=>/^\d{4}-\d{2}-\d{2}$/.test(v)?v:ymd(new Date());
   const sid=v=>{const x=str(v,40).replace(/[^\w-]/g,'');return x||uid()},tlist=v=>arr(v).filter(x=>Object.prototype.hasOwnProperty.call(TYPES,x));
-  const ci=i=>Object.assign(i,{ages:Array.isArray(i.ages)?i.ages.filter(a=>AGEN[a]):undefined,id:sid(i.id),name:str(i.name),kit:kit(i.kit),noT:tlist(i.noT),types:Array.isArray(i.types)?tlist(i.types):undefined,noW:arr(i.noW).map(x=>str(x,40)),trips:Math.max(0,Math.round(num(i.trips,0))),used:Math.max(0,Math.round(num(i.used,0))),qd:i.qd==null?i.qd:num(i.qd,0),qn:i.qn==null?i.qn:num(i.qn,1)});
+  const ci=i=>Object.assign(i,{only:Array.isArray(i.only)?i.only.map(String).slice(0,8):undefined,ages:Array.isArray(i.ages)?i.ages.filter(a=>AGEN[a]):undefined,id:sid(i.id),name:str(i.name),kit:kit(i.kit),noT:tlist(i.noT),types:Array.isArray(i.types)?tlist(i.types):undefined,noW:arr(i.noW).map(x=>str(x,40)),trips:Math.max(0,Math.round(num(i.trips,0))),used:Math.max(0,Math.round(num(i.used,0))),qd:i.qd==null?i.qd:num(i.qd,0),qn:i.qn==null?i.qn:num(i.qn,1)});
   const P=obj(s.prefs)?s.prefs:{},cp={};
   Object.entries(P).forEach(([k,v])=>{if(v==null||['string','number','boolean'].includes(typeof v))cp[k]=typeof v==='string'?str(v,200):v});
   cp.people=arr(P.people).filter(obj).map(p=>Object.assign({id:sid(p.id),name:str(p.name,40)||'Me',kid:!!p.kid},p.kid&&AGEN[p.age]?{age:p.age}:{}));if(!cp.people.length)delete cp.people;
@@ -1369,15 +1443,27 @@ function clean(s){
   const out={closet:{items:arr(obj(s.closet)?s.closet.items:[]).filter(obj).filter(i=>str(i.name).trim()).map(ci)},trips:{},prefs:cp};
   Object.entries(obj(s.trips)?s.trips:{}).forEach(([id,t])=>{if(!obj(t))return;const tid=sid(t.id||id);
     t.id=tid;t.name=str(t.name)||'Trip';t.type=typ(t.type);t.start=day(t.start);t.nights=Math.max(0,Math.min(365,num(t.nights,1)));
-    t.phase=['pack','review','done'].includes(t.phase)?t.phase:'pack';t.people=arr(t.people).filter(obj).map(p=>Object.assign({id:sid(p.id),name:str(p.name,40)||'Me',kid:!!p.kid},p.kid&&AGEN[p.age]?{age:p.age}:{}));t.from=str(t.from,60);
-    t.wish=arr(t.wish).filter(obj).map(w=>Object.assign(w,{name:str(w.name),kit:kit(w.kit)}));
+    t.phase=['pack','review','done'].includes(t.phase)?t.phase:'pack';t.people=arr(t.people).filter(obj).map(p=>Object.assign({id:sid(p.id),name:str(p.name,40)||'Me',kid:!!p.kid},p.kid&&AGEN[p.age]?{age:p.age}:{}));t.from=str(t.from,60);if(t.wx&&(typeof t.wx!=='object'||typeof t.wx.hi!=='number'))delete t.wx;['wxNo','dayList','sweepList'].forEach(k=>{if(t[k]!=null)t[k]=arr(t[k]).map(x=>str(x)).filter(Boolean).slice(0,60)});if(t.ck&&typeof t.ck!=='object')delete t.ck;if(!['road','flight','train'].includes(t.via))delete t.via;
+    t.wish=arr(t.wish).filter(obj).map(w=>Object.assign(w,{name:str(w.name),kit:kit(w.kit)},w.who?{who:String(w.who).slice(0,40)}:{}));
     t.items=arr(t.items).filter(obj).filter(i=>str(i.name).trim()).map(i=>Object.assign(i,{id:sid(i.id),ref:i.ref==null?i.ref:str(i.ref,40).replace(/[^\w-]/g,''),name:str(i.name),kit:kit(i.kit),stage:['get','pack','packed'].includes(i.stage)?i.stage:'pack',qty:Math.max(1,Math.min(99,Math.round(num(i.qty,1)))),who:i.who==null||i.who===''?i.who:str(i.who,40).replace(/[^\w-]/g,''),noT:tlist(i.noT)}));
     out.trips[tid]=t});
   if(out.prefs.cur&&!out.trips[out.prefs.cur])out.prefs.cur=null;
   return out;
 }
-function loadLocal(){try{const ks=JSON.parse(localStorage.getItem('pw:keys')||'[]');if(!ks.length)return;S=fromDocs(ks.map(k=>{const r=localStorage.getItem('pw:'+k);return[k,r?JSON.parse(r):null]}))}catch(e){}}
+let badKeys=[];
+function loadLocal(){let ks=[];try{ks=JSON.parse(localStorage.getItem('pw:keys')||'[]');if(!Array.isArray(ks))ks=[]}catch(e){ks=[]}
+  /* find anything saved even if the key list was lost or is out of date */
+  try{for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(/^pw:(closet|prefs|trip_[\w-]+)$/.test(k)&&!ks.includes(k.slice(3)))ks.push(k.slice(3))}}catch(e){}
+  if(!ks.length)return;badKeys=[];
+  const docs=ks.map(k=>{const r=localStorage.getItem('pw:'+k);if(r==null)return null;try{return[k,JSON.parse(r)]}catch(e){badKeys.push(k);try{localStorage.setItem('pw:bad:'+k,r);localStorage.removeItem('pw:'+k)}catch(x){}errLog('unreadable save','loadLocal '+k);return null}}).filter(Boolean);
+  try{S=fromDocs(docs)}catch(e){errLog(e&&e.message,'fromDocs');return}
+  /* a closet that couldn't be read is rebuilt from the trips, and someone with data never sees the starter again */
+  const trips=Object.values(S.trips);
+  if(!S.closet.items.length&&trips.length){const seen=new Map();trips.forEach(t=>t.items.forEach(i=>{if(i.ref&&!seen.has(i.ref))seen.set(i.ref,{id:i.ref,name:i.name,kit:i.kit,last:!!i.last,trips:0,used:0})}));S.closet.items=[...seen.values()];if(S.closet.items.length)queueMicrotask(()=>put('closet'))}
+  if((trips.length||S.closet.items.length)&&!S.prefs.welcomed){S.prefs.welcomed=1;if(!S.prefs.cur&&trips.length)S.prefs.cur=trips[0].id;queueMicrotask(()=>put('prefs'))}
+  if(badKeys.length)setTimeout(()=>toast(badKeys.length===1?'One saved piece couldn’t be read. It’s set aside, not deleted.':badKeys.length+' saved pieces couldn’t be read. They’re set aside, not deleted.'),900)}
 function syncTheme(){try{const m=S&&S.prefs&&S.prefs.theme;if(['auto','light','dark'].includes(m)&&m!==themePref){themePref=m;try{localStorage.setItem('pw:theme',m)}catch(x){}}applyTheme()}catch(x){}}
+addEventListener('storage',e=>{if(col||!ready||!e.key||!/^pw:(closet|prefs|keys|trip_)/.test(e.key))return;if(Object.keys(timers).length)flushSaves();loadLocal();upkeep();render()});
 function fallback(){col=null;if(!dl)dl={save:({filename,data})=>new Promise(res=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.json')?'application/json':'text/calendar'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);res()})};loadLocal();ready=true;syncTheme();upkeep();render.n=0;render()}
 /* remote changes: keep anything still waiting to save, take the rest from the server */
 let heldSnap=null;
@@ -1434,19 +1520,22 @@ const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,seedC=(key,t
 /* cheeks start at their old size in the new markup, then grow to the new size on the next frames */
 /* keep the trip name from covering the hamster: shrink it, then wrap it, only when they would overlap */
 function fitPlank(){const st=document.querySelector('#app .stage'),pk=st&&st.querySelector('.plank'),hm=st&&st.querySelector('.art.ham .sham');if(!pk||!hm)return;
-  pk.style.fontSize=pk.style.maxWidth=pk.style.whiteSpace='';st.classList.remove('over');
+  pk.style.fontSize=pk.style.maxWidth=pk.style.whiteSpace=pk.style.lineHeight=pk.style.webkitLineClamp=pk.style.maxHeight='';st.classList.remove('over');
   const hits=()=>{const pr=pk.getBoundingClientRect(),hr=hm.getBoundingClientRect();return pr.right>hr.left-6&&pr.bottom>hr.top+4};
   if(!hits())return;
-  const avail=Math.max(110,hm.getBoundingClientRect().left-6-pk.getBoundingClientRect().left),lines=()=>pk.getBoundingClientRect().height/(parseFloat(getComputedStyle(pk).lineHeight)||parseFloat(getComputedStyle(pk).fontSize)*1.15);
+  const avail=Math.max(110,hm.getBoundingClientRect().left-6-pk.getBoundingClientRect().left),lines=()=>{const cs=getComputedStyle(pk);return (pk.scrollHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom))/(parseFloat(cs.lineHeight)||parseFloat(cs.fontSize)*1.15)};
   let f=parseFloat(getComputedStyle(pk).fontSize);
   for(let n=0;n<12&&hits()&&f>22;n++){f-=2;pk.style.fontSize=f+'px'}
   if(!hits())return;
-  pk.style.maxWidth=avail+'px';pk.style.whiteSpace='normal';
-  for(let n=0;n<12&&(pk.scrollWidth>pk.clientWidth+1||lines()>2.2)&&f>20;n++){f-=1;pk.style.fontSize=f+'px'}
-  if(pk.scrollWidth>pk.clientWidth+1||lines()>2.2){pk.style.maxWidth=pk.style.whiteSpace='';pk.style.fontSize='22px';st.classList.add('over')}}
+  pk.style.maxWidth=avail+'px';pk.style.whiteSpace='normal';pk.style.lineHeight='1.1';pk.style.webkitLineClamp='none';pk.style.maxHeight='none';
+  for(let n=0;n<16&&(pk.scrollWidth>pk.clientWidth+1||lines()>2.2||pk.offsetHeight+10>st.clientHeight)&&f>16;n++){f-=1;pk.style.fontSize=f+'px'}
+  if(pk.scrollWidth>pk.clientWidth+1||lines()>2.2||pk.offsetHeight+10>st.clientHeight){pk.style.maxWidth=pk.style.whiteSpace=pk.style.webkitLineClamp=pk.style.maxHeight='';pk.style.lineHeight='1.12';pk.style.fontSize='20px';st.classList.add('over')}}
+/* the font arrives as a file now, so measure again once it has loaded */
+try{document.fonts.addEventListener('loadingdone',()=>{fitPlank();pfFade()});document.fonts.ready.then(()=>fitPlank())}catch(x){}
 addEventListener('resize',()=>{clearTimeout(fitPlank.t);fitPlank.t=setTimeout(fitPlank,120)});
 function growCheeks(root){root.querySelectorAll('[data-key]').forEach(hc=>{const key=hc.dataset.key,to=+hc.dataset.c,from=lastC[key];lastC[key]=to;
   if(from==null||from===to)return;if(RM()){hc.style.setProperty('--c',to);return}
+  if(to>from){hc.classList.remove('puff');void hc.getBBox;requestAnimationFrame(()=>hc.classList.add('puff'));setTimeout(()=>hc.classList.remove('puff'),600)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>{hc.style.setProperty('--c',to);if(false){setTimeout(()=>hc.classList.remove('chomp'),560)}}))})}
 function saveUI(){if(!ready)return;try{localStorage.setItem('pw:ui',JSON.stringify({view,pf,y:Math.round(scrollY),cur:S.prefs.cur||null,ts:Date.now()}))}catch(x){}}
 {const hd=document.querySelector('header.top');addEventListener('scroll',()=>{const on=scrollY>4;if(hd.classList.contains('scrolled')!==on)hd.classList.toggle('scrolled',on)},{passive:true})}
@@ -1468,11 +1557,14 @@ function setName(v){v=(v||'').trim().slice(0,20);S.prefs.name=v||undefined;if(!v
   Object.values(S.trips).forEach(t=>{(t.people||[]).forEach(p=>{if(p.id==='p0'&&p.name!==nm){p.name=nm;put('trip_'+t.id)}})});
   (S.prefs.people||[]).forEach(p=>{if(p.id==='p0')p.name=nm});syncMe();put('prefs')}
 /* keeps saved data current (dates move on, old saves get upgraded); drawing never changes data */
-function upkeep(){if(!ready)return;
+function upkeep(){if(!ready)return;try{Object.values(S.trips).forEach(t=>wxFetch(t))}catch(x){}
   if(S.prefs&&!(S.prefs.mig&&S.prefs.mig.id)){let ch=false;(S.closet.items||[]).forEach(i=>{if(/^id or passport$/i.test(i.name)&&!i.types&&!(i.noT&&i.noT.length)){i.types=['flight','train','cruise'];ch=true}});S.prefs.mig=Object.assign({},S.prefs.mig,{id:1});put('prefs');if(ch)put('closet')}
   Object.values(S.trips).forEach(t=>{if(t.phase==='review'&&daysTo(t.start)>0&&!t.outAt){t.phase='pack';put('trip_'+t.id)}
     if(t.phase==='pack'&&!t.autoRv&&daysTo(t.start)+(+t.nights||0)<0){t.phase='review';t.autoRv=true;put('trip_'+t.id)}})}
 setInterval(()=>{const d=ymd(new Date());if(upkeep.d&&upkeep.d!==d){upkeep();render()}upkeep.d=d},60000);
+/* people chips that run off the edge fade out, so it's clear they scroll */
+function pfFade(){document.querySelectorAll('#app .pf').forEach(p=>{const on=p.scrollWidth-p.clientWidth-p.scrollLeft>4;if(p.classList.contains('fadeR')!==on)p.classList.toggle('fadeR',on);if(!p.dataset.fw){p.dataset.fw=1;p.addEventListener('scroll',pfFade,{passive:true})}})}
+addEventListener('resize',pfFade);
 function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   syncMe();restoreUI();
   {const ct=cur();document.documentElement.dataset.type=(ct&&ct.type)||'flight'}
@@ -1499,7 +1591,7 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   const mv=app.querySelector('.hero .mover'),fill=app.querySelector('.hero .prog i'),tid=(cur()||{}).id;
   if(mv&&fill&&tid){const to=parseFloat(mv.style.left)||0,from=lastPct[tid];lastPct[tid]=to;
     if(from!=null&&from!==to&&!matchMedia('(prefers-reduced-motion: reduce)').matches){mv.style.transition=fill.style.transition='none';mv.style.left=from+'%';fill.style.width=from+'%';mv.offsetWidth;mv.style.transition=fill.style.transition='';requestAnimationFrame(()=>{mv.style.left=to+'%';fill.style.width=to+'%'})}}
-  growCheeks(app);fitPlank();
+  growCheeks(app);fitPlank();pfFade();
   if(fk)refocus(fk);
   syncFold();
   if(window.syncTitle)syncTitle();
@@ -1535,8 +1627,35 @@ document.querySelector('.bmark').innerHTML=MARK;
 const WVID='media/welcome.mp4',WPOST='media/welcome.jpg',WVID_D='media/welcome-dark.mp4',WPOST_D='media/welcome-dark.jpg';
 const isDark=()=>themePref==='dark'||(themePref!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(document.body.classList.contains('wel')){const v=$('#app .wscene video');if(v){v.poster=isDark()?WPOST_D:WPOST;v.src=isDark()?WVID_D:WVID;v.play().catch(()=>{})}document.documentElement.classList.toggle('wdark',isDark());document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=isDark()?'#16233F':'#CFE3FF')}});
+
+/* ---------- weather: forecast inside two weeks, otherwise last year's weather on the same dates ---------- */
+const WXF=/^en-US/.test(navigator.language||'en-US');
+const wxRules=w=>{const out=[];const cold=WXF?45:7,cool=WXF?62:16,hot=WXF?82:28;
+  if(w.rain)out.push(['Rain jacket','Clothes',1],['Umbrella','Other',0]);
+  if(w.lo<=cold)out.push(['Warm coat','Clothes',1],['Hat and gloves','Clothes',1]);else if(w.lo<=cool)out.push(['Jacket','Clothes',1]);
+  if(w.hi>=hot)out.push(['Sunscreen','Toiletries',0],['Sun hat','Clothes',1]);
+  return out};
+const wxLine=w=>{if(!w||w.lo==null)return '';const u=WXF?'°F':'°C';return `${Math.round(w.lo)}–${Math.round(w.hi)}${u}${w.rain?', rain likely':''}${w.snow?', snow possible':''}${w.src==='typical'?' · usual for these dates':''}`};
+async function wxFetch(t){if(!t||!t.name||t.phase==='done'||typeof fetch!=='function')return;const d=daysTo(t.start);if(d+(+t.nights||0)<0)return;
+  const today=ymd(new Date()),near=d<=14;if(t.wx&&t.wx.q===t.name&&t.wx.on===today&&(t.wx.src==='forecast'||!near))return;if(wxFetch.busy&&wxFetch.busy[t.id])return;if((wxFetch.fail||{})[t.id]>Date.now()-18e5)return;(wxFetch.busy=wxFetch.busy||{})[t.id]=1;
+  try{const g=await (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&language=en&name='+encodeURIComponent(t.name.split(/[,(]| and /)[0].trim()))).json();const p=g&&g.results&&g.results[0];if(!p)return;
+    const a=t.start,b=addDays(t.start,Math.max(0,+t.nights||0)),u=WXF?'&temperature_unit=fahrenheit':'';let url;
+    if(near)url=`https://api.open-meteo.com/v1/forecast?latitude=${p.latitude}&longitude=${p.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max,snowfall_sum&timezone=auto&start_date=${a<today?today:a}&end_date=${b<today?today:(gapDays(today,b)>15?addDays(today,15):b)}${u}`;
+    else{const y=s=>(+s.slice(0,4)-1)+s.slice(4);url=`https://archive-api.open-meteo.com/v1/archive?latitude=${p.latitude}&longitude=${p.longitude}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum&timezone=auto&start_date=${y(a)}&end_date=${y(b)}${u}`}
+    const r=await (await fetch(url)).json(),dl=r&&r.daily;if(!dl||!dl.temperature_2m_max)return;
+    const hi=Math.max(...dl.temperature_2m_max.filter(x=>x!=null)),lo=Math.min(...dl.temperature_2m_min.filter(x=>x!=null));if(!isFinite(hi)||!isFinite(lo))return;
+    const rain=near?(dl.precipitation_probability_max||[]).some(x=>x>=50):(dl.precipitation_sum||[]).filter(x=>x>=2).length>=Math.max(1,Math.ceil((dl.precipitation_sum||[]).length/3));
+    const snow=(dl.snowfall_sum||[]).some(x=>x>0.5);
+    const T=S.trips[t.id];if(!T)return;T.wx={q:t.name,on:today,src:near?'forecast':'typical',hi,lo,rain,snow,place:p.name};put('trip_'+t.id);if(view==='trip'&&cur()&&cur().id===t.id)render()}
+  catch(x){(wxFetch.fail=wxFetch.fail||{})[t.id]=Date.now()}finally{delete wxFetch.busy[t.id]}}
+function wxPicks(t){if(!t.wx||t.phase==='review')return [];const have=new Set(t.items.map(i=>i.name.toLowerCase()));const no=new Set((t.wxNo||[]).map(x=>x.toLowerCase()));
+  return wxRules(t.wx).filter(([n])=>!have.has(n.toLowerCase())&&!no.has(n.toLowerCase())&&!(n==='Jacket'&&have.has('warm coat')))}
+function wxHTML(t){const p=wxPicks(t);if(!p.length)return '';return `<div class="wxp"><p><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.hi>=(WXF?82:28)?'wb_sunny':'ac_unit'}"/></svg></span><span><b>For the weather</b> · ${esc(wxLine(t.wx))}</span></p><div class="wxb">${p.map(([n])=>`<button data-act="wxadd" data-v="${esc(n)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>${esc(n)}</button>`).join('')}${p.length>1?'<button class="txt" data-act="wxadd" data-v="*">Add all</button>':''}<button class="txt" data-act="wxno">Not now</button></div></div>`}
+function wxAdd(t,names){const ps=people(t);let n=0;names.forEach(nm=>{const r=wxRules(t.wx).find(x=>x[0]===nm);if(!r)return;let c=S.closet.items.find(x=>x.name.toLowerCase()===nm.toLowerCase());
+  if(!c){c=Object.assign(mkItem(r[1],[nm]),r[2]?{personal:true}:{personal:false});S.closet.items.push(c)}
+  const made=makeItems(t,[c]);t.items.push(...made);n+=made.length});put('closet');put('trip_'+t.id);render();toast(n===1?'Added 1 item':'Added '+n+' items')}
 function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet"><h1>Cheekmate</h1><p class="wl">Your packing buddy</p>
-  <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></form></div></div>`}
+  <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></form><button class="txt wrestore" data-act="wrestore">I have a backup</button></div></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
   const pre=['Clothes','Toiletries','Tech','Documents','Health'];
@@ -1548,7 +1667,7 @@ function startHTML(){
 
 function tripHTML(){
   const t=cur();
-  if(!t)return '<div class="empty"><h2>Where to next?</h2><p><button class="pri go" data-act="new">Plan a trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></p></div>';
+  if(!t)return '<div class="empty"><svg class="emham" viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.15">'+HAM({shadow:1})+'</g></svg><h2>Where to next?</h2><p><button class="pri go" data-act="new">Plan a trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></p></div>';
   const d=daysTo(t.start),over=d+(+t.nights||0)<0,when=d>1?'In '+d+' days':d===1?'Tomorrow':d===0?'Today':over?'Back home':'Away';
   const trips=open(),out=lastOut(t);
   const n=t.items.length,k=t.items.filter(i=>i.stage==='packed').length,rv=t.items.filter(i=>i.stage==='packed'),pct=(t.phase==='review'&&(daysTo(t.start)<=0||t.outAt))||(daysTo(t.start)+(+t.nights||0)<0)?100:n?k/n*100:0;
@@ -1558,15 +1677,16 @@ function tripHTML(){
   const FIELDS=`<p class="fline"><span class="ms ic" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span><span>${fmt(t.start)} · ${+t.nights||0} night${t.nights==1?'':'s'} · <b>${over?'Ended '+fmt(tripEnd(t)):when}</b></span></p>`+`<div class="fields"><div><span class="lab">Departs</span><b>${fmt(t.start)}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">${over?'Trip':TRIP_TYPES[ty].go}</span><b>${over?'Ended '+fmt(tripEnd(t)).replace(' ','\u00a0'):when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
   const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
-  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&!(daysTo(t.start)===0&&t.wasRv)?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Final call <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder set for 8 pm, ${fmt(addDays(t.start,-1))}</p>`:dl?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}<!--strip-->`;
+  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&!(daysTo(t.start)===0&&t.wasRv)?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Final call <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder set for 8 pm, ${fmt(addDays(t.start,-1))}</p>`:dl?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}${!over&&daysTo(t.start)<=0&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
   const FROMLINE=!TRIP_TYPES[ty].fromWord?'':(t.from||(FROM[ty]||[])[2]&&S.prefs.home)?`<p class="from2">${TRIP_TYPES[ty].fromWord}${esc(t.from||S.prefs.home)}</p>`:'';
   const AR='<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-north_east"/></svg></span>';
   const HC=t.phase==='review'?rvC(t):(n?(k/n).toFixed(3):0);
 
     const PROG=(TRIP_TYPES[ty]||TRIP_TYPES.flight).prog;
+  const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><section class="hero ${ty}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}<div class="stage"><svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${SCENES[ty]||SCENES.flight}</svg><svg class="art ham" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g transform="${HPOS[ty]||HPOS.flight}"><g class="sham" data-c="${HC}" data-key="${esc(t.id)}s${t.phase}" style="--c:${seedC(t.id+'s'+t.phase,HC)}">${HAM()}</g></g></svg><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div>${FLINE}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><section class="hero ${ty}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}<div class="stage"><svg class="art" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">${SCENES[ty]||SCENES.flight}</svg><svg class="art ham" viewBox="0 0 400 160" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g transform="${HPOS[ty]||HPOS.flight}"><g class="sham" data-c="${HC}" data-key="${esc(t.id)}s${t.phase}" style="--c:${seedC(t.id+'s'+t.phase,HC)}">${HAM()}</g></g></svg><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
@@ -1607,8 +1727,8 @@ function groupRow(t,g,hint,cls){const i=g[0],tot=g.reduce((a,x)=>a+(x.qty||1),0)
   ${openId===i.id?`<div class="opts">${i.stage!=='get'?'<button data-act="gset" data-v="get">Need to buy or prep</button>':''}${i.stage==='packed'?'<button data-act="gset" data-v="pack">Unpack</button>':''}<button data-act="glast" aria-pressed="${!!i.last}">Pack last</button>${g.length>1?g.map(x=>`<button data-act="gdrop" data-v="${esc(x.id)}">Not for ${esc(pName(t,x.who))}</button>`).join(''):''}${i.who?`<button data-act="pf1" data-v="${esc(i.who)}">Amount per person</button>`:''}<button data-act="grm" class="danger">${g.length>1?'Remove for everyone':'Remove'}</button></div>`:''}</li>`}
 function buyHTML(t,open){
   const w=t.wish||[];
-  return sec('buynext',open,'Buy for next time',(t.wish||[]).length,`<ul class="list">${w.map((x,n)=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}</span></span><button class="more" data-act="rmwish" data-n="${n}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></li>`).join('')}</ul>
-  <form class="add" data-act="addwish"><input type="text" id="w-name" pattern=".*[^ ].*" list="names" placeholder="e.g. Sunscreen" maxlength="40" required aria-label="Item to buy for next time" autocomplete="off">${kitSelect('w-kit','Other')}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`);
+  return sec('buynext',open,'Buy for next time',(t.wish||[]).length,`<ul class="list">${w.map((x,n)=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}${x.who?`<span class="sub">${x.who==='shared'?'Shared':esc(pName(t,x.who))}</span>`:''}</span></span><button class="more" data-act="rmwish" data-n="${n}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></li>`).join('')}</ul>
+  <form class="add" data-act="addwish"><input type="text" id="w-name" pattern=".*[^ ].*" list="names" placeholder="e.g. Sunscreen" maxlength="40" required aria-label="Item to buy for next time" autocomplete="off">${kitSelect('w-kit','Other')}${people(t).length>1?`<select id="w-who" aria-label="Who it’s for"><option value="">Everyone</option><option value="shared">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`);
 }
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(ready&&view==='trip')render()});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1620,12 +1740,14 @@ function packHTML(t){
   const get=t.items.filter(i=>i.stage==='get'),to=t.items.filter(i=>i.stage==='pack'&&!i.last),last=t.items.filter(i=>i.stage==='pack'&&i.last),pk=t.items.filter(i=>i.stage==='packed');
   const away=daysTo(T.start)<0;
   let h=turnHTML(T)+(away?buyHTML(T,true):'')+pfBar(T);
+  {const kp=people(T).find(p=>p.id===pf&&p.kid);if(kp&&T.items.some(i=>i.who===kp.id)&&!away)h+=`<p class="kidgo"><button data-act="kidmode" data-v="${esc(kp.id)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-child_care"/></svg></span>Let ${esc(kp.name)} pack</button></p>`}
+  if(!away&&T.phase!=='review')h+=wxHTML(T);
   if(get.length)h+=sec('get',true,'Buy or prep',get.length,`<p class="note">${(()=>{const bb=addDays(t.start,-1),dd=daysTo(bb);return daysTo(t.start)<=0?'Pick up when you can':dd<=0?'Buy today':'Buy by '+fmt(bb)})()} · <button class="copy" data-act="shop">Copy shopping list</button></p><ul class="list">${rows(T,get,'Ready')}</ul>`);
   const ADD=`<form class="add" data-act="additem"><input type="text" id="ai-name" pattern=".*[^ ].*" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`;
   if(!S.prefs.coach&&T.items.filter(i=>i.stage==='packed').length>=3){S.prefs.coach=1;put('prefs')}
   const COACH=!S.prefs.coach&&to.length?`<div class="coach"><p><b>Tap the circle</b> when it’s packed.</p><button data-act="coachok">Got it</button></div>`:'';
-  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||`<li class="note">${last.length?'All packed. Just the last few left.':'Everything’s packed.'}</li>`}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
-  if(last.length)h+=sec('last',true,'Pack last',last.length,`${dl?'<p class="note"><button class="copy" data-act="ics">Add to calendar</button></p>':''}<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>${last.length&&!(d0=>d0===0||d0===1)(daysTo(t.start))?'<p style="margin-top:4px"><button data-act="leave">Open final call</button></p>':''}`);
+  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Cheeks full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&!T.outAt?'<button class="pri" data-act="leave">Final call</button>':''}</li>`)}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
+  if(last.length)h+=sec('last',true,'Pack last',last.length,`<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
   if(!away)h+=buyHTML(T,(T.wish||[]).length>0);
   h+=installHTML();
@@ -1658,6 +1780,7 @@ function closetHTML(){
 }
 
 let hf='all';
+const fmtRange=(a,b)=>{if(a===b)return fmt(a);const A=parse(a),B=parse(b);return A.getMonth()===B.getMonth()?fmt(a)+'–'+B.getDate():fmt(a)+' – '+fmt(b)};
 function historyHTML(){
   const all=Object.values(S.trips).filter(t=>t.phase==='done').sort((a,b)=>a.start<b.start?1:-1);
   const used=[...new Set(all.map(t=>t.type||'flight'))];if(hf!=='all'&&!used.includes(hf))hf='all';
@@ -1670,7 +1793,7 @@ function historyHTML(){
   ${done.length?'<ul class="hcards">'+done.map(t=>{const s=stat(t),ty=tOf(t),k=t.type||'flight';return `<li class="hcard" style="--tc:${ty.c}">
     <div class="hc-top"><span class="ttag"><i>${tIcon(k)}</i>${ty.n}</span><button class="hc-x" data-act="rmtrip" data-tid="${esc(t.id)}" aria-label="Remove ${esc(t.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-delete"/></svg></span></button></div>
     <h3>${esc(t.name)}</h3>
-    <div class="fields"><div><span class="lab">Dates</span><b>${fmt(t.start)}${parse(t.start).getFullYear()!==new Date().getFullYear()?', '+parse(t.start).getFullYear():''}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">Used</span><b>${s.u} of ${s.n}</b></div></div>
+    <div class="fields"><div><span class="lab">Dates</span><b>${fmtRange(t.start,tripEnd(t))}${parse(t.start).getFullYear()!==new Date().getFullYear()?', '+parse(t.start).getFullYear():''}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">Used</span><b>${s.u} of ${s.n}</b></div></div>
     ${s.n?`<div class="hc-bar" role="img" aria-label="${s.pct}% of packed items used"><i style="width:${s.pct}%"></i></div>`:''}
     ${s.skip.length?`<div class="hc-skip"><span class="lab">Didn’t use</span><p>${s.skip.map(x=>`<span>${esc(x)}</span>`).join('')}</p></div>`:''}
     <button class="hc-like" data-act="like" data-tid="${esc(t.id)}">Pack like this <span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></button></li>`}).join('')+'</ul>':''}`;
@@ -1742,14 +1865,19 @@ async function ics(t){
 
 /* ---------- new trip ---------- */
 const dlg=$('#dlg');
-let editId=null,lastHint=new Set(),unticked=new Set(),ticked=new Set(),opener=null,dPeople=[],dType='flight';
-let prevType=null;
+let editId=null,lastHint=new Set(),unticked=new Set(),ticked=new Set(),softOut=new Set(),opener=null,dPeople=[],dType='flight';
+let prevType=null,dVia='road';
+const VIAS={road:['Drive','directions_car'],flight:['Fly','flight'],train:['Train','train']};
+const hasVia=ty=>['park','camp','cruise'].includes(ty);
+const tripModes=(ty,via)=>hasVia(ty)?[ty,via||'road']:[ty];
+function drawVia(){const w=$('#f-via-w');w.hidden=!hasVia(dType);if(w.hidden)return;$('#f-via').innerHTML=Object.entries(VIAS).map(([k,[n,icn]])=>`<button type="button" role="radio" data-via="${k}" aria-checked="${dVia===k}" tabindex="${dVia===k?0:-1}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${icn}"/></svg></span>${n}</button>`).join('')}
+
 function applyFrom(){$('#f-name').placeholder=TO_EG[dType]||'';const f=FROM[dType],l=$('#f-from-l'),inp=$('#f-from');l.hidden=!f;if(!f){prevType=dType;return}
   $('#f-from-t').textContent=f[0];inp.placeholder=f[1];
   const home=S.prefs.home||'';
   if(!editId&&prevType!==dType){if(f[2]&&!inp.value)inp.value=home;else if(!f[2]&&inp.value===home)inp.value=''}
   prevType=dType}
-function drawTypes(){applyFrom();$('#f-type').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" role="radio" data-type="${k}" aria-checked="${dType===k}" tabindex="${dType===k?0:-1}" style="--tc:${v.c}"><svg class="tc-art" viewBox="120 0 280 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[k]}<g transform="${HPOS[k]}"><g style="--c:.35">${HAM()}</g></g></svg><span class="tc-n"><i>${tIcon(k)}</i>${v.n}</span><span class="tc-ok" aria-hidden="true"><span class="ic ms"><svg class="mi"><use href="#m-check"/></svg></span></span></button>`).join('');
+function drawTypes(){applyFrom();drawVia();$('#f-type').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" role="radio" data-type="${k}" aria-checked="${dType===k}" tabindex="${dType===k?0:-1}" style="--tc:${v.c}"><svg class="tc-art" viewBox="120 0 280 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[k]}<g transform="${HPOS[k]}"><g style="--c:.35">${HAM()}</g></g></svg><span class="tc-n"><i>${tIcon(k)}</i>${v.n}</span><span class="tc-ok" aria-hidden="true"><span class="ic ms"><svg class="mi"><use href="#m-check"/></svg></span></span></button>`).join('');
   const kit=tKits(dType).find(k=>STARTER[k]&&!S.closet.items.some(i=>i.kit===k)),tip=$('#f-tip');
   if(!editId&&kit){tip.hidden=false;tip.style.setProperty('--tc',TYPES[dType].c);tip.innerHTML=`<span>No ${kit.toLowerCase()} gear yet</span><button type="button" id="f-addkit">Add basics</button>`}
   else tip.hidden=true}
@@ -1769,6 +1897,8 @@ function addStarter(k){if(!STARTER[k]||S.closet.items.some(i=>i.kit===k))return 
 const ESSENTIAL=/glasses|contacts|medic|meds\b|pain|inhaler|epi|first aid|passport|\bid\b|license|wallet|keys|phone charger|insurance|tickets?|boarding/i;
 const needDocs=()=>{if(editId||!['flight','train','cruise'].includes(dType))return;const x=document.querySelector('#f-kits input[value="Documents"]');if(!x||!x.checked)turnOnKit('Documents')};
 function turnOnKit(k){const keep=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value);if(addStarter(k)){$('#f-kits').innerHTML=kitsHTML()}setKits([...new Set([...keep,k])]);drawTypes();preview()}
+$('#f-via').addEventListener('click',e=>{const b=e.target.closest('[data-via]');if(!b)return;dVia=b.dataset.via;S.prefs.via=dVia;drawVia();if(!editId){needDocs&&0;preview()}const nb=$(`#f-via [data-via="${dVia}"]`);if(nb)nb.focus()});
+$('#f-via').addEventListener('keydown',e=>{const ks=Object.keys(VIAS),d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!d)return;e.preventDefault();const b=$(`#f-via [data-via="${ks[(ks.indexOf(dVia)+d+ks.length)%ks.length]}"]`);if(b)b.click()});
 $('#f-type').addEventListener('keydown',e=>{const keys={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in keys)&&e.key!=='Home'&&e.key!=='End')return;e.preventDefault();
   const ks=Object.keys(TYPES),i=ks.indexOf(dType),n=e.key==='Home'?0:e.key==='End'?ks.length-1:(i+keys[e.key]+ks.length)%ks.length;const b=$(`#f-type [data-type="${ks[n]}"]`);if(b)b.click()});
 $('#f-type').addEventListener('click',e=>{const b=e.target.closest('[data-type]');if(!b)return;dType=b.dataset.type;drawTypes();
@@ -1779,7 +1909,7 @@ $('#f-tip').addEventListener('click',e=>{if(e.target.id!=='f-addkit')return;cons
 function drawPeople(){$('#f-people').innerHTML=dPeople.map((p,n)=>`<span>${esc(p.name)}${p.kid?`&nbsp;<small>(${AGEN[p.age||'kid'].toLowerCase()})</small>`:''}${dPeople.length>1?`<button type="button" data-prm="${n}" aria-label="Remove ${esc(p.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button>`:''}</span>`).join('');if(!editId)preview()}
 $('#f-del').addEventListener('click',async()=>{const id=editId,tr=S.trips[id];if(!tr)return;if(!(await askSure({title:'Delete '+tr.name+'?',msg:'Its packing list goes too.',label:'Delete trip'})))return;dlg.close();delete S.trips[id];put('trip_'+id);const prevCur=S.prefs.cur;const nx=open()[0];S.prefs.cur=nx?nx.id:null;put('prefs');pf='all';render();
   toast('Deleted '+tr.name,()=>{S.trips[id]=tr;S.prefs.cur=prevCur;put('trip_'+id);put('prefs')})});
-$('.pages').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;const nm=$('#f-pname').value.trim();if(!nm){$('#f-pname').focus();return}const age=b.dataset.page,isKid=age!=='adult';dPeople.push(Object.assign({id:uid(),name:nm,kid:isKid},isKid?{age}:{}));
+$('.pages').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(!b)return;const nm=$('#f-pname').value.trim();if(!nm){$('#f-pname').focus();return}if(dPeople.some(p=>p.name.toLowerCase()===nm.toLowerCase())){toast(`${nm} is already going. Add a last initial?`);$('#f-pname').focus();return}const age=b.dataset.page,isKid=age!=='adult';dPeople.push(Object.assign({id:uid(),name:nm,kid:isKid},isKid?{age}:{}));
   if(isKid){const keep=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value);if(addKidItems(age,dType))$('#f-kits').innerHTML=kitsHTML();setKits([...new Set([...keep,'Kids',...(dType==='park'?['Theme park']:[])])]);drawTypes();preview();toast(nm+' added with '+AGEN[age].toLowerCase()+' things')}$('#f-pname').value='';drawPeople();$('#f-pname').focus()});
 $('#f-pname').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const b=$('.pages [data-page=adult]');b.click()}});
 $('#f-people').addEventListener('click',e=>{const b=e.target.closest('[data-prm]');if(!b)return;dPeople.splice(+b.dataset.prm,1);drawPeople()});
@@ -1797,10 +1927,10 @@ function showDlg(){opener=document.activeElement;setTimeout(()=>{dlgSnap=formSta
 dlg.addEventListener('click',e=>{if(e.target===dlg)closeTripSheet()});
 dlg.addEventListener('cancel',e=>{e.preventDefault();closeTripSheet()});
 const focusHead=()=>{const h=$('#app h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}};
-dlg.addEventListener('close',()=>setTimeout(()=>{if(opener&&document.contains(opener))opener.focus();else focusHead()},0));
+dlg.addEventListener('close',()=>setTimeout(()=>{if(!undo)hideToast();if(opener&&document.contains(opener))opener.focus();else focusHead()},0));
 function openNew(src){
   if(!S.closet.items.length){toast('Pick what you usually bring first');return}
-  clearNameErr();$('#f-del').hidden=true;$('#f-prev').innerHTML='';editId=null;unticked=new Set();ticked=new Set();lastHint=new Set();prevType=null;dType=src?src.type||'flight':S.prefs.lastType||'flight';$('#dlg-h').textContent=src?'Pack like your '+src.name+' trip':'Plan a trip';$('#f-go').textContent='Start packing';$('#f-more').hidden=false;
+  clearNameErr();$('#f-del').hidden=true;$('#f-prev').innerHTML='';editId=null;unticked=new Set();ticked=new Set();softOut=new Set();lastHint=new Set();prevType=null;dVia=(src&&src.via)||S.prefs.via||'road';dType=src?src.type||'flight':S.prefs.lastType||'flight';$('#dlg-h').textContent=src?'Pack like your '+src.name+' trip':'Plan a trip';$('#f-go').textContent='Start packing';$('#f-more').hidden=false;
   $('#f-name').value='';$('#f-from').value=S.prefs.home||'';{let st=addDays(ymd(new Date()),S.prefs.lead??1);const nn=+(S.prefs.lastNights??2);for(let g=0;g<20;g++){const en=addDays(st,nn),x=open().find(o=>overlaps(st,en,o.start,tripEnd(o)));if(!x)break;st=addDays(tripEnd(x),1)}$('#f-start').value=st}$('#f-nights').value=S.prefs.lastNights??2;
   const have=[...new Set(S.closet.items.map(i=>i.kit))],lastK=S.prefs.lastKits;
   $('#f-kits').innerHTML=kitsHTML();
@@ -1817,19 +1947,19 @@ function openNew(src){
 function clearNameErr(){$('#f-name').classList.remove('bad');$('#f-name-err').hidden=true}
 function openEdit(t){
   clearNameErr();$('#f-del').hidden=false;editId=t.id;$('#dlg-h').textContent='Edit trip';$('#f-go').textContent='Save';$('#f-more').hidden=true;
-  $('#f-name').value=t.name;$('#f-from').value=t.from||'';prevType=null;$('#f-start').value=t.start;$('#f-nights').value=+t.nights||0;dType=t.type||'flight';drawTypes();dPeople=JSON.parse(JSON.stringify(people(t)));drawPeople();checkClash();showDlg();
+  $('#f-name').value=t.name;$('#f-from').value=t.from||'';prevType=null;$('#f-start').value=t.start;$('#f-nights').value=+t.nights||0;dType=t.type||'flight';dVia=t.via||'road';drawTypes();dPeople=JSON.parse(JSON.stringify(people(t)));drawPeople();checkClash();showDlg();
 }
 function preview(){
-  document.querySelectorAll('#f-prev input').forEach(x=>{if(x.checked)unticked.delete(x.value);else if(!x.dataset.auto)unticked.add(x.value)});
+  document.querySelectorAll('#f-prev input').forEach(x=>{if(x.checked){unticked.delete(x.value);softOut.delete(x.value)}else if(!x.dataset.auto)unticked.add(x.value)});
   const ks=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value),n=$('#f-nights').value;
-  $('#f-prev').innerHTML=S.closet.items.filter(i=>ks.includes(i.kit)&&(!i.ages||dPeople.some(p=>fitsAge(i,p)))).map(i=>{const st=statFor(i,n),kidC=dPeople.some(p=>p.kid)&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)&&ks.includes('Kids')),np=i.ages?dPeople.filter(p=>fitsAge(i,p)).length:dPeople.length>1?(ALLSHARE.test(i.name)||NOONE.test(i.name))?1:(i.kit==='Kids'&&dPeople.some(p=>p.kid)?dPeople.filter(p=>p.kid).length:(i.me||MEONLY.test(i.name))?1:isPersonal(i)?dPeople.filter(p=>!(kidC&&p.kid&&i.kit==='Clothes'&&i.perNight)&&!(p.kid&&ADULT.test(i.name))).length:1):1;
+  $('#f-prev').innerHTML=S.closet.items.filter(i=>ks.includes(i.kit)&&(!i.ages||dPeople.some(p=>fitsAge(i,p)))).map(i=>{const st=statFor(i,n),kidC=dPeople.some(p=>p.kid)&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)&&ks.includes('Kids')),np=i.ages?dPeople.filter(p=>fitsAge(i,p)).length:dPeople.length>1?(ALLSHARE.test(i.name)||NOONE.test(i.name))?1:(i.kit==='Kids'&&dPeople.some(p=>p.kid)?dPeople.filter(p=>p.kid).length:(i.me||MEONLY.test(i.name))?1:isPersonal(i)?dPeople.filter(p=>fitsPerson(i,p)&&!(kidC&&p.kid&&i.kit==='Clothes'&&i.perNight)&&!(p.kid&&ADULT.test(i.name))).length:1):1;
     const why=offWhy(i,n,dType),soft=/^(unused|rarely)/.test(why);
-    return `<label${soft?' class="soft"':''}><input type="checkbox" value="${esc(i.id)}"${why&&!soft&&!unticked.has(i.id)&&!ticked.has(i.id)?' data-auto="1"':''} ${(why&&!soft&&!ticked.has(i.id))||unticked.has(i.id)?'':'checked'}>${ic(i.kit,i.name)}<span class="pvn">${esc(i.name)}${(()=>{const m=[qtyFor(i,n)>1?'×'+qtyFor(i,n):'',np>1?'for '+np+' people':'',lastHint.has(i.id)&&!why?'not ticked last time':'',i.bag?'in your bag':'',i.buy?'to buy':'',why].filter(Boolean);return m.length?`<small>${m.join(' · ')}</small>`:''})()}</span></label>`}).join('')||'<span class="note">Nothing here yet</span>';
+    return `<label${soft?' class="soft"':''}><input type="checkbox" value="${esc(i.id)}"${why&&!soft&&!unticked.has(i.id)&&!ticked.has(i.id)?' data-auto="1"':''} ${(why&&!soft&&!ticked.has(i.id))||unticked.has(i.id)||softOut.has(i.id)?'':'checked'}>${ic(i.kit,i.name)}<span class="pvn">${esc(i.name)}${(()=>{const m=[qtyFor(i,n)>1?'×'+qtyFor(i,n):'',np>1?'for '+np+' people':'',lastHint.has(i.id)&&!why?'not ticked last time':'',i.bag?'in your bag':'',i.buy?'to buy':'',why].filter(Boolean);return m.length?`<small>${m.join(' · ')}</small>`:''})()}</span></label>`}).join('')||'<span class="note">Nothing here yet</span>';
   {const sf=S.closet.items.filter(i=>ks.includes(i.kit)&&/^(unused|rarely)/.test(offWhy(i,n,dType))&&!unticked.has(i.id)),bx=$('#f-soft');if(bx){bx.hidden=!sf.length;bx.innerHTML=sf.length?`<span>${sf.length} went unused before. Leave ${sf.length>1?'them':'it'} out?</span><button type="button" data-softout="${esc(sf.map(i=>i.id).join(','))}">Leave out</button>`:''}}
   const left=S.closet.items.filter(i=>ks.includes(i.kit)&&/^not for/.test(offWhy(i,n,dType)));
   $('#f-left').textContent=left.length?'Not needed for this '+TYPES[dType].n.toLowerCase()+(dType==='camp'?' trip':'')+': '+left.map(i=>i.name).join(', '):'';
 }
-document.addEventListener('click',e=>{const b=e.target.closest('[data-softout]');if(!b)return;b.dataset.softout.split(',').forEach(id=>{unticked.add(id);const x=document.querySelector(`#f-prev input[value="${CSS.escape(id)}"]`);if(x)x.checked=false});preview()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-softout]');if(!b)return;b.dataset.softout.split(',').forEach(id=>{unticked.add(id);softOut.add(id);const x=document.querySelector(`#f-prev input[value="${CSS.escape(id)}"]`);if(x)x.checked=false});preview()});
 document.addEventListener('change',e=>{if(e.target.closest('#f-prev')){const x=e.target;delete x.dataset.auto;if(x.checked){unticked.delete(x.value);ticked.add(x.value)}else{unticked.add(x.value);ticked.delete(x.value)}}});
 $('#f-kits').addEventListener('change',e=>{const x=e.target;if(x.dataset.new&&x.checked){turnOnKit(x.value);toast(x.value+' basics added to your closet');return}preview()});
 /* destination hints: beach words turn on Beach */
@@ -1845,28 +1975,39 @@ $('#tripform').addEventListener('submit',e=>{
   e.preventDefault();const name=$('#f-name').value.trim();if(!name){const f=$('#f-name');f.classList.add('bad');$('#f-name-err').hidden=false;f.focus();return}if(+$('#f-nights').value>60){const m=$('#f-nmsg');m.hidden=false;m.textContent='Up to 60 nights. Split longer trips in two.';$('#f-nights').focus();return}const nights=Math.max(0,Math.round(+$('#f-nights').value||0));
   const fromIn=$('#f-from').value.trim();
   if(editId){const t=S.trips[editId];if(!t)return dlg.close();setTimeout(()=>{const ps=people(t);if(pf!=='all'&&(ps.length<2||(pf!=='shared'&&!ps.some(x=>x.id===pf)))){pf='all';render()}},0);const from=fromIn;if(from&&FROM[dType]&&FROM[dType][2])S.prefs.home=from;
-    const oldType=t.type;t.name=name;t.from=from;t.start=$('#f-start').value||t.start;t.type=dType;
+    const oldType=t.type,oldVia=t.via;t.name=name;t.from=from;t.start=$('#f-start').value||t.start;t.type=dType;t.via=hasVia(dType)?dVia:undefined;
     if(oldType!==dType&&dType==='park')people(t).filter(p=>p.kid).forEach(p=>addKidItems(ageOf(p),'park'));
-    if(oldType!==dType){const fits=c=>!(c.noT||[]).includes(dType)&&(!c.types||c.types.includes(dType));let add=0,rem=0;
+    const before=JSON.parse(JSON.stringify({items:t.items,people:people(t)}));let add=0,rem=0,lostP=[];
+    if(oldType!==dType||oldVia!==t.via){const md=tripModes(dType,t.via),fits=c=>!(c.noT||[]).includes(dType)&&(!c.types||c.types.some(x=>md.includes(x)));
       t.items=t.items.filter(i=>{const c=S.closet.items.find(x=>x.id===i.ref);if(c&&c.types&&!fits(c)&&i.stage!=='packed'){rem++;return false}return true});
-      S.closet.items.filter(c=>((c.types&&c.types.includes(dType))||(dType==='park'&&c.kit==='Theme park'&&c.ages))&&fits(c)&&!t.items.some(i=>i.ref===c.id)).forEach(c=>{const ws=c.ages?people(t).filter(p=>fitsAge(c,p)).map(p=>p.id):isPersonal(c)?people(t).map(p=>p.id):[null];ws.forEach(who=>{t.items.push({id:uid(),ref:c.id,who,name:c.name,kit:c.kit,last:!!c.last,stage:'pack',qty:qtyFor(c,nights),verdict:null});add++})});
-      if(add||rem)setTimeout(()=>toast(`Updated for a ${TYPES[dType].n.toLowerCase()}`+(add?` · added ${add}`:'')+(rem?` · removed ${rem}`:'')),350)}
+      /* the new type's own groups (tent and sleeping bag for camping), plus items that only fit the new type or travel mode */
+      tKits(dType).forEach(k=>{if(k!=='Beach'&&STARTER[k]&&!S.closet.items.some(i=>i.kit===k))addStarter(k)});
+      const newKit=new Set(tKits(dType).filter(k=>k!=='Beach'||beachCheck(true)));
+      const cand=S.closet.items.filter(c=>!t.items.some(i=>i.ref===c.id)&&fits(c)&&!c.buy&&((newKit.has(c.kit)&&!tKits(oldType).includes(c.kit))||(c.types&&c.types.some(x=>md.includes(x)))||(dType==='park'&&c.kit==='Theme park'&&c.ages)));
+      const made=makeItems(Object.assign({},t,{nights}),cand);t.items.push(...made);add+=made.length}
+    if(dPeople.some(p=>p.kid)){new Set(dPeople.filter(p=>p.kid&&!people(t).some(o=>o.id===p.id)).map(ageOf)).forEach(a=>addKidItems(a,dType))}
     if(nights!==+t.nights){t.items.forEach(i=>{const c=S.closet.items.find(x=>x.id===i.ref);if(c&&c.perNight)i.qty=qtyFor(c,nights)})}
     t.nights=nights;
     const oldIds=people(t).map(p=>p.id),newIds=dPeople.map(p=>p.id);
     if(oldIds.join()!==newIds.join()||JSON.stringify(people(t))!==JSON.stringify(dPeople)){
       const removed=oldIds.filter(x=>!newIds.includes(x)),added=dPeople.filter(p=>!oldIds.includes(p.id));
-      t.items=t.items.filter(i=>!removed.includes(i.who));
+      lostP=people(t).filter(p=>removed.includes(p.id)).map(p=>p.name);t.items=t.items.filter(i=>!removed.includes(i.who));
       const wasSolo=oldIds.length===1;t.people=dPeople;
       if(wasSolo&&dPeople.length>1){t.items.forEach(i=>{const c=S.closet.items.find(x=>x.id===i.ref);if(c&&(isPersonal(c)||c.kit==='Kids'))i.who=oldIds[0]})}
-      added.forEach(p=>{const refs=[...new Set(t.items.filter(i=>i.who).map(i=>i.ref))];refs.forEach(r=>{const c=S.closet.items.find(x=>x.id===r);if(!c)return;if(c.kit==='Kids'&&!p.kid)return;if(!fitsAge(c,p))return;if(!(isPersonal(c)||c.kit==='Kids'))return;const src=t.items.find(i=>i.ref===r);t.items.push({...src,id:uid(),who:p.id,stage:c.bag?'packed':'pack',verdict:null})})});
+      added.forEach(p=>{const refs=[...new Set(t.items.filter(i=>i.who).map(i=>i.ref))];refs.forEach(r=>{const c=S.closet.items.find(x=>x.id===r);if(!c)return;if(c.kit==='Kids'&&!p.kid)return;if(!fitsAge(c,p)||!fitsPerson(c,p))return;if(!(isPersonal(c)||c.kit==='Kids'))return;const src=t.items.find(i=>i.ref===r);t.items.push({...src,id:uid(),who:p.id,stage:c.bag?'packed':'pack',verdict:null});add++});
+        /* age items this trip didn't have yet (diapers for a new baby) */
+        if(p.kid){const kitsOn=new Set(t.items.map(i=>i.kit));kitsOn.add('Kids');const md=tripModes(dType,t.via);const cand=S.closet.items.filter(c=>c.ages&&c.ages.includes(ageOf(p))&&kitsOn.has(c.kit)&&!t.items.some(i=>i.ref===c.id&&i.who===p.id)&&(!c.types||c.types.some(x=>md.includes(x))));
+          cand.forEach(c=>{t.items.push({id:uid(),ref:c.id,who:p.id,name:c.name,kit:c.kit,last:!!c.last,stage:'pack',bag:!!c.bag,qty:qtyFor(c,nights),verdict:null});add++})}});
       if(dPeople.length===1)t.items.forEach(i=>{i.who=''});
       S.prefs.people=dPeople}
-    put('trip_'+t.id);put('prefs');dlg.close();render();toast('Saved');return}
+    put('trip_'+t.id);put('prefs');dlg.close();render();
+    {const parts=[];if(lostP.length)parts.push('removed '+andList(lostP));if(add)parts.push('added '+add+' item'+(add===1?'':'s'));if(rem)parts.push('took off '+rem+' that don’t fit');
+     const msg=parts.length?('Saved · '+parts.join(' · ')):'Saved';setTimeout(()=>toast(msg,lostP.length?()=>{t.items=before.items;t.people=before.people;S.prefs.people=before.people;put('trip_'+t.id);put('prefs');render();toast('Put back')}:null),parts.length?350:0)}
+    return}
   const ids=[...document.querySelectorAll('#f-prev input:checked')].map(x=>x.value);
   const from=fromIn;if(from&&FROM[dType][2])S.prefs.home=from;
-  const t={id:uid(),name,type:dType,from:from||'',start:$('#f-start').value||ymd(new Date()),nights,phase:'pack',wish:[],people:dPeople.length?dPeople:[ME]};
-  t.items=makeItems(t,S.closet.items.filter(i=>ids.includes(i.id)||(i.buy&&!editId)));S.prefs.people=t.people;pf='all';
+  const t={id:uid(),name,type:dType,via:hasVia(dType)?dVia:undefined,from:from||'',start:$('#f-start').value||ymd(new Date()),nights,phase:'pack',wish:[],people:dPeople.length?dPeople:[ME]};
+  t.items=makeItems(t,S.closet.items.filter(i=>ids.includes(i.id)||(i.buy&&!editId)));{const learned=[...document.querySelectorAll('#f-prev label.soft input:not(:checked)')].length;if(learned)setTimeout(()=>toast(`${learned} fewer item${learned===1?'':'s'} than last time, from your trip reviews`),700)}S.prefs.people=t.people;pf='all';
   S.prefs.lead=Math.max(1,Math.min(30,daysTo(t.start)));
   S.prefs.lastKits=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value);S.prefs.lastNights=nights;S.prefs.lastType=dType;S.prefs.kitsByType=Object.assign({},S.prefs.kitsByType,{[dType]:S.prefs.lastKits.filter(k=>k!=='Beach'||tKits(dType).includes('Beach'))});
   S.trips[t.id]=t;S.prefs.cur=t.id;put('trip_'+t.id);put('prefs');opener=null;view='trip';openId=null;render();dlg.close();
@@ -1888,6 +2029,12 @@ document.addEventListener('click',e=>{
     S.prefs.lastKits=ks;put('closet');put('prefs');render();openNew();return}
   if(a==='new')return openNew();
   if(a==='sbackup'){$('#s-backup').click();return}
+  if(a==='wrestore'){$('#s-file').click();return}
+  if(a==='kidmode'){openCk('kid',b.dataset.v,b);return}
+  if(a==='ckday'){openCk('day',null,b);return}
+  if(a==='cksweep'){openCk('sweep',null,b);return}
+  if(a==='wxadd'){const t=cur();if(!t)return;wxAdd(t,b.dataset.v==='*'?wxPicks(t).map(x=>x[0]):[b.dataset.v]);return}
+  if(a==='wxno'){const t=cur();if(!t)return;t.wxNo=[...(t.wxNo||[]),...wxPicks(t).map(x=>x[0])];put('trip_'+t.id);render();return}
   if(a==='coachok'){S.prefs.coach=1;put('prefs');render();return}
   if(a==='noinstall'){S.prefs.noInstall=1;put('prefs');render();return}
   if(a==='install'&&bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;render()});return}
@@ -1941,7 +2088,7 @@ document.addEventListener('click',e=>{
   else if(a==='finish'&&t){
     const agg={};t.items.filter(i=>i.stage==='packed').forEach(i=>{if(i.verdict!=='no')i.verdict='used';agg[i.ref]=agg[i.ref]||i.verdict==='used'});
     Object.entries(agg).forEach(([r,u])=>{const x=S.closet.items.find(y=>y.id===r);if(!x)return;x.trips=(x.trips||0)+1;if(u)x.used=(x.used||0)+1;x.sb=x.sb||{};const bk=bucket(t.nights),v=x.sb[bk]||[0,0];x.sb[bk]=[v[0]+1,v[1]+(u?1:0)];x.lastT=Object.assign({},x.lastT,{[t.type||'flight']:!!u})});
-    (t.wish||[]).forEach(w=>{const x=S.closet.items.find(y=>y.name.toLowerCase()===w.name.toLowerCase());if(x)x.buy=true;else S.closet.items.push({id:uid(),name:w.name,kit:w.kit,last:false,trips:0,used:0,buy:true})});
+    (t.wish||[]).forEach(w=>{const x=S.closet.items.find(y=>y.name.toLowerCase()===w.name.toLowerCase());const p=w.who&&w.who!=='shared'?people(t).find(q=>q.id===w.who):null,own=w.who==='shared'?{personal:false}:p?(p.kid?{ages:[ageOf(p)],personal:true}:{only:[p.id],personal:true}):{};if(x)Object.assign(x,{buy:true},x.trips?{}:own);else S.closet.items.push(Object.assign({id:uid(),name:w.name,kit:w.kit,last:false,trips:0,used:0,buy:true},own))});
     t.phase='done';put(tk);put('closet');{const nx=Object.values(S.trips).filter(x=>x.phase==='pack').sort((a,b)=>(a.start||'').localeCompare(b.start||''))[0];if(nx){S.prefs.cur=nx.id;put('prefs');view='trip';render();window.scrollTo(0,0);toast(t.name+' is in Past trips. Next up: '+nx.name)}else{view='history';render();toast(t.name+' moved to Past trips')}}}
   else if(a==='rmtrip'){const id=b.dataset.tid,tr=S.trips[id];delete S.trips[id];put('trip_'+id);render();toast('Deleted '+tr.name,()=>{S.trips[id]=tr;put('trip_'+id)})}
   else if(c&&a==='calltypes'){delete c.noT;delete c.types;delete c.noW;put('closet');render()}
@@ -1972,7 +2119,7 @@ document.addEventListener('submit',e=>{
     const ex=c&&t.items.find(i=>i.ref===c.id&&(i.who||'')===who);if(ex){toast(ex.stage==='packed'?'Already packed':'Already on the list');return}
     if(!c){const kit=$('#ai-kit').value;S.prefs.lastKit=kit;c={id:uid(),name,kit,last:false,trips:0,used:0};S.closet.items.push(c);put('closet');put('prefs')}
     t.items.push({id:uid(),ref:c.id,who,name:c.name,kit:c.kit,last:!!c.last,stage:'pack',qty:qtyFor(c,t.nights),verdict:null});put('trip_'+t.id);render();$('#ai-name').focus()}
-  else if(a==='addwish'&&t){const name=$('#w-name').value.trim();if(!name)return;if((t.wish||[]).some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already on the list');return}const own=S.closet.items.find(x=>x.name.toLowerCase()===name.toLowerCase());(t.wish=t.wish||[]).push({name:own?own.name:name,kit:own?own.kit:$('#w-kit').value});fold.buynext=true;put('trip_'+t.id);render();$('#w-name').focus()}
+  else if(a==='addwish'&&t){const name=$('#w-name').value.trim();if(!name)return;if((t.wish||[]).some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already on the list');return}const own=S.closet.items.find(x=>x.name.toLowerCase()===name.toLowerCase());(t.wish=t.wish||[]).push(Object.assign({name:own?own.name:name,kit:own?own.kit:$('#w-kit').value},$('#w-who')&&$('#w-who').value?{who:$('#w-who').value}:{}));fold.buynext=true;put('trip_'+t.id);render();$('#w-name').focus()}
   else if(a==='addcloset'){const name=$('#c-name').value.trim();if(!name)return;if(S.closet.items.some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already in your closet');return}
     const ck=$('#c-kit').value;fold['kit-'+ck]=true;S.closet.items.push({id:uid(),name,kit:ck,last:false,trips:0,used:0});put('closet');render();$('#c-name').focus()}
 });
@@ -2078,6 +2225,37 @@ let lpUp=false;document.addEventListener('pointerup',()=>{if(lpUp){lpUp=false;se
   lv.addEventListener('pointerup',up);lv.addEventListener('pointercancel',up)})();
 
 /* floating menu for a long-pressed row */
+
+/* ---------- big-tile checklist: a kid packs their own list; the day bag each morning; the checkout sweep ---------- */
+const DAYBAG={park:['Park tickets or app','Sunscreen','Water bottles','Snacks','Portable charger','Ponchos','Hats','Sunglasses'],cruise:['Cruise card','Sunscreen','Swimwear','Towels','Water bottle','Sunglasses','Phone pouch'],camp:['Water','Snacks','Sunscreen','Bug spray','First aid kit','Map or trail app','Headlamp'],flight:['Phone','Wallet','Portable charger','Water bottle','Snacks','Sunglasses'],road:['Phone','Wallet','Portable charger','Water bottle','Snacks','Sunglasses'],train:['Phone','Wallet','Portable charger','Water bottle','Snacks','Sunglasses']};
+const SWEEP=['Chargers by the bed','Bathroom and shower','Safe','Fridge and freezer','Under the beds','Closet and drawers','Toys and loveys','IDs and passports'];
+const ck=$('#ckl');let ckMode=null,ckWho=null,ckOpener=null;
+function dayList(t){const kids=people(t).filter(p=>p.kid);const base=[...(DAYBAG[t.type]||DAYBAG.flight)];if(kids.some(p=>['baby','toddler'].includes(ageOf(p))))base.push('Stroller','Diapers and wipes');else if(kids.length)base.push('Wipes');return t.dayList||base}
+function ckItems(t){const today=ymd(new Date());
+  if(ckMode==='kid')return t.items.filter(i=>i.who===ckWho&&i.stage!=='get').map(i=>({id:i.id,name:i.name,kit:i.kit,qty:i.qty,done:i.stage==='packed'}));
+  const L=ckMode==='day'?dayList(t):(t.sweepList||SWEEP),st=(t.ck&&t.ck[ckMode]&&t.ck[ckMode].on===today)?t.ck[ckMode].done:[];
+  return L.map(n=>({id:n,name:n,kit:ckMode==='day'?'Other':'Other',done:st.includes(n)}))}
+function openCk(mode,who,from){const t=cur();if(!t)return;ckMode=mode;ckWho=who||null;ckOpener=from||document.activeElement;drawCk(true);ck.hidden=false;document.body.classList.add('ckon');$('header').inert=true;$('main').inert=true;$('#tabs').inert=true;setTimeout(()=>{const h=ck.querySelector('h2');if(h){h.tabIndex=-1;h.focus()}},30)}
+function closeCk(){ck.hidden=true;ck.innerHTML='';document.body.classList.remove('ckon');$('header').inert=false;$('main').inert=false;$('#tabs').inert=false;ckMode=null;render();if(ckOpener&&document.contains(ckOpener))ckOpener.focus()}
+function drawCk(first){const t=cur();if(!t||!ckMode)return;const it=ckItems(t),k=it.filter(x=>x.done).length,n=it.length,all=n&&k===n,c=n?k/n:0;
+  const who=ckMode==='kid'?pName(t,ckWho):'';const title=ckMode==='kid'?`${esc(who)}’s list`:ckMode==='day'?'Day bag':'Checkout sweep';
+  const sub=all?(ckMode==='kid'?`All packed, ${esc(who)}!`:ckMode==='day'?'Bag’s ready. Have a great day.':'All clear. Nothing left behind.'):ckMode==='kid'?`${k} of ${n} packed`:ckMode==='day'?`${k} of ${n} in the bag`:`${k} of ${n} checked`;
+  const html=`<div class="ckw"><div class="ckhd"><button class="ckx" data-ck="close" aria-label="Close"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></div>
+    <div class="ckham${all?' all':''}"><svg viewBox="0 0 120 110" aria-hidden="true"><g class="ckc" data-key="ck-${ckMode}-${ckWho||''}" data-c="${all?1:(c*.85).toFixed(3)}" style="--c:${seedC('ck-'+ckMode+'-'+(ckWho||''),all?1:(c*.85).toFixed(3))}">${HAM({shadow:1})}</g></svg></div>
+    <h2>${title}</h2><p class="cks" role="status">${sub}</p>
+    <ul class="ckg">${it.map(x=>`<li><button data-ck="tog" data-v="${esc(x.id)}" aria-pressed="${x.done}"><span class="ckic">${icBare(x.kit,x.name)}</span><span class="ckn">${esc(x.name)}${x.qty>1?`<small>${x.qty}</small>`:''}</span><span class="ckok" aria-hidden="true">${CHECK}</span></button></li>`).join('')}</ul>
+    ${ckMode!=='kid'?`<form class="add ckadd" data-ck="add"><input type="text" id="ck-name" maxlength="40" placeholder="Add to this list" aria-label="Add to this list" autocomplete="off"><button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`:''}
+    <p class="ckdone"><button class="pri" data-ck="close">${all?'Done':'Close'}</button></p></div>`;
+  if(first||!ck.firstChild)ck.innerHTML=html;else{const tp=document.createElement('div');tp.innerHTML=html;morph(ck,tp,true)}
+  growCheeks(ck)}
+ck.addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b||b.tagName==='FORM')return;const t=cur();if(!t)return;e.stopPropagation();
+  if(b.dataset.ck==='close')return closeCk();
+  if(b.dataset.ck==='tog'){tap();const v=b.dataset.v,wasAll=ckItems(t).every(x=>x.done);
+    if(ckMode==='kid'){const i=t.items.find(x=>x.id===v);if(i)i.stage=i.stage==='packed'?'pack':'packed'}
+    else{const today=ymd(new Date());t.ck=t.ck||{};const c=t.ck[ckMode]&&t.ck[ckMode].on===today?t.ck[ckMode]:{on:today,done:[]};c.done=c.done.includes(v)?c.done.filter(x=>x!==v):[...c.done,v];t.ck[ckMode]=c}
+    put('trip_'+t.id);drawCk();if(!wasAll&&ckItems(t).every(x=>x.done)){tap();const h=ck.querySelector('.ckham');if(h){h.classList.remove('yay');void h.offsetWidth;h.classList.add('yay')}}}});
+ck.addEventListener('submit',e=>{e.preventDefault();const t=cur(),inp=$('#ck-name'),v=inp&&inp.value.trim();if(!t||!v)return;if(ckMode==='day'){t.dayList=[...dayList(t)];if(!t.dayList.includes(v))t.dayList.push(v)}else{t.sweepList=[...(t.sweepList||SWEEP)];if(!t.sweepList.includes(v))t.sweepList.push(v)}put('trip_'+t.id);drawCk();const ni=$('#ck-name');if(ni)ni.focus()});
+ck.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeCk()}});
 const ctx=$('#ctx');let ctxRow=null;
 const rowSel=k=>k.id?`#app [data-id="${CSS.escape(k.id)}"]`:`#app [data-cid="${CSS.escape(k.cid)}"]`;
 function ctxMenu(r){hideToast();{const rr=r.getBoundingClientRect();if(rr.bottom>innerHeight*.56)window.scrollBy({top:rr.top-innerHeight*.22,behavior:'instant'})}const k={id:r.dataset.id,cid:r.dataset.cid},key=k.id||k.cid,rect=r.getBoundingClientRect(),ghost=r.cloneNode(true);
@@ -2092,7 +2270,7 @@ function ctxMenu(r){hideToast();{const rr=r.getBoundingClientRect();if(rr.bottom
   if(below)m.style.top=(rect.bottom+10)+'px';else{m.classList.add('up');m.style.top=Math.max(16,rect.top-10-mh)+'px'}
   $('header').inert=true;$('main').inert=true;m.querySelector('button').focus({preventScroll:true})}
 function closeCtx(){if(ctx.hidden)return;const wasApm=!!ctx.querySelector('.apm'),k=ctxRow;ctx.hidden=true;ctx.innerHTML='';$('header').inert=false;$('main').inert=false;
-  const f=wasApm?$('#appr-btn'):k&&document.querySelector(rowSel(k)+' .main');if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
+  const f=wasApm?$('#appr-btn'):k&&(document.querySelector(rowSel(k)+' .more')||document.querySelector(rowSel(k)+' .main'));if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
 ctx.addEventListener('click',e=>{if(e.target.closest('button[data-set]')){closeCtx();openSettings();return}const mb=e.target.closest('button[data-mode]');if(mb){setTheme(mb.dataset.mode);closeCtx();$('#appr-btn').focus({preventScroll:true});return}
   const b=e.target.closest('button[data-n]');const k=ctxRow;if(!b){closeCtx();return}closeCtx();if(!k)return;
   const key=k.id||k.cid;openId=key;render();if(b.dataset.n==='more')return;
@@ -2119,7 +2297,7 @@ setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
 setd.addEventListener('close',()=>{const v=$('#s-name').value.trim();if(v!==(S.prefs.name||'')){setName(v);render()}});
 function backupData(){return JSON.stringify({app:'cheekmate',version:1,saved:new Date().toISOString(),closet:S.closet,trips:S.trips,prefs:S.prefs},null,1)}
 $('#s-report').addEventListener('click',async()=>{let l=[];try{l=JSON.parse(localStorage.getItem('pw:errs')||'[]')}catch(x){}
-  const txt=['Cheekmate 1.1 problem report',new Date().toString(),navigator.userAgent,'Installed: '+(standalone()?'yes':'no'),'Trips: '+Object.keys(S.trips).length+' · Items: '+S.closet.items.length,'',l.length?l.map(e=>e.t+' ['+e.v+'] '+e.m+' @ '+e.w).join('\n'):'No errors recorded.','','What happened:'].join('\n');
+  const txt=['Cheekmate 1.2 problem report',new Date().toString(),navigator.userAgent,'Installed: '+(standalone()?'yes':'no'),'Trips: '+Object.keys(S.trips).length+' · Items: '+S.closet.items.length,'',l.length?l.map(e=>e.t+' ['+e.v+'] '+e.m+' @ '+e.w).join('\n'):'No errors recorded.','','What happened:'].join('\n');
   try{if(navigator.share){await navigator.share({title:'Cheekmate problem report',text:txt});return}}catch(x){if(x&&x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Report copied. Paste it into a message.')}catch(x){toast('Couldn’t copy the report')}});
 $('#s-backup').addEventListener('click',async()=>{const name='Cheekmate backup '+ymd(new Date())+'.json',data=backupData();
@@ -2128,13 +2306,16 @@ $('#s-restore').addEventListener('click',()=>$('#s-file').click());
 $('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
   let d;try{d=JSON.parse(await f.text());const okObj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!d||!['packwise','wayfold','cheekmate'].includes(d.app)||!okObj(d.closet)||!Array.isArray(d.closet.items)||!okObj(d.trips)||!Object.values(d.trips).every(okObj)||(!d.closet.items.length&&!Object.keys(d.trips).length))throw 0;
     d=fromDocs([['closet',d.closet],['prefs',d.prefs||{}],...Object.entries(d.trips).map(([id,t])=>['trip_'+id,t])]);if(!d.closet.items.length&&!Object.values(d.trips).some(t=>t.items.length))throw 0;}catch(x){toast('That file isn’t a Cheekmate backup');return}
+  const nowT=Object.keys(S.trips).length,nowI=S.closet.items.length,newT=Object.keys(d.trips).length,newI=d.closet.items.length;
+  if(nowT||nowI){if(!(await askSure({title:'Replace what’s here?',msg:`Your ${nowT} trip${nowT===1?'':'s'} and ${nowI} items are replaced by the ${newT} trip${newT===1?'':'s'} and ${newI} items in this file. You can undo right after.`,label:'Replace'})))return}
+  try{localStorage.setItem('pw:before-restore',JSON.stringify(backupData()))}catch(x){}
   const keep={closet:S.closet,trips:Object.assign({},S.trips),prefs:S.prefs};
   try{
     Object.keys(S.trips).forEach(id=>{if(!d.trips[id]){delete S.trips[id];put('trip_'+id)}});
     S.closet=d.closet;S.trips=d.trips;S.prefs=Object.assign({},d.prefs);
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
-    $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'))}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}});
-$('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;
+    $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;d.prefs.welcomed=1;S.prefs.welcomed=1;put('prefs');toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'),(nowT||nowI)?()=>{Object.keys(S.trips).forEach(id=>{if(!keep.trips[id]){delete S.trips[id];put('trip_'+id)}});S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Put back what you had')}:null)}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}});
+$('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;try{localStorage.setItem('pw:before-reset',JSON.stringify(backupData()))}catch(x){}
   Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,0)});
 /* drag sheets down to close */

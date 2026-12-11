@@ -1704,7 +1704,7 @@ function wxAdd(t,names){const ps=people(t);let n=0;names.forEach(nm=>{const r=wx
   if(!c){c=Object.assign(mkItem(r[1],[nm]),r[2]?{personal:true}:{personal:false});S.closet.items.push(c)}
   const made=makeItems(t,[c]);t.items.push(...made);n+=made.length});put('closet');put('trip_'+t.id);render();toast(n===1?'Added 1 item':'Added '+n+' items')}
 function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet"><h1>Cheekmate</h1><p class="wl">Your packing buddy</p>
-  <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></form><button class="txt wrestore" data-act="wrestore">I have a backup</button></div></div>`}
+  <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></form>${(()=>{try{return localStorage.getItem('pw:before-reset')}catch(x){return null}})()?'<button class="txt wrestore" data-act="wolder">Get back what you just erased</button>':''}<button class="txt wrestore" data-act="wrestore">I have a backup</button></div></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
   const pre=['Clothes','Toiletries','Tech','Documents','Health'];
@@ -2081,6 +2081,7 @@ document.addEventListener('click',e=>{
   if(a==='sbackup'){$('#s-backup').click();return}
   if(a==='sretry'){[...failKeys].filter(k=>k!=='keys').forEach(saveLocal);toast(failKeys.size?'Still can’t save. Free up space on this phone, or save a backup.':'Saved');return}
   if(a==='wrestore'){$('#s-file').click();return}
+  if(a==='wolder'){$('#s-older').click();return}
   if(a==='kidmode'){openCk('kid',b.dataset.v,b);return}
   if(a==='ckday'){openCk('day',null,b);return}
   if(a==='cksweep'){openCk('sweep',null,b);return}
@@ -2378,7 +2379,7 @@ async function restoreFrom(d0,older){
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
     $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;d.prefs.welcomed=1;S.prefs.welcomed=1;put('prefs');toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'),(nowT||nowI)?()=>{Object.keys(S.trips).forEach(id=>{if(!keep.trips[id]){delete S.trips[id];put('trip_'+id)}});S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Put back what you had')}:null)}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}}
 $('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;try{localStorage.setItem('pw:before-reset',backupData())}catch(x){}
-  Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');flush();try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
+  Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});undo=null;hideToast();S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');flush();try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,0)});
 /* drag sheets down to close */
 (()=>{let d=null,y0=0,dy=0,t0=0;

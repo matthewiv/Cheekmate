@@ -1214,8 +1214,16 @@ body.heroff .tpick .tp-c{display:inline;margin-left:2px;font-size:0.8125rem;font
 #app{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
 
 .ckg li{position:relative}
-.ckrm{position:absolute;left:6px;top:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--mute);opacity:.7}
+.ckg button.ckrm{position:absolute;left:8px;top:8px;width:32px;height:32px;min-height:0;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:transparent;color:var(--mute);opacity:.5;font-size:0}
 .ckrm .ic{width:18px;height:18px}
+
+/* round 11 polish */
+header.top::after{background:linear-gradient(var(--bg) 35%,transparent)}
+body::after{content:'';position:fixed;left:0;right:0;bottom:0;height:calc(110px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none;z-index:4}
+body.wel::after,body.ckon::after{display:none}
+.pvl{align-self:center;font-size:0.8125rem;color:var(--mute);font-weight:600;margin-right:2px}
+.pvd button[aria-pressed=true]::before{content:'✕ ';color:inherit}
+#s-older[hidden]{display:none}
 /* welcome at night: deep navy */
 html.wdark.wel,html.wdark body.wel{background:#16233F}
 html.wdark .welcome.w2,html.wdark .welcome.w2 .wsheet,html.wdark .welcome.w2 .wscene.vid{background:#16233F;color-scheme:dark}
@@ -1302,7 +1310,7 @@ if(document.documentElement.classList.contains('ios')){const fd=document.getElem
 {
 const KITS={Clothes:'#2f6bff',Toiletries:'#12a38a',Tech:'#ff7a1a',Documents:'#e2384d',Health:'#c99700',Sport:'#0b8bd0',Kids:'#c2409a',Beach:'#00a3c4',Outdoors:'#6f9e12',Car:'#f05a28',Work:'#5b5bd6',Cruise:'#0ea08f','Theme park':'#e0457b',Other:'#7b8496'};
 /* name, pack last, per night */
-const LICENSE=['Driver’s license',0,0,['road','camp']];
+const LICENSE=['Driver’s license',0,0,['road','camp','flight']];
 const STARTER={Clothes:[['T-shirts',0,1],['Underwear',0,1],['Socks',0,1],['Pants or jeans'],['Sleepwear'],['Jacket',0,0,['flight','road','camp','train']],['Shoes']],
   Toiletries:[['Liquids bag',0,0,['flight']],['Toothbrush',1],['Toothpaste'],['Deodorant',1],['Shampoo'],['Razor'],['Hairbrush',1]],
   Tech:[['Phone charger',1],['Earbuds'],['Power bank']],
@@ -1317,7 +1325,7 @@ const STARTER={Clothes:[['T-shirts',0,1],['Underwear',0,1],['Socks',0,1],['Pants
   Work:[['Work clothes',0,1],['Laptop and charger'],['Work badge',1],['Notebook and pen'],['Business cards']],
   Car:[['Phone mount'],['Car charger',1],['Road snacks'],['License and registration',1],['Sunglasses'],['Travel pillow']]};
 const PERSONAL=/earbuds|headphones|sleeping bag|sleeping pad|headlamp|water bottle|lanyard|formal|toothbrush|sunglasses|medication|swimsuit|flip-flops|sandals|hat\b|id or passport|passport|tickets or boarding|boarding pass|razor|deodorant/i;
-const ADULT=/earbuds|headphones|razor|deodorant|work clothes|work badge|business cards|laptop/i;
+const ADULT=/driver|earbuds|headphones|razor|deodorant|work clothes|work badge|business cards|laptop/i;
 const MEONLY=/^$/;const NOONE=/glasses or contacts|^contacts|^glasses$/i;const ALLSHARE=/^snacks?$|road snacks/i;
 /* kids by age: what each age adds, and theme park extras for kids */
 const AGEN={baby:'Baby',toddler:'Toddler',kid:'Kid'};
@@ -1493,10 +1501,12 @@ function loadLocal(){let ks=[];try{ks=JSON.parse(localStorage.getItem('pw:keys')
   if((trips.length||S.closet.items.length)&&!S.prefs.welcomed){S.prefs.welcomed=1;if(!S.prefs.cur&&trips.length)S.prefs.cur=trips[0].id;queueMicrotask(()=>put('prefs'))}
   if(badKeys.length)setTimeout(()=>toast(badKeys.length===1?'One saved piece couldn’t be read. It’s set aside, not deleted.':badKeys.length+' saved pieces couldn’t be read. They’re set aside, not deleted.'),900)}
 function syncTheme(){try{const m=S&&S.prefs&&S.prefs.theme;if(['auto','light','dark'].includes(m)&&m!==themePref){themePref=m;try{localStorage.setItem('pw:theme',m)}catch(x){}}applyTheme()}catch(x){}}
-addEventListener('storage',e=>{if(col||!ready||!e.key||!/^pw:(closet|prefs|keys|trip_)/.test(e.key))return;const mine=S.prefs.cur,wait=Object.keys(timers).filter(k=>timers[k]),local={};wait.forEach(k=>{local[k]=valOf(k);clearTimeout(timers[k]);delete timers[k];pending=Math.max(0,pending-1)});
+addEventListener('storage',e=>{if(col||!ready||!e.key||!/^pw:(closet|prefs|keys|trip_)/.test(e.key))return;try{[...pendingRows].forEach(f=>f())}catch(x){}const mine=S.prefs.cur,wait=Object.keys(timers).filter(k=>timers[k]),local={};wait.forEach(k=>{local[k]=valOf(k);clearTimeout(timers[k]);delete timers[k];pending=Math.max(0,pending-1)});
   const base={};wait.forEach(k=>{try{base[k]=lastSaved[k]!=null?JSON.parse(lastSaved[k]):undefined}catch(x){}});
-  loadLocal();
-  wait.forEach(k=>{const theirs=valOf(k),m=local[k];if(m===undefined)return;const merged=theirs===undefined?m:mergeVal(base[k],m,theirs);if(k==='closet')S.closet=merged;else if(k==='prefs')S.prefs=merged;else if(k.startsWith('trip_'))S.trips[k.slice(5)]=merged;saveLocal(k)});
+  const oldS=S;loadLocal();
+  wait.forEach(k=>{const theirs=valOf(k),m=local[k];if(m===undefined)return;if(theirs===undefined&&base[k]!==undefined)return;const merged=theirs===undefined?m:mergeVal(base[k],m,theirs);if(k==='closet')S.closet=merged;else if(k==='prefs')S.prefs=merged;else if(k.startsWith('trip_'))S.trips[k.slice(5)]=merged;saveLocal(k)});
+  const keep=(o,n)=>{if(!o||!n||o===n)return n;Object.keys(o).forEach(k=>{if(!(k in n))delete o[k]});return Object.assign(o,n)};
+  if(oldS&&oldS!==S){Object.keys(S.trips).forEach(id=>{if(oldS.trips[id])S.trips[id]=keep(oldS.trips[id],S.trips[id])});S.closet=keep(oldS.closet,S.closet);S.prefs=keep(oldS.prefs,S.prefs)}
   if(mine&&S.trips[mine])S.prefs.cur=mine;upkeep();render()});
 function fallback(){col=null;if(!dl)dl={save:({filename,data})=>new Promise(res=>{const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.json')?'application/json':'text/calendar'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);res()})};loadLocal();ready=true;syncTheme();upkeep();render.n=0;render()}
 /* remote changes: keep anything still waiting to save, take the rest from the server */
@@ -1593,7 +1603,7 @@ function setName(v){v=(v||'').trim().slice(0,20);S.prefs.name=v||undefined;if(!v
 /* keeps saved data current (dates move on, old saves get upgraded); drawing never changes data */
 function upkeep(){if(!ready)return;try{Object.values(S.trips).forEach(t=>wxFetch(t))}catch(x){}
   if(S.prefs&&!(S.prefs.mig&&S.prefs.mig.id)){let ch=false;(S.closet.items||[]).forEach(i=>{if(/^id or passport$/i.test(i.name)&&!i.types&&!(i.noT&&i.noT.length)){i.types=['flight','train','cruise'];ch=true}});S.prefs.mig=Object.assign({},S.prefs.mig,{id:1});put('prefs');if(ch)put('closet')}
-  if(S.prefs&&!(S.prefs.mig&&S.prefs.mig.lic)&&S.closet.items.some(i=>i.kit==='Documents')){if(!S.closet.items.some(i=>/driver/i.test(i.name)))S.closet.items.push(mkItem('Documents',LICENSE));S.closet.items.forEach(i=>{if(i.name==='Booster seat'&&i.types)i.types=['road','flight']});S.prefs.mig=Object.assign({},S.prefs.mig,{lic:1});put('prefs');put('closet')}
+  if(S.prefs&&!(S.prefs.mig&&S.prefs.mig.lic>=2)&&S.closet.items.some(i=>i.kit==='Documents')){if(!S.closet.items.some(i=>/driver/i.test(i.name)))S.closet.items.push(mkItem('Documents',LICENSE));S.closet.items.forEach(i=>{if(i.name==='Booster seat'&&i.types)i.types=['road','flight'];if(/^driver/i.test(i.name)&&i.types)i.types=['road','camp','flight']});S.prefs.mig=Object.assign({},S.prefs.mig,{lic:2});put('prefs');put('closet')}
   Object.values(S.trips).forEach(t=>{if(t.phase==='review'&&daysTo(t.start)>0&&!t.outAt){t.phase='pack';put('trip_'+t.id)}
     if(t.phase==='pack'&&!t.autoRv&&daysTo(t.start)+(+t.nights||0)<0){t.phase='review';t.autoRv=true;put('trip_'+t.id)}})}
 setInterval(()=>{const d=ymd(new Date());if(upkeep.d&&upkeep.d!==d){upkeep();render()}upkeep.d=d},60000);
@@ -1765,7 +1775,7 @@ function groupRow(t,g,hint,cls){const i=g[0],tot=g.reduce((a,x)=>a+(x.qty||1),0)
 function buyHTML(t,open){
   const w=(t.wish||[]).map((x,n)=>Object.assign({n},x)).filter(x=>pf==='all'||!x.who||(pf==='shared'?x.who==='shared':x.who===pf));
   return sec('buynext',open,'Buy for next time',(t.wish||[]).length,`<ul class="list">${w.map(x=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}${x.who?`<span class="sub">${x.who==='shared'?'Shared':esc(pName(t,x.who))}</span>`:''}</span></span><button class="more" data-act="rmwish" data-n="${x.n}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></li>`).join('')}</ul>
-  <form class="add" data-act="addwish"><input type="text" id="w-name" pattern=".*[^ ].*" list="names" placeholder="e.g. Sunscreen" maxlength="40" required aria-label="Item to buy for next time" autocomplete="off">${kitSelect('w-kit','Other')}${people(t).length>1?`<select id="w-who" aria-label="Who it’s for"><option value="">Each person</option><option value="shared">Shared, just one</option>${people(t).map(p=>`<option value="${esc(p.id)}">${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`);
+  <form class="add" data-act="addwish"><input type="text" id="w-name" pattern=".*[^ ].*" list="names" placeholder="e.g. Sunscreen" maxlength="40" required aria-label="Item to buy for next time" autocomplete="off">${kitSelect('w-kit','Other')}${people(t).length>1?`<select id="w-who" aria-label="Who it’s for"><option value="">Each person</option><option value="shared"${pf==='shared'?' selected':''}>Shared, just one</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`);
 }
 let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;if(ready&&view==='trip')render()});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -1798,7 +1808,7 @@ function reviewHTML(t){
   if(daysTo(t.start)>0&&!t.outAt)return `<div class="empty"><h2>After the trip</h2><p class="note">Come back once you’re home to mark what you didn’t use. Next time’s list gets shorter.</p></div>${buyHTML(t,false)}`;
   const c=rvC(t);
   return `<div class="hamb"><svg viewBox="0 18 120 92" aria-hidden="true"><g class="sham" data-c="${c}" data-key="${esc(t.id)}b" style="--c:${seedC(t.id+'b',c)}">${HAM({shadow:1})}</g></svg><p><b>${no?`${no} came home unused`:'Nothing unused yet'}</b><span>${no?'I’ll ask about those next time.':'Tap anything that stayed in the bag.'}</span></p></div>${un&&!t.leftHome?`<div class="banner unt"><span>${un} item${un>1?'s weren’t':' wasn’t'} ticked. Did you take ${un>1?'them':'it'}?</span><div class="bb"><button data-act="lefthome">Left at home</button><button class="pri done" data-act="markall">Took ${un>1?'them':'it'}</button></div></div>`:''}
-  ${sec('rv-items',true,'Anything you didn’t use?','',`<ul class="list">${rvGroups(t,it).map(g=>{const i=g[0],no=g.every(x=>x.verdict==='no'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li class="it ${no?'off':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="verdict" aria-label="${esc(i.name)}${nm.length&&people(t).length>1?' ('+esc(nm.join(', '))+')':''}: ${no?'didn’t use':g.some(x=>x.verdict==='no')?'partly used':'used'}. Tap to change">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${nm.length&&people(t).length>1&&(g.length===1||!g.some(x=>x.verdict==='no'))?`<span class="sub">${esc(nm.join(' · '))}</span>`:''}</span><span class="vd"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${no?'close':'check'}"/></svg></span>${no?'Didn’t use':g.some(x=>x.verdict==='no')?'Partly used':'Used'}</span></button>${g.length>1?`<div class="pvd" role="group" aria-label="Who didn’t use it">${g.map(x=>`<button data-act="verdict1" data-v="${esc(x.id)}" aria-pressed="${x.verdict==='no'}">${esc(pName(t,x.who))}</button>`).join('')}</div>`:''}</li>`}).join('')||'<li class="note">Nothing was ticked as packed.</li>'}</ul>`)}
+  ${sec('rv-items',true,'Anything you didn’t use?','',`<ul class="list">${rvGroups(t,it).map(g=>{const i=g[0],no=g.every(x=>x.verdict==='no'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li class="it ${no?'off':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="verdict" aria-label="${esc(i.name)}${nm.length&&people(t).length>1?' ('+esc(nm.join(', '))+')':''}: ${no?'didn’t use':g.some(x=>x.verdict==='no')?'partly used':'used'}. Tap to change">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}${nm.length&&people(t).length>1&&(g.length===1||!g.some(x=>x.verdict==='no'))?`<span class="sub">${esc(nm.join(' · '))}</span>`:''}</span><span class="vd"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${no?'close':'check'}"/></svg></span>${no?'Didn’t use':g.some(x=>x.verdict==='no')?'Partly used':'Used'}</span></button>${g.length>1?`<div class="pvd" role="group" aria-label="Who didn’t use it"><span class="pvl" aria-hidden="true">Didn’t use it:</span>${g.map(x=>`<button data-act="verdict1" data-v="${esc(x.id)}" aria-pressed="${x.verdict==='no'}">${esc(pName(t,x.who))}</button>`).join('')}</div>`:''}</li>`}).join('')||'<li class="note">Nothing was ticked as packed.</li>'}</ul>`)}
   ${buyHTML(t,true)}
   ${(()=>{const nx=open().filter(x=>x.id!==t.id&&gapDays(tripEnd(t),x.start)>=0&&gapDays(tripEnd(t),x.start)<=2)[0];return nx?`<div class="heads"><span><b>Next:</b> ${esc(nx.name)} · ${fmt(nx.start)}</span><button data-act="goto" data-tid="${esc(nx.id)}">Open</button></div>`:''})()}
   ${daysTo(t.start)>0?`<p class="note">You can finish this trip once it starts on ${fmt(t.start)}</p>`:'<button class="pri go wide done" data-act="finish">Finish trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>'}`;
@@ -1989,7 +1999,7 @@ function openEdit(t){
 function preview(){
   document.querySelectorAll('#f-prev input').forEach(x=>{if(x.checked){unticked.delete(x.value);softOut.delete(x.value)}else if(!x.dataset.auto)unticked.add(x.value)});
   const ks=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value),n=$('#f-nights').value;
-  $('#f-prev').innerHTML=S.closet.items.filter(i=>ks.includes(i.kit)&&(!i.ages||dPeople.some(p=>fitsAge(i,p)))).map(i=>{const st=statFor(i,n),kidC=dPeople.some(p=>p.kid)&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)&&ks.includes('Kids')),np=i.ages?dPeople.filter(p=>fitsAge(i,p)).length:dPeople.length>1?(ALLSHARE.test(i.name)||NOONE.test(i.name))?1:(i.kit==='Kids'&&dPeople.some(p=>p.kid)?dPeople.filter(p=>p.kid).length:(i.me||MEONLY.test(i.name))?1:isPersonal(i)?dPeople.filter(p=>fitsPerson(i,p)&&!(kidC&&p.kid&&i.kit==='Clothes'&&i.perNight)&&!(p.kid&&ADULT.test(i.name))).length:1):1;
+  $('#f-prev').innerHTML=S.closet.items.filter(i=>ks.includes(i.kit)&&(!i.ages||dPeople.some(p=>fitsAge(i,p)))).map(i=>{const st=statFor(i,n),kidC=dPeople.some(p=>p.kid)&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)&&ks.includes('Kids')),np=i.ages?(i.personal===false?1:dPeople.filter(p=>fitsAge(i,p)).length):dPeople.length>1?(ALLSHARE.test(i.name)||NOONE.test(i.name))?1:(i.kit==='Kids'&&dPeople.some(p=>p.kid)?dPeople.filter(p=>p.kid).length:(i.me||MEONLY.test(i.name))?1:isPersonal(i)?dPeople.filter(p=>fitsPerson(i,p)&&!(kidC&&p.kid&&i.kit==='Clothes'&&i.perNight)&&!(p.kid&&ADULT.test(i.name))).length:1):1;
     const why=offWhy(i,n,dType),soft=/^(unused|rarely)/.test(why);
     return `<label${soft?' class="soft"':''}><input type="checkbox" value="${esc(i.id)}"${why&&!soft&&!unticked.has(i.id)&&!ticked.has(i.id)?' data-auto="1"':''} ${(why&&!soft&&!ticked.has(i.id))||unticked.has(i.id)||softOut.has(i.id)?'':'checked'}>${ic(i.kit,i.name)}<span class="pvn">${esc(i.name)}${(()=>{const m=[qtyFor(i,n)>1?'×'+qtyFor(i,n):'',np>1?'for '+np+' people':'',lastHint.has(i.id)&&!why?'not ticked last time':'',i.bag?'in your bag':'',i.buy?'to buy':'',why].filter(Boolean);return m.length?`<small>${m.join(' · ')}</small>`:''})()}</span></label>`}).join('')||'<span class="note">Nothing here yet</span>';
   {const sf=S.closet.items.filter(i=>ks.includes(i.kit)&&/^(unused|rarely)/.test(offWhy(i,n,dType))&&!unticked.has(i.id)),bx=$('#f-soft');if(bx){bx.hidden=!sf.length;bx.innerHTML=sf.length?`<span>${sf.length} went unused before. Leave ${sf.length>1?'them':'it'} out?</span><button type="button" data-softout="${esc(sf.map(i=>i.id).join(','))}">Leave out</button>`:''}}
@@ -2284,7 +2294,7 @@ function drawCk(first){const t=cur();if(!t||!ckMode)return;const it=ckItems(t),k
   const html=`<div class="ckw"><div class="ckhd"><button class="ckx" data-ck="close" aria-label="Close"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></div>
     <div class="ckham${all?' all':''}"><svg viewBox="0 0 120 110" aria-hidden="true"><g class="ckc" data-key="ck-${ckMode}-${ckWho||''}" data-c="${all?1:(c*.85).toFixed(3)}" style="--c:${seedC('ck-'+ckMode+'-'+(ckWho||''),all?1:(c*.85).toFixed(3))}">${HAM({shadow:1})}</g></svg></div>
     <h2>${title}</h2><p class="cks" role="status">${sub}</p>
-    <ul class="ckg">${it.map(x=>`<li><button data-ck="tog" data-v="${esc(x.id)}" aria-pressed="${x.done}"><span class="ckic">${icBare(x.kit,x.name)}</span><span class="ckn">${esc(x.name)}${x.qty>1?`<small>${x.qty}</small>`:''}</span><span class="ckok" aria-hidden="true">${CHECK}</span></button>${ckMode!=='kid'?`<button class="ckrm" data-ck="rm" data-v="${esc(x.id)}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button>`:''}</li>`).join('')}</ul>
+    <ul class="ckg">${it.map(x=>`<li><button data-ck="tog" data-v="${esc(x.id)}" aria-pressed="${x.done}"><span class="ckic">${icBare(x.kit,x.name)}</span><span class="ckn">${esc(x.name)}${x.qty>1?`<small>×${x.qty}</small>`:''}</span><span class="ckok" aria-hidden="true">${CHECK}</span></button>${ckMode!=='kid'?`<button class="ckrm" data-ck="rm" data-v="${esc(x.id)}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button>`:''}</li>`).join('')}</ul>
     ${ckMode!=='kid'?`<form class="add ckadd" data-ck="add"><input type="text" id="ck-name" maxlength="40" placeholder="Add to this list" aria-label="Add to this list" autocomplete="off"><button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`:''}
     <p class="ckdone"><button class="pri" data-ck="close">${all?'Done':'Close'}</button></p></div>`;
   ck.setAttribute('aria-label',ckMode==='kid'?who+'’s list':ckMode==='day'?'Day bag':'Checkout sweep');
@@ -2331,15 +2341,15 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!ctx.hidde
 
 /* settings and backup */
 const setd=$('#setd');
-function drawHouse(){const ps=S.prefs.people||[],el=$('#s-house');if(!el)return;el.innerHTML=ps.length>1?`<b>Your household</b><p class="note">New trips start with ${esc(andList(ps.map(p=>p.name+(p.kid?' (kid)':''))))}.</p><button type="button" class="hreset" data-act="housereset">Start new trips with just me</button>`:''}
+function drawHouse(){const ps=S.prefs.people||[],el=$('#s-house');if(!el)return;el.innerHTML=ps.length>1?`<b>Your household</b><p class="note">New trips start with ${esc(andList(ps.map(p=>p.name+(p.kid?' ('+AGEN[ageOf(p)].toLowerCase()+')':''))))}.</p><button type="button" class="hreset" data-act="housereset">Start new trips with just me</button>`:''}
 function openSettings(){$('#s-name').value=S.prefs.name||'';syncModes();syncOlder();drawHouse();const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} items in your closet · ${n} trip${n===1?'':'s'} · saved on this device`;
   const r=$('#s-reset');r.lastChild.textContent='Start over';delete r.dataset.sure;setd.showModal?setd.showModal():setd.setAttribute('open','')}
 $('#s-x').addEventListener('click',()=>setd.close());
 setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
 setd.addEventListener('close',()=>{const v=$('#s-name').value.trim();if(v!==(S.prefs.name||'')){setName(v);render()}});
 function backupData(){return JSON.stringify({app:'cheekmate',version:1,saved:new Date().toISOString(),closet:S.closet,trips:S.trips,prefs:S.prefs},null,1)}
-function olderCopies(){const out=[];[['pw:before-restore','before your last restore'],['pw:before-reset','before Start over']].forEach(([k,l])=>{try{const r=localStorage.getItem(k);if(r){const d=JSON.parse(r);if(d&&d.trips)out.push({k,l,d})}}catch(x){}});
-  const bad=[];try{for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(/^pw:bad:/.test(k))bad.push(k)}}catch(x){}return{out,bad}}
+function olderCopies(){const out=[];[['pw:before-restore','before your last restore'],['pw:before-reset','before Start over']].forEach(([k,l])=>{try{const r=localStorage.getItem(k);if(r){let d=JSON.parse(r);if(typeof d==='string')d=JSON.parse(d);if(d&&d.trips&&Object.keys(d.trips).length+((d.closet||{}).items||[]).length)out.push({k,l,d})}}catch(x){}});
+  const bad=[];try{for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(/^pw:bad:/.test(k))bad.push(k)}}catch(x){}out.sort((a,b)=>String(b.d.saved||'').localeCompare(String(a.d.saved||'')));return{out,bad}}
 function syncOlder(){const b=$('#s-older');if(!b)return;const o=olderCopies();b.hidden=!o.out.length&&!o.bad.length}
 $('#s-older').addEventListener('click',async()=>{const o=olderCopies();
   if(o.out.length){const c=o.out[0],nt=Object.keys(c.d.trips||{}).length;if(await askSure({title:'Get back an older copy?',msg:`This puts back the copy saved ${c.l} (${nt} trip${nt===1?'':'s'}). What’s here now is kept as a copy too.`,label:'Put it back'})){restoreFrom(c.d,true)}return}
@@ -2357,14 +2367,14 @@ async function restoreFrom(d0,older){
     d=fromDocs([['closet',d.closet],['prefs',d.prefs||{}],...Object.entries(d.trips).map(([id,t])=>['trip_'+id,t])]);if(!d.closet.items.length&&!Object.values(d.trips).some(t=>t.items.length))throw 0;}catch(x){toast('That file isn’t a Cheekmate backup');return}
   const nowT=Object.keys(S.trips).length,nowI=S.closet.items.length,newT=Object.keys(d.trips).length,newI=d.closet.items.length;
   if((nowT||nowI)&&!older){if(!(await askSure({title:'Replace what’s here?',msg:`Your ${nowT} trip${nowT===1?'':'s'} and ${nowI} items are replaced by the ${newT} trip${newT===1?'':'s'} and ${newI} items in this file. You can undo right after.`,label:'Replace'})))return}
-  try{localStorage.setItem('pw:before-restore',JSON.stringify(backupData()))}catch(x){}
+  try{localStorage.setItem('pw:before-restore',backupData())}catch(x){}
   const keep={closet:S.closet,trips:Object.assign({},S.trips),prefs:S.prefs};
   try{
     Object.keys(S.trips).forEach(id=>{if(!d.trips[id]){delete S.trips[id];put('trip_'+id)}});
     S.closet=d.closet;S.trips=d.trips;S.prefs=Object.assign({},d.prefs);
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
     $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;d.prefs.welcomed=1;S.prefs.welcomed=1;put('prefs');toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'),(nowT||nowI)?()=>{Object.keys(S.trips).forEach(id=>{if(!keep.trips[id]){delete S.trips[id];put('trip_'+id)}});S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Put back what you had')}:null)}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}}
-$('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;try{localStorage.setItem('pw:before-reset',JSON.stringify(backupData()))}catch(x){}
+$('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;try{localStorage.setItem('pw:before-reset',backupData())}catch(x){}
   Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,0)});
 /* drag sheets down to close */

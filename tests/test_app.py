@@ -289,6 +289,7 @@ async def features(b):
 async def round11(b):
     print('Two windows, retries, older copies, review by person')
     ctx = await b.new_context(viewport={'width': 390, 'height': 844}, service_workers='block')
+    await ctx.route('**/*open-meteo.com/**', lambda r: r.abort())
     await ctx.add_init_script("(()=>{if(localStorage.getItem('pw:keys'))return;const ls=%s;for(const k in ls)localStorage.setItem(k,ls[k])})()" % json.dumps(seeded()))
     a = await ctx.new_page(); await a.goto(URL); await a.wait_for_timeout(600)
     c = await ctx.new_page(); await c.goto(URL); await c.wait_for_timeout(600)

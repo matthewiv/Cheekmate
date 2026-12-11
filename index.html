@@ -1109,7 +1109,7 @@ body.wel .welcome .wscene{padding-top:env(safe-area-inset-top);box-sizing:conten
 /* Collapse all sits beside the To pack heading, not inside it */
 .secw{position:relative}
 .secw>.foldall{position:absolute;top:0;right:30px;height:48px;min-height:48px;z-index:1}
-/* My stuff headers: the same tinted tiles as the rows */
+/* Closet headers: the same tinted tiles as the rows */
 [data-view=closet] #app details.sec>summary .badge{width:36px;height:36px;border-radius:12px;background:color-mix(in srgb,var(--k) 14%,var(--surface));color:color-mix(in srgb,var(--k) 85%,var(--ink))}
 /* a soft fade under the header once the list scrolls beneath it */
 header.top::after{content:'';position:absolute;left:0;right:0;top:100%;height:14px;pointer-events:none;background:linear-gradient(var(--bg),transparent);opacity:0;transition:opacity .2s var(--ease)}
@@ -1163,7 +1163,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
 <main class="band"><div class="wrap" id="app"><div class="skel" aria-label="Loading"><div class="sk sk-hero"></div><div class="sk sk-h"></div><div class="sk sk-list"><i></i><i></i><i></i><i></i><i></i></div></div></div></main>
 <nav class="tabs" id="tabs" aria-label="Sections">
   <button id="tab-trip" data-view="trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-confirmation_number"/></svg></span><span>Trip</span></button>
-  <button id="tab-closet" data-view="closet"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-luggage"/></svg></span><span>My stuff</span></button>
+  <button id="tab-closet" data-view="closet"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-luggage"/></svg></span><span>Closet</span></button>
   <button id="tab-history" data-view="history"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Past trips</span></button>
 </nav>
 
@@ -1647,7 +1647,7 @@ function reviewHTML(t){
 
 function closetHTML(){
   const by={};S.closet.items.forEach(i=>(by[i.kit]=by[i.kit]||[]).push(i));
-  return `<div class="thead"><div><h1>My stuff</h1></div></div>
+  return `<div class="thead"><div><h1>Closet</h1></div></div>
   ${(()=>{const tb=S.closet.items.filter(i=>i.buy);return tb.length?sec('tobuy',true,'To buy','',`<p class="note"><button class="copy" data-act="shopall">Copy list</button></p><ul class="list">${tb.map(i=>`<li class="it" data-cid="${esc(i.id)}"><span class="main" style="cursor:default">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}</span></span><button class="like" data-act="bought">Bought</button></li>`).join('')}</ul>`):''})()}
   <form class="add" data-act="addcloset"><input type="text" id="c-name" pattern=".*[^ ].*" placeholder="Add an item" maxlength="40" required aria-label="Item name">${kitSelect('c-kit','Clothes')}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>
   <p style="text-align:right;margin:-8px 0 4px"><button class="foldall" data-act="foldall">${Object.keys(by).some(k=>isOpen('kit-'+k,false))?'Collapse all':'Expand all'}</button></p>
@@ -1831,7 +1831,7 @@ function preview(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-softout]');if(!b)return;b.dataset.softout.split(',').forEach(id=>{unticked.add(id);const x=document.querySelector(`#f-prev input[value="${CSS.escape(id)}"]`);if(x)x.checked=false});preview()});
 document.addEventListener('change',e=>{if(e.target.closest('#f-prev')){const x=e.target;delete x.dataset.auto;if(x.checked){unticked.delete(x.value);ticked.add(x.value)}else{unticked.add(x.value);ticked.delete(x.value)}}});
-$('#f-kits').addEventListener('change',e=>{const x=e.target;if(x.dataset.new&&x.checked){turnOnKit(x.value);toast(x.value+' basics added to your stuff');return}preview()});
+$('#f-kits').addEventListener('change',e=>{const x=e.target;if(x.dataset.new&&x.checked){turnOnKit(x.value);toast(x.value+' basics added to your closet');return}preview()});
 /* destination hints: beach words turn on Beach */
 const BEACHRE=/beach|coast|island|shore|key west|keys\b|bahamas|cancun|tulum|hawaii|maui|oahu|honolulu|kauai|caribbean|clearwater|destin|myrtle|aruba|cabo|punta cana|miami|outer banks|san diego|malibu|santa monica|gulf shores|panama city|sarasota|naples|siesta|cape cod|hilton head|galveston|st\.? pete|daytona|cocoa|bermuda|jamaica|barbados|turks|puerto rico|st\.? thomas|virgin islands|fiji|bali|phuket|maldives|cozumel|riviera|amalfi|mykonos|santorini|ibiza|algarve|tahiti|bora bora/i;
 function beachCheck(quiet){if(editId)return;if(BEACHRE.test($('#f-name').value)){const x=document.querySelector('#f-kits input[value="Beach"]');if(x&&!x.checked){turnOnKit('Beach');if(!quiet)toast('Beach turned on')}}}
@@ -1973,7 +1973,7 @@ document.addEventListener('submit',e=>{
     if(!c){const kit=$('#ai-kit').value;S.prefs.lastKit=kit;c={id:uid(),name,kit,last:false,trips:0,used:0};S.closet.items.push(c);put('closet');put('prefs')}
     t.items.push({id:uid(),ref:c.id,who,name:c.name,kit:c.kit,last:!!c.last,stage:'pack',qty:qtyFor(c,t.nights),verdict:null});put('trip_'+t.id);render();$('#ai-name').focus()}
   else if(a==='addwish'&&t){const name=$('#w-name').value.trim();if(!name)return;if((t.wish||[]).some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already on the list');return}const own=S.closet.items.find(x=>x.name.toLowerCase()===name.toLowerCase());(t.wish=t.wish||[]).push({name:own?own.name:name,kit:own?own.kit:$('#w-kit').value});fold.buynext=true;put('trip_'+t.id);render();$('#w-name').focus()}
-  else if(a==='addcloset'){const name=$('#c-name').value.trim();if(!name)return;if(S.closet.items.some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already in My stuff');return}
+  else if(a==='addcloset'){const name=$('#c-name').value.trim();if(!name)return;if(S.closet.items.some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already in your closet');return}
     const ck=$('#c-kit').value;fold['kit-'+ck]=true;S.closet.items.push({id:uid(),name,kit:ck,last:false,trips:0,used:0});put('closet');render();$('#c-name').focus()}
 });
 
@@ -2112,7 +2112,7 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!ctx.hidde
 /* settings and backup */
 const setd=$('#setd');
 function drawHouse(){const ps=S.prefs.people||[],el=$('#s-house');if(!el)return;el.innerHTML=ps.length>1?`<b>Your household</b><p class="note">New trips start with ${esc(andList(ps.map(p=>p.name+(p.kid?' (kid)':''))))}.</p><button type="button" class="hreset" data-act="housereset">Start new trips with just me</button>`:''}
-function openSettings(){$('#s-name').value=S.prefs.name||'';syncModes();drawHouse();const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} items in My stuff · ${n} trip${n===1?'':'s'} · saved on this device`;
+function openSettings(){$('#s-name').value=S.prefs.name||'';syncModes();drawHouse();const n=Object.keys(S.trips).length;$('#s-count').textContent=`${S.closet.items.length} items in your closet · ${n} trip${n===1?'':'s'} · saved on this device`;
   const r=$('#s-reset');r.lastChild.textContent='Start over';delete r.dataset.sure;setd.showModal?setd.showModal():setd.setAttribute('open','')}
 $('#s-x').addEventListener('click',()=>setd.close());
 setd.addEventListener('click',e=>{if(e.target===setd)setd.close()});
@@ -2134,7 +2134,7 @@ $('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.tar
     S.closet=d.closet;S.trips=d.trips;S.prefs=Object.assign({},d.prefs);
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
     $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'))}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}});
-$('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your stuff and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;
+$('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;
   Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,0)});
 /* drag sheets down to close */

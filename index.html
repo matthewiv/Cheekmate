@@ -520,7 +520,8 @@ header.top.titled .brand>span{opacity:0}
 /* bug pass */
 .swbg .swl{position:absolute;top:0;bottom:0;left:0;width:max(var(--w,0px),64px);justify-content:center;transform-origin:center}
 .swbg.l .swl{left:auto;right:0}
-.swbg .swl>span{max-width:calc(var(--w,0px) - 60px);overflow:hidden;white-space:nowrap;transition:none}
+.swbg .swl,.swbg.l .swl{flex-direction:column;gap:3px;width:max(var(--w,0px),84px)}
+.swbg .swl>span{font-size:0.75rem;font-weight:600;white-space:nowrap;opacity:calc(var(--p,0)*2 - 1);transition:none}
 .hcard .fields b{white-space:nowrap}
 /* native-feel pass */
 .tabs{width:auto;gap:2px}
@@ -1249,6 +1250,16 @@ body.wel::after,body.ckon::after,body.onbo::after{display:none}
 .ostep2{display:flex;align-items:center;gap:6px;min-height:54px;padding:0 6px;border-radius:16px;background:var(--surface);border:1.5px solid var(--line)}
 .ostep2 button{width:42px;height:42px;border-radius:12px;font-size:1.375rem;font-weight:700;background:var(--card2)}
 .ostep2 b{min-width:28px;text-align:center;font-size:1.125rem}
+.odays{display:flex;gap:8px}
+.odays>button,.odpick{flex:1 1 auto;min-width:0;height:52px;padding:0 8px;border:0;border-radius:14px;background:var(--card2);font-weight:600;font-size:0.9375rem;display:grid;place-items:center;position:relative;color:var(--ink);white-space:nowrap;cursor:pointer}
+.odpick span{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:380px){.odays>button,.odpick{font-size:0.875rem;padding:0 6px}}
+.odays>[aria-pressed=true],.odpick.on{background:var(--ink);color:var(--surface)}
+.ofield .odpick input[type=date],.osheet .ofield .odpick input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;border:0;padding:0;margin:0;cursor:pointer}
+.onights{display:flex;align-items:center;gap:16px}
+.onights .ostep2{flex:none}
+.oguess{margin:-6px 0 14px;color:var(--mute);font-size:0.9375rem}
+.oback{margin:0;color:var(--mute);font-weight:500;font-size:0.9375rem}
 .otypes{margin-bottom:18px}
 .oppl{list-style:none;margin:-6px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .oppl li{display:flex;align-items:center;gap:4px;padding:6px 6px 6px 14px;border-radius:999px;background:var(--surface);font-weight:700}
@@ -1256,8 +1267,8 @@ body.wel::after,body.ckon::after,body.onbo::after{display:none}
 .oppl button{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:transparent}
 .ofield .pages{margin-top:2px}
 .ofoot{margin-top:auto;padding-top:18px;position:sticky;bottom:0;padding-bottom:calc(4px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
-.ofoot .go{width:100%;justify-content:space-between;background:var(--ink);color:var(--bg);background-image:none}
-.ofoot .go:disabled{background:var(--card2);color:var(--mute);opacity:1}
+.ofoot .go{width:100%;justify-content:center;height:52px;min-height:52px;padding:0 20px;border-radius:14px;font-weight:600;font-size:1.0625rem;background:var(--ink);color:var(--bg);background-image:none}
+.ofoot .go:disabled{background:var(--ink);color:var(--bg);opacity:.35}
 .ofoot .go:disabled i{background:var(--line)}
 body.onbo header.top{display:none}
 body.onbo #app{padding-top:0}
@@ -1431,13 +1442,13 @@ const ageOf=p=>p.kid?(p.age||'kid'):null;
 const BABYSKIP=/underwear|pants|jeans|toothpaste|razor|deodorant|^medications?$|pain reliever|earbuds|headphones|wallet|^phone|laptop|sunglasses/i,TODSKIP=/underwear|razor|deodorant|^medications?$|pain reliever|earbuds|wallet|^phone|laptop/i;
 const fitsPerson=(c,p)=>!p||!p.kid||c.ages||!(ageOf(p)==='baby'?BABYSKIP:ageOf(p)==='toddler'?TODSKIP:/^$/).test(c.name);
 const fitsAge=(c,p)=>!c.ages||(p&&p.kid&&c.ages.includes(ageOf(p)));
-function addKidItems(age,ty){let added=false;const have=n=>S.closet.items.find(x=>x.name.toLowerCase()===n.toLowerCase());
+function addKidItems(age,ty,dry){let added=false;const have=n=>S.closet.items.find(x=>x.name.toLowerCase()===n.toLowerCase());
   if(!S.closet.items.some(i=>i.kit==='Kids')){STARTER.Kids.forEach(r=>S.closet.items.push(mkItem('Kids',r)));added=true}
   KIDALL.forEach(r=>{const c=have(r[0]);if(!c){S.closet.items.push(Object.assign(mkItem('Kids',r),{ages:['baby','toddler','kid'],personal:r[0]!=='Gate-check bag'}));added=true}});
   (KIDAGE[age]||[]).forEach(r=>{const c=have(r[0]);if(!c){S.closet.items.push(Object.assign(mkItem('Kids',r),{ages:[age],personal:!/stroller|travel crib/i.test(r[0])}));added=true}else if(c.ages&&!c.ages.includes(age))c.ages=[...c.ages,age]});
-  if(ty==='park'&&addStarter('Theme park'))added=true;
+  if(ty==='park'&&addStarter('Theme park',dry))added=true;
   if(ty==='park'||S.closet.items.some(i=>i.kit==='Theme park'))KIDPARK.forEach(([n,ages])=>{if(!ages.includes(age))return;const c=have(n);if(!c){S.closet.items.push(Object.assign(mkItem(n==='Stroller'?'Kids':'Theme park',[n]),{ages,personal:true}));added=true}else if(c.ages&&!c.ages.includes(age))c.ages=[...c.ages,age]});
-  put('closet');return added}
+  if(!dry)put('closet');return added}
 const mkItem=(k,[name,l,pn,ty])=>Object.assign({id:uid(),name,kit:k,last:!!l,perNight:!!pn,trips:0,used:0},ty?{types:ty}:{},PERSONAL.test(name)?{personal:true}:{});
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1496,7 +1507,7 @@ const whoChip=(t,i)=>people(t).length>1&&i.who?`<span class="who${(people(t).fin
 const tripEnd=t=>addDays(t.start,+t.nights||0);
 const gapDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
 function makeItems(t,closetItems){const ps=people(t),kids=ps.filter(p=>p.kid),out=[],kidClothes=kids.length&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)),workOn=closetItems.some(c=>/work clothes/i.test(c.name));
-  closetItems.forEach(c=>{let q=qtyFor(c,t.nights);if(workOn&&/t-shirt/i.test(c.name))q=Math.min(q,2);const base={ref:c.id,name:c.name,kit:c.kit,last:!!c.last,stage:c.buy?'get':c.bag?'packed':'pack',bag:!!c.bag,qty:q,verdict:null};
+  closetItems.forEach(c=>{if(c.kit==='Kids'&&!kids.length)return;let q=qtyFor(c,t.nights);if(workOn&&/t-shirt/i.test(c.name))q=Math.min(q,2);const base={ref:c.id,name:c.name,kit:c.kit,last:!!c.last,stage:c.buy?'get':c.bag?'packed':'pack',bag:!!c.bag,qty:q,verdict:null};
     let who=[''];if(c.ages&&c.personal===false){if(!ps.some(p=>fitsAge(c,p)))return;who=['']}else if(c.only){who=ps.filter(p=>c.only.includes(p.id)).map(p=>p.id);if(!who.length)who=ps.length>1?[ps[0].id]:['']}else if(c.ages){who=ps.filter(p=>fitsAge(c,p)).map(p=>p.id);if(!who.length)return}else if(ps.length>1){if(ALLSHARE.test(c.name)||NOONE.test(c.name))who=[''];else if(c.kit==='Kids'&&kids.length)who=kids.map(p=>p.id);else if(c.me)who=[ps[0].id];else if(isPersonal(c)){who=ps.filter(p=>fitsPerson(c,p)&&!(p.kid&&(ADULT.test(c.name)||(kidClothes&&c.kit==='Clothes'&&c.perNight)))).map(p=>p.id);if(!who.length)return}}else who=[ps[0].id];
     if(ps.length===1&&!c.ages)who=[''];
     who.filter(w=>!w||!(c.noW||[]).includes(w)).forEach(w=>out.push(Object.assign({id:uid(),who:w},base)))});return out}
@@ -1803,19 +1814,30 @@ function onbItems(){const o=ONB,on=new Set(o.kits||onbKits()),ps=[{kid:false},..
   Object.keys(STARTER).forEach(k=>{if(!on.has(k))return;STARTER[k].forEach(r=>{const c=Object.assign(mkItem(k,r),PERSONAL.test(r[0])?{personal:true}:{});if(offWhy(c,o.nights,o.type,o.via).startsWith('not for'))return;(out[k]=out[k]||[]).push(c.name)})});
   if(on.has('Kids'))[...new Set(o.ppl.filter(p=>p.kid).map(ageOf))].forEach(a=>(KIDAGE[a]||[]).forEach(r=>{const md=tripModes(o.type,o.via);if(r[3]&&!r[3].some(x=>md.includes(x)))return;const L=out.Kids=out.Kids||[];if(!L.includes(r[0]))L.push(r[0])}));
   return out}
-function onbCount(){const o=ONB,kits=o.kits||onbKits(),list=[];kits.forEach(k=>STARTER[k].forEach(r=>{const c=Object.assign(mkItem(k,r),PERSONAL.test(r[0])?{personal:true}:{});if(!offWhy(c,o.nights,o.type,o.via).startsWith('not for'))list.push(c)}));
-  if(kits.includes('Kids'))[...new Set(o.ppl.filter(p=>p.kid).map(ageOf))].forEach(a=>(KIDAGE[a]||[]).forEach(r=>{if(list.some(x=>x.name===r[0]))return;const c=Object.assign(mkItem('Kids',r),{ages:[a],personal:!/stroller|travel crib/i.test(r[0])});if(!offWhy(c,o.nights,o.type,o.via).startsWith('not for'))list.push(c)}));
-  try{return makeItems({type:o.type,via:o.via,nights:o.nights,people:[{id:'p0',name:'Me',kid:false},...o.ppl]},list).length}catch(x){return list.length}}
+function onbCount(){const o=ONB,kits=o.kits||onbKits(),keep=S.closet.items,kp=S.prefs.via;S.closet.items=keep.map(x=>JSON.parse(JSON.stringify(x)));
+  try{kits.forEach(k=>{STARTER[k].forEach(r=>{if(!S.closet.items.some(x=>x.name.toLowerCase()===r[0].toLowerCase()))S.closet.items.push(mkItem(k,r))})});
+    [...new Set(o.ppl.filter(p=>p.kid).map(ageOf))].forEach(a=>addKidItems(a,o.type,true));
+    return makeItems({type:o.type,via:hasVia(o.type)?o.via:undefined,nights:o.nights,people:[{id:'p0',name:'Me',kid:false},...o.ppl]},S.closet.items.filter(c=>kits.includes(c.kit)&&!offWhy(c,o.nights,o.type,o.via).startsWith('not for'))).length}
+  catch(x){return 0}finally{S.closet.items=keep;S.prefs.via=kp}}
+const fdate=s=>parse(s).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+const oDay={tom:()=>addDays(ymd(new Date()),1),wk:()=>{const w=new Date().getDay();return addDays(ymd(new Date()),w===6||w===0?0:5-w)}};
+function odays(){const o=ONB,t=oDay.tom(),w=oDay.wk(),cu=o.start!==t&&o.start!==w;
+  return `<button type="button" data-onb="day" data-v="${t}" aria-pressed="${o.start===t}">Tomorrow</button><button type="button" data-onb="day" data-v="${w}" aria-pressed="${o.start===w&&o.start!==t}">This weekend</button><label class="odpick${cu?' on':''}"><span>${cu?esc(fdate(o.start)):'Pick a date'}</span><input type="date" id="o-start" value="${esc(o.start)}" min="${ymd(new Date())}" aria-label="Pick a date"></label>`}
+function oback(){const o=ONB;return o.nights?'Back '+fdate(addDays(o.start,o.nights)):'Back the same day'}
+function onbDates(){const d=$('.onb .odays'),b=$('#o-back');if(d)d.innerHTML=odays();if(b)b.textContent=oback()}
+document.addEventListener('click',e=>{const x=e.target.closest('.odpick input');if(x&&x.showPicker)try{x.showPicker()}catch(_){}});
+const TGUESS=[[/disney|magic kingdom|epcot|universal|six flags|legoland|busch gardens|seaworld|dollywood|cedar point|knott|hersheypark|kings island|carowinds|silver dollar city|theme park/i,'park'],[/cruise|royal caribbean|carnival|norwegian|celebrity|princess cruise|msc |virgin voyages|holland america/i,'cruise'],[/camp|campground|koa\b|yosemite|yellowstone|national park|state park|zion|grand canyon|smoky|smokies|glacier|acadia|big sur|joshua tree|boundary waters/i,'camp']];
+const guessType=d=>{for(const [re,k] of TGUESS)if(re.test(d))return k;return null};
 function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
   const dots=`<div class="odots" aria-hidden="true">${[1,2,3,4].map(n=>`<i${n<=st?' class="on"':''}></i>`).join('')}</div>`;
   const top=`<div class="otop"><button class="round" data-onb="back" aria-label="Back"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_back"/></svg></span></button>${dots}<span class="ostep">${st} of 4</span></div>`;
-  const next=(lbl,ok)=>`<div class="ofoot"><button class="pri go wide" data-onb="next"${ok?'':' disabled'}>${lbl} <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></div>`;
+  const next=(lbl,ok)=>`<div class="ofoot"><button class="pri go wide" data-onb="next"${ok?'':' disabled'}>${lbl}</button></div>`;
   let body='';
   if(st===1)body=`<h1 tabindex="-1">Where are you headed?</h1>
     <label class="ofield">Going to<input type="text" id="o-dest" maxlength="40" placeholder="e.g. Chicago" value="${esc(o.dest)}" autocomplete="off"></label>
-    <div class="orow"><label class="ofield">Leaving<input type="date" id="o-start" value="${esc(o.start)}"></label>
-    <div class="ofield"><span>Nights</span><div class="ostep2" role="group" aria-label="Nights"><button type="button" data-onb="n-" aria-label="Fewer nights">−</button><b id="o-n" aria-live="polite">${o.nights}</b><button type="button" data-onb="n+" aria-label="More nights">+</button></div></div></div>`+next('Next',o.dest.trim());
-  if(st===2)body=`<h1 tabindex="-1">What kind of trip?</h1>
+    <div class="ofield"><span>Leaving</span><div class="odays" role="group" aria-label="Leaving">${odays()}</div></div>
+    <div class="ofield"><span>Nights</span><div class="onights"><div class="ostep2" role="group" aria-label="Nights"><button type="button" data-onb="n-" aria-label="Fewer nights">−</button><b id="o-n" aria-live="polite">${o.nights}</b><button type="button" data-onb="n+" aria-label="More nights">+</button></div><p class="oback" id="o-back">${esc(oback())}</p></div></div>`+next('Next',o.dest.trim());
+  if(st===2)body=`<h1 tabindex="-1">What kind of trip?</h1>${o.guessed&&o.type?`<p class="oguess">Looks like a ${esc(TYPES[o.type].n.toLowerCase())}${o.type==='camp'?' trip':''}. Tap another if not.</p>`:''}
     <div class="types otypes" role="radiogroup" aria-label="Type of trip">${Object.entries(TYPES).map(([k,v])=>`<button type="button" role="radio" data-onb="type" data-v="${k}" aria-checked="${o.type===k}" tabindex="${(o.type||'flight')===k?0:-1}" style="--tc:${v.c}"><svg class="tc-art" viewBox="120 0 280 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[k]}<g transform="${HPOS[k]}"><g style="--c:.35">${HAM()}</g></g></svg><span class="tc-n"><i>${tIcon(k)}</i>${v.n}</span><span class="tc-ok" aria-hidden="true"><span class="ic ms"><svg class="mi"><use href="#m-check"/></svg></span></span></button>`).join('')}</div>
     ${o.type&&hasVia(o.type)?`<div class="ofield"><span>Getting there</span><div class="vias" role="radiogroup" aria-label="Getting there">${Object.entries(VIAS).map(([k,[n,icn]])=>`<button type="button" role="radio" data-onb="via" data-v="${k}" aria-checked="${o.via===k}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${icn}"/></svg></span>${n}</button>`).join('')}</div></div>`:''}
     ${o.type&&FROM[o.type]?`<label class="ofield">${FROM[o.type][0]}<input type="text" id="o-from" maxlength="40" placeholder="${esc(FROM[o.type][1])}" value="${esc(o.from)}"></label>`:''}`+next('Next',!!o.type);
@@ -1840,13 +1862,14 @@ function onbFinish(){const o=ONB;setName(o.name);syncMe();S.prefs.welcomed=1;
   put('closet');put('prefs');put('trip_'+t.id);ONB=null;view='trip';pf='all';delete $('#app').dataset.onb;render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,30)}
 document.addEventListener('submit',e=>{if(e.target.matches('[data-onb-form]')){e.preventDefault();e.stopPropagation();if(!ONB)ONB=onbNew();onbGo(1)}},true);
 document.addEventListener('input',e=>{if(!ONB||!e.target.closest('.onb'))return;const id=e.target.id,v=e.target.value;
-  if(id==='o-dest'){ONB.dest=v;const b=$('.onb [data-onb=next]');if(b)b.disabled=!v.trim()}else if(id==='o-start')ONB.start=v;else if(id==='o-from')ONB.from=v;else if(id==='o-name')ONB.name=v});
+  if(id==='o-dest'){ONB.dest=v;const b=$('.onb [data-onb=next]');if(b)b.disabled=!v.trim()}else if(id==='o-start'){if(v){ONB.start=v;onbDates()}}else if(id==='o-from')ONB.from=v;else if(id==='o-name')ONB.name=v});
 document.addEventListener('keydown',e=>{if(!ONB||e.key!=='Enter'||!e.target.closest('.onb'))return;if(e.target.id==='o-pname'){e.preventDefault();const b=$('.onb [data-onb=padd][data-v=adult]');b&&b.click()}else if(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();const b=$('.onb [data-onb=next]');if(b&&!b.disabled)b.click()}});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-onb]');if(!b||!ONB||!b.closest('.onb'))return;e.stopPropagation();const o=ONB,a=b.dataset.onb;
-  if(a==='next'){if(o.step===4)return onbFinish();return onbGo(o.step+1)}
+  if(a==='next'){if(o.step===4)return onbFinish();if(o.step===1&&!o.typeSet){const g=guessType(o.dest);o.type=g;o.guessed=!!g}return onbGo(o.step+1)}
   if(a==='back'){if(o.step===1){if(S.prefs.welcomed)return;return onbGo(0)}return onbGo(o.step-1)}
-  if(a==='n-'||a==='n+'){o.nights=Math.max(0,Math.min(60,o.nights+(a==='n+'?1:-1)));$('#o-n').textContent=o.nights;return}
-  if(a==='type'){o.type=b.dataset.v;o.kits=null;return onbGo(2)}
+  if(a==='n-'||a==='n+'){o.nights=Math.max(0,Math.min(60,o.nights+(a==='n+'?1:-1)));$('#o-n').textContent=o.nights;onbDates();return}
+  if(a==='day'){o.start=b.dataset.v;onbDates();tap();return}
+  if(a==='type'){o.type=b.dataset.v;o.typeSet=1;o.guessed=false;o.kits=null;return onbGo(2)}
   if(a==='via'){o.via=b.dataset.v;o.kits=null;return onbGo(2)}
   if(a==='padd'){const inp=$('#o-pname'),nm=inp.value.trim();if(!nm){inp.focus();return}if([o.name,...o.ppl.map(p=>p.name)].some(x=>x&&x.toLowerCase()===nm.toLowerCase())){toast(nm+' is already going');return}const age=b.dataset.v;o.ppl.push(Object.assign({id:uid(),name:nm,kid:age!=='adult'},age!=='adult'?{age}:{}));o.kits=null;onbGo(3);setTimeout(()=>{const i=$('#o-pname');if(i)i.focus()},40);return}
   if(a==='prm'){o.ppl.splice(+b.dataset.v,1);o.kits=null;return onbGo(3)}
@@ -1876,7 +1899,7 @@ function tripHTML(){
   const FIELDS=`<p class="fline"><span class="ms ic" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span><span>${fmt(t.start)} · ${+t.nights||0} night${t.nights==1?'':'s'} · <b>${over?'Ended '+fmt(tripEnd(t)):when}</b></span></p>`+`<div class="fields"><div><span class="lab">Departs</span><b>${fmt(t.start)}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">${over?'Trip':TRIP_TYPES[ty].go}</span><b>${over?'Ended '+fmt(tripEnd(t)).replace(' ','\u00a0'):when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
   const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
-  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&daysTo(t.start)<=1&&!(daysTo(t.start)===0&&t.wasRv)&&!(n&&t.items.every(i=>i.stage==='packed'))?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder saved for 8 pm, ${fmt(addDays(t.start,-1))}. Open the file to add it to your calendar.</p>`:dl?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}${!over&&daysTo(t.start)<=0&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
+  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&daysTo(t.start)<=1&&!(daysTo(t.start)===0&&t.wasRv)&&!(n&&t.items.every(i=>i.stage==='packed'))?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder saved for 8 pm, ${fmt(addDays(t.start,-1))}. Open the file to add it to your calendar.</p>`:dl&&k>=3?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}${!over&&daysTo(t.start)<=0&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
   const FROMLINE=!TRIP_TYPES[ty].fromWord?'':(t.from||(FROM[ty]||[])[2]&&S.prefs.home)?`<p class="from2">${TRIP_TYPES[ty].fromWord}${esc(t.from||S.prefs.home)}</p>`:'';
   const AR='<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-north_east"/></svg></span>';
   const HC=t.phase==='review'?rvC(t):(n?(k/n).toFixed(3):0);
@@ -1923,7 +1946,7 @@ function rows(t,items,hint,cls=''){
 }
 function groupRow(t,g,hint,cls){const i=g[0],tot=g.reduce((a,x)=>a+(x.qty||1),0),names=g.map(x=>pName(t,x.who)).filter(Boolean);
   return `<li class="it ${cls}${i.last&&i.stage==='pack'?' tag':''}" data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button class="main" data-act="adv" aria-label="${esc(i.name)}${g.length>1&&g.every(x=>(x.qty||1)===(i.qty||1))&&(i.qty||1)>1?', '+i.qty+' each':tot>1?', '+tot+' in all':''} for ${esc(names.join(', '))}, ${i.stage==='packed'?'packed':'not packed'}">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}<span class="sub">${esc(names.join(' · '))}</span></span>${(()=>{const same=g.length>1&&g.every(x=>(x.qty||1)===(i.qty||1));return same?((i.qty||1)>1?`<span class="qty each">${i.qty} each</span>`:''):tot>1?`<span class="qty">${tot}</span>`:''})()}<span class="ring">${i.stage==='packed'?CHECK:''}</span></button><button class="more" data-act="more" aria-label="Options for ${esc(i.name)}" aria-expanded="${openId===i.id}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-more_horiz"/></svg></span></button>
-  ${openId===i.id?`<div class="opts">${i.stage!=='get'?'<button data-act="gset" data-v="get">Need to buy or prep</button>':''}${i.stage==='packed'?'<button data-act="gset" data-v="pack">Unpack</button>':''}<button data-act="glast" aria-pressed="${!!i.last}">Pack last</button>${g.length>1?g.map(x=>`<button data-act="gdrop" data-v="${esc(x.id)}">Not for ${esc(pName(t,x.who))}</button>`).join(''):''}${i.who?`<button data-act="pf1" data-v="${esc(i.who)}">Amount per person</button>`:''}<button data-act="grm" class="danger">${g.length>1?'Remove for everyone':'Remove'}</button></div>`:''}</li>`}
+  ${openId===i.id?`<div class="opts">${i.stage!=='get'?'<button data-act="gset" data-v="get">Need to buy or prep</button>':''}${i.stage==='packed'?'<button data-act="gset" data-v="pack">Unpack</button>':''}${g.length>1?g.map(x=>`<button data-act="g1" data-v="${esc(x.id)}">${x.stage==='packed'?'Unpack':'Pack'} for ${esc(pName(t,x.who))}</button>`).join(''):''}<button data-act="glast" aria-pressed="${!!i.last}">Pack last</button>${g.length>1?g.map(x=>`<button data-act="gdrop" data-v="${esc(x.id)}">Not for ${esc(pName(t,x.who))}</button>`).join(''):''}${i.who?`<button data-act="pf1" data-v="${esc(i.who)}">Amount per person</button>`:''}<button data-act="grm" class="danger">${g.length>1?'Remove for everyone':'Remove'}</button></div>`:''}</li>`}
 function buyHTML(t,open){
   const w=(t.wish||[]).map((x,n)=>Object.assign({n},x)).filter(x=>pf==='all'||!x.who||(pf==='shared'?x.who==='shared':x.who===pf));
   return sec('buynext',open,'Buy for next time',(t.wish||[]).length,`<ul class="list">${w.map(x=>`<li class="it"><span class="main" style="cursor:default">${ic(x.kit,x.name)}<span class="nm">${esc(x.name)}${x.who?`<span class="sub">${x.who==='shared'?'Shared':esc(pName(t,x.who))}</span>`:''}</span></span><button class="more" data-act="rmwish" data-n="${x.n}" aria-label="Remove ${esc(x.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></li>`).join('')}</ul>
@@ -1945,7 +1968,7 @@ function packHTML(t){
   const ADD=`<form class="add" data-act="additem"><input type="text" id="ai-name" pattern=".*[^ ].*" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`;
   if(!S.prefs.coach&&T.items.filter(i=>i.stage==='packed').length>=3){S.prefs.coach=1;put('prefs')}
   const COACH=!S.prefs.coach&&to.length?`<div class="coach hello"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.4">${HAM()}</g></svg><p><b>Hi, I’m Stuffy.</b> Tap the circle when something’s packed and watch my cheeks fill up.</p><button data-act="coachok">Got it</button></div>`:'';
-  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Stuffy’s cheeks are full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&daysTo(T.start)<=1&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
+  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Stuffy’s cheeks are full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&daysTo(T.start)<=1&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>${to.length>1&&to.length<=8?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-n="${to.length}" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
   if(last.length)h+=sec('last',true,'Pack last',last.length,`<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
   h+=buyHTML(T,away||(T.wish||[]).length>0);
@@ -2078,9 +2101,8 @@ function applyFrom(){$('#f-name').placeholder=TO_EG[dType]||'';const f=FROM[dTyp
   if(!editId&&prevType!==dType){if(f[2]&&!inp.value)inp.value=home;else if(!f[2]&&inp.value===home)inp.value=''}
   prevType=dType}
 function drawTypes(){applyFrom();drawVia();$('#f-type').innerHTML=Object.entries(TYPES).map(([k,v])=>`<button type="button" role="radio" data-type="${k}" aria-checked="${dType===k}" tabindex="${dType===k?0:-1}" style="--tc:${v.c}"><svg class="tc-art" viewBox="120 0 280 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${SCENES[k]}<g transform="${HPOS[k]}"><g style="--c:.35">${HAM()}</g></g></svg><span class="tc-n"><i>${tIcon(k)}</i>${v.n}</span><span class="tc-ok" aria-hidden="true"><span class="ic ms"><svg class="mi"><use href="#m-check"/></svg></span></span></button>`).join('');
-  const kit=tKits(dType).find(k=>STARTER[k]&&!S.closet.items.some(i=>i.kit===k)),tip=$('#f-tip');
-  if(!editId&&kit){tip.hidden=false;tip.style.setProperty('--tc',TYPES[dType].c);tip.innerHTML=`<span>No ${kit.toLowerCase()} gear yet</span><button type="button" id="f-addkit">Add basics</button>`}
-  else tip.hidden=true}
+  const miss=tKits(dType).filter(k=>k!=='Beach'&&STARTER[k]&&!S.closet.items.some(i=>i.kit===k));$('#f-tip').hidden=true;
+  if(!editId&&miss.length&&$('#f-kits').children.length){const keep=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value);miss.forEach(k=>addStarter(k));$('#f-kits').innerHTML=kitsHTML();setKits([...new Set([...keep,...miss])])}}
 function setKits(list){document.querySelectorAll('#f-kits input').forEach(x=>{x.checked=!x.dataset.new&&list.includes(x.value)})}
 /* groups that belong to one kind of trip; they don't follow you into a different kind */
 const TSPEC=[...new Set(Object.values(TRIP_TYPES).flatMap(v=>v.kits))].filter(k=>k!=='Beach');
@@ -2093,7 +2115,7 @@ const guessKit=n=>{for(const [re,k] of GUESS)if(re.test(n))return k;return ''};
 document.addEventListener('input',e=>{const x=e.target;if(!x.matches||!x.matches('#ai-name,#c-name,#w-name'))return;const f=x.closest('form');if(f)f.classList.toggle('typing',!!x.value.trim());
   const sel=f&&f.querySelector('select[id$=-kit]');if(!sel||sel.dataset.touched)return;const k=guessKit(x.value);if(k&&KITS[k])sel.value=k});
 document.addEventListener('change',e=>{if(e.target.matches&&e.target.matches('select[id$=-kit]'))e.target.dataset.touched='1'});
-function addStarter(k){if(!STARTER[k]||S.closet.items.some(i=>i.kit===k))return false;STARTER[k].forEach(r=>{if(!S.closet.items.some(x=>x.name.toLowerCase()===r[0].toLowerCase()))S.closet.items.push(mkItem(k,r))});put('closet');return true}
+function addStarter(k,dry){if(!STARTER[k]||S.closet.items.some(i=>i.kit===k))return false;STARTER[k].forEach(r=>{if(!S.closet.items.some(x=>x.name.toLowerCase()===r[0].toLowerCase()))S.closet.items.push(mkItem(k,r))});if(!dry)put('closet');return true}
 const ESSENTIAL=/glasses|contacts|medic|meds\b|pain|inhaler|epi|first aid|passport|\bid\b|license|wallet|keys|phone charger|insurance|tickets?|boarding/i;
 const needDocs=()=>{if(editId||!['flight','train','cruise'].includes(dType))return;const x=document.querySelector('#f-kits input[value="Documents"]');if(!x||!x.checked)turnOnKit('Documents')};
 function turnOnKit(k){const keep=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value);if(addStarter(k)){$('#f-kits').innerHTML=kitsHTML()}setKits([...new Set([...keep,k])]);drawTypes();preview()}
@@ -2152,7 +2174,7 @@ function openEdit(t){
 function preview(){
   document.querySelectorAll('#f-prev input').forEach(x=>{if(x.checked){unticked.delete(x.value);softOut.delete(x.value)}else if(!x.dataset.auto)unticked.add(x.value)});
   const ks=[...document.querySelectorAll('#f-kits input:checked')].map(x=>x.value),n=$('#f-nights').value;
-  $('#f-prev').innerHTML=S.closet.items.filter(i=>ks.includes(i.kit)&&(!i.ages||dPeople.some(p=>fitsAge(i,p)))).map(i=>{const st=statFor(i,n),kidC=dPeople.some(p=>p.kid)&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)&&ks.includes('Kids')),np=i.ages?(i.personal===false?1:dPeople.filter(p=>fitsAge(i,p)).length):dPeople.length>1?(ALLSHARE.test(i.name)||NOONE.test(i.name))?1:(i.kit==='Kids'&&dPeople.some(p=>p.kid)?dPeople.filter(p=>p.kid).length:(i.me||MEONLY.test(i.name))?1:isPersonal(i)?dPeople.filter(p=>fitsPerson(i,p)&&!(kidC&&p.kid&&i.kit==='Clothes'&&i.perNight)&&!(p.kid&&ADULT.test(i.name))).length:1):1;
+  $('#f-prev').innerHTML=S.closet.items.filter(i=>ks.includes(i.kit)&&!(i.kit==='Kids'&&!dPeople.some(p=>p.kid))&&(!i.ages||dPeople.some(p=>fitsAge(i,p)))).map(i=>{const st=statFor(i,n),kidC=dPeople.some(p=>p.kid)&&S.closet.items.some(c=>c.kit==='Kids'&&/kids clothes/i.test(c.name)&&ks.includes('Kids')),np=i.ages?(i.personal===false?1:dPeople.filter(p=>fitsAge(i,p)).length):dPeople.length>1?(ALLSHARE.test(i.name)||NOONE.test(i.name))?1:(i.kit==='Kids'&&dPeople.some(p=>p.kid)?dPeople.filter(p=>p.kid).length:(i.me||MEONLY.test(i.name))?1:isPersonal(i)?dPeople.filter(p=>fitsPerson(i,p)&&!(kidC&&p.kid&&i.kit==='Clothes'&&i.perNight)&&!(p.kid&&ADULT.test(i.name))).length:1):1;
     const why=offWhy(i,n,dType),soft=/^(unused|rarely)/.test(why);
     return `<label${soft?' class="soft"':''}><input type="checkbox" value="${esc(i.id)}"${why&&!soft&&!unticked.has(i.id)&&!ticked.has(i.id)?' data-auto="1"':''} ${(why&&!soft&&!ticked.has(i.id))||unticked.has(i.id)||softOut.has(i.id)?'':'checked'}>${ic(i.kit,i.name)}<span class="pvn">${esc(i.name)}${(()=>{const m=[qtyFor(i,n)>1?'×'+qtyFor(i,n):'',np>1?'for '+np+' people':'',lastHint.has(i.id)&&!why?'not ticked last time':'',i.bag?'in your bag':'',i.buy?'to buy':'',why].filter(Boolean);return m.length?`<small>${m.join(' · ')}</small>`:''})()}</span></label>`}).join('')||'<span class="note">Nothing here yet</span>';
   {const sf=S.closet.items.filter(i=>ks.includes(i.kit)&&/^(unused|rarely)/.test(offWhy(i,n,dType))&&!unticked.has(i.id)),bx=$('#f-soft');if(bx){bx.hidden=!sf.length;bx.innerHTML=sf.length?`<span>${sf.length} went unused before. Leave ${sf.length>1?'them':'it'} out?</span><button type="button" data-softout="${esc(sf.map(i=>i.id).join(','))}">Leave out</button>`:''}}
@@ -2260,6 +2282,7 @@ document.addEventListener('click',e=>{
     const d=$('#tripsd');$('#tpick').setAttribute('aria-expanded','true');d.showModal?d.showModal():d.setAttribute('open','');if(window.__kbd){const c=d.querySelector('[aria-current=true]')||d.querySelector('button');if(c)c.focus({preventScroll:true})}else{const sh=d.querySelector('.sheet');sh.tabIndex=-1;sh.focus({preventScroll:true})}return}
   if(a==='goto'){if(b.closest('#tripsd'))$('#tripsd').close();S.prefs.cur=b.dataset.tid;pf='all';put('prefs');view='trip';render();window.scrollTo(0,0);return}
   if(a==='pf'){pf=b.dataset.v;render();return}
+  if(a==='g1'&&t){const x=t.items.find(y=>y.id===b.dataset.v);if(x){x.stage=x.stage==='packed'?'pack':'packed';tap();put(tk);render();if(t.items.every(i=>i.stage==='packed'))allPacked()}return}
   if(li&&li.dataset.ids&&t&&['gset','glast','gdrop','grm'].includes(a)){const ids=li.dataset.ids.split(','),grp=t.items.filter(x=>ids.includes(x.id)),before=t.items.slice();
     if(a==='gset'){grp.forEach(x=>{x.stage=b.dataset.v});openId=null}
     else if(a==='glast'){const to=!grp[0].last;grp.forEach(x=>{x.last=to})}
@@ -2267,7 +2290,7 @@ document.addEventListener('click',e=>{
     else if(a==='grm'){t.items=t.items.filter(y=>!ids.includes(y.id));openId=null;put(tk);render();toast('Removed '+grp[0].name,()=>{t.items=undoMerge(before,t.items);put(tk)});return}
     put(tk);render();return}
   if(a==='pf1'&&t){const it0=li&&t.items.find(x=>x.id===li.dataset.id);pf=it0&&it0.who?it0.who:'all';openId=it0?it0.id:null;render();if(pf!=='all')toast('Showing '+pName(t,pf)+'’s items',null,{label:'Show everyone',fn:()=>{pf='all';render()}});return}
-  if(a==='packall'&&t&&false){b.dataset.sure='1';b.textContent='Tap again to mark all packed';b.classList.add('sure');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent=b.dataset.lbl}},3500);return}
+  if(a==='packall'&&t&&!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to pack all '+b.dataset.n;b.classList.add('sure');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent=b.dataset.lbl}},3500);return}
   if(a==='packall'&&t){const prev=new Map(t.items.map(i=>[i,i.stage]));t.items.forEach(i=>{if(i.stage==='pack'&&!i.last&&forWho(t,i))i.stage='packed'});put(tk);render();toast(t.items.filter(i=>i.stage==='packed'&&prev.has(i)&&prev.get(i)!=='packed').length+' packed',()=>{t.items.forEach(i=>{if(prev.has(i))i.stage=prev.get(i)});put(tk)});return}
   if(a==='hf'){hf=b.dataset.v;render();fadeList();return}
   if(a==='like'){const src=S.trips[b.dataset.tid];if(src)openNew(src);return}
@@ -2276,6 +2299,7 @@ document.addEventListener('click',e=>{
   if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='Stuffy shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='phase'&&t){hideToast();t.phase=b.dataset.v;if(t.phase==='review')t.wasRv=true;openId=null;put(tk);render()}
+  else if(a==='adv'&&it&&e.detail&&view==='trip'&&b.closest('#app .list')&&!e.target.closest('.ring')&&e.clientX<b.getBoundingClientRect().right-72){openId=openId===it.id?null:it.id;render()}
   else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){tap();const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
   else if(a==='adv'&&it&&!li.matches('.packing,.leaving')){tap();if(it.stage==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}const was=it.stage;it.stage=NEXT[it.stage]||'pack';openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked()};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
   else if(a==='more'){const id=it?it.id:c?c.id:null;openId=openId===id?null:id;render()}
@@ -2283,7 +2307,7 @@ document.addEventListener('click',e=>{
   else if(a==='set'&&it){it.stage=b.dataset.v;openId=null;put(tk);render()}
   else if(a==='lasttog'&&it){it.last=!it.last;put(tk);render()}
   else if(a==='rm'&&it&&!li.matches('.leaving,.leaving-q')){li.classList.add('leaving-q');let ix=-1;const go=()=>{ix=t.items.indexOf(it);if(ix<0)return;t.items.splice(ix,1);openId=null;put(tk);render();const c1=S.closet.items.find(x=>x.id===it.ref),ty=t.type||'flight';
-    toast('Removed',()=>{t.items.splice(ix,0,it);put(tk)},skipOffer(t,it,c1))};
+    toast('Off this trip: '+it.name,()=>{t.items.splice(ix,0,it);put(tk)},skipOffer(t,it,c1))};
     leaveRow(li,go)}
   else if(a==='verdict'&&it){const g=li.dataset.ids?t.items.filter(x=>li.dataset.ids.split(',').includes(x.id)):[it],to=g.every(x=>x.verdict==='no')?'used':'no';g.forEach(x=>{x.verdict=to});put(tk);render()}
   else if(a==='rmwish'&&t){t.wish.splice(+b.dataset.n,1);put(tk);render()}
@@ -2370,7 +2394,7 @@ function backdrop(li){const b=document.createElement('li');b.className='swbg';b.
     dx=mx>0?(canR?mx:mx*.2):(canL?mx:mx*.2);
     const lim=TH();if(Math.abs(dx)>lim)dx=Math.sign(dx)*(lim+(Math.abs(dx)-lim)*.35);
     const d=dx>0?1:-1,kind=d>0?(row.querySelector('.done')||row.classList.contains('done')?'undo':'pack'):'del';
-    if(bg.dataset.k!==kind){bg.dataset.k=kind;bg.className='swbg '+kind+(d<0?' l':'');bg.innerHTML=`<span class="swl">${SWICON[kind]}<span>${kind==='pack'?'Pack':kind==='undo'?'Unpack':row.dataset.cid?'Delete':'Remove'}</span></span>`}
+    if(bg.dataset.k!==kind){bg.dataset.k=kind;bg.className='swbg '+kind+(d<0?' l':'');bg.innerHTML=`<span class="swl">${SWICON[kind]}<span>${kind==='pack'?'Pack':kind==='undo'?'Unpack':row.dataset.cid?'Delete':'Not this trip'}</span></span>`}
     row.style.setProperty('--dx',dx+'px');bg.style.setProperty('--w',Math.abs(dx)+'px');bg.style.setProperty('--p',Math.min(1,Math.abs(dx)/lim).toFixed(3));
     const armed=Math.abs(dx)>=lim*.85;if(navigator.vibrate){if(armed&&dir!==d)navigator.vibrate(8);else if(!armed&&dir)navigator.vibrate(4)}row.classList.toggle('armed',armed);bg.classList.toggle('on',armed);dir=armed?d:0});
   const end=e=>{if(!row||(e&&e.pointerId!==pid))return;const li=row;row=null;if(!on)return;if(!li.isConnected||!ctx.hidden)return;swallow=true;setTimeout(()=>{swallow=false},350);
@@ -2384,9 +2408,9 @@ function backdrop(li){const b=document.createElement('li');b.className='swbg';b.
     setTimeout(()=>{swallow=false;
       if(go>0){if(li._fire)li._fire()}
       else{const t=cur(),it=t&&li.dataset.id&&t.items.find(i=>i.id===li.dataset.id);
-        if(it&&li.dataset.ids){const ids=li.dataset.ids.split(','),tk='trip_'+t.id,before=t.items.slice();li.style.height=li.offsetHeight+'px';li.offsetHeight;li.classList.add('leaving');li.style.height='0px';{const done=()=>{pendingRows.delete(done);if(done.d)return;done.d=1;t.items=t.items.filter(x=>!ids.includes(x.id));put(tk);render();toast(`Removed ${it.name} for ${ids.length===2?'both':'all '+ids.length}`,()=>{t.items=undoMerge(before,t.items);put(tk)},{label:'Choose who',fn:()=>{t.items=undoMerge(before,t.items);put(tk);openId=it.id;render()}})};pendingRows.add(done);setTimeout(done,230)}}
+        if(it&&li.dataset.ids){const ids=li.dataset.ids.split(','),tk='trip_'+t.id,before=t.items.slice();li.style.height=li.offsetHeight+'px';li.offsetHeight;li.classList.add('leaving');li.style.height='0px';{const done=()=>{pendingRows.delete(done);if(done.d)return;done.d=1;t.items=t.items.filter(x=>!ids.includes(x.id));put(tk);render();toast(`Off this trip: ${it.name}, for ${ids.length===2?'both':'all '+ids.length}`,()=>{t.items=undoMerge(before,t.items);put(tk)},{label:'Choose who',fn:()=>{t.items=undoMerge(before,t.items);put(tk);openId=it.id;render()}})};pendingRows.add(done);setTimeout(done,230)}}
         else if(it){const ix=t.items.indexOf(it),tk='trip_'+t.id,c1=S.closet.items.find(x=>x.id===it.ref),ty=t.type||'flight';
-          const gone=()=>{pendingRows.delete(gone);if(gone.d)return;gone.d=1;t.items.splice(ix,1);openId=null;put(tk);render();toast('Removed',()=>{t.items.splice(ix,0,it);put(tk)},skipOffer(t,it,c1))};
+          const gone=()=>{pendingRows.delete(gone);if(gone.d)return;gone.d=1;t.items.splice(ix,1);openId=null;put(tk);render();toast('Off this trip: '+it.name,()=>{t.items.splice(ix,0,it);put(tk)},skipOffer(t,it,c1))};
           li.style.height=li.offsetHeight+'px';li.offsetHeight;li.classList.add('leaving');li.style.height='0px';pendingRows.add(gone);setTimeout(gone,230)}
         else if(li.dataset.cid){const c=S.closet.items.find(x=>x.id===li.dataset.cid);if(c){const ix=S.closet.items.indexOf(c);S.closet.items.splice(ix,1);put('closet');render();toast('Deleted '+c.name,()=>{S.closet.items.splice(ix,0,c);put('closet')})}}
         else{li.style.setProperty('--dx','0px');setTimeout(()=>li.classList.remove('sw','rel'),320)}}},200)};
@@ -2431,11 +2455,14 @@ let lpUp=false;document.addEventListener('pointerup',()=>{if(lpUp){lpUp=false;se
 /* floating menu for a long-pressed row */
 
 /* ---------- big-tile checklist: a kid packs their own list; the day bag each morning; the checkout sweep ---------- */
-const DAYBAG={park:['Park tickets or app','Sunscreen','Water bottles','Snacks','Portable charger','Ponchos','Hats','Sunglasses'],cruise:['Cruise card','Sunscreen','Swimwear','Towels','Water bottle','Sunglasses','Phone pouch'],camp:['Water','Snacks','Sunscreen','Bug spray','First aid kit','Map or trail app','Headlamp'],flight:['Phone','Wallet','Portable charger','Water bottle','Snacks','Sunglasses'],road:['Phone','Wallet','Portable charger','Water bottle','Snacks','Sunglasses'],train:['Phone','Wallet','Portable charger','Water bottle','Snacks','Sunglasses']};
 const SWEEP=['Chargers by the bed','Bathroom and shower','Safe','Fridge and freezer','Under the beds','Closet and drawers','Toys and loveys','IDs and passports'];
 const ck=$('#ckl');let ckMode=null,ckWho=null,ckOpener=null;
 const kidOk=i=>!i.last&&i.kit!=='Documents'&&!/medic|fever|pain reliever|gate-check|passport|ticket|boarding|wallet|keys?\b/i.test(i.name);
-function dayList(t){const kids=people(t).filter(p=>p.kid);const base=[...(DAYBAG[t.type]||DAYBAG.flight)];if(kids.some(p=>['baby','toddler'].includes(ageOf(p))))base.push('Stroller','Diapers and wipes');else if(kids.length)base.push('Wipes');(t.dayList||[]).forEach(x=>{if(!base.some(y=>y.toLowerCase()===x.toLowerCase()))base.push(x)});return base.filter(x=>!(t.dayOff||[]).includes(x))}
+/* the day bag comes from the trip's own list, so names match what you packed */
+const DAYRULES=[[/^phones?$/i,'Phone',1],[/wallet/i,'Wallet',1],[/park tickets/i],[/cruise card|lanyard/i],[/power bank|portable charger/i],[/water bottle/i,'Water bottle',1],[/snack/i,'Snacks',1],[/sunscreen/i],[/sunglasses/i],[/^hats?$/i],[/poncho/i],[/cooling towel/i],[/ziploc|phone pouch/i],[/dry bag/i,0,0,['cruise']],[/swimsuit/i,0,0,['cruise']],[/bug spray/i],[/first aid/i,0,0,['camp']],[/headlamp/i,0,0,['camp']],[/water filter/i,0,0,['camp']],[/ear protection/i],[/^stroller$/i],[/diapers/i],[/wipes/i],[/comfort toy/i],[/pacifier/i],[/sippy|bottles/i],[/pain reliever/i],[/kids.? fever/i]];
+function dayList(t){const base=[],has=n=>base.some(y=>y.toLowerCase()===n.toLowerCase()),names=t.items.map(i=>i.name);
+  DAYRULES.forEach(([re,lbl,always,tys])=>{if(tys&&!tys.includes(t.type))return;const m=names.find(n=>re.test(n));if(m){if(!has(m))base.push(m)}else if(always&&!has(lbl))base.push(lbl)});
+  (t.dayList||[]).forEach(x=>{if(!has(x))base.push(x)});return base.filter(x=>!(t.dayOff||[]).includes(x))}
 function ckItems(t){const today=ymd(new Date());
   if(ckMode==='kid')return t.items.filter(i=>i.who===ckWho&&i.stage!=='get'&&kidOk(i)).map(i=>({id:i.id,name:i.name,kit:i.kit,qty:i.qty,done:i.stage==='packed'}));
   const L=ckMode==='day'?dayList(t):[...SWEEP.filter(x=>!(t.sweepOff||[]).includes(x)),...(t.sweepList||[]).filter(x=>!SWEEP.some(y=>y.toLowerCase()===x.toLowerCase()))],st=(t.ck&&t.ck[ckMode]&&t.ck[ckMode].on===today)?t.ck[ckMode].done:[];

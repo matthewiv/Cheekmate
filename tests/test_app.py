@@ -173,6 +173,8 @@ async def edge_cases(b):
     check(not await pg.is_visible('.hero [data-act=leave]'), 'Heading out stays hidden three days out')
     pg = await page(b, seeded(start=1))
     check(await pg.is_visible('.hero [data-act=leave]'), 'Heading out shows the day before')
+    pg = await page(b, dark=True)
+    check(await pg.evaluate("document.documentElement.dataset.theme") == 'light' and 'dark' not in (await pg.get_attribute('.wscene video', 'src')), 'a phone in dark mode still opens Stuffy in light mode')
     # a trip that starts the day another ends is not an overlap
     pg = await page(b, seeded(start=3, nights=4))
     await pg.click('#new-btn')

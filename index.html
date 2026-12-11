@@ -1224,6 +1224,8 @@ body.wel::after,body.ckon::after{display:none}
 .pvl{align-self:center;font-size:0.8125rem;color:var(--mute);font-weight:600;margin-right:2px}
 .pvd button[aria-pressed=true]::before{content:'✕ ';color:inherit}
 #s-older[hidden]{display:none}
+.pvl{flex-basis:100%}
+.lvnone{text-align:center;margin:8px 0 0}
 /* welcome at night: deep navy */
 html.wdark.wel,html.wdark body.wel{background:#16233F}
 html.wdark .welcome.w2,html.wdark .welcome.w2 .wsheet,html.wdark .welcome.w2 .wscene.vid{background:#16233F;color-scheme:dark}
@@ -1504,7 +1506,7 @@ function syncTheme(){try{const m=S&&S.prefs&&S.prefs.theme;if(['auto','light','d
 addEventListener('storage',e=>{if(col||!ready||!e.key||!/^pw:(closet|prefs|keys|trip_)/.test(e.key))return;try{[...pendingRows].forEach(f=>f())}catch(x){}const mine=S.prefs.cur,wait=Object.keys(timers).filter(k=>timers[k]),local={};wait.forEach(k=>{local[k]=valOf(k);clearTimeout(timers[k]);delete timers[k];pending=Math.max(0,pending-1)});
   const base={};wait.forEach(k=>{try{base[k]=lastSaved[k]!=null?JSON.parse(lastSaved[k]):undefined}catch(x){}});
   const oldS=S;loadLocal();
-  wait.forEach(k=>{const theirs=valOf(k),m=local[k];if(m===undefined)return;if(theirs===undefined&&base[k]!==undefined)return;const merged=theirs===undefined?m:mergeVal(base[k],m,theirs);if(k==='closet')S.closet=merged;else if(k==='prefs')S.prefs=merged;else if(k.startsWith('trip_'))S.trips[k.slice(5)]=merged;saveLocal(k)});
+  wait.forEach(k=>{const theirs=valOf(k),m=local[k];if(m===undefined){/* deleted here: the delete wins */if(base[k]!==undefined&&k.startsWith('trip_')){delete S.trips[k.slice(5)];saveLocal(k)}return}if(theirs===undefined&&base[k]!==undefined)return;const merged=theirs===undefined?m:mergeVal(base[k],m,theirs);if(k==='closet')S.closet=merged;else if(k==='prefs')S.prefs=merged;else if(k.startsWith('trip_'))S.trips[k.slice(5)]=merged;saveLocal(k)});
   const keep=(o,n)=>{if(!o||!n||o===n)return n;Object.keys(o).forEach(k=>{if(!(k in n))delete o[k]});return Object.assign(o,n)};
   if(oldS&&oldS!==S){Object.keys(S.trips).forEach(id=>{if(oldS.trips[id])S.trips[id]=keep(oldS.trips[id],S.trips[id])});S.closet=keep(oldS.closet,S.closet);S.prefs=keep(oldS.prefs,S.prefs)}
   if(mine&&S.trips[mine])S.prefs.cur=mine;upkeep();render()});
@@ -1879,12 +1881,13 @@ function renderLeave(){const sw=lv.querySelector('.wrap'),sy=sw?sw.scrollTop:0;
   const html=`<div class="wrap"><div class="in"><div class="gate"><span>${place} · ${fmt(t.start)}</span><button class="close" data-act="leaveclose" aria-label="Close"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></div>
   <div class="lvsky"><svg class="lvbg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-20 288Q200 236 420 288V330H-20Z" class="hill"/></svg><div class="lvham pics${done?' full':''}${cheer?' cheer':''}"><img class="p0" src="${SUIT0}" alt="" width="370" height="560"><img class="p1" src="${SUIT1}" alt="" width="370" height="560">${cheer?'<i class="conf" aria-hidden="true">'+'<b></b>'.repeat(12)+'</i>':''}</div></div>
   ${empty?'<p class="hamsay">My cheeks are empty.</p>':done?'<p class="hamsay">Cheeks full. Let’s go.</p>':''}
-  <h2 id="lv-h">${empty?'Nothing on the list yet':done?'All set':doneHere&&sel!=='all'?esc(who)+' is set':doneHere?'Almost there':'Final call'}</h2>
+  <h2 id="lv-h">${empty?'Nothing on the list yet':done?'All set':doneHere&&sel!=='all'?(k>=n?esc(who)+' is set':'Final call'):doneHere?'Almost there':'Final call'}</h2>
   <div class="syn"><div><b>${k}<small>/${n}</small></b><span>packed</span></div>${left?`<div><b>${left}</b><span>to grab last</span></div>`:''}${buy?`<button class="tile" data-act="lvbuyinfo" aria-label="${buy} to buy: ${esc(buyN.join(', '))}"><b>${buy}</b><span>to buy</span></button>`:''}</div>
   ${other&&!(doneHere&&!done&&sel==='all'&&everyOther.length)?`<button class="lvmain" data-act="leaveclose">${other} on your main list still unpacked<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-chevron_right"/></svg></span></button>`:''}
   ${doneHere&&!done&&sel==='all'&&everyOther.length?`<p class="lvwarn">Still unpacked: ${(()=>{const u=[...new Set(everyOther.map(i=>i.name))];return esc(u.length>4?u.slice(0,4).join(', ')+' and '+(u.length-4)+' more':andList(u))})()}</p>`:''}
   ${empty?'<h3 class="lvh">Add a few items to your list first</h3>':left?'<h3 class="lvh">Grab these on the way out</h3>':'<h3 class="lvh vh">Grabbed</h3>'}
   ${pfBar(t,'lv')}
+  ${sel!=='all'&&!rows.length&&!empty?`<p class="note lvnone">Nothing for ${esc(who)} to grab last.</p>`:''}
   <ul>${rows.map(g=>{const i=g[0],on=g.every(x=>x.stage==='packed'),nm=g.map(x=>pName(t,x.who)).filter(Boolean);return `<li data-id="${esc(i.id)}" data-ids="${esc(g.map(x=>x.id).join(','))}"><button data-act="lvtog" aria-pressed="${on}"><b>${on?CHK:''}</b>${icBare(i.kit,i.name)}<span class="lvn">${esc(i.name)}${g.length>1?`<small>${esc(nm.join(' · '))}</small>`:nm.length&&people(t).length>1?`<small>${esc(nm[0])}</small>`:''}</span></button></li>`}).join('')}
   ${prep.map(i=>`<li><button class="buy" data-act="lvbuy" data-id="${esc(i.id)}" aria-pressed="false"><b></b>${icBare(i.kit,i.name)}<span class="lvn">${esc(i.name)}<small>Still to buy</small></span></button></li>`).join('')}
   ${bagN&&sel==='all'?`<li><button class="kit" data-act="kitok" aria-pressed="${!!t.kitOk}"><b>${t.kitOk?CHK:''}</b>Travel bag checked (${bagN} item${bagN>1?'s':''})</button></li>`:''}</ul>
@@ -2375,7 +2378,7 @@ async function restoreFrom(d0,older){
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
     $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;d.prefs.welcomed=1;S.prefs.welcomed=1;put('prefs');toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'),(nowT||nowI)?()=>{Object.keys(S.trips).forEach(id=>{if(!keep.trips[id]){delete S.trips[id];put('trip_'+id)}});S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Put back what you had')}:null)}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}}
 $('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;try{localStorage.setItem('pw:before-reset',backupData())}catch(x){}
-  Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
+  Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');flush();try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,0)});
 /* drag sheets down to close */
 (()=>{let d=null,y0=0,dy=0,t0=0;

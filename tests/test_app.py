@@ -309,7 +309,7 @@ async def round11(b):
     start = sum(1 for n in range(len(json.loads(seeded()['pw:trip_t1'])['items'])) if n % 3 == 0)
     check(saved >= start + 2, f'quick changes in two windows are both kept ({saved} packed, started with {start})')
     pg = await page(b, seeded())
-    await pg.click('.list [data-act=adv] .nm >> nth=0')
+    await pg.click('.list .main .nm >> nth=0')
     await pg.wait_for_timeout(300)
     check(not await pg.locator('#ctx').is_hidden(), 'tapping an item name opens its menu instead of packing')
     # a failed save is retried

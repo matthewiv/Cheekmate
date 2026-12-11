@@ -169,6 +169,10 @@ async def edge_cases(b):
     await pg.wait_for_timeout(400)
     txt = await pg.inner_text('#app')
     check('After the trip' not in txt and 'Anything you didn' in txt, 'Review works before the start date once you have left')
+    pg = await page(b, seeded(start=3))
+    check(not await pg.is_visible('.hero [data-act=leave]'), 'Heading out stays hidden three days out')
+    pg = await page(b, seeded(start=1))
+    check(await pg.is_visible('.hero [data-act=leave]'), 'Heading out shows the day before')
     # a trip that starts the day another ends is not an overlap
     pg = await page(b, seeded(start=3, nights=4))
     await pg.click('#new-btn')

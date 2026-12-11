@@ -1300,6 +1300,22 @@ html.wdark .welcome.w2 .wsheet.w3 .wl{color:#fff}
 .welcome.w2 .wsheet.w3 .wlinks{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2px;padding-bottom:10px}
 .welcome.w2 .wsheet.w3 .wlinks .wrestore{margin:0}
 .welcome.w2 .wsheet.w3 .wgo{min-height:62px}
+
+/* round 13 */
+@media (max-width:400px){.hero .awayb{grid-template-columns:1fr}}
+.hero .awayb button{padding:0 16px}
+.ckg .ckok{border:2px solid light-dark(#c9c7c1,#5a5b63)}
+.ckg button.ckrm{opacity:.35}
+.oppl button{border:0;box-shadow:none;outline-offset:2px;width:32px;height:32px}
+.fields b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.welcome.w2 .wscene.vid{padding-top:max(24px,env(safe-area-inset-top))}
+html[data-theme=dark] body.onbo,html[data-theme=dark] body.onbo .osheet .ofoot{background:var(--bg)}
+html[data-theme=dark] body.onbo .osheet .ofoot{background:linear-gradient(transparent,var(--bg) 30%)}
+[data-view=closet] #app details.sec>summary .st{font-size:1.125rem}
+#leave .pf button[aria-pressed=true]{background:var(--btn);color:var(--btnInk)}
+.remind.on{line-height:1.35}
+.hero .phase{display:grid;grid-template-columns:1fr 1fr}
+.hero .phase button{justify-content:center;width:100%}
 /* welcome at night: deep navy */
 html.wdark.wel,html.wdark body.wel{background:#16233F}
 html.wdark .welcome.w2,html.wdark .welcome.w2 .wsheet,html.wdark .welcome.w2 .wscene.vid{background:#16233F;color-scheme:dark}
@@ -1781,12 +1797,15 @@ function wxAdd(t,names){const ps=people(t);let n=0;names.forEach(nm=>{const r=wx
 
 /* ---------- first run: a short guided setup ---------- */
 let ONB=null;
-const onbNew=()=>({step:S.prefs.welcomed?1:0,dest:'',from:S.prefs.home||'',start:addDays(ymd(new Date()),1),nights:3,type:null,via:S.prefs.via||'road',name:S.prefs.name||'',ppl:[],kits:null});
+const onbNew=()=>({step:S.prefs.welcomed?1:0,dest:'',from:S.prefs.home||'',start:addDays(ymd(new Date()),7),nights:3,type:null,via:S.prefs.via||'road',name:S.prefs.name||'',ppl:[],kits:null});
 function onbKits(){const o=ONB;const base=['Clothes','Toiletries','Tech','Documents','Health'];const k=new Set([...base,...tKits(o.type).filter(x=>x!=='Beach'||BEACHRE.test(o.dest))]);if(BEACHRE.test(o.dest))k.add('Beach');if(o.ppl.some(p=>p.kid))k.add('Kids');return [...k].filter(x=>STARTER[x])}
 function onbItems(){const o=ONB,on=new Set(o.kits||onbKits()),ps=[{kid:false},...o.ppl],out={};
   Object.keys(STARTER).forEach(k=>{if(!on.has(k))return;STARTER[k].forEach(r=>{const c=Object.assign(mkItem(k,r),PERSONAL.test(r[0])?{personal:true}:{});if(offWhy(c,o.nights,o.type,o.via).startsWith('not for'))return;(out[k]=out[k]||[]).push(c.name)})});
   if(on.has('Kids'))[...new Set(o.ppl.filter(p=>p.kid).map(ageOf))].forEach(a=>(KIDAGE[a]||[]).forEach(r=>{const md=tripModes(o.type,o.via);if(r[3]&&!r[3].some(x=>md.includes(x)))return;const L=out.Kids=out.Kids||[];if(!L.includes(r[0]))L.push(r[0])}));
   return out}
+function onbCount(){const o=ONB,kits=o.kits||onbKits(),list=[];kits.forEach(k=>STARTER[k].forEach(r=>{const c=Object.assign(mkItem(k,r),PERSONAL.test(r[0])?{personal:true}:{});if(!offWhy(c,o.nights,o.type,o.via).startsWith('not for'))list.push(c)}));
+  if(kits.includes('Kids'))[...new Set(o.ppl.filter(p=>p.kid).map(ageOf))].forEach(a=>(KIDAGE[a]||[]).forEach(r=>{if(list.some(x=>x.name===r[0]))return;const c=Object.assign(mkItem('Kids',r),{ages:[a],personal:!/stroller|travel crib/i.test(r[0])});if(!offWhy(c,o.nights,o.type,o.via).startsWith('not for'))list.push(c)}));
+  try{return makeItems({type:o.type,via:o.via,nights:o.nights,people:[{id:'p0',name:'Me',kid:false},...o.ppl]},list).length}catch(x){return list.length}}
 function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
   const dots=`<div class="odots" aria-hidden="true">${[1,2,3,4].map(n=>`<i${n<=st?' class="on"':''}></i>`).join('')}</div>`;
   const top=`<div class="otop"><button class="round" data-onb="back" aria-label="Back"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_back"/></svg></span></button>${dots}<span class="ostep">${st} of 4</span></div>`;
@@ -1804,8 +1823,8 @@ function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
     <label class="ofield">You<input type="text" id="o-name" maxlength="20" placeholder="Your first name" autocomplete="given-name" value="${esc(o.name)}"></label>
     ${o.ppl.length?`<ul class="oppl">${o.ppl.map((p,n)=>`<li><span>${esc(p.name)}${p.kid?` <small>${AGEN[ageOf(p)].toLowerCase()}</small>`:''}</span><button type="button" data-onb="prm" data-v="${n}" aria-label="Remove ${esc(p.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></li>`).join('')}</ul>`:''}
     <div class="ofield"><span>Anyone else?</span><input type="text" id="o-pname" maxlength="20" placeholder="Their name" autocomplete="off"><div class="pages" role="group" aria-label="Add as">${[['adult','Adult'],['baby','Baby'],['toddler','Toddler'],['kid','Kid 5+']].map(([v,l])=>`<button type="button" data-onb="padd" data-v="${v}">${l}</button>`).join('')}</div></div>`+next(o.ppl.length?'Next':'Just me for now',true);
-  if(st===4){const it=onbItems(),n=Object.values(it).reduce((a,b)=>a+b.length,0),np=1+o.ppl.length,on=new Set(o.kits||onbKits());
-    body=`<div class="ohi"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.55">${HAM()}</g></svg><div><h1 tabindex="-1">Here’s your list</h1><p>Stuffy picked <b>${n} things</b> for ${esc(o.dest||'your trip')}${np>1?`, for all ${np} of you`:''}.</p></div></div>
+  if(st===4){const it=onbItems(),n=onbCount(),np=1+o.ppl.length,on=new Set(o.kits||onbKits());
+    body=`<div class="ohi"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.55">${HAM()}</g></svg><div><h1 tabindex="-1">Here’s your list</h1><p>Stuffy picked <b>${n} items</b> for ${esc(o.dest||'your trip')}${np>1?`, for all ${np} of you`:''}.</p></div></div>
     <div class="chips okits">${Object.keys(STARTER).filter(k=>on.has(k)||!['Work','Sport','Car','Cruise','Theme park','Outdoors','Beach','Kids'].includes(k)||tKits(o.type).includes(k)).map(k=>`<label><input type="checkbox" data-onb="kit" value="${k}"${on.has(k)?' checked':''}>${icBare(k)}${k}</label>`).join('')}<button type="button" class="txt" data-onb="morekits">More groups</button></div>
     <div class="olist">${Object.entries(it).map(([k,L])=>`<div><b>${ic(k,'')}${k}</b><p>${L.map(esc).join(', ')}</p></div>`).join('')||'<p class="note">Pick a group above.</p>'}</div>
     <p class="onote">You can add, remove or change anything once you start.</p>`+next('Start packing',n>0)}
@@ -1857,7 +1876,7 @@ function tripHTML(){
   const FIELDS=`<p class="fline"><span class="ms ic" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span><span>${fmt(t.start)} · ${+t.nights||0} night${t.nights==1?'':'s'} · <b>${over?'Ended '+fmt(tripEnd(t)):when}</b></span></p>`+`<div class="fields"><div><span class="lab">Departs</span><b>${fmt(t.start)}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">${over?'Trip':TRIP_TYPES[ty].go}</span><b>${over?'Ended '+fmt(tripEnd(t)).replace(' ','\u00a0'):when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
   const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
-  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&daysTo(t.start)<=1&&!(daysTo(t.start)===0&&t.wasRv)&&!(n&&t.items.every(i=>i.stage==='packed'))?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder set for 8 pm, ${fmt(addDays(t.start,-1))}</p>`:dl?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}${!over&&daysTo(t.start)<=0&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
+  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&daysTo(t.start)<=1&&!(daysTo(t.start)===0&&t.wasRv)&&!(n&&t.items.every(i=>i.stage==='packed'))?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder saved for 8 pm, ${fmt(addDays(t.start,-1))}. Open the file to add it to your calendar.</p>`:dl?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}${!over&&daysTo(t.start)<=0&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
   const FROMLINE=!TRIP_TYPES[ty].fromWord?'':(t.from||(FROM[ty]||[])[2]&&S.prefs.home)?`<p class="from2">${TRIP_TYPES[ty].fromWord}${esc(t.from||S.prefs.home)}</p>`:'';
   const AR='<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-north_east"/></svg></span>';
   const HC=t.phase==='review'?rvC(t):(n?(k/n).toFixed(3):0);
@@ -1919,7 +1938,7 @@ function packHTML(t){
   const T=t;t={...t,items:t.items.filter(i=>forWho(T,i))};
   const get=t.items.filter(i=>i.stage==='get'),to=t.items.filter(i=>i.stage==='pack'&&!i.last),last=t.items.filter(i=>i.stage==='pack'&&i.last),pk=t.items.filter(i=>i.stage==='packed');
   const away=daysTo(T.start)<0;
-  let h=turnHTML(T)+(away?buyHTML(T,true):'')+pfBar(T);
+  let h=turnHTML(T)+pfBar(T);
   {const kp=people(T).find(p=>p.id===pf&&p.kid&&ageOf(p)==='kid');if(kp&&T.items.some(i=>i.who===kp.id&&kidOk(i)))h+=`<p class="kidgo"><button data-act="kidmode" data-v="${esc(kp.id)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-child_care"/></svg></span>Let ${esc(kp.name)} pack</button></p>`}
   if(!away&&T.phase!=='review')h+=wxHTML(T);
   if(get.length)h+=sec('get',true,'Buy or prep',get.length,`<p class="note">${(()=>{const bb=addDays(t.start,-1),dd=daysTo(bb);return daysTo(t.start)<=0?'Pick up when you can':dd<=0?'Buy today':'Buy by '+fmt(bb)})()} · <button class="copy" data-act="shop">Copy shopping list</button></p><ul class="list">${rows(T,get,'Ready')}</ul>`);
@@ -1929,7 +1948,7 @@ function packHTML(t){
   h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Stuffy’s cheeks are full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&daysTo(T.start)<=1&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
   if(last.length)h+=sec('last',true,'Pack last',last.length,`<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
-  if(!away)h+=buyHTML(T,(T.wish||[]).length>0);
+  h+=buyHTML(T,away||(T.wish||[]).length>0);
   h+=installHTML();
   return h;
 }
@@ -2013,7 +2032,7 @@ function renderLeave(){const sw=lv.querySelector('.wrap'),sy=sw?sw.scrollTop:0;
   <div class="lvsky"><svg class="lvbg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-20 288Q200 236 420 288V330H-20Z" class="hill"/></svg><div class="lvham pics${done?' full':''}${cheer?' cheer':''}"><img class="p0" src="${SUIT0}" alt="" width="370" height="560"><img class="p1" src="${SUIT1}" alt="" width="370" height="560">${cheer?'<i class="conf" aria-hidden="true">'+'<b></b>'.repeat(12)+'</i>':''}</div></div>
   ${empty?'<p class="hamsay">My cheeks are empty.</p>':done?'<p class="hamsay">Stuffy’s cheeks are full. Let’s go.</p>':''}
   <h2 id="lv-h">${empty?'Nothing on the list yet':done?'All set':doneHere&&sel!=='all'?(k>=n?esc(who)+' is set':'Heading out'):doneHere?'Almost there':'Heading out'}</h2>
-  <div class="syn"><div><b>${k}<small>/${n}</small></b><span>packed</span></div>${left?`<div><b>${left}</b><span>to grab last</span></div>`:''}${buy?`<button class="tile" data-act="lvbuyinfo" aria-label="${buy} to buy: ${esc(buyN.join(', '))}"><b>${buy}</b><span>to buy</span></button>`:''}</div>
+  <div class="syn"><div><b>${k}<small>/${n}</small></b><span>packed</span></div>${left?`<div><b>${left}</b><span>to pack last</span></div>`:''}${buy?`<button class="tile" data-act="lvbuyinfo" aria-label="${buy} to buy: ${esc(buyN.join(', '))}"><b>${buy}</b><span>to buy</span></button>`:''}</div>
   ${other&&!(doneHere&&!done&&sel==='all'&&everyOther.length)?`<button class="lvmain" data-act="leaveclose">${other} on your main list still unpacked<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-chevron_right"/></svg></span></button>`:''}
   ${doneHere&&!done&&sel==='all'&&everyOther.length?`<p class="lvwarn">Still unpacked: ${(()=>{const u=[...new Set(everyOther.map(i=>i.name))];return esc(u.length>4?u.slice(0,4).join(', ')+' and '+(u.length-4)+' more':andList(u))})()}</p>`:''}
   ${empty?'<h3 class="lvh">Add a few items to your list first</h3>':left?'<h3 class="lvh">Grab these on the way out</h3>':'<h3 class="lvh vh">Grabbed</h3>'}
@@ -2304,7 +2323,8 @@ document.addEventListener('submit',e=>{
     t.items.push({id:uid(),ref:c.id,who,name:c.name,kit:c.kit,last:!!c.last,stage:'pack',qty:qtyFor(c,t.nights),verdict:null});put('trip_'+t.id);render();$('#ai-name').focus()}
   else if(a==='addwish'&&t){const name=$('#w-name').value.trim();if(!name)return;if((t.wish||[]).some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already on the list');return}const own=S.closet.items.find(x=>x.name.toLowerCase()===name.toLowerCase());(t.wish=t.wish||[]).push(Object.assign({name:own?own.name:name,kit:own?own.kit:$('#w-kit').value},$('#w-who')&&$('#w-who').value?{who:$('#w-who').value}:{}));fold.buynext=true;put('trip_'+t.id);render();$('#w-name').focus()}
   else if(a==='addcloset'){const name=$('#c-name').value.trim();if(!name)return;if(S.closet.items.some(x=>x.name.toLowerCase()===name.toLowerCase())){toast('Already in your closet');return}
-    const ck=$('#c-kit').value;fold['kit-'+ck]=true;S.closet.items.push({id:uid(),name,kit:ck,last:false,trips:0,used:0});put('closet');render();$('#c-name').focus()}
+    const ck=$('#c-kit').value;fold['kit-'+ck]=true;const c={id:uid(),name,kit:ck,last:false,trips:0,used:0};S.closet.items.push(c);put('closet');$('#c-name').value='';render();$('#c-name').focus();
+    const t=cur();const onTrip=t&&t.phase==='pack'&&!t.outAt?{label:'Add to trip',fn:()=>{const made=makeItems(t,[c]);t.items.push(...made);put('trip_'+t.id);render();toast('Added to '+t.name)}}:null;toast('Added to your closet',null,onTrip)}
 });
 
 /* ---------- theme ---------- */

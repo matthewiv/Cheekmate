@@ -102,6 +102,8 @@ async def first_run(b, dark):
     check(await pg.is_disabled('.onb [data-onb=next]'), 'Next waits for a destination')
     await shot(pg, f'setup-where-{tag}')
     await pg.fill('#o-dest', 'Anaheim')
+    await pg.fill('#o-start', day(1))
+    await pg.dispatch_event('#o-start', 'input')
     await pg.click('[data-onb="n+"]')
     await pg.click('.onb [data-onb=next]')
     await pg.wait_for_timeout(300)

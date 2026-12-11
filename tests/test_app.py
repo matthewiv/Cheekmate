@@ -65,6 +65,7 @@ def seeded(start=3, nights=4, out=False, extra=None):
 async def page(browser, ls=None, dark=False):
     ctx = await browser.new_context(viewport={'width': 390, 'height': 844}, device_scale_factor=2, color_scheme='dark' if dark else 'light', service_workers='block')
     pg = await ctx.new_page()
+    await pg.route('**/*open-meteo.com/**', lambda r: r.abort())  # keep tests off the real weather service
     pg.errors = []
     pg.on('pageerror', lambda e: pg.errors.append(str(e)))
     await pg.add_init_script("(()=>{if(sessionStorage.getItem('seeded'))return;sessionStorage.setItem('seeded','1');localStorage.clear();const ls=%s;for(const k in ls)localStorage.setItem(k,ls[k])})()" % json.dumps(ls or {}))

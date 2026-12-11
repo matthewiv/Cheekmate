@@ -88,9 +88,10 @@ async def shot(pg, name):
 
 
 async def first_run(b, dark):
+    # the app opens in light mode; the dark run picks Dark the way Settings would
     tag = 'dark' if dark else 'light'
     print(f'First run ({tag})')
-    pg = await page(b, dark=dark)
+    pg = await page(b, {'pw:theme': 'dark'} if dark else None, dark=dark)
     vid = await pg.get_attribute('.wscene video', 'src')
     check(('dark' in vid) == dark, f'welcome video matches {tag} mode')
     await shot(pg, f'welcome-{tag}')

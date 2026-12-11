@@ -2292,7 +2292,8 @@ document.addEventListener('submit',e=>{
 });
 
 /* ---------- theme ---------- */
-const root=document.documentElement,origTheme=root.dataset.theme;let themePref='auto';try{themePref=localStorage.getItem('pw:theme')||'auto'}catch(e){}
+const root=document.documentElement,origTheme=root.dataset.theme;/* light unless someone picks Auto or Dark in Settings */
+let themePref='light';try{themePref=localStorage.getItem('pw:theme')||'light'}catch(e){}
 function themeBar(){const lvOpen=document.getElementById('leave')&&!document.getElementById('leave').hidden;if(lvOpen||document.body.classList.contains('wel'))return;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.orig==null)m.dataset.orig=m.content;m.content=themePref==='light'?'#f2f1ee':themePref==='dark'?'#0e0f12':m.dataset.orig})}
 function applyTheme(){themeBar();if(themePref==='auto'){if(origTheme)root.dataset.theme=origTheme;else delete root.dataset.theme;root.style.removeProperty('color-scheme')}else{if(root.dataset.theme!==themePref)root.dataset.theme=themePref;if(root.style.colorScheme!==themePref)root.style.setProperty('color-scheme',themePref)}
   document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));}
@@ -2494,7 +2495,7 @@ async function restoreFrom(d0,older){
     put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));setd.close();view='trip';pf='all';render.n=0;render();
     $('#s-name').value=S.prefs.name||'';syncTheme();syncModes();{const nt=Object.keys(S.trips).length,ni=S.closet.items.length;d.prefs.welcomed=1;S.prefs.welcomed=1;put('prefs');toast('Restored '+nt+' trip'+(nt===1?'':'s')+' and '+ni+' item'+(ni===1?'':'s'),(nowT||nowI)?()=>{Object.keys(S.trips).forEach(id=>{if(!keep.trips[id]){delete S.trips[id];put('trip_'+id)}});S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Put back what you had')}:null)}}catch(x){S.closet=keep.closet;S.trips=keep.trips;S.prefs=keep.prefs;put('closet');put('prefs');Object.keys(S.trips).forEach(id=>put('trip_'+id));render.n=0;render();toast('Couldn’t restore that file. Nothing was changed.')}}
 $('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Erase everything?',msg:'All trips, your closet and settings are removed from this device. Save a backup first if you might want them back.',label:'Erase everything'})))return;try{localStorage.setItem('pw:before-reset',backupData())}catch(x){}
-  Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});undo=null;hideToast();S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');flush();try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='auto';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
+  Object.keys(S.trips).forEach(id=>{delete S.trips[id];put('trip_'+id)});undo=null;hideToast();S.closet={items:[]};S.prefs={cur:null};put('closet');put('prefs');flush();try{['pw:ui','pw:fold','pw:theme'].forEach(k=>localStorage.removeItem(k))}catch(x){}fold={};themePref='light';applyTheme();try{syncModes()}catch(x){}$('#s-name').value='';
   setd.close();view='trip';pf='all';render.n=0;render();window.scrollTo(0,0);setTimeout(focusHead,0)});
 /* drag sheets down to close */
 (()=>{let d=null,y0=0,dy=0,t0=0;

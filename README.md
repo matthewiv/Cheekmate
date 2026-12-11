@@ -33,7 +33,7 @@ Every push to `main` runs the tests, then deploys to GitHub Pages through `.gith
 ## Where things live
 
 - `index.html` — the app. Trip types are defined once in `TRIP_TYPES` (name, colour, icon, scene position, groups, wording).
-- `media/` — welcome video (light and dark), Final call suitcase pictures, the icon set and the Sora font. The service worker caches them for offline use.
+- `media/` — welcome video (light and dark), Heading out suitcase pictures, the icon set and the Sora font. The service worker caches them for offline use.
 
 ## Roadmap
 

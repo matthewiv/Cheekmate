@@ -367,7 +367,7 @@ dialog b{font-weight:800}
 .leave li button.buy{border-style:dashed}
 .leave li button.buy small{font-size:0.8125rem}
 .lvham{position:relative}
-/* little signs of life on Final call and the welcome screen */
+/* little signs of life on Heading out and the welcome screen */
 .lvham .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.6s 1.2s infinite}
 .lvham .earL{transform-box:view-box;transform-origin:38px 47px;animation:earL 6.2s 2.4s infinite}
 .lvham .earR{transform-box:view-box;transform-origin:82px 47px;animation:earR 7.7s 4.1s infinite}
@@ -745,7 +745,7 @@ button:disabled{opacity:.4;pointer-events:none}
   .btns button:not(.pri):hover,.like:hover,.sgrp:hover{filter:brightness(.97)}
   .txt:hover,.foldall:hover,.copy:hover{text-decoration:underline}
 }
-/* Final call matches the rest of the app */
+/* Heading out matches the rest of the app */
 .leave li button{border-color:transparent}
 .leave .lvgo button{min-height:52px;font-size:1rem}
 /* motion: 120 / 200 / 300 / 450ms */
@@ -784,7 +784,7 @@ button[aria-label*="didn’t use"] .vd{color:light-dark(#c0341b,#ff8a70)}
 .hero .edit{background:transparent;box-shadow:none}
 .hero .edit::before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--surface);box-shadow:var(--shadow);z-index:-1}
 .hero .edit .ic{width:18px;height:18px}
-/* Final call footer */
+/* Heading out footer */
 .leave .lvgo button.ghost{min-height:44px;font-weight:600;color:rgba(255,255,255,.8)}
 .leave .lvgo button.go2{background:var(--ham);color:#2a1600}
 /* the hamster's few words */
@@ -799,7 +799,7 @@ button[aria-label*="didn’t use"] .vd{color:light-dark(#c0341b,#ff8a70)}
 .leave .lvgo button.pass2 .stub{flex:none;width:64px;display:grid;place-items:center;border-right:2px dashed rgba(42,22,0,.35)}
 .leave .lvgo button.pass2 .stub .ic{width:24px;height:24px;color:#2a1600}
 .leave .lvgo button.pass2 .pl{flex:1;display:grid;place-items:center;padding-right:16px;font-size:1.0625rem;font-weight:800}
-/* ===== Final call in the trip's own deep colour instead of near-black ===== */
+/* ===== Heading out in the trip's own deep colour instead of near-black ===== */
 .leave{--lvtop:color-mix(in srgb,var(--tc) 64%,#000);--lvbot:color-mix(in srgb,var(--tc) 40%,#000);background:var(--lvbot)}
 .leave .wrap{background:linear-gradient(180deg,var(--lvtop) 0,var(--lvbot) 520px) fixed;background:linear-gradient(180deg,var(--lvtop) 0,var(--lvbot) 70vh)}
 .leave::before{opacity:.22}
@@ -963,7 +963,7 @@ details.turn>summary span{color:var(--mute);font-weight:600}
 details.turn>summary::after{content:'';position:absolute;right:18px;top:50%;width:8px;height:8px;margin-top:-6px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s var(--ease)}
 details.turn[open]>summary::after{transform:rotate(-135deg);margin-top:-2px}
 details.turn>p{margin:0 16px 10px}
-/* quiet Final call until you're close or mostly packed */
+/* quiet Heading out until you're close or mostly packed */
 .hero .fcall.soft{background:color-mix(in srgb,var(--tc) 12%,var(--surface));color:var(--hi,var(--tc))}
 .hero .fcall.soft i{background:var(--tc);color:#fff}
 /* messages sit above open sheets */
@@ -1006,7 +1006,7 @@ header.top.fresh #new-btn{visibility:hidden}
 #tripsd .tlist{padding:3px;margin:-3px}
 #tripsd .tlist button:focus-visible{outline-offset:-3px}
 .welcome h1{margin-top:18px}
-/* Final call: the hamster on his suitcase; cheeks stuff when everything's packed */
+/* Heading out: the hamster on his suitcase; cheeks stuff when everything's packed */
 .leave .lvham.pics{width:auto;height:200px;aspect-ratio:370/560;margin:14px auto 0}
 .lvham.pics img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 12px 16px rgba(0,0,0,.22));transition:opacity .35s ease}
 .lvham.pics .p1,.lvham.pics.full .p0{opacity:0}
@@ -1043,7 +1043,7 @@ body.wel #app.wrap{padding-top:0}
 @media (min-height:701px){
   .welcome.w2 .wscene{height:min(50dvh,420px)}
 }
-/* Final call: the hamster's sky up top, a white sheet below (same look as welcome) */
+/* Heading out: the hamster's sky up top, a white sheet below (same look as welcome) */
 #leave.leave{--sheet:light-dark(#fff,var(--surface));color:var(--ink);background:var(--sheet)}
 #leave.leave::before{display:none}
 #leave.leave .wrap{background:var(--sheet)}
@@ -1095,7 +1095,7 @@ body.wel .welcome .wscene{padding-top:env(safe-area-inset-top);box-sizing:conten
 .welcome.w2 .wform label{color:#2b3a52}
 .welcome.w2 .wform input{background:#fff;color:#17171a;box-shadow:none}
 .welcome.w2 .wform input::placeholder{color:#8a93a3}
-/* Final call leftovers from the old dark design */
+/* Heading out leftovers from the old dark design */
 #leave.scrolled .gate>span{opacity:0}
 #leave .lvwarn{background:light-dark(#fff1e2,rgba(245,165,90,.14));color:light-dark(#7a4610,#ffd7ae)}
 #leave .lvwarn *{color:inherit}
@@ -1143,7 +1143,7 @@ body.wel header.top::after{display:none}
 .add #w-who{max-width:110px}
 /* people chips that run off the edge fade out so you can tell they scroll */
 .pf.fadeR{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
-/* Final call at night: the trip colour, toned down */
+/* Heading out at night: the trip colour, toned down */
 @media (prefers-color-scheme:dark){html:not([data-theme=light]) #leave .lvsky{background:color-mix(in srgb,var(--tc) 55%,#0e1320)}}
 html[data-theme=dark] #leave .lvsky{background:color-mix(in srgb,var(--tc) 55%,#0e1320)}
 
@@ -1596,7 +1596,7 @@ function welcomeBack(fromHidden,ts){let u=null;try{u=JSON.parse(localStorage.get
   const when=d>1?'leaving in '+d+' days':d===1?'leaving tomorrow':d===0?'leaving today':'away';
   const hi='Welcome back'+(S.prefs.name?', '+S.prefs.name:'');
   if(!left)return toast(hi+' · all packed');
-  toast(hi+' · '+left+' left',null,(d===0||d===1)&&lastLeft?{label:'Final call',fn:()=>{const b=$('#app [data-act=leave]');if(b)b.click()}}:null)}
+  toast(hi+' · '+left+' left',null,(d===0||d===1)&&lastLeft?{label:'Heading out',fn:()=>{const b=$('#app [data-act=leave]');if(b)b.click()}}:null)}
 function syncFold(){const fa=document.querySelector('#app .foldall[data-v=trip]');if(!fa)return;const ds=[...document.querySelectorAll('#app details.sec')];fa.hidden=ds.length<2;fa.textContent=ds.some(d=>d.open)?'Collapse all':'Expand all'}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#app details.sec'))syncFold()},true);
 function setName(v){v=(v||'').trim().slice(0,20);S.prefs.name=v||undefined;if(!v)delete S.prefs.name;const nm=v||'Me';
@@ -1726,7 +1726,7 @@ function tripHTML(){
   const FIELDS=`<p class="fline"><span class="ms ic" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span><span>${fmt(t.start)} · ${+t.nights||0} night${t.nights==1?'':'s'} · <b>${over?'Ended '+fmt(tripEnd(t)):when}</b></span></p>`+`<div class="fields"><div><span class="lab">Departs</span><b>${fmt(t.start)}</b></div><div><span class="lab">Nights</span><b>${+t.nights||0}</b></div><div><span class="lab">${over?'Trip':TRIP_TYPES[ty].go}</span><b>${over?'Ended '+fmt(tripEnd(t)).replace(' ','\u00a0'):when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
   const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
-  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&!(daysTo(t.start)===0&&t.wasRv)&&!(n&&t.items.every(i=>i.stage==='packed'))?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Final call <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder set for 8 pm, ${fmt(addDays(t.start,-1))}</p>`:dl?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}${!over&&daysTo(t.start)<=0&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
+  const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&daysTo(t.start)>=0&&t.outAt?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&daysTo(t.start)>=0&&!(daysTo(t.start)===0&&t.wasRv)&&!(n&&t.items.every(i=>i.stage==='packed'))?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder set for 8 pm, ${fmt(addDays(t.start,-1))}</p>`:dl?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me at 8 pm the night before</button>`:''):''}${!over&&daysTo(t.start)<=0&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
   const FROMLINE=!TRIP_TYPES[ty].fromWord?'':(t.from||(FROM[ty]||[])[2]&&S.prefs.home)?`<p class="from2">${TRIP_TYPES[ty].fromWord}${esc(t.from||S.prefs.home)}</p>`:'';
   const AR='<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-north_east"/></svg></span>';
   const HC=t.phase==='review'?rvC(t):(n?(k/n).toFixed(3):0);
@@ -1740,8 +1740,8 @@ function tripHTML(){
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
   let strip='';
-  /* the Packing/Review toggle on the card covers getting to Review; on a start day that shows the toggle, keep a way into Final call */
-  if(t.phase!=='review'&&daysTo(t.start)===0&&t.wasRv)strip=`<div class="strip"><span><b>Leaving today</b></span><button data-act="leave">Final call <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></div>`;
+  /* the Packing/Review toggle on the card covers getting to Review; on a start day that shows the toggle, keep a way into Heading out */
+  if(t.phase!=='review'&&daysTo(t.start)===0&&t.wasRv)strip=`<div class="strip"><span><b>Leaving today</b></span><button data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></div>`;
   return head.replace('<!--strip-->',strip)+packHTML(t);
 }
 
@@ -1795,7 +1795,7 @@ function packHTML(t){
   const ADD=`<form class="add" data-act="additem"><input type="text" id="ai-name" pattern=".*[^ ].*" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`;
   if(!S.prefs.coach&&T.items.filter(i=>i.stage==='packed').length>=3){S.prefs.coach=1;put('prefs')}
   const COACH=!S.prefs.coach&&to.length?`<div class="coach"><p><b>Tap the circle</b> when it’s packed.</p><button data-act="coachok">Got it</button></div>`:'';
-  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Cheeks full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&!T.outAt?'<button class="pri" data-act="leave">Final call</button>':''}</li>`)}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
+  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Cheeks full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
   if(last.length)h+=sec('last',true,'Pack last',last.length,`<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
   if(!away)h+=buyHTML(T,(T.wish||[]).length>0);
@@ -1881,7 +1881,7 @@ function renderLeave(){const sw=lv.querySelector('.wrap'),sy=sw?sw.scrollTop:0;
   const html=`<div class="wrap"><div class="in"><div class="gate"><span>${place} · ${fmt(t.start)}</span><button class="close" data-act="leaveclose" aria-label="Close"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></div>
   <div class="lvsky"><svg class="lvbg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-20 288Q200 236 420 288V330H-20Z" class="hill"/></svg><div class="lvham pics${done?' full':''}${cheer?' cheer':''}"><img class="p0" src="${SUIT0}" alt="" width="370" height="560"><img class="p1" src="${SUIT1}" alt="" width="370" height="560">${cheer?'<i class="conf" aria-hidden="true">'+'<b></b>'.repeat(12)+'</i>':''}</div></div>
   ${empty?'<p class="hamsay">My cheeks are empty.</p>':done?'<p class="hamsay">Cheeks full. Let’s go.</p>':''}
-  <h2 id="lv-h">${empty?'Nothing on the list yet':done?'All set':doneHere&&sel!=='all'?(k>=n?esc(who)+' is set':'Final call'):doneHere?'Almost there':'Final call'}</h2>
+  <h2 id="lv-h">${empty?'Nothing on the list yet':done?'All set':doneHere&&sel!=='all'?(k>=n?esc(who)+' is set':'Heading out'):doneHere?'Almost there':'Heading out'}</h2>
   <div class="syn"><div><b>${k}<small>/${n}</small></b><span>packed</span></div>${left?`<div><b>${left}</b><span>to grab last</span></div>`:''}${buy?`<button class="tile" data-act="lvbuyinfo" aria-label="${buy} to buy: ${esc(buyN.join(', '))}"><b>${buy}</b><span>to buy</span></button>`:''}</div>
   ${other&&!(doneHere&&!done&&sel==='all'&&everyOther.length)?`<button class="lvmain" data-act="leaveclose">${other} on your main list still unpacked<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-chevron_right"/></svg></span></button>`:''}
   ${doneHere&&!done&&sel==='all'&&everyOther.length?`<p class="lvwarn">Still unpacked: ${(()=>{const u=[...new Set(everyOther.map(i=>i.name))];return esc(u.length>4?u.slice(0,4).join(', ')+' and '+(u.length-4)+' more':andList(u))})()}</p>`:''}
@@ -2267,7 +2267,7 @@ let lpUp=false;document.addEventListener('pointerup',()=>{if(lpUp){lpUp=false;se
   document.addEventListener('pointermove',e=>{if(li&&Math.hypot(e.clientX-x0,e.clientY-y0)>8)stop()},{passive:true});
   ['pointerup','pointercancel','scroll'].forEach(ev=>document.addEventListener(ev,()=>{if(tm||li)stop()},{passive:true,capture:true}));
   document.addEventListener('contextmenu',e=>{if(e.target.closest('#app .list .it'))e.preventDefault()})})();
-/* swipe from the left edge to close Final call */
+/* swipe from the left edge to close Heading out */
 (()=>{let x0=null,dx=0,t0=0,pid=null;
   lv.addEventListener('pointerdown',e=>{if(e.clientX>28||lv.classList.contains('out'))return;x0=e.clientX;dx=0;t0=performance.now();pid=e.pointerId});
   lv.addEventListener('pointermove',e=>{if(x0==null||e.pointerId!==pid)return;dx=Math.max(0,e.clientX-x0);if(dx>6){try{lv.setPointerCapture(pid)}catch(x){}lv.style.transition='none';lv.style.transform=`translateX(${dx}px)`}});

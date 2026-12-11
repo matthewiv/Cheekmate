@@ -1,6 +1,6 @@
 {
-  "name": "Cheekmate",
-  "short_name": "Cheekmate",
+  "name": "Stuffy: Family Packing List",
+  "short_name": "Stuffy",
   "description": "Your packing buddy. Pack for every trip without forgetting the last-minute things.",
   "start_url": "./",
   "scope": "./",

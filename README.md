@@ -1,4 +1,4 @@
-# Cheekmate
+# Stuffy
 
 A trip packing app: build a list from your own stuff, pack by tapping or swiping, keep a "Pack last" list for the things you use until you walk out, and review what you didn't use so the next list is shorter.
 
@@ -39,7 +39,7 @@ Every push to `main` runs the tests, then deploys to GitHub Pages through `.gith
 
 1. Installable web app (this release)
 2. Shared trips with live sync (Supabase) — see `supabase/`
-3. App Store and Google Play builds (Capacitor) with a one-time Cheekmate Plus purchase
+3. App Store and Google Play builds (Capacitor) with a one-time Stuffy Plus purchase
 
 ## Notes for the phone apps
 - Fonts, icons and pictures live in `media/` next to `index.html`; bundle the folder with the app in Capacitor.

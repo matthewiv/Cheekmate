@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cheekmate</title>
+<title>Stuffy</title>
 <meta name="description" content="Your packing buddy. Pack for every trip without forgetting the last-minute things.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Cheekmate">
+<meta name="apple-mobile-web-app-title" content="Stuffy">
 <style>
 @font-face{font-family:'Sora';src:url(media/sora.woff2) format('woff2');font-weight:100 900;font-display:swap}
 /* VOICE everyday travel tool: calm, soft, quick to the thumb
@@ -1244,7 +1244,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
 
 <header class="top band">
   <div class="wrap">
-    <div class="brand"><span class="bmark"></span><span>Cheekmate</span></div>
+    <div class="brand"><span class="bmark"></span><span>Stuffy</span></div>
     <button class="round" id="appr-btn" aria-label="Settings"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-settings"/></svg></span></button>
     <span class="ctitle" id="ctitle" aria-hidden="true"></span>
     <button class="tpick" id="tpick" data-act="trips" aria-haspopup="dialog" aria-expanded="false" hidden><span class="tp-dot" aria-hidden="true"></span><svg class="tp-ham" viewBox="8 14 104 92" aria-hidden="true"></svg><span class="tp-n"></span><span class="tp-c" aria-hidden="true"></span><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-expand_more"/></svg></span></button>
@@ -1298,7 +1298,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
     <button type="button" id="s-backup"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-download"/></svg></span>Save a backup</button>
     <button type="button" id="s-restore"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-upload"/></svg></span>Restore from a backup</button><input type="file" id="s-file" accept="application/json,.json" hidden>
     <button type="button" id="s-reset" class="danger"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-restart_alt"/></svg></span>Start over</button></div>
-  <div class="sgrp sabout"><b>About</b><p class="note">Cheekmate 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-older" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Get back an older copy</span></button><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
+  <div class="sgrp sabout"><b>About</b><p class="note">Stuffy 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-older" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Get back an older copy</span></button><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
 </div></dialog>
 <dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
@@ -1703,7 +1703,7 @@ function wxHTML(t){const p=wxPicks(t);if(!p.length)return '';return `<div class=
 function wxAdd(t,names){const ps=people(t);let n=0;names.forEach(nm=>{const r=wxRules(t.wx).find(x=>x[0]===nm);if(!r)return;let c=S.closet.items.find(x=>x.name.toLowerCase()===nm.toLowerCase());
   if(!c){c=Object.assign(mkItem(r[1],[nm]),r[2]?{personal:true}:{personal:false});S.closet.items.push(c)}
   const made=makeItems(t,[c]);t.items.push(...made);n+=made.length});put('closet');put('trip_'+t.id);render();toast(n===1?'Added 1 item':'Added '+n+' items')}
-function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet"><h1>Cheekmate</h1><p class="wl">Your packing buddy</p>
+function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet"><h1>Stuffy</h1><p class="wl">Your packing buddy</p>
   <form class="wform" data-act="welcome"><label for="w-me">What should we call you?</label><input type="text" id="w-me" maxlength="20" placeholder="Your first name" autocomplete="given-name"><button class="pri go wide" type="submit">Get started <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></form>${(()=>{try{return localStorage.getItem('pw:before-reset')}catch(x){return null}})()?'<button class="txt wrestore" data-act="wolder">Get back what you just erased</button>':''}<button class="txt wrestore" data-act="wrestore">I have a backup</button></div></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
@@ -1783,7 +1783,7 @@ let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installHTML(){let framed=false;try{framed=window.top!==window}catch(x){framed=true}
   if(standalone()||framed||S.prefs.noInstall||((S.prefs.sessions||0)<2&&!Object.values(S.trips).some(t=>t.phase==='done')))return '';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  return `<div class="install"><span class="imark">${MARK}</span><div><b>Put Cheekmate on your home screen</b><p>${bip?'Quicker to open, and works offline.':ios?'Tap Share, then Add to Home Screen.':'Use your browser menu, then Add to Home Screen.'}</p></div><div class="ibtns">${bip?'<button class="pri" data-act="install">Install</button>':''}<button data-act="noinstall">Not now</button></div></div>`}
+  return `<div class="install"><span class="imark">${MARK}</span><div><b>Put Stuffy on your home screen</b><p>${bip?'Quicker to open, and works offline.':ios?'Tap Share, then Add to Home Screen.':'Use your browser menu, then Add to Home Screen.'}</p></div><div class="ibtns">${bip?'<button class="pri" data-act="install">Install</button>':''}<button data-act="noinstall">Not now</button></div></div>`}
 function packHTML(t){
   const T=t;t={...t,items:t.items.filter(i=>forWho(T,i))};
   const get=t.items.filter(i=>i.stage==='get'),to=t.items.filter(i=>i.stage==='pack'&&!i.last),last=t.items.filter(i=>i.stage==='pack'&&i.last),pk=t.items.filter(i=>i.stage==='packed');
@@ -1795,7 +1795,7 @@ function packHTML(t){
   const ADD=`<form class="add" data-act="additem"><input type="text" id="ai-name" pattern=".*[^ ].*" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`;
   if(!S.prefs.coach&&T.items.filter(i=>i.stage==='packed').length>=3){S.prefs.coach=1;put('prefs')}
   const COACH=!S.prefs.coach&&to.length?`<div class="coach"><p><b>Tap the circle</b> when it’s packed.</p><button data-act="coachok">Got it</button></div>`:'';
-  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Cheeks full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&daysTo(T.start)<=1&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
+  h+=sec('pack',true,'To pack',to.length,COACH+ADD+`<ul class="list">${rows(T,to,'Pack')||(last.length?`<li class="note">All packed. Just the last few left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>Stuffy’s cheeks are full.</b> Everything’s packed.</p>${daysTo(T.start)>=0&&daysTo(T.start)<=1&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>${to.length>1?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
   if(last.length)h+=sec('last',true,'Pack last',last.length,`<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
   if(!away)h+=buyHTML(T,(T.wish||[]).length>0);
@@ -1880,7 +1880,7 @@ function renderLeave(){const sw=lv.querySelector('.wrap'),sy=sw?sw.scrollTop:0;
   const CHK='<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>';
   const html=`<div class="wrap"><div class="in"><div class="gate"><span>${place} · ${fmt(t.start)}</span><button class="close" data-act="leaveclose" aria-label="Close"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></div>
   <div class="lvsky"><svg class="lvbg" viewBox="0 0 400 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-20 288Q200 236 420 288V330H-20Z" class="hill"/></svg><div class="lvham pics${done?' full':''}${cheer?' cheer':''}"><img class="p0" src="${SUIT0}" alt="" width="370" height="560"><img class="p1" src="${SUIT1}" alt="" width="370" height="560">${cheer?'<i class="conf" aria-hidden="true">'+'<b></b>'.repeat(12)+'</i>':''}</div></div>
-  ${empty?'<p class="hamsay">My cheeks are empty.</p>':done?'<p class="hamsay">Cheeks full. Let’s go.</p>':''}
+  ${empty?'<p class="hamsay">My cheeks are empty.</p>':done?'<p class="hamsay">Stuffy’s cheeks are full. Let’s go.</p>':''}
   <h2 id="lv-h">${empty?'Nothing on the list yet':done?'All set':doneHere&&sel!=='all'?(k>=n?esc(who)+' is set':'Heading out'):doneHere?'Almost there':'Heading out'}</h2>
   <div class="syn"><div><b>${k}<small>/${n}</small></b><span>packed</span></div>${left?`<div><b>${left}</b><span>to grab last</span></div>`:''}${buy?`<button class="tile" data-act="lvbuyinfo" aria-label="${buy} to buy: ${esc(buyN.join(', '))}"><b>${buy}</b><span>to buy</span></button>`:''}</div>
   ${other&&!(doneHere&&!done&&sel==='all'&&everyOther.length)?`<button class="lvmain" data-act="leaveclose">${other} on your main list still unpacked<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-chevron_right"/></svg></span></button>`:''}
@@ -1907,10 +1907,10 @@ async function ics(t){
   const pk=t.items.filter(i=>i.last).map(i=>i.name).join(', ');
   const st=(d,h)=>d.replace(/-/g,'')+'T'+h+'0000';
   const ev=(id,day,h,sum,desc,alarm)=>['BEGIN:VEVENT','UID:'+t.id+'-'+id+'@packwise','DTSTAMP:'+st(ymd(new Date()),'12'),'DTSTART:'+st(day,h),'DTEND:'+st(day,String(+h+1).padStart(2,'0')),'SUMMARY:'+sum,'DESCRIPTION:'+desc.replace(/[,;]/g,m=>'\\'+m),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sum,'TRIGGER:-PT'+alarm+'M','END:VALARM','END:VEVENT'].join('\r\n');
-  const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cheekmate//EN',
-    ev('eve',addDays(t.start,-1),'20','Pack for '+t.name,'Open Cheekmate and work through To pack.',0),
+  const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Stuffy//EN',
+    ev('eve',addDays(t.start,-1),'20','Pack for '+t.name,'Open Stuffy and work through To pack.',0),
     ev('out',t.start,'07','Pack last: '+t.name,'Before you leave: '+(pk||'your pack last items'),0),'END:VCALENDAR'].join('\r\n');
-  try{await dl.save({filename:'Cheekmate '+t.name.replace(/[^A-Za-z0-9 _-]/g,'')+'.ics',data});t.remind=1;put('trip_'+t.id);render();toast('Open the file to add the reminder to your calendar')}catch(e){toast('Couldn’t save the reminder')}
+  try{await dl.save({filename:'Stuffy '+t.name.replace(/[^A-Za-z0-9 _-]/g,'')+'.ics',data});t.remind=1;put('trip_'+t.id);render();toast('Open the file to add the reminder to your calendar')}catch(e){toast('Couldn’t save the reminder')}
 }
 
 /* ---------- new trip ---------- */
@@ -2104,7 +2104,7 @@ document.addEventListener('click',e=>{
   if(a==='markall'&&t){const was=t.items.filter(i=>i.stage==='pack').map(i=>[i,i.stage]);was.forEach(([i])=>i.stage='packed');put(tk);render();toast('Marked '+was.length+' as packed',()=>{was.forEach(([i,st])=>i.stage=st);put(tk);render()});return}
   if(a==='lvtog'){const lt=S.trips[lvTrip],lr=b.closest('[data-id]'),id=lr.dataset.id,x=lt&&lt.items.find(i=>i.id===id);if(x){const ids=(lr.dataset.ids||id).split(','),g=lt.items.filter(i=>ids.includes(i.id)),to=g.every(i=>i.stage==='packed')?'pack':'packed';g.forEach(i=>{i.stage=to});put('trip_'+lt.id);lvJust=id;tap();renderLeave();maybeAutoClose(lt);const nb=lv.querySelector(`[data-id="${CSS.escape(id)}"] button`);if(nb)nb.focus({preventScroll:true})}return}
   if(a==='ics'&&t)return ics(t);
-  if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Cheekmate: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
+  if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Stuffy: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='trips'){const ts=open().sort((x,y)=>x.start<y.start?-1:1),cid=(cur()||{}).id;
     $('#tlist').innerHTML=ts.map(x=>{const n=x.items.length,k=x.items.filter(i=>i.stage==='packed').length,d=daysTo(x.start);return `<li><button data-act="goto" data-tid="${esc(x.id)}" aria-current="${x.id===cid}" style="--tc:${tOf(x).c}"><span class="tbadge">${tIcon(x.type||'flight','width:20px;height:20px')}</span><span class="tl-n"><b>${esc(x.name)}</b><small>${fmt(x.start)} · ${d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':'under way'} · ${k} of ${n} packed</small></span>${x.id===cid?'<span class="ic ms tl-c" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>':''}</button></li>`}).join('');
     const d=$('#tripsd');$('#tpick').setAttribute('aria-expanded','true');d.showModal?d.showModal():d.setAttribute('open','');if(window.__kbd){const c=d.querySelector('[aria-current=true]')||d.querySelector('button');if(c)c.focus({preventScroll:true})}else{const sh=d.querySelector('.sheet');sh.tabIndex=-1;sh.focus({preventScroll:true})}return}
@@ -2123,7 +2123,7 @@ document.addEventListener('click',e=>{
   if(a==='like'){const src=S.trips[b.dataset.tid];if(src)openNew(src);return}
   if(a==='lvwho'){lvWho=b.dataset.v;renderLeave();const nb=lv.querySelector(`[data-act=lvwho][data-v="${CSS.escape(lvWho)}"]`);if(nb)nb.focus();return}
   if(a==='kitok'){const lt=S.trips[lvTrip];if(lt){lt.kitOk=!lt.kitOk;put('trip_'+lt.id);renderLeave();maybeAutoClose(lt);const nb=lv.querySelector('[data-act=kitok]');if(nb)nb.focus({preventScroll:true})}return}
-  if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='Cheekmate shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
+  if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='Stuffy shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='phase'&&t){hideToast();t.phase=b.dataset.v;if(t.phase==='review')t.wasRv=true;openId=null;put(tk);render()}
   else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){tap();const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
@@ -2357,18 +2357,18 @@ function olderCopies(){const out=[];[['pw:before-restore','before your last rest
 function syncOlder(){const b=$('#s-older');if(!b)return;const o=olderCopies();b.hidden=!o.out.length&&!o.bad.length}
 $('#s-older').addEventListener('click',async()=>{const o=olderCopies();
   if(o.out.length){const c=o.out[0],nt=Object.keys(c.d.trips||{}).length;if(await askSure({title:'Get back an older copy?',msg:`This puts back the copy saved ${c.l} (${nt} trip${nt===1?'':'s'}). What’s here now is kept as a copy too.`,label:'Put it back'})){restoreFrom(c.d,true)}return}
-  if(o.bad.length){const data={app:'cheekmate',setAside:Object.fromEntries(o.bad.map(k=>[k.slice(7),localStorage.getItem(k)]))};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Cheekmate set-aside data.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Saved the set-aside data. Send it with Report a problem.')}});
+  if(o.bad.length){const data={app:'cheekmate',setAside:Object.fromEntries(o.bad.map(k=>[k.slice(7),localStorage.getItem(k)]))};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Stuffy set-aside data.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Saved the set-aside data. Send it with Report a problem.')}});
 $('#s-report').addEventListener('click',async()=>{let l=[];try{l=JSON.parse(localStorage.getItem('pw:errs')||'[]')}catch(x){}
-  const txt=['Cheekmate 1.2 problem report',new Date().toString(),navigator.userAgent,'Installed: '+(standalone()?'yes':'no'),'Trips: '+Object.keys(S.trips).length+' · Items: '+S.closet.items.length,'',l.length?l.map(e=>e.t+' ['+e.v+'] '+e.m+' @ '+e.w).join('\n'):'No errors recorded.','','What happened:'].join('\n');
-  try{if(navigator.share){await navigator.share({title:'Cheekmate problem report',text:txt});return}}catch(x){if(x&&x.name==='AbortError')return}
+  const txt=['Stuffy 1.2 problem report',new Date().toString(),navigator.userAgent,'Installed: '+(standalone()?'yes':'no'),'Trips: '+Object.keys(S.trips).length+' · Items: '+S.closet.items.length,'',l.length?l.map(e=>e.t+' ['+e.v+'] '+e.m+' @ '+e.w).join('\n'):'No errors recorded.','','What happened:'].join('\n');
+  try{if(navigator.share){await navigator.share({title:'Stuffy problem report',text:txt});return}}catch(x){if(x&&x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Report copied. Paste it into a message.')}catch(x){toast('Couldn’t copy the report')}});
-$('#s-backup').addEventListener('click',async()=>{const name='Cheekmate backup '+ymd(new Date())+'.json',data=backupData();
+$('#s-backup').addEventListener('click',async()=>{const name='Stuffy backup '+ymd(new Date())+'.json',data=backupData();
   try{if(dl){await dl.save({filename:name,data});toast('Backup saved')}else{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup saved')}}catch(e){toast('Couldn’t save the backup')}});
 $('#s-restore').addEventListener('click',()=>$('#s-file').click());
-$('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let raw;try{raw=JSON.parse(await f.text())}catch(x){toast('That file isn’t a Cheekmate backup');return}restoreFrom(raw,false)});
+$('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let raw;try{raw=JSON.parse(await f.text())}catch(x){toast('That file isn’t a Stuffy backup');return}restoreFrom(raw,false)});
 async function restoreFrom(d0,older){
   let d=d0;try{const okObj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!d||!['packwise','wayfold','cheekmate'].includes(d.app)||!okObj(d.closet)||!Array.isArray(d.closet.items)||!okObj(d.trips)||!Object.values(d.trips).every(okObj)||(!d.closet.items.length&&!Object.keys(d.trips).length))throw 0;
-    d=fromDocs([['closet',d.closet],['prefs',d.prefs||{}],...Object.entries(d.trips).map(([id,t])=>['trip_'+id,t])]);if(!d.closet.items.length&&!Object.values(d.trips).some(t=>t.items.length))throw 0;}catch(x){toast('That file isn’t a Cheekmate backup');return}
+    d=fromDocs([['closet',d.closet],['prefs',d.prefs||{}],...Object.entries(d.trips).map(([id,t])=>['trip_'+id,t])]);if(!d.closet.items.length&&!Object.values(d.trips).some(t=>t.items.length))throw 0;}catch(x){toast('That file isn’t a Stuffy backup');return}
   const nowT=Object.keys(S.trips).length,nowI=S.closet.items.length,newT=Object.keys(d.trips).length,newI=d.closet.items.length;
   if((nowT||nowI)&&!older){if(!(await askSure({title:'Replace what’s here?',msg:`Your ${nowT} trip${nowT===1?'':'s'} and ${nowI} items are replaced by the ${newT} trip${newT===1?'':'s'} and ${newI} items in this file. You can undo right after.`,label:'Replace'})))return}
   try{localStorage.setItem('pw:before-restore',backupData())}catch(x){}

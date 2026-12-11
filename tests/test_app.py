@@ -1,4 +1,4 @@
-"""Cheekmate end-to-end checks. Run from the repo root:
+"""Stuffy end-to-end checks. Run from the repo root:
 
     pip install playwright && playwright install chromium
     npm install --no-save axe-core

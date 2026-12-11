@@ -1,7 +1,7 @@
-// Cheekmate offline cache. Everything the app needs (fonts and icons included) lives in index.html,
-// so the shell below is all that has to be cached.
-const CACHE = 'cheekmate-v2';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
+// Cheekmate offline cache: the app page, its icons, font, video and pictures.
+const CACHE = 'cheekmate-v3';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',
+  './media/icons.svg', './media/sora.woff2', './media/welcome.mp4', './media/welcome.jpg', './media/welcome-dark.mp4', './media/welcome-dark.jpg', './media/suitcase.webp', './media/suitcase-full.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
@@ -24,6 +24,8 @@ function fresh(e, req) {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // Safari asks for video in byte ranges; let those go straight to the network so playback works
+  if (req.headers.has('range')) return;
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
   if (req.mode === 'navigate') {

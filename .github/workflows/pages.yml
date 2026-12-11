@@ -1,17 +1,43 @@
-name: Deploy to GitHub Pages
+name: Test and deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install the test browser and accessibility checker
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          npm install --no-save axe-core@4.10.3
+      - name: Walk through the app, light and dark
+        run: python tests/test_app.py
+      - name: Keep the screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: tests/shots
   deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -19,9 +45,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Stamp the offline cache with this build
-        run: sed -i "s/cheekmate-v2/cheekmate-${GITHUB_SHA::8}/" sw.js
+        run: sed -i "s/cheekmate-v3/cheekmate-${GITHUB_SHA::8}/" sw.js
       - name: Collect only the files the site needs
-        run: mkdir -p _site/icons && cp index.html manifest.webmanifest sw.js _site/ && cp icons/*.png _site/icons/
+        run: mkdir -p _site/icons _site/media && cp index.html manifest.webmanifest sw.js _site/ && cp icons/*.png _site/icons/ && cp media/* _site/media/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

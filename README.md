@@ -16,9 +16,24 @@ then visit http://localhost:8000. Data is stored on the device.
 
 Open the published site in Safari (iPhone) or Chrome (Android) and choose **Add to Home Screen**. It works offline after the first visit.
 
+## Tests
+
+`tests/test_app.py` walks through the app in a phone-sized browser (light and dark), checks accessibility on every screen with axe, and saves screenshots to `tests/shots/`:
+
+```
+pip install playwright && python3 -m playwright install chromium
+npm install --no-save axe-core@4.10.3
+python3 tests/test_app.py
+```
+
 ## Publishing
 
-Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.yml`.
+Every push to `main` runs the tests, then deploys to GitHub Pages through `.github/workflows/pages.yml`. A failing test stops the deploy.
+
+## Where things live
+
+- `index.html` — the app. Trip types are defined once in `TRIP_TYPES` (name, colour, icon, scene position, groups, wording).
+- `media/` — welcome video (light and dark), Final call suitcase pictures, the icon set and the Sora font. The service worker caches them for offline use.
 
 ## Roadmap
 
@@ -27,6 +42,7 @@ Every push to `main` deploys to GitHub Pages through `.github/workflows/pages.ym
 3. App Store and Google Play builds (Capacitor) with a one-time Cheekmate Plus purchase
 
 ## Notes for the phone apps
-- Fonts and icons are built into `index.html`, so the app needs no network to look right (works in Capacitor's WebView too).
+- Fonts, icons and pictures live in `media/` next to `index.html`; bundle the folder with the app in Capacitor.
+- Problems are logged on the device (last 20) and can be sent from Settings > Report a problem. For the App Store build, add a crash reporter (for example Sentry) and store lists with Capacitor Preferences so iOS never clears them.
 - Colours use CSS `light-dark()`, so set the iOS deployment target to **iOS 17.5 or later**.
 - The Android back button closes the top sheet or screen first (the app keeps its own history for open sheets).

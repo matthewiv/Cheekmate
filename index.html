@@ -1284,6 +1284,15 @@ body.onbo{background:var(--surface)}
 .osheet .ostep2 button{background:var(--surface)}
 .osheet .oppl li,.osheet .olist>div,.osheet .pages button{background:var(--card2)}
 .osheet .ofoot{background:linear-gradient(transparent,var(--surface) 30%)}
+
+/* welcome: video above, big left-aligned name, one full-width button */
+.welcome.w2 .wsheet.w3{text-align:left;align-items:stretch;padding-left:28px;padding-right:28px}
+.welcome.w2 .wsheet.w3 h1{font-size:clamp(3.25rem,15vw,4.25rem);line-height:1;letter-spacing:-.04em;font-weight:800;margin:6px 0 6px;text-align:left}
+.welcome.w2 .wsheet.w3 .wl{font-size:clamp(1.625rem,7.5vw,2rem);font-weight:500;letter-spacing:-.02em;line-height:1.15;margin:0 0 28px;text-align:left;color:var(--ink);opacity:1}
+html.wdark .welcome.w2 .wsheet.w3 .wl{color:#fff}
+.welcome.w2 .wsheet.w3 .wform{margin:0}
+.welcome.w2 .wsheet.w3 .wgo{width:100%;min-height:64px;border-radius:999px;justify-content:center;font-size:1.25rem;font-weight:700;letter-spacing:-.01em;margin-top:0}
+.welcome.w2 .wsheet.w3 .wrestore{text-align:center;margin-left:auto;margin-right:auto}
 /* welcome at night: deep navy */
 html.wdark.wel,html.wdark body.wel{background:#16233F}
 html.wdark .welcome.w2,html.wdark .welcome.w2 .wsheet,html.wdark .welcome.w2 .wscene.vid{background:#16233F;color-scheme:dark}
@@ -1818,8 +1827,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-onb]');if(
   if(a==='morekits'){o.showAll=1;const box=$('.okits');if(box){const on=new Set(o.kits||onbKits());box.innerHTML=Object.keys(STARTER).map(k=>`<label><input type="checkbox" data-onb="kit" value="${k}"${on.has(k)?' checked':''}>${icBare(k)}${k}</label>`).join('')}return}},true);
 document.addEventListener('change',e=>{const x=e.target;if(!ONB||!x.matches('.onb [data-onb=kit]'))return;const on=new Set(ONB.kits||onbKits());if(x.checked)on.add(x.value);else on.delete(x.value);ONB.kits=[...on];const y=scrollY;const all=ONB.showAll;onbGo(4);if(all){const m=$('.onb [data-onb=morekits]');m&&m.click()}window.scrollTo(0,y)});
 document.addEventListener('keydown',e=>{if(!ONB||ONB.step!==2||!e.target.matches('.otypes [role=radio]'))return;const keys={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in keys))return;e.preventDefault();const ks=Object.keys(TYPES),i=ks.indexOf(ONB.type||'flight');ONB.type=ks[(i+keys[e.key]+ks.length)%ks.length];onbGo(2);const nb=$(`.otypes [data-v="${ONB.type}"]`);nb&&nb.focus()});
-function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet"><h1>Stuffy</h1><p class="wl">Your packing pal</p>
-  <p class="wcrew">Packing solo or for the whole crew</p><form class="wform" data-onb-form="go"><button class="pri go wide" type="submit">Plan my first trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></form>${(()=>{try{return localStorage.getItem('pw:before-reset')}catch(x){return null}})()?'<button class="txt wrestore" data-act="wolder">Get back what you just erased</button>':''}<button class="txt wrestore" data-act="wrestore">I have a backup</button></div></div>`}
+function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet w3"><h1>Stuffy</h1><p class="wl">Your Packing Pal</p>
+  <form class="wform" data-onb-form="go"><button class="pri wgo" type="submit">Get packing</button></form>${(()=>{try{return localStorage.getItem('pw:before-reset')}catch(x){return null}})()?'<button class="txt wrestore" data-act="wolder">Get back what you just erased</button>':''}<button class="txt wrestore" data-act="wrestore">I have a backup</button></div></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
   const pre=['Clothes','Toiletries','Tech','Documents','Health'];

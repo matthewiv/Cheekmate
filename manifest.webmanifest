@@ -1,6 +1,6 @@
 {
-  "name": "PipSqueak: Travel Packing Pal",
-  "short_name": "PipSqueak",
+  "name": "Pipsqueak: Travel Packing Pal",
+  "short_name": "Pipsqueak",
   "description": "Your packing pal. Pack for every trip without forgetting the last-minute things.",
   "start_url": "./",
   "scope": "./",

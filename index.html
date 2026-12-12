@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>PipSqueak</title>
+<title>Pipsqueak</title>
 <meta name="description" content="Your packing pal. Pack for every trip without forgetting the last-minute things.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e0f12" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="PipSqueak">
+<meta name="apple-mobile-web-app-title" content="Pipsqueak">
 <style>
 @font-face{font-family:'Sora';src:url(media/sora.woff2) format('woff2');font-weight:100 900;font-display:swap}
 /* VOICE everyday travel tool: calm, soft, quick to the thumb
@@ -1487,7 +1487,7 @@ details.sec>summary .st{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
 
 <header class="top band">
   <div class="wrap">
-    <div class="brand"><span class="bmark"></span><span>PipSqueak</span></div>
+    <div class="brand"><span class="bmark"></span><span>Pipsqueak</span></div>
     <button class="round" id="appr-btn" aria-label="Settings"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-settings"/></svg></span></button>
     <span class="ctitle" id="ctitle" aria-hidden="true"></span>
     <button class="tpick" id="tpick" data-act="trips" aria-haspopup="dialog" aria-expanded="false" hidden><span class="tp-dot" aria-hidden="true"></span><svg class="tp-ham" viewBox="8 14 104 92" aria-hidden="true"></svg><span class="tp-n"></span><span class="tp-c" aria-hidden="true"></span><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-expand_more"/></svg></span></button>
@@ -1542,7 +1542,7 @@ details.sec>summary .st{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
     <button type="button" id="s-backup"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-download"/></svg></span>Save a backup</button>
     <button type="button" id="s-restore"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-upload"/></svg></span>Restore from a backup</button><input type="file" id="s-file" accept="application/json,.json" hidden>
     <button type="button" id="s-reset" class="danger"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-restart_alt"/></svg></span>Start over</button></div>
-  <div class="sgrp sabout"><b>About</b><p class="note">PipSqueak 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-older" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Get back an older copy</span></button><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
+  <div class="sgrp sabout"><b>About</b><p class="note">Pipsqueak 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-older" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Get back an older copy</span></button><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
 </div></dialog>
 <dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
@@ -1812,7 +1812,7 @@ function allPacked(){const h=$('#app .hero');if(h){h.classList.remove('cheer');v
   document.body.appendChild(d);requestAnimationFrame(()=>d.classList.add('on'));squeak('full');try{if(navigator.vibrate&&!RM())navigator.vibrate([18,60,28])}catch(x){}
   const close=()=>{d.classList.remove('on');setTimeout(()=>d.remove(),250);document.removeEventListener('keydown',kd,true);if(back&&back.isConnected)back.focus({preventScroll:true})};
   const kd=e=>{if(e.key==='Escape'){e.stopPropagation();close()}};document.addEventListener('keydown',kd,true);
-  d.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(e.target===d||(b&&b.dataset.ch==='ok'))return close();if(b&&b.dataset.ch==='share'){const txt=`Packed for ${t.name} with PipSqueak. ${n} items, cheeks full.`;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>{})}});
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-ch]');if(e.target===d||(b&&b.dataset.ch==='ok'))return close();if(b&&b.dataset.ch==='share'){const txt=`Packed for ${t.name} with Pipsqueak. ${n} items, cheeks full.`;if(navigator.share)navigator.share({text:txt}).catch(()=>{});else(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>{})}});
   setTimeout(()=>{const ok=d.querySelector('[data-ch=ok]');if(ok)ok.focus({preventScroll:true})},60)}
 let lastPct={},lastC={};
 const RM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,seedC=(key,to)=>lastC[key]!=null?lastC[key]:to;
@@ -2031,7 +2031,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-onb]');if(
   if(a==='morekits'){o.showAll=1;const y=scrollY;onbGo(3);window.scrollTo(0,y);return}});
 document.addEventListener('change',e=>{const x=e.target;if(!ONB||!x.matches('.onb [data-onb=kit]'))return;const on=new Set(ONB.kits||onbKits());if(x.checked)on.add(x.value);else on.delete(x.value);ONB.kits=[...on];const y=scrollY;onbGo(3);window.scrollTo(0,y)});
 document.addEventListener('keydown',e=>{if(!ONB||ONB.step!==1||!e.target.matches('.otype2 [role=radio]'))return;const keys={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in keys))return;e.preventDefault();const ks=Object.keys(TYPES),i=ks.indexOf(ONB.type||'flight');ONB.type=ks[(i+keys[e.key]+ks.length)%ks.length];ONB.typeSet=1;ONB.kits=null;onbTBox();const nb=$(`.otype2 [data-v="${ONB.type}"]`);nb&&nb.focus()});
-function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet w3"><h1>PipSqueak</h1><p class="wl">Your Packing Pal</p>
+function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet w3"><h1>Pipsqueak</h1><p class="wl">Your Packing Pal</p>
   <div class="wlinks"></div><form class="wform" data-onb-form="go"><button class="pri wgo" type="submit">Get packing</button></form></div></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
@@ -2111,7 +2111,7 @@ let bip=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 function installHTML(){let framed=false;try{framed=window.top!==window}catch(x){framed=true}
   if(standalone()||framed||S.prefs.noInstall||((S.prefs.sessions||0)<2&&!Object.values(S.trips).some(t=>t.phase==='done')))return '';const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  return `<div class="install"><span class="imark">${MARK}</span><div><b>Put PipSqueak on your home screen</b><p>${bip?'Quicker to open, and works offline.':ios?'Tap Share, then Add to Home Screen.':'Use your browser menu, then Add to Home Screen.'}</p></div><div class="ibtns">${bip?'<button class="pri" data-act="install">Install</button>':''}<button data-act="noinstall">Not now</button></div></div>`}
+  return `<div class="install"><span class="imark">${MARK}</span><div><b>Put Pipsqueak on your home screen</b><p>${bip?'Quicker to open, and works offline.':ios?'Tap Share, then Add to Home Screen.':'Use your browser menu, then Add to Home Screen.'}</p></div><div class="ibtns">${bip?'<button class="pri" data-act="install">Install</button>':''}<button data-act="noinstall">Not now</button></div></div>`}
 function kGroups(T,to){const ord=Object.keys(KITS),ks=[...new Set(to.map(i=>i.kit))].sort((a,b)=>(ord.indexOf(a)+99*(ord.indexOf(a)<0))-(ord.indexOf(b)+99*(ord.indexOf(b)<0)));
   if(ks.length<2||to.length<8)return `<ul class="list">${rows(T,to,'Pack')}</ul>`;
   const all=T.items.filter(i=>forWho(T,i)&&!i.last&&i.stage!=='get');
@@ -2251,10 +2251,10 @@ async function ics(t){
   const pk=t.items.filter(i=>i.last).map(i=>i.name).join(', ');
   const st=(d,h)=>d.replace(/-/g,'')+'T'+h+'0000';
   const ev=(id,day,h,sum,desc,alarm)=>['BEGIN:VEVENT','UID:'+t.id+'-'+id+'@packwise','DTSTAMP:'+st(ymd(new Date()),'12'),'DTSTART:'+st(day,h),'DTEND:'+st(day,String(+h+1).padStart(2,'0')),'SUMMARY:'+sum,'DESCRIPTION:'+desc.replace(/[,;]/g,m=>'\\'+m),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+sum,'TRIGGER:-PT'+alarm+'M','END:VALARM','END:VEVENT'].join('\r\n');
-  const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//PipSqueak//EN',
-    ev('eve',addDays(t.start,-1),'20','Pack for '+t.name,'Open PipSqueak and work through To pack.',0),
+  const data=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pipsqueak//EN',
+    ev('eve',addDays(t.start,-1),'20','Pack for '+t.name,'Open Pipsqueak and work through To pack.',0),
     ev('out',t.start,'07','Pack last: '+t.name,'Before you leave: '+(pk||'your pack last items'),0),'END:VCALENDAR'].join('\r\n');
-  try{await dl.save({filename:'PipSqueak '+t.name.replace(/[^A-Za-z0-9 _-]/g,'')+'.ics',data});t.remind=1;put('trip_'+t.id);render();toast('Open the file to add the reminder to your calendar')}catch(e){toast('Couldn’t save the reminder')}
+  try{await dl.save({filename:'Pipsqueak '+t.name.replace(/[^A-Za-z0-9 _-]/g,'')+'.ics',data});t.remind=1;put('trip_'+t.id);render();toast('Open the file to add the reminder to your calendar')}catch(e){toast('Couldn’t save the reminder')}
 }
 
 /* ---------- new trip ---------- */
@@ -2451,7 +2451,7 @@ document.addEventListener('click',e=>{
   if(a==='markall'&&t){const was=t.items.filter(i=>i.stage==='pack').map(i=>[i,i.stage]);was.forEach(([i])=>i.stage='packed');put(tk);render();toast('Marked '+was.length+' as packed',()=>{was.forEach(([i,st])=>i.stage=st);put(tk);render()});return}
   if(a==='lvtog'){const lt=S.trips[lvTrip],lr=b.closest('[data-id]'),id=lr.dataset.id,x=lt&&lt.items.find(i=>i.id===id);if(x){const ids=(lr.dataset.ids||id).split(','),g=lt.items.filter(i=>ids.includes(i.id)),to=g.every(i=>i.stage==='packed')?'pack':'packed';g.forEach(i=>{i.stage=to});put('trip_'+lt.id);lvJust=id;tap();renderLeave();maybeAutoClose(lt);const nb=lv.querySelector(`[data-id="${CSS.escape(id)}"] button`);if(nb)nb.focus({preventScroll:true})}return}
   if(a==='ics'&&t)return ics(t);
-  if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='PipSqueak: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
+  if(a==='shopall'){const tb=S.closet.items.filter(i=>i.buy);const txt='Pipsqueak: to buy\n'+tb.map(i=>'- '+i.name).join('\n');(navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='trips'){const ts=open().sort((x,y)=>x.start<y.start?-1:1),cid=(cur()||{}).id;
     $('#tlist').innerHTML=ts.map(x=>{const n=x.items.length,k=x.items.filter(i=>i.stage==='packed').length,d=daysTo(x.start);return `<li><button data-act="goto" data-tid="${esc(x.id)}" aria-current="${x.id===cid}" style="--tc:${tOf(x).c}"><span class="tbadge">${tIcon(x.type||'flight','width:20px;height:20px')}</span><span class="tl-n"><b>${esc(x.name)}</b><small>${fmt(x.start)} · ${d>1?'in '+d+' days':d===1?'tomorrow':d===0?'today':'under way'} · ${k} of ${n} packed</small></span>${x.id===cid?'<span class="ic ms tl-c" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>':''}</button></li>`}).join('');
     const d=$('#tripsd');$('#tpick').setAttribute('aria-expanded','true');d.showModal?d.showModal():d.setAttribute('open','');if(window.__kbd){const c=d.querySelector('[aria-current=true]')||d.querySelector('button');if(c)c.focus({preventScroll:true})}else{const sh=d.querySelector('.sheet');sh.tabIndex=-1;sh.focus({preventScroll:true})}return}
@@ -2471,7 +2471,7 @@ document.addEventListener('click',e=>{
   if(a==='like'){const src=S.trips[b.dataset.tid];if(src)openNew(src);return}
   if(a==='lvwho'){lvWho=b.dataset.v;renderLeave();const nb=lv.querySelector(`[data-act=lvwho][data-v="${CSS.escape(lvWho)}"]`);if(nb)nb.focus();return}
   if(a==='kitok'){const lt=S.trips[lvTrip];if(lt){lt.kitOk=!lt.kitOk;put('trip_'+lt.id);renderLeave();maybeAutoClose(lt);const nb=lv.querySelector('[data-act=kitok]');if(nb)nb.focus({preventScroll:true})}return}
-  if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='PipSqueak shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
+  if(a==='shop'&&t){const g=t.items.filter(i=>i.stage==='get'&&forWho(t,i));const txt='Pipsqueak shopping list: '+t.name+' (buy by '+fmt(addDays(t.start,-1))+')\n'+g.map(i=>'- '+i.name+(i.qty>1?' x'+i.qty:'')+(i.who&&people(t).length>1?' ('+pName(t,i.who)+')':'')).join('\n');
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='phase'&&t){hideToast();t.phase=b.dataset.v;if(t.phase==='review')t.wasRv=true;openId=null;put(tk);render()}
   else if(a==='opt'&&li){ctxMenu(li)}
@@ -2715,18 +2715,18 @@ function olderCopies(){const out=[];[['pw:before-restore','before your last rest
 function syncOlder(){const b=$('#s-older');if(!b)return;const o=olderCopies();b.hidden=!o.out.length&&!o.bad.length}
 $('#s-older').addEventListener('click',async()=>{const o=olderCopies();
   if(o.out.length){const c=o.out[0],nt=Object.keys(c.d.trips||{}).length;if(await askSure({title:'Get back an older copy?',msg:`This puts back the copy saved ${c.l} (${nt} trip${nt===1?'':'s'}). What’s here now is kept as a copy too.`,label:'Put it back'})){restoreFrom(c.d,true)}return}
-  if(o.bad.length){const data={app:'cheekmate',setAside:Object.fromEntries(o.bad.map(k=>[k.slice(7),localStorage.getItem(k)]))};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='PipSqueak set-aside data.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Saved the set-aside data. Send it with Report a problem.')}});
+  if(o.bad.length){const data={app:'cheekmate',setAside:Object.fromEntries(o.bad.map(k=>[k.slice(7),localStorage.getItem(k)]))};const blob=new Blob([JSON.stringify(data,null,1)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='Pipsqueak set-aside data.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Saved the set-aside data. Send it with Report a problem.')}});
 $('#s-report').addEventListener('click',async()=>{let l=[];try{l=JSON.parse(localStorage.getItem('pw:errs')||'[]')}catch(x){}
-  const txt=['PipSqueak 1.2 problem report',new Date().toString(),navigator.userAgent,'Installed: '+(standalone()?'yes':'no'),'Trips: '+Object.keys(S.trips).length+' · Items: '+S.closet.items.length,'',l.length?l.map(e=>e.t+' ['+e.v+'] '+e.m+' @ '+e.w).join('\n'):'No errors recorded.','','What happened:'].join('\n');
-  try{if(navigator.share){await navigator.share({title:'PipSqueak problem report',text:txt});return}}catch(x){if(x&&x.name==='AbortError')return}
+  const txt=['Pipsqueak 1.2 problem report',new Date().toString(),navigator.userAgent,'Installed: '+(standalone()?'yes':'no'),'Trips: '+Object.keys(S.trips).length+' · Items: '+S.closet.items.length,'',l.length?l.map(e=>e.t+' ['+e.v+'] '+e.m+' @ '+e.w).join('\n'):'No errors recorded.','','What happened:'].join('\n');
+  try{if(navigator.share){await navigator.share({title:'Pipsqueak problem report',text:txt});return}}catch(x){if(x&&x.name==='AbortError')return}
   try{await navigator.clipboard.writeText(txt);toast('Report copied. Paste it into a message.')}catch(x){toast('Couldn’t copy the report')}});
-$('#s-backup').addEventListener('click',async()=>{const name='PipSqueak backup '+ymd(new Date())+'.json',data=backupData();
+$('#s-backup').addEventListener('click',async()=>{const name='Pipsqueak backup '+ymd(new Date())+'.json',data=backupData();
   try{if(dl){await dl.save({filename:name,data});toast('Backup saved')}else{const u=URL.createObjectURL(new Blob([data],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);toast('Backup saved')}}catch(e){toast('Couldn’t save the backup')}});
 $('#s-restore').addEventListener('click',()=>$('#s-file').click());
-$('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let raw;try{raw=JSON.parse(await f.text())}catch(x){toast('That file isn’t a PipSqueak backup');return}restoreFrom(raw,false)});
+$('#s-file').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let raw;try{raw=JSON.parse(await f.text())}catch(x){toast('That file isn’t a Pipsqueak backup');return}restoreFrom(raw,false)});
 async function restoreFrom(d0,older){
   let d=d0;try{const okObj=v=>v&&typeof v==='object'&&!Array.isArray(v);if(!d||!['packwise','wayfold','cheekmate'].includes(d.app)||!okObj(d.closet)||!Array.isArray(d.closet.items)||!okObj(d.trips)||!Object.values(d.trips).every(okObj)||(!d.closet.items.length&&!Object.keys(d.trips).length))throw 0;
-    d=fromDocs([['closet',d.closet],['prefs',d.prefs||{}],...Object.entries(d.trips).map(([id,t])=>['trip_'+id,t])]);if(!d.closet.items.length&&!Object.values(d.trips).some(t=>t.items.length))throw 0;}catch(x){toast('That file isn’t a PipSqueak backup');return}
+    d=fromDocs([['closet',d.closet],['prefs',d.prefs||{}],...Object.entries(d.trips).map(([id,t])=>['trip_'+id,t])]);if(!d.closet.items.length&&!Object.values(d.trips).some(t=>t.items.length))throw 0;}catch(x){toast('That file isn’t a Pipsqueak backup');return}
   const nowT=Object.keys(S.trips).length,nowI=S.closet.items.length,newT=Object.keys(d.trips).length,newI=d.closet.items.length;
   if((nowT||nowI)&&!older){if(!(await askSure({title:'Replace what’s here?',msg:`Your ${nowT} trip${nowT===1?'':'s'} and ${nowI} items are replaced by the ${newT} trip${newT===1?'':'s'} and ${newI} items in this file. You can undo right after.`,label:'Replace'})))return}
   try{localStorage.setItem('pw:before-restore',backupData())}catch(x){}

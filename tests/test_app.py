@@ -1,4 +1,4 @@
-"""PipSqueak end-to-end checks. Run from the repo root:
+"""Pipsqueak end-to-end checks. Run from the repo root:
 
     pip install playwright && playwright install chromium
     npm install --no-save axe-core
@@ -179,7 +179,7 @@ async def edge_cases(b):
     pg = await page(b, seeded(start=1))
     check(await pg.is_visible('.hero [data-act=leave]'), 'Heading out shows the day before')
     pg = await page(b, dark=True)
-    check(await pg.evaluate("document.documentElement.dataset.theme") == 'light' and 'dark' not in (await pg.get_attribute('.wscene video', 'src')), 'a phone in dark mode still opens PipSqueak in light mode')
+    check(await pg.evaluate("document.documentElement.dataset.theme") == 'light' and 'dark' not in (await pg.get_attribute('.wscene video', 'src')), 'a phone in dark mode still opens Pipsqueak in light mode')
     # a trip that starts the day another ends is not an overlap
     pg = await page(b, seeded(start=3, nights=4))
     await pg.click('#new-btn')

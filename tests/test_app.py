@@ -133,7 +133,7 @@ async def first_run(b, dark):
     await shot(pg, f'setup-list-{tag}')
     await axe(pg, f'setup list {tag}')
     import re as _re
-    want = int(_re.search(r'(\d+) items', await pg.inner_text('.ohi')).group(1))
+    want = int(await pg.get_attribute('.ohi .ohn', 'data-n'))
     await pg.click('.onb [data-onb=next]')
     await pg.wait_for_timeout(800)
     got = await pg.evaluate("(()=>{const S=JSON.parse(localStorage.getItem('pw:prefs'));return JSON.parse(localStorage.getItem('pw:trip_'+S.cur)).items.length})()")
@@ -173,7 +173,7 @@ async def edge_cases(b):
     await pg.click('[data-act=phase][data-v=review]')
     await pg.wait_for_timeout(400)
     txt = await pg.inner_text('#app')
-    check('After the trip' not in txt and 'Anything you didn' in txt, 'Review works before the start date once you have left')
+    check('After the trip' not in txt and 'What didn' in txt, 'Review works before the start date once you have left')
     pg = await page(b, seeded(start=3))
     check(not await pg.is_visible('.hero [data-act=leave]'), 'Heading out stays hidden three days out')
     pg = await page(b, seeded(start=1))

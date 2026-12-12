@@ -14,8 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pipsqueak">
 <style>
-@font-face{font-family:'Fredoka';src:url(media/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
-@font-face{font-family:'Nunito';src:url(media/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
+@font-face{font-family:'Fraunces';src:url(media/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Figtree';src:url(media/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
 /* VOICE everyday travel tool: calm, soft, quick to the thumb
    IDEA a boarding pass in a travel wallet: soft paper-grey page, white cards, one vivid pass
    PICTURE the trip's boarding pass, washed in the chosen sky gradient, with a flight path that fills as you pack
@@ -33,7 +33,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'Fredoka',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'Figtree',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:44px;padding:0 18px;font-weight:700;transition:transform .15s var(--ease),background-color .2s,color .2s,box-shadow .2s}
@@ -76,7 +76,7 @@ button:active{transform:scale(.96)}
 .pass .hd{padding:20px 22px 16px}
 .pass .lab{font-size:0.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);display:block;margin-bottom:3px}
 .route{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.route .code{font:800 clamp(42px,11vw,58px)/1 'Fredoka',sans-serif;letter-spacing:-.03em}
+.route .code{font:800 clamp(42px,11vw,58px)/1 'Figtree',sans-serif;letter-spacing:-.03em}
 .route .city{font-size:0.9375rem;color:rgba(255,255,255,.82);display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
 .route .r{text-align:right}
 .route>svg{width:30px;height:30px;color:#fff;margin-bottom:20px;flex:none}
@@ -1015,9 +1015,7 @@ header.top.fresh #new-btn{visibility:hidden}
 .lvham.pics.full .p1{opacity:1}
 .lvham.pics.cheer .p1{animation:stuff .6s var(--spring,ease) both;transform-origin:50% 40%}
 @keyframes stuff{0%{opacity:0;transform:scale(.97)}45%{opacity:1;transform:scale(1.035)}100%{opacity:1;transform:none}}
-@media (max-height:780px){
-  #leave .lvham.pics{width:auto;height:150px;margin-top:6px}
-}
+
 @media (prefers-reduced-motion:reduce){
   .lvham.pics img{transition:none}
   .lvham.pics.cheer .p1{animation:none}
@@ -1073,9 +1071,7 @@ body.wel #app.wrap{padding-top:0}
 #leave .lvgo button.ghost{color:var(--mute)}
 #leave :focus-visible{outline-color:var(--focus)}
 #leave .prep{color:var(--hi,var(--tc))}
-@media (max-height:780px){
-  #leave .lvham.pics{height:160px}
-}
+#leave .lvham.pics{height:var(--lvh,200px)}
 #leave .close .ic,#leave .close svg{color:#17171a}
 #leave .syn b small{color:var(--mute);opacity:1}
 #leave .lvsky{background:var(--tc)}
@@ -1341,7 +1337,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
 #f-nmsg[hidden]{display:none}
 /* iOS pass: one type system, native materials */
 body{font:400 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-h1,.plank,.onb h1{font-family:'Fredoka',-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em}
+h1,.plank,.onb h1{font-family:'Figtree',-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em}
 h2,h3{font-weight:700;letter-spacing:-.02em}
 button{font-weight:600}
 .txt{color:var(--ink);font-weight:600}
@@ -1405,7 +1401,7 @@ button.remind .ic{color:var(--tc)}
 #cheers .chb i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--k);transform:rotate(var(--a)) translateY(0) scale(0);animation:chbit .9s cubic-bezier(.2,.7,.3,1) .25s both}
 @keyframes chbit{60%{opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1);opacity:0}}
 @keyframes chpop{0%{transform:scale(.6)}55%{transform:scale(1.12)}to{transform:none}}
-#cheers h2{font-family:'Fredoka',system-ui,sans-serif;font-size:1.75rem;margin:4px 0 6px}
+#cheers h2{font-family:'Figtree',system-ui,sans-serif;font-size:1.75rem;margin:4px 0 6px}
 #cheers p{margin:0 0 20px;color:var(--mute)}
 #cheers .chbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #cheers .chbtn button{min-height:50px;border-radius:14px;border:0;background:var(--card2)}
@@ -1480,12 +1476,12 @@ details.sec>summary .st{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
 @keyframes squish{25%{transform:scale(1.1,.88)}55%{transform:scale(.95,1.06)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.squish{animation:none}}
 /* round 3 charm: Pipsqueak's own surfaces speak Sora; native surfaces stay system */
-.list .nm,details.sec>summary .st,.kh .khn,.hero .fields b,.hero .fcall,.pri,.onb .ofoot .go,.wgo,#cheers h2,.empty b,.fline b{font-family:'Fredoka',-apple-system,system-ui,sans-serif}
+.list .nm,details.sec>summary .st,.kh .khn,.hero .fields b,.hero .fcall,.pri,.onb .ofoot .go,.wgo,#cheers h2,.empty b,.fline b{font-family:'Figtree',-apple-system,system-ui,sans-serif}
 .list .nm{font-weight:600;letter-spacing:-.01em}
 details.sec>summary .st{font-size:1.375rem;font-weight:700;letter-spacing:-.02em}
 .kh .khn{text-transform:none;letter-spacing:-.01em;font-size:0.9375rem;font-weight:700;color:var(--ink)}
 .hero .fields{position:relative;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
-.hero .fields span{font-family:'Fredoka',system-ui,sans-serif;font-size:0.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.hero .fields span{font-family:'Figtree',system-ui,sans-serif;font-size:0.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .hero .fields b{font-weight:600;font-size:1.0625rem}
 details.sec>summary .cnt{min-width:24px;height:24px;padding:0 8px;border-radius:999px;display:inline-grid;place-items:center;font-size:0.8125rem;font-weight:700;background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--ink)}
 details.sec>summary .cnt.done{background:#f5a55a;color:#17171a}
@@ -1514,13 +1510,18 @@ body.onbo .tpip,body.wel .tpip{display:none}
 /* Plush: Fredoka for Pipsqueak's titles and numbers, Nunito for item names */
 h1,.plank,.onb h1,details.sec>summary .st,.kh .khn,#cheers h2{letter-spacing:-.005em}
 .plank{font-weight:600}
-.list .nm,.olist p,.ckl .nm{font-family:'Nunito',-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:0}
+.list .nm,.olist p,.ckl .nm{font-family:'Figtree',-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:0}
 .hero .fields b{font-weight:600}
 .pri,.onb .ofoot .go,.wgo,.hero .fcall{font-weight:600;letter-spacing:.005em}
 /* bigger Pip on the tab bar */
 .tpip{width:80px;height:30px;transform:translateX(calc(var(--px,50%) - 40px))}
 .tpw img{width:80px}
 .tpaw{width:12px;bottom:-5px}.tpaw.l{left:11px}.tpaw.r{right:11px}
+/* type: Fraunces for big moments, Figtree everywhere else */
+.plank,.onb h1,#cheers h2{font-family:'Fraunces',Georgia,serif;font-weight:650;letter-spacing:-.01em;font-variation-settings:"opsz" 72,"SOFT" 100,"WONK" 0}
+.plank{font-weight:700}
+details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spacing:-.015em}
+.list .nm,.olist p,.ckl .nm{font-weight:600;letter-spacing:-.005em}
 </style>
 </head>
 <body>
@@ -2498,7 +2499,7 @@ document.addEventListener('click',e=>{
   if(a==='noinstall'){S.prefs.noInstall=1;put('prefs');render();return}
   if(a==='install'&&bip){bip.prompt();bip.userChoice.finally(()=>{bip=null;render()});return}
   if(a==='foldall'){e.preventDefault();const ds=[...document.querySelectorAll(b.dataset.v==='trip'?'#app details.sec':'details[data-fold^=kit-]')],to=!ds.some(x=>x.open);ds.forEach(x=>{fold[x.dataset.fold]=to});try{localStorage.setItem('pw:fold',JSON.stringify(fold))}catch(x){}render();return}
-  if(a==='leave'&&t){hideToast();if(!S.prefs.lastTip){S.prefs.lastTip=1;put('prefs')}lvTrip=t.id;lvWho=pf;lv.hidden=false;requestAnimationFrame(()=>{const g=document.createElement('canvas').getContext('2d');const tmp=document.createElement('i');tmp.style.color='var(--tc)';lv.appendChild(tmp);g.fillStyle=getComputedStyle(tmp).color;tmp.remove();const c=g.fillStyle;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.was==null||m.dataset.was==='')m.dataset.was=m.content;m.content=c})});lv.dataset.done='';lv.dataset.dh='';$('header').inert=true;$('main').inert=true;$('#tabs').inert=true;renderLeave();{const w=lv.querySelector('.wrap');if(w)w.scrollTop=0}lv.querySelector('button').focus();return}
+  if(a==='leave'&&t){hideToast();if(!S.prefs.lastTip){S.prefs.lastTip=1;put('prefs')}lvTrip=t.id;lvWho=pf;lv.hidden=false;lv.style.setProperty('--lvh',(innerHeight>700?220:170)+'px');requestAnimationFrame(()=>{const g=document.createElement('canvas').getContext('2d');const tmp=document.createElement('i');tmp.style.color='var(--tc)';lv.appendChild(tmp);g.fillStyle=getComputedStyle(tmp).color;tmp.remove();const c=g.fillStyle;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{if(m.dataset.was==null||m.dataset.was==='')m.dataset.was=m.content;m.content=c})});lv.dataset.done='';lv.dataset.dh='';$('header').inert=true;$('main').inert=true;$('#tabs').inert=true;renderLeave();{const w=lv.querySelector('.wrap');if(w)w.scrollTop=0}lv.querySelector('button').focus();return}
   if(a==='leaveclose'){closeLeave();return}
   if(a==='housereset'){const me=(S.prefs.people||[]).find(p=>p.id==='p0');S.prefs.people=me?[me]:undefined;if(!S.prefs.people)delete S.prefs.people;put('prefs');drawHouse();toast('New trips will start with just you');return}
   if(a==='outdoor'){const lt=S.trips[lvTrip];if(lt){lt.outAt=Date.now();put('trip_'+lt.id)}closeLeave();toast('Off you go. Bring me a snack.');return}

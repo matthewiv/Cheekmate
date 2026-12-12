@@ -14,7 +14,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Pipsqueak">
 <style>
-@font-face{font-family:'Sora';src:url(media/sora.woff2) format('woff2');font-weight:100 900;font-display:swap}
+@font-face{font-family:'Fredoka';src:url(media/fredoka.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Nunito';src:url(media/nunito.woff2) format('woff2');font-weight:200 1000;font-display:swap}
 /* VOICE everyday travel tool: calm, soft, quick to the thumb
    IDEA a boarding pass in a travel wallet: soft paper-grey page, white cards, one vivid pass
    PICTURE the trip's boarding pass, washed in the chosen sky gradient, with a flight path that fills as you pack
@@ -32,7 +33,7 @@
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'Sora',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font:500 16px/1.5 'Fredoka',system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-weight:700;letter-spacing:-.025em;line-height:1.05;margin:0}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border-radius:999px;border:1px solid var(--line);background:var(--surface);min-height:44px;padding:0 18px;font-weight:700;transition:transform .15s var(--ease),background-color .2s,color .2s,box-shadow .2s}
@@ -75,7 +76,7 @@ button:active{transform:scale(.96)}
 .pass .hd{padding:20px 22px 16px}
 .pass .lab{font-size:0.6875rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.7);display:block;margin-bottom:3px}
 .route{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
-.route .code{font:800 clamp(42px,11vw,58px)/1 'Sora',sans-serif;letter-spacing:-.03em}
+.route .code{font:800 clamp(42px,11vw,58px)/1 'Fredoka',sans-serif;letter-spacing:-.03em}
 .route .city{font-size:0.9375rem;color:rgba(255,255,255,.82);display:block;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:38vw}
 .route .r{text-align:right}
 .route>svg{width:30px;height:30px;color:#fff;margin-bottom:20px;flex:none}
@@ -1340,7 +1341,7 @@ html.wdark .welcome.w2 .go i{background:#17171a;color:#fff}
 #f-nmsg[hidden]{display:none}
 /* iOS pass: one type system, native materials */
 body{font:400 17px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",system-ui,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
-h1,.plank,.onb h1{font-family:'Sora',-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em}
+h1,.plank,.onb h1{font-family:'Fredoka',-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em}
 h2,h3{font-weight:700;letter-spacing:-.02em}
 button{font-weight:600}
 .txt{color:var(--ink);font-weight:600}
@@ -1404,7 +1405,7 @@ button.remind .ic{color:var(--tc)}
 #cheers .chb i{position:absolute;width:9px;height:9px;border-radius:50%;background:var(--k);transform:rotate(var(--a)) translateY(0) scale(0);animation:chbit .9s cubic-bezier(.2,.7,.3,1) .25s both}
 @keyframes chbit{60%{opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scale(1);opacity:0}}
 @keyframes chpop{0%{transform:scale(.6)}55%{transform:scale(1.12)}to{transform:none}}
-#cheers h2{font-family:'Sora',system-ui,sans-serif;font-size:1.75rem;margin:4px 0 6px}
+#cheers h2{font-family:'Fredoka',system-ui,sans-serif;font-size:1.75rem;margin:4px 0 6px}
 #cheers p{margin:0 0 20px;color:var(--mute)}
 #cheers .chbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #cheers .chbtn button{min-height:50px;border-radius:14px;border:0;background:var(--card2)}
@@ -1479,12 +1480,12 @@ details.sec>summary .st{font-size:1.25rem;font-weight:600;letter-spacing:-.01em}
 @keyframes squish{25%{transform:scale(1.1,.88)}55%{transform:scale(.95,1.06)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.squish{animation:none}}
 /* round 3 charm: Pipsqueak's own surfaces speak Sora; native surfaces stay system */
-.list .nm,details.sec>summary .st,.kh .khn,.hero .fields b,.hero .fcall,.pri,.onb .ofoot .go,.wgo,#cheers h2,.empty b,.fline b{font-family:'Sora',-apple-system,system-ui,sans-serif}
+.list .nm,details.sec>summary .st,.kh .khn,.hero .fields b,.hero .fcall,.pri,.onb .ofoot .go,.wgo,#cheers h2,.empty b,.fline b{font-family:'Fredoka',-apple-system,system-ui,sans-serif}
 .list .nm{font-weight:600;letter-spacing:-.01em}
 details.sec>summary .st{font-size:1.375rem;font-weight:700;letter-spacing:-.02em}
 .kh .khn{text-transform:none;letter-spacing:-.01em;font-size:0.9375rem;font-weight:700;color:var(--ink)}
 .hero .fields{position:relative;padding-top:12px;border-top:1px dashed color-mix(in srgb,var(--ink) 18%,transparent)}
-.hero .fields span{font-family:'Sora',system-ui,sans-serif;font-size:0.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.hero .fields span{font-family:'Fredoka',system-ui,sans-serif;font-size:0.6875rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .hero .fields b{font-weight:600;font-size:1.0625rem}
 details.sec>summary .cnt{min-width:24px;height:24px;padding:0 8px;border-radius:999px;display:inline-grid;place-items:center;font-size:0.8125rem;font-weight:700;background:color-mix(in srgb,var(--tc) 14%,transparent);color:var(--ink)}
 details.sec>summary .cnt.done{background:#f5a55a;color:#17171a}
@@ -1510,6 +1511,16 @@ details.sec>summary .cnt.done{background:#f5a55a;color:#17171a}
 @keyframes pawHop{0%,100%{opacity:1}20%,45%{opacity:0}}
 body.onbo .tpip,body.wel .tpip{display:none}
 @media (prefers-reduced-motion:reduce){.tpip.ready{transition:none}.tpip.hop .tpw img,.tpip.hop .tpaw{animation:none}}
+/* Plush: Fredoka for Pipsqueak's titles and numbers, Nunito for item names */
+h1,.plank,.onb h1,details.sec>summary .st,.kh .khn,#cheers h2{letter-spacing:-.005em}
+.plank{font-weight:600}
+.list .nm,.olist p,.ckl .nm{font-family:'Nunito',-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:0}
+.hero .fields b{font-weight:600}
+.pri,.onb .ofoot .go,.wgo,.hero .fcall{font-weight:600;letter-spacing:.005em}
+/* bigger Pip on the tab bar */
+.tpip{width:80px;height:30px;transform:translateX(calc(var(--px,50%) - 40px))}
+.tpw img{width:80px}
+.tpaw{width:12px;bottom:-5px}.tpaw.l{left:11px}.tpaw.r{right:11px}
 </style>
 </head>
 <body>
@@ -1533,7 +1544,7 @@ body.onbo .tpip,body.wel .tpip{display:none}
   <button id="tab-trip" data-view="trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-luggage"/></svg></span><span>Trip</span></button>
   <button id="tab-closet" data-view="closet"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-apparel"/></svg></span><span>Closet</span></button>
   <button id="tab-history" data-view="history"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Past trips</span></button>
-  <span class="tpip" aria-hidden="true"><span class="tpw"><img src="media/face.webp" alt="" width="64" height="33"></span><img class="tpaw l" src="media/paw.webp" alt=""><img class="tpaw r" src="media/paw.webp" alt=""></span>
+  <span class="tpip" aria-hidden="true"><span class="tpw"><img src="media/face.webp" alt="" width="80" height="41"></span><img class="tpaw l" src="media/paw.webp" alt=""><img class="tpaw r" src="media/paw.webp" alt=""></span>
 </nav>
 
 

@@ -1,7 +1,7 @@
 // Cheekmate offline cache: the app page, its icons, font, video and pictures.
 const CACHE = 'cheekmate-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',
-  './media/icons.svg', './media/sora.woff2', './media/welcome.mp4', './media/welcome.jpg', './media/welcome-dark.mp4', './media/welcome-dark.jpg', './media/suitcase.webp', './media/suitcase-full.webp'];
+  './media/icons.svg', './media/fredoka.woff2', './media/nunito.woff2', './media/face.webp', './media/paw.webp', './media/welcome.mp4', './media/welcome.jpg', './media/welcome-dark.mp4', './media/welcome-dark.jpg', './media/suitcase.webp', './media/suitcase-full.webp'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });

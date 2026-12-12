@@ -1496,6 +1496,20 @@ details.sec>summary .cnt.done{background:#f5a55a;color:#17171a}
 .huff{transform-box:fill-box;transform-origin:50% 100%;animation:huff .8s ease}
 @keyframes huff{30%{transform:scale(1.12) rotate(-6deg)}70%{transform:scale(1.08) rotate(-6deg)}to{transform:none}}
 @media (prefers-reduced-motion:reduce){.sham.chomp,.huff{animation:none}}
+/* Pip over the tab bar */
+.tabs{overflow:visible}
+.tpip{position:absolute;left:0;bottom:calc(100% - 2px);width:64px;height:24px;transform:translateX(calc(var(--px,50%) - 32px));pointer-events:none;z-index:1}
+.tpip.ready{transition:transform .55s cubic-bezier(.34,1.45,.5,1)}
+.tpw{position:absolute;inset:0;overflow:hidden;pointer-events:auto;cursor:pointer;transform-origin:50% 100%}
+.tpw img{position:absolute;left:0;top:0;width:64px;height:auto;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.02))}
+.tpaw{position:absolute;bottom:-7px;width:15px;height:auto;transform:rotate(45deg);filter:drop-shadow(0 1px 1px rgba(80,40,0,.25))}
+.tpaw.l{left:5px}.tpaw.r{right:5px;transform:scaleX(-1) rotate(45deg)}
+.tpip.hop .tpw img{animation:pipHop .55s cubic-bezier(.3,1.3,.5,1)}
+.tpip.hop .tpaw{animation:pawHop .55s ease}
+@keyframes pipHop{0%{transform:none}25%{transform:translateY(14px)}65%{transform:translateY(-3px)}100%{transform:none}}
+@keyframes pawHop{0%,100%{opacity:1}20%,45%{opacity:0}}
+body.onbo .tpip,body.wel .tpip{display:none}
+@media (prefers-reduced-motion:reduce){.tpip.ready{transition:none}.tpip.hop .tpw img,.tpip.hop .tpaw{animation:none}}
 </style>
 </head>
 <body>
@@ -1519,6 +1533,7 @@ details.sec>summary .cnt.done{background:#f5a55a;color:#17171a}
   <button id="tab-trip" data-view="trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-luggage"/></svg></span><span>Trip</span></button>
   <button id="tab-closet" data-view="closet"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-apparel"/></svg></span><span>Closet</span></button>
   <button id="tab-history" data-view="history"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Past trips</span></button>
+  <span class="tpip" aria-hidden="true"><span class="tpw"><img src="media/face.webp" alt="" width="64" height="33"></span><img class="tpaw l" src="media/paw.webp" alt=""><img class="tpaw r" src="media/paw.webp" alt=""></span>
 </nav>
 
 
@@ -1887,7 +1902,7 @@ function heroWatch(){if(!heroIO)return;heroIO.disconnect();const h=$('#app .hero
 function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   syncMe();restoreUI();
   {const ct=cur();document.documentElement.dataset.type=(ct&&ct.type)||'flight'}
-  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});document.body.dataset.view=view;{const tp=$('#tpick'),ct=cur&&cur();tp.hidden=!(view==='trip'&&ct);if(ct&&view==='trip'){tp.querySelector('.tp-n').textContent=ct.name;{const kk=ct.items.filter(i=>i.stage==='packed').length,nn=ct.items.length,cc=nn?(kk/nn).toFixed(3):0,key='mini-'+ct.id,hs=tp.querySelector('.tp-ham');if(hs.dataset.tid!==ct.id){hs.dataset.tid=ct.id;hs.innerHTML=`<g data-key="${key}" data-c="${cc}" style="--c:${seedC(key,cc)}">${HAM()}</g>`}else{const g=hs.firstChild;g.dataset.c=cc}tp.querySelector('.tp-c').textContent=kk+'/'+nn;growCheeks(tp)}tp.style.setProperty('--tc',tOf(ct).c);tp.setAttribute('aria-label',ct.name+', switch trip')}}
+  document.querySelectorAll('#tabs button').forEach(b=>{if(b.dataset.view===view)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});placePip();setTimeout(placePip,330);document.body.dataset.view=view;{const tp=$('#tpick'),ct=cur&&cur();tp.hidden=!(view==='trip'&&ct);if(ct&&view==='trip'){tp.querySelector('.tp-n').textContent=ct.name;{const kk=ct.items.filter(i=>i.stage==='packed').length,nn=ct.items.length,cc=nn?(kk/nn).toFixed(3):0,key='mini-'+ct.id,hs=tp.querySelector('.tp-ham');if(hs.dataset.tid!==ct.id){hs.dataset.tid=ct.id;hs.innerHTML=`<g data-key="${key}" data-c="${cc}" style="--c:${seedC(key,cc)}">${HAM()}</g>`}else{const g=hs.firstChild;g.dataset.c=cc}tp.querySelector('.tp-c').textContent=kk+'/'+nn;growCheeks(tp)}tp.style.setProperty('--tc',tOf(ct).c);tp.setAttribute('aria-label',ct.name+', switch trip')}}
   const app=$('#app'),ae=document.activeElement;let fk=null;
   {const om=app.querySelector('.hero .mover'),tid0=(cur()||{}).id;if(om&&tid0&&om.parentNode.offsetWidth)lastPct[tid0]=parseFloat(getComputedStyle(om).left)/om.parentNode.offsetWidth*100}
   if(ae&&ae!==document.body&&app.contains(ae)){const row=ae.closest('[data-id],[data-cid]'),sib=row&&(row.nextElementSibling||row.previousElementSibling);fk={id:row&&(row.dataset.id||row.dataset.cid),sib:sib&&(sib.dataset.id||sib.dataset.cid),act:ae.dataset.act,v:ae.dataset.v,fid:ae.id}}
@@ -2205,6 +2220,13 @@ const tap=()=>{try{if(navigator.vibrate)navigator.vibrate(8)}catch(x){}};
 /* Pip's squeak: synthesized, quiet, respects the silent switch where the browser allows (ambient audio session) */
 let sndOn=true;try{sndOn=localStorage.getItem('pw:sound')!=='off'}catch(x){}
 let actx=null;
+/* Pip peeks over the tab bar and scoots to the tab you pick */
+let pipX=null;
+function placePip(){const nav=$('#tabs');if(!nav)return;const b=nav.querySelector('button[aria-current=page]'),tp=nav.querySelector('.tpip');if(!b||!tp)return;
+  const x=Math.round(b.offsetLeft+b.offsetWidth/2);if(x===pipX)return;const first=pipX===null;pipX=x;nav.style.setProperty('--px',x+'px');
+  if(first){requestAnimationFrame(()=>requestAnimationFrame(()=>tp.classList.add('ready')));return}
+  if(!RM()){tp.classList.remove('hop');void tp.offsetWidth;tp.classList.add('hop')}}
+addEventListener('resize',()=>{pipX=null;const tp=$('#tabs .tpip');if(tp)tp.classList.remove('ready');placePip()});
 let sqT=0,sqFill=0;
 function squeak(kind,o){if(!sndOn)return;const now=performance.now();if(kind==='pack'&&now-sqT<350)return;sqT=now;try{
   if(!actx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(x){}actx=new AC()}
@@ -2566,7 +2588,7 @@ $('#appr-btn').addEventListener('click',()=>openSettings());
 const syncModes=()=>document.querySelectorAll('#s-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));
 const syncSnd=()=>document.querySelectorAll('#s-sound [data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='on')===sndOn));syncSnd();
 $('#s-sound').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(!b)return;sndOn=b.dataset.snd==='on';try{localStorage.setItem('pw:sound',sndOn?'on':'off')}catch(x){}syncSnd();if(sndOn)squeak('pack')});
-document.addEventListener('click',e=>{const g=e.target.closest('.hero svg.ham .sham,.ohi svg,.coach svg,#cheers .chart svg');if(!g)return;const n=performance.now();if(n<(window._pipCool||0))return;window._pipTaps=(window._pipTaps||[]).filter(x=>n-x<2000).concat(n);const c=window._pipTaps.length;
+document.addEventListener('click',e=>{const g=e.target.closest('.hero svg.ham .sham,.ohi svg,.coach svg,#cheers .chart svg,#tabs .tpw');if(!g)return;const n=performance.now();if(n<(window._pipCool||0))return;window._pipTaps=(window._pipTaps||[]).filter(x=>n-x<2000).concat(n);const c=window._pipTaps.length;
   if(c>=5){window._pipCool=n+10000;window._pipTaps=[];g.classList.remove('squish','huff');void g.getBoundingClientRect();g.classList.add('huff');setTimeout(()=>g.classList.remove('huff'),900);return}
   g.classList.remove('squish');void g.getBoundingClientRect();g.classList.add('squish');squeak('cheek',{up:c>=3?4:0});tap()});
 $('#s-modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setTheme(b.dataset.mode);syncModes()});

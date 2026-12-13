@@ -1,5 +1,5 @@
 // Cheekmate offline cache: the app page, its icons, font, video and pictures.
-const CACHE = 'pipsqueak-v6';
+const CACHE = 'pipsqueak-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png',
   './media/icons.svg', './media/fraunces.woff2', './media/figtree.woff2', './media/face.webp', './media/paw.webp', './media/welcome.mp4', './media/welcome.jpg', './media/welcome-dark.mp4', './media/welcome-dark.jpg', './media/suitcase.webp', './media/suitcase-full.webp', './media/pip-empty.webp', './media/pip-wave.webp'];
 self.addEventListener('install', e => {

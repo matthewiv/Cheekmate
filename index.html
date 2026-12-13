@@ -212,6 +212,20 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 .stage.scene-b .pipstage{position:absolute;right:18px;bottom:-4px;width:132px;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
 .hero.slim .stage.scene-b{height:120px}
 .hero.slim .stage.scene-b .pipstage{width:90px}
+body[data-view=trip] main.band{padding-top:0}
+body[data-view=trip] header.top{position:absolute;left:0;right:0;top:0;background:none;box-shadow:none}
+body[data-view=trip] header.top .ctitle{display:none}
+.scenebar{position:relative;width:100vw;margin:0 calc(50% - 50vw) -36px;height:calc(250px + env(safe-area-inset-top));overflow:hidden;z-index:0}
+.scenebar.slim{height:calc(160px + env(safe-area-inset-top))}
+.scenebar .art{position:absolute;inset:0;width:100%;height:100%}
+.scenebar .pipstage{position:absolute;right:22px;bottom:44px;width:140px;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
+.scenebar.slim .pipstage{width:96px;bottom:40px}
+.scenebar .plank{position:absolute;left:20px;bottom:56px;margin:0;max-width:calc(100% - 180px);z-index:1}
+.hero{background:var(--pass);color:#fff;--ink:#fff;--mute:rgba(255,255,255,.82);--ip:rgba(255,255,255,.16);--is:rgba(255,255,255,.22);--ia:#fff;--iad:rgba(255,255,255,.7);--iw:#fff;--idk:#fff;--il:#fff;margin:0 0 16px;padding-top:30px;position:relative;z-index:1}
+.hero .strip{color:light-dark(#1c1c1e,#f2f2f2)}
+.hero .ttag{color:light-dark(#1c1c1e,#f2f2f2)}
+.hero .prog i{background:#fff}
+.hero .mover{background:#fff;color:var(--tc);box-shadow:0 4px 12px -2px rgba(0,0,0,.35)}
 .stage.over .plank{z-index:3}
 @media (max-width:340px){
   .hero .fcall{flex:1 1 100%;justify-content:space-between}
@@ -2182,7 +2196,7 @@ function tripHTML(){
   const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}<div class="stage scene-b"><svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient></defs><rect width="400" height="190" fill="url(#sbsky)"/><circle cx="330" cy="46" r="24" fill="#ffd45a"/><path d="M0 128 Q100 108 200 128 T400 128 V190 H0Z" fill="#2fb3d8"/><path d="M0 146 Q130 134 260 148 T400 144 V190 H0Z" fill="#1d93bb"/><path d="M0 162 Q200 154 400 164 V190 H0Z" fill="#f7d58c"/></svg><img class="pipstage" src="media/pip-wave.webp" alt=""><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}"><svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient></defs><rect width="400" height="190" fill="url(#sbsky)"/><circle cx="330" cy="46" r="24" fill="#ffd45a"/><path d="M0 128 Q100 108 200 128 T400 128 V190 H0Z" fill="#2fb3d8"/><path d="M0 146 Q130 134 260 148 T400 144 V190 H0Z" fill="#1d93bb"/><path d="M0 162 Q200 154 400 164 V190 H0Z" fill="#f7d58c"/></svg><img class="pipstage" src="media/pip-wave.webp" alt=""><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);

@@ -1524,11 +1524,11 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 .list .nm,.olist p,.ckl .nm{font-weight:600;letter-spacing:-.005em}
 /* day packs */
 .pkh{font-size:1.0625rem;font-weight:700;margin:18px 4px 8px;letter-spacing:-.01em}
-.pkrow{display:flex;gap:8px;overflow-x:auto;margin:0 -20px 14px;padding:2px 20px 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+.pkrow{display:flex;gap:8px;overflow-x:auto;margin:0 0 10px;padding:2px 0 4px;scrollbar-width:none;scroll-snap-type:x proximity}
 .pkrow::-webkit-scrollbar{display:none}
 .pkt{flex:none;width:100px;min-height:104px;border:0;border-radius:16px;background:var(--surface);color:var(--ink);font:inherit;text-align:left;padding:11px;display:flex;flex-direction:column;align-items:flex-start;gap:1px;scroll-snap-align:start;cursor:pointer}
-.pkt .pki{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 15%,var(--surface));color:var(--pc);margin-bottom:auto}
-.pkt .pki svg{width:20px;height:20px}
+.pkt .pki{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--pc) 15%,var(--surface));color:var(--pc);margin-bottom:auto}
+.pkt .pki>.mi{position:static;width:20px;height:20px;margin:0;flex:none}
 .pkt b{font-size:.875rem;margin-top:8px;line-height:1.2}.pkt small{font-size:.75rem;color:var(--mute)}
 .pkt.new{background:transparent;border:1.5px dashed var(--line);color:var(--mute);align-items:center;justify-content:center;gap:6px;font-weight:600;font-size:.8125rem;text-align:center}
 .pkt.new .ic{width:24px;height:24px}
@@ -2268,7 +2268,7 @@ function closetHTML(){
   return `<div class="thead"><div><h1>Closet</h1></div></div>
   ${(()=>{const tb=S.closet.items.filter(i=>i.buy);return tb.length?sec('tobuy',true,'To buy','',`<p class="note"><button class="copy" data-act="shopall">Copy list</button></p><ul class="list">${tb.map(i=>`<li class="it" data-cid="${esc(i.id)}"><span class="main" style="cursor:default">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}</span></span><button class="like" data-act="bought">Bought</button></li>`).join('')}</ul>`):''})()}
   <form class="add" data-act="addcloset"><input type="text" id="c-name" pattern=".*[^ ].*" placeholder="Add an item" maxlength="40" required aria-label="Item name">${kitSelect('c-kit','Clothes')}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>
-  <h2 class="pkh">Day packs</h2><div class="pkrow" role="list">${packs().map(pk=>`<button class="pkt" role="listitem" data-act="pkopen" data-v="${esc(pk.id)}" style="--pc:${pk.c}" aria-label="${esc(pk.name)} pack, ${pk.items.length} thing${pk.items.length===1?'':'s'}">${pkIcon(pk,' pki')}<b>${esc(pk.name)}</b><small>${pk.items.length} thing${pk.items.length===1?'':'s'}</small></button>`).join('')}<button class="pkt new" role="listitem" data-act="pknew"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New pack</button></div>
+  ${sec('packs',true,'Day packs',packs().length,`<div class="pkrow" role="list">${packs().map(pk=>`<button class="pkt" role="listitem" data-act="pkopen" data-v="${esc(pk.id)}" style="--pc:${pk.c}" aria-label="${esc(pk.name)} pack, ${pk.items.length} thing${pk.items.length===1?'':'s'}">${pkIcon(pk,' pki')}<b>${esc(pk.name)}</b><small>${pk.items.length} thing${pk.items.length===1?'':'s'}</small></button>`).join('')}<button class="pkt new" role="listitem" data-act="pknew"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New pack</button></div>`)}
   <p style="text-align:right;margin:-8px 0 4px"><button class="foldall" data-act="foldall">${Object.keys(by).some(k=>isOpen('kit-'+k,false))?'Collapse all':'Expand all'}</button></p>
   ${Object.keys(KITS).filter(k=>by[k]).map(k=>sec('kit-'+k,false,`${ic(k,'')}${k}`,by[k].length,`<ul class="list">${by[k].map(i=>{const o=openId===i.id;
     const rn=renId===i.id;

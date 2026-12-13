@@ -1153,7 +1153,7 @@ html[data-theme=dark] #leave .lvsky{background:color-mix(in srgb,var(--tc) 55%,#
 .list .full svg{width:120px;height:110px}
 .list .full p{margin:0;color:var(--ink);font-size:1.0625rem}
 .list .full .pri{margin-top:6px;background:#f5a55a;color:#17171a;border:0;min-height:48px;padding:0 28px;font-weight:700}
-.emham{display:block;width:120px;height:110px;margin:0 auto 6px}
+.emham{display:block;width:120px;height:110px;margin:0 auto 6px;object-fit:contain}
 /* weather */
 .wxl{display:flex;align-items:center;gap:6px;margin:2px 0 0;color:var(--mute);font-size:0.9375rem;font-weight:600}
 .wxl .ic{width:18px;height:18px}
@@ -2286,7 +2286,7 @@ function historyHTML(){
   const counted=done.filter(t=>stat(t).n),avg=counted.length?Math.round(counted.reduce((a,t)=>a+stat(t).pct,0)/counted.length):0;
   return `<div class="thead"><div><h1>Past trips</h1></div></div>
   ${used.length>1?`<div class="pf" role="group" aria-label="Show trip type"><button data-act="hf" data-v="all" aria-pressed="${hf==='all'}">All</button>${used.map(k=>`<button data-act="hf" data-v="${k}" aria-pressed="${hf===k}" style="display:inline-flex;align-items:center;gap:6px">${tIcon(k,'width:16px;height:16px;color:'+TYPES[k].c)}${TYPES[k].n}</button>`).join('')}</div>`:''}
-  ${!all.length?'<div class="empty"><svg class="emham" viewBox="0 0 120 110" aria-hidden="true"><g style="--c:0">'+HAM({shadow:1})+'</g></svg><h2>Nothing here yet</h2><p class="note">Finish a trip and I’ll keep it.</p></div>':''}
+  ${!all.length?'<div class="empty"><img class="emham" src="media/pip-empty.webp" alt="" width="120" height="110"><h2>Nothing here yet</h2><p class="note">Finish a trip and I’ll keep it.</p></div>':''}
   ${done.length?'<ul class="hcards">'+done.map(t=>{const s=stat(t),ty=tOf(t),k=t.type||'flight';return `<li class="hcard" style="--tc:${ty.c}">
     <div class="hc-top"><span class="ttag"><i>${tIcon(k)}</i>${ty.n}</span><button class="hc-x" data-act="rmtrip" data-tid="${esc(t.id)}" aria-label="Remove ${esc(t.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-delete"/></svg></span></button></div>
     <h3>${esc(t.name)}</h3>

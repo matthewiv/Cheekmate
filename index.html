@@ -216,15 +216,50 @@ body[data-view=trip] main.band{padding-top:0}
 body[data-view=trip] header.top{position:absolute;left:0;right:0;top:0;background:none;box-shadow:none}
 body[data-view=trip] header.top .ctitle{display:none}
 .scenebar{position:relative;width:100vw;margin:0 calc(50% - 50vw) -84px;height:calc(380px + env(safe-area-inset-top));overflow:hidden;z-index:0}
-.scenebar.slim{height:calc(350px + env(safe-area-inset-top))}
+.scenebar.slim{height:calc(380px + env(safe-area-inset-top))}
 .scenebar .cage{position:absolute;inset:0;overflow:hidden}
-.scenebar .art{position:absolute;top:-40px;left:0;height:calc(100% + 80px);width:auto;max-width:none;animation:cagepan 9s ease-in-out infinite alternate}
-@keyframes cagepan{from{transform:translateX(0)}to{transform:translateX(-195px)}}
-@keyframes cagewalk{from{transform:translateX(calc(-50% - 80px))}to{transform:translateX(calc(-50% + 80px))}}
-@media (prefers-reduced-motion:reduce){.scenebar .art,.scenebar .pipstage{animation:none}}
-.scenebar .pipstage{position:absolute;left:50%;bottom:48px;width:170px;height:auto;transform:translateX(-50%);z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
-.scenebar .pipstage{animation:cagewalk 9s ease-in-out infinite alternate}
-.scenebar.slim .pipstage{width:150px}
+.scenebar .art{position:absolute;top:-40px;left:0;height:calc(100% + 80px);width:auto;min-width:100%;max-width:none;object-fit:cover;transition:transform 3s cubic-bezier(.45,.05,.4,1)}
+.scenebar[data-at=water] .art{transform:translateX(0)}
+.scenebar[data-at=mid] .art{transform:translateX(calc(-50% + 50vw))}
+.scenebar[data-at=wheel] .art{transform:translateX(calc(-100% + 100vw))}
+/* Pip rig: arm, body and eyes are separate layers */
+.piprig{position:absolute;bottom:48px;left:50%;width:172px;aspect-ratio:1650/1910;transform:translateX(-50%);z-index:2;transition:left 3s cubic-bezier(.45,.05,.4,1);-webkit-tap-highlight-color:transparent;cursor:pointer}
+.scenebar[data-at=water] .piprig{left:40%}
+.scenebar[data-at=mid] .piprig{left:50%}
+.scenebar[data-at=wheel] .piprig{left:63%}
+.pipbob{position:absolute;inset:0;transform-origin:50% 100%;transform:translateX(var(--shift,0px)) rotate(var(--tilt,0deg));transition:transform .45s var(--ease)}
+.pipsq{position:absolute;inset:0;transform-origin:50% 100%;animation:pipbreathe 3.4s ease-in-out infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.pipsq img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.pipsq .pa{z-index:1;transform-origin:69.58% 58.9%;transform:rotate(var(--arm,-70deg));transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.pipsq .pb{z-index:2}
+.pipsq .pe{z-index:3;transform:translateX(var(--look,0px)) scaleY(var(--lid,1));transition:transform .22s ease}
+.pipsq .pel{transform-origin:31.21% 29.32%}
+.pipsq .per{transform-origin:57.76% 26.44%}
+.piprig.up{--arm:0deg}
+.piprig.waving .pa{animation:pipwave .42s ease-in-out infinite alternate}
+.piprig.blink .pe{animation:pipblink .18s ease-in-out}
+.piprig.hop .pipbob{animation:piphop .58s cubic-bezier(.3,.7,.4,1)}
+.piprig.stretch .pipbob{animation:pipstretch 1.4s ease-in-out}
+.piprig.sniff .pipbob{animation:pipsniff .16s ease-in-out 6 alternate}
+.piprig.drink{--shift:-12px;--tilt:-7deg;--lid:.3;--arm:-40deg}
+.piprig.drink .pipsq{animation:pipsip .5s ease-in-out infinite alternate}
+.piprig.doze{--lid:.08;--tilt:4deg}
+.piprig.doze .pipsq{animation-duration:5s}
+.pipsq .zz{position:absolute;left:62%;top:-2%;z-index:4;font:700 18px/1 'Figtree',system-ui,sans-serif;color:#7b8794;opacity:0;pointer-events:none}
+.piprig.doze .zz{animation:pipzz 2.6s ease-out infinite}
+.scenebar.walking .pipbob{animation:pipwaddle .34s ease-in-out infinite alternate}
+.scenebar.walking .pa{animation:pipswing .34s ease-in-out infinite alternate}
+@keyframes pipbreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(.992,1.016)}}
+@keyframes pipwave{from{transform:rotate(-14deg)}to{transform:rotate(12deg)}}
+@keyframes pipswing{from{transform:rotate(-52deg)}to{transform:rotate(-88deg)}}
+@keyframes pipblink{0%,100%{transform:translateX(var(--look,0px)) scaleY(var(--lid,1))}50%{transform:translateX(var(--look,0px)) scaleY(.08)}}
+@keyframes piphop{0%,100%{transform:none}15%{transform:scale(1.06,.92)}45%{transform:translateY(-26px) scale(.97,1.04)}78%{transform:translateY(0) scale(1.05,.94)}}
+@keyframes pipstretch{0%,100%{transform:none}30%,70%{transform:scale(.95,1.08)}}
+@keyframes pipsniff{from{transform:translateY(0) rotate(0)}to{transform:translateY(-2px) rotate(1.2deg)}}
+@keyframes pipsip{from{transform:translateY(0)}to{transform:translateY(2px)}}
+@keyframes pipwaddle{0%{transform:translateY(0) rotate(-3.5deg)}50%{transform:translateY(-7px) rotate(0)}100%{transform:translateY(0) rotate(3.5deg)}}
+@keyframes pipzz{0%{opacity:0;transform:translate(0,0) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(16px,-34px) scale(1.25)}}
+@media (prefers-reduced-motion:reduce){.scenebar .art,.piprig,.pipbob,.pipsq .pa,.pipsq .pe{transition:none}.pipsq,.piprig .pipbob,.piprig .pa,.piprig .pe,.scenebar.walking .pipbob,.scenebar.walking .pa,.piprig.doze .zz{animation:none}}
 .hero{background:var(--pass);color:#fff;--ink:#fff;--mute:rgba(255,255,255,.75);margin:0 0 16px;padding:22px 22px 20px;position:relative;z-index:1;border-radius:26px;box-shadow:0 18px 34px -16px rgba(10,20,60,.55)}
 .hero .tlab{color:rgba(255,255,255,.75);margin:0 0 4px}
 .hero .tname{margin:0;font-family:'Figtree',-apple-system,system-ui,sans-serif;font-size:clamp(28px,8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff;padding-right:100px;overflow-wrap:anywhere}
@@ -2050,6 +2085,37 @@ function pfFade(){document.querySelectorAll('#app .pf').forEach(p=>{const on=p.s
 addEventListener('resize',pfFade);
 const heroIO='IntersectionObserver' in window?new IntersectionObserver(es=>{es.forEach(e=>document.body.classList.toggle('heroff',!e.isIntersecting&&e.boundingClientRect.bottom<80))},{rootMargin:'-70px 0px 0px 0px'}):null;
 function heroWatch(){if(!heroIO)return;heroIO.disconnect();const h=$('#app .hero');if(h)heroIO.observe(h);else document.body.classList.remove('heroff')}
+/* Pip in his cage: mostly still, with blinks, glances and small idles; now and then he walks to the water or the wheel */
+const PIP={at:'mid',busy:0,user:performance.now(),greeted:0,walked:performance.now()};window.__pip=PIP;
+const pipRM=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+const pipWait=ms=>new Promise(r=>setTimeout(r,ms));
+function pipLive(){const sb=document.querySelector('#app .scenebar');if(!sb||document.hidden||pipRM())return null;const r=sb.getBoundingClientRect();return r.bottom>80&&r.top<innerHeight?sb:null}
+async function pipFlash(rig,c,ms){rig.classList.add(c);await pipWait(ms);rig.classList.remove(c)}
+async function pipWave(rig,ms=2000){rig.classList.add('up');await pipWait(420);rig.classList.add('waving');await pipWait(ms);rig.classList.remove('waving');await pipWait(150);rig.classList.remove('up')}
+async function pipLook(rig){const d=Math.random()<.5?-1:1;rig.style.setProperty('--look',d*7+'px');rig.style.setProperty('--tilt',d*3+'deg');await pipWait(1300+Math.random()*900);if(Math.random()<.35){rig.style.setProperty('--look',-d*7+'px');rig.style.setProperty('--tilt',-d*3+'deg');await pipWait(1100)}rig.style.removeProperty('--look');rig.style.removeProperty('--tilt');await pipWait(250)}
+async function pipWalk(sb,to){const rig=sb.querySelector('.piprig');if(!rig)return;PIP.walked=performance.now();sb.classList.add('walking');PIP.at=to;sb.dataset.at=to;await pipWait(3000);sb.classList.remove('walking');await pipWait(250);
+  if(to==='water'&&Math.random()<.8){rig.classList.add('drink');await pipWait(2600+Math.random()*1200);rig.classList.remove('drink');await pipWait(400)}
+  else if(to==='wheel'&&Math.random()<.8){rig.style.setProperty('--look','-8px');await pipWait(700);await pipFlash(rig,'hop',600);await pipFlash(rig,'hop',600);rig.style.removeProperty('--look')}}
+async function pipAct(sb){const rig=sb.querySelector('.piprig');if(!rig)return;PIP.busy=1;try{
+  if(performance.now()-PIP.user>60000){rig.classList.add('doze');while(rig.isConnected&&performance.now()-PIP.user>60000)await pipWait(800);rig.classList.remove('doze');await pipFlash(rig,'hop',600);return}
+  const sinceWalk=performance.now()-PIP.walked,opts=[['look',3],['wave',1.2],['hop',1.3],['stretch',1],['sniff',1.4]];
+  if(sinceWalk>16000)opts.push(['walk',sinceWalk>40000?6:2.2]);
+  if(PIP.at==='water')opts.push(['drink',1.6]);if(PIP.at==='wheel')opts.push(['wheel',1.4]);
+  let r=Math.random()*opts.reduce((a,o)=>a+o[1],0),pick=opts[0][0];for(const [n,w] of opts){if((r-=w)<0){pick=n;break}}
+  if(pick==='look')await pipLook(rig);
+  else if(pick==='wave')await pipWave(rig);
+  else if(pick==='hop'){await pipFlash(rig,'hop',600);if(Math.random()<.35)await pipFlash(rig,'hop',600)}
+  else if(pick==='stretch')await pipFlash(rig,'stretch',1450);
+  else if(pick==='sniff')await pipFlash(rig,'sniff',1000);
+  else if(pick==='drink'){rig.classList.add('drink');await pipWait(2400);rig.classList.remove('drink');await pipWait(400)}
+  else if(pick==='wheel'){rig.style.setProperty('--look','-8px');await pipWait(900);await pipFlash(rig,'hop',600);rig.style.removeProperty('--look')}
+  else if(pick==='walk'){const stops=['water','mid','wheel'].filter(x=>x!==PIP.at);const to=PIP.at==='mid'?stops[Math.random()<.5?0:1]:(Math.random()<.65?stops.find(x=>x!=='mid'):'mid');await pipWalk(sb,to)}
+}finally{PIP.busy=0}}
+async function pipArrive(sb){if(pipRM())return;if(!PIP.greeted){PIP.greeted=1;await pipWait(600);const rig=sb.querySelector('.piprig');if(rig&&rig.isConnected&&!PIP.busy){PIP.busy=1;try{await pipWave(rig,1600)}finally{PIP.busy=0}}}}
+(function pipLoop(){setTimeout(async()=>{const sb=pipLive();if(sb&&!PIP.busy)await pipAct(sb);pipLoop()},3200+Math.random()*3800)})();
+(function pipBlinks(){setTimeout(async()=>{const sb=pipLive(),rig=sb&&sb.querySelector('.piprig');if(rig&&!rig.classList.contains('doze')&&!rig.classList.contains('drink')){await pipFlash(rig,'blink',190);if(Math.random()<.22){await pipWait(120);await pipFlash(rig,'blink',190)}}pipBlinks()},2200+Math.random()*3600)})();
+['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,()=>{PIP.user=performance.now()},{passive:true}));
+document.addEventListener('click',e=>{const rig=e.target.closest('.scenebar .piprig');if(!rig||PIP.busy||pipRM())return;PIP.busy=1;(Math.random()<.5?pipWave(rig,1400):pipFlash(rig,'hop',600)).finally(()=>{PIP.busy=0})});
 function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   syncMe();restoreUI();
   {const ct=cur();document.documentElement.dataset.type=(ct&&ct.type)||'flight'}
@@ -2066,7 +2132,9 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   const keep={},fe=document.activeElement,aeId=fe&&app.contains(fe)&&fe.id,sel=aeId&&fe.selectionStart!=null?[fe.selectionStart,fe.selectionEnd]:null;
   app.querySelectorAll('input[id]').forEach(x=>{keep[x.id]=x.type==='checkbox'?x.checked:x.value});
   app.querySelectorAll('#st-kits input').forEach(x=>{keep['kit:'+x.value]=x.checked});
+  const oldSB=app.querySelector('.scenebar');
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
+  {const nSB=app.querySelector('.scenebar');if(oldSB&&nSB&&oldSB.dataset.trip===nSB.dataset.trip){oldSB.classList.toggle('slim',nSB.classList.contains('slim'));nSB.replaceWith(oldSB)}else if(nSB)pipArrive(nSB)}
   for(const k in keep){if(k.startsWith('kit:')){const x=app.querySelector(`#st-kits input[value="${CSS.escape(k.slice(4))}"]`);if(x)x.checked=keep[k]}else{const x=document.getElementById(k);if(x&&app.contains(x)&&x.tagName==='INPUT'){if(x.type==='checkbox')x.checked=keep[k];else if(keep[k])x.value=keep[k]}}}
   if(aeId){const x=document.getElementById(aeId);if(x){x.focus({preventScroll:true});if(sel)try{x.setSelectionRange(sel[0],sel[1])}catch(e){}}}
   {const hr=app.querySelector('.hero');if(sameView&&hr&&h0&&y0>hr.offsetTop+h0-40){const d=hr.offsetHeight-h0;if(d)scrollTo(0,y0+d)}}
@@ -2247,7 +2315,7 @@ function tripHTML(){
   const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}"><div class="cage"><img class="art" src="media/cage-bg.webp" alt="" aria-hidden="true"></div><img class="pipstage" src="media/pip-wave.webp" alt=""></div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}" data-trip="${esc(t.id)}" data-at="${PIP.at}"><div class="cage"><img class="art" src="media/cage-bg.webp" alt="" aria-hidden="true"></div><div class="piprig" role="img" aria-label="Pip"><div class="pipbob"><div class="pipsq"><img class="pa" src="media/pip-arm.webp" alt=""><img class="pb" src="media/pip-base.webp" alt=""><img class="pe pel" src="media/pip-eyeL.webp" alt=""><img class="pe per" src="media/pip-eyeR.webp" alt=""><span class="zz" aria-hidden="true">z</span></div></div></div></div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
@@ -2758,7 +2826,7 @@ $('#appr-btn').addEventListener('click',()=>openSettings());
 const syncModes=()=>document.querySelectorAll('#s-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));
 const syncSnd=()=>document.querySelectorAll('#s-sound [data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='on')===sndOn));syncSnd();
 $('#s-sound').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(!b)return;sndOn=b.dataset.snd==='on';try{localStorage.setItem('pw:sound',sndOn?'on':'off')}catch(x){}syncSnd();if(sndOn)squeak('pack')});
-document.addEventListener('click',e=>{const g=e.target.closest('.hero svg.ham .sham,.ohi svg,.coach svg,.coach img.coachpip,#cheers .chart svg,#tabs .tpw');if(!g)return;const n=performance.now();if(n<(window._pipCool||0))return;window._pipTaps=(window._pipTaps||[]).filter(x=>n-x<2000).concat(n);const c=window._pipTaps.length;
+document.addEventListener('click',e=>{const g=e.target.closest('.hero svg.ham .sham,.scenebar .pipsq,.ohi svg,.coach svg,.coach img.coachpip,#cheers .chart svg,#tabs .tpw');if(!g)return;const n=performance.now();if(n<(window._pipCool||0))return;window._pipTaps=(window._pipTaps||[]).filter(x=>n-x<2000).concat(n);const c=window._pipTaps.length;
   if(c>=5){window._pipCool=n+10000;window._pipTaps=[];g.classList.remove('squish','huff');void g.getBoundingClientRect();g.classList.add('huff');setTimeout(()=>g.classList.remove('huff'),900);return}
   g.classList.remove('squish');void g.getBoundingClientRect();g.classList.add('squish');squeak('cheek',{up:c>=3?4:0});tap()});
 $('#s-modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setTheme(b.dataset.mode);syncModes()});

@@ -215,17 +215,37 @@ details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
 body[data-view=trip] main.band{padding-top:0}
 body[data-view=trip] header.top{position:absolute;left:0;right:0;top:0;background:none;box-shadow:none}
 body[data-view=trip] header.top .ctitle{display:none}
-.scenebar{position:relative;width:100vw;margin:0 calc(50% - 50vw) -36px;height:calc(250px + env(safe-area-inset-top));overflow:hidden;z-index:0}
-.scenebar.slim{height:calc(160px + env(safe-area-inset-top))}
+.scenebar{position:relative;width:100vw;margin:0 calc(50% - 50vw) -84px;height:calc(330px + env(safe-area-inset-top));overflow:hidden;z-index:0}
+.scenebar.slim{height:calc(300px + env(safe-area-inset-top))}
 .scenebar .art{position:absolute;inset:0;width:100%;height:100%}
-.scenebar .pipstage{position:absolute;right:22px;bottom:44px;width:140px;height:auto;z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.18))}
-.scenebar.slim .pipstage{width:96px;bottom:40px}
-.scenebar .plank{position:absolute;left:20px;bottom:56px;margin:0;max-width:calc(100% - 180px);z-index:1}
-.hero{background:var(--pass);color:#fff;--ink:#fff;--mute:rgba(255,255,255,.82);--ip:rgba(255,255,255,.16);--is:rgba(255,255,255,.22);--ia:#fff;--iad:rgba(255,255,255,.7);--iw:#fff;--idk:#fff;--il:#fff;margin:0 0 16px;padding-top:30px;position:relative;z-index:1}
-.hero .strip{color:light-dark(#1c1c1e,#f2f2f2)}
-.hero .ttag{color:light-dark(#1c1c1e,#f2f2f2)}
-.hero .prog i{background:#fff}
-.hero .mover{background:#fff;color:var(--tc);box-shadow:0 4px 12px -2px rgba(0,0,0,.35)}
+.scenebar .pipstage{position:absolute;left:50%;bottom:48px;width:170px;height:auto;transform:translateX(-50%);z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.scenebar.slim .pipstage{width:150px}
+.hero{background:var(--pass);color:#fff;--ink:#fff;--mute:rgba(255,255,255,.75);margin:0 0 16px;padding:22px 22px 20px;position:relative;z-index:1;border-radius:26px;box-shadow:0 18px 34px -16px rgba(10,20,60,.55)}
+.hero .tlab{color:rgba(255,255,255,.75);margin:0 0 4px}
+.hero .tname{margin:0;font-family:'Figtree',-apple-system,system-ui,sans-serif;font-size:clamp(28px,8vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.1;color:#fff;padding-right:100px;overflow-wrap:anywhere}
+.hero .tname.lg{font-size:clamp(22px,6.4vw,27px)}
+.hero .fline{display:none}
+.hero .fields{margin-top:14px}
+.hero .fields .lab{color:rgba(255,255,255,.75)}
+.hero .fields b{color:#fff}
+.hero .edit{top:16px;right:16px;width:38px;height:38px;min-height:38px;background:rgba(255,255,255,.18);color:#fff;border-radius:50%;box-shadow:none}
+.hero .edit.share{right:62px}
+.hero .prog,.hero .prog.asphalt,.hero .prog.rails,.hero .prog.route,.hero .prog.wake{height:6px;margin:18px 0 0;background:rgba(255,255,255,.28);border-radius:3px;overflow:hidden}
+.hero .prog::before{display:none}
+.hero .prog i{top:0;margin:0;height:6px;background:#fff;border-radius:3px}
+.hero .prog .end,.hero .prog .mover{display:none}
+.hero .stubrow{margin-top:14px}
+.hero .stubrow p{color:#fff;font-weight:700}
+.hero .stubrow p b{font-size:1rem;font-weight:800}
+.hero .stubrow p span{font-weight:700}
+.hero .fcall,.hero .fcall.soft,.hero .fcall.otw{background:#fff;color:#1c1c1e;padding:0 18px;min-height:40px;border-radius:999px;font-weight:700;font-size:0.9375rem;width:auto;flex:none}
+.hero .fcall i{display:none}
+.hero .fcall .ic{color:#1c1c1e}
+.hero .phase{background:rgba(255,255,255,.2)}
+.hero .phase button{color:#fff}
+.hero .phase button[aria-pressed=true]{background:#fff;color:#1c1c1e}
+.hero .ppl{color:rgba(255,255,255,.8);font-weight:500}
+.hero .remind{color:#fff}
 .stage.over .plank{z-index:3}
 @media (max-width:340px){
   .hero .fcall{flex:1 1 100%;justify-content:space-between}
@@ -1587,6 +1607,32 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 .ckpk button[aria-pressed=true]{background:var(--pc);color:#fff}.ckpk button[aria-pressed=true] .ic{color:#fff}
 .ckgh{font-size:.75rem;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:.03em;margin:14px 4px 6px;display:flex;align-items:center;gap:6px;text-align:left}
 .ckgh i{width:8px;height:8px;border-radius:50%;background:var(--pc,var(--ink))}
+
+/* trip card redesign: scene above, full-colour card (wins over older rules) */
+#app .hero .fields{border-top:0;padding-top:0;margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+#app .hero .edit{top:16px;right:16px;width:38px;height:38px;min-height:38px;background:rgba(255,255,255,.18);color:#fff;border-radius:50%;box-shadow:none}
+#app .hero .edit.share{right:62px}
+#app .hero .edit .ic{color:#fff}
+#app .hero .prog{display:block;height:6px;margin:18px 0 0;background:rgba(255,255,255,.28);border-radius:3px;overflow:hidden}
+#app .hero .prog::before{display:none}
+#app .hero .prog i{top:0;margin:0;height:6px;background:#fff;border-radius:3px}
+#app .hero .prog .end,#app .hero .prog .mover{display:none}
+#app .hero .stubrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+#app .hero .stubrow>p:first-child{margin:0;font-size:0.9375rem;font-weight:700;color:#fff}
+#app .hero .stubrow>p:first-child b{font-size:0.9375rem;font-weight:700}
+#app .hero .stubrow .fcall{width:auto;flex:none;min-height:40px;border-radius:999px;padding:0 18px;background:#fff;color:#1c1c1e;justify-content:center;font-size:0.875rem;font-weight:700;box-shadow:none}
+#app .hero .stubrow .fcall i{display:none}
+#app .hero .stubrow .fcall .ic{color:#1c1c1e}
+#app .hero .stubrow .ppl{flex-basis:100%;margin:0;color:rgba(255,255,255,.8);font-size:0.875rem}
+#app .hero .phase{background:rgba(255,255,255,.2)}
+#app .hero .phase button{color:#fff}
+#app .hero .phase button[aria-pressed=true]{background:#fff;color:#1c1c1e}
+#app .hero .remind{color:#fff;flex-basis:100%}
+#app .hero .stubrow{flex-direction:row;align-items:center}
+#app .hero .stubrow>p:first-child{flex:1 1 auto;text-align:left;white-space:nowrap}
+#app .hero .stubrow>p:first-child span{position:static;width:auto;height:auto;clip-path:none;font-size:0.9375rem}
+#app .hero .stubrow .otw{flex:none}
+#app .hero .edit::before{display:none}
 </style>
 </head>
 <body>
@@ -2196,7 +2242,7 @@ function tripHTML(){
   const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}"><svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient></defs><rect width="400" height="190" fill="url(#sbsky)"/><circle cx="330" cy="46" r="24" fill="#ffd45a"/><path d="M0 128 Q100 108 200 128 T400 128 V190 H0Z" fill="#2fb3d8"/><path d="M0 146 Q130 134 260 148 T400 144 V190 H0Z" fill="#1d93bb"/><path d="M0 162 Q200 154 400 164 V190 H0Z" fill="#f7d58c"/></svg><img class="pipstage" src="media/pip-wave.webp" alt=""><span class="plank ${ty}${t.name.length>26?' xl':t.name.length>16?' lg':''}">${esc(t.name)}</span></div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}${TAG}${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}"><svg class="art" viewBox="0 0 400 190" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sbsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd3ff"/><stop offset="1" stop-color="#e9f8ff"/></linearGradient></defs><rect width="400" height="190" fill="url(#sbsky)"/><circle cx="330" cy="46" r="24" fill="#ffd45a"/><path d="M0 128 Q100 108 200 128 T400 128 V190 H0Z" fill="#2fb3d8"/><path d="M0 146 Q130 134 260 148 T400 144 V190 H0Z" fill="#1d93bb"/><path d="M0 162 Q200 154 400 164 V190 H0Z" fill="#f7d58c"/></svg><img class="pipstage" src="media/pip-wave.webp" alt=""></div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);

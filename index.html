@@ -217,10 +217,13 @@ body[data-view=trip] header.top{position:absolute;left:0;right:0;top:0;backgroun
 body[data-view=trip] header.top .ctitle{display:none}
 .scenebar{position:relative;width:100vw;margin:0 calc(50% - 50vw) -84px;height:calc(380px + env(safe-area-inset-top));overflow:hidden;z-index:0}
 .scenebar.slim{height:calc(350px + env(safe-area-inset-top))}
-.scenebar{background:linear-gradient(90deg,#F9F8E9,#DFF3ED)}
-.scenebar{-webkit-mask-image:linear-gradient(180deg,#000 78%,transparent 100%);mask-image:linear-gradient(180deg,#000 78%,transparent 100%)}
-.scenebar .art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%;transform:scale(.9);transform-origin:50% 60%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%),linear-gradient(180deg,transparent 0,#000 14%);mask-composite:intersect}
+.scenebar .cage{position:absolute;inset:0;overflow:hidden}
+.scenebar .art{position:absolute;top:-40px;left:0;height:calc(100% + 80px);width:auto;max-width:none;animation:cagepan 9s ease-in-out infinite alternate}
+@keyframes cagepan{from{transform:translateX(0)}to{transform:translateX(-195px)}}
+@keyframes cagewalk{from{transform:translateX(calc(-50% - 80px))}to{transform:translateX(calc(-50% + 80px))}}
+@media (prefers-reduced-motion:reduce){.scenebar .art,.scenebar .pipstage{animation:none}}
 .scenebar .pipstage{position:absolute;left:50%;bottom:48px;width:170px;height:auto;transform:translateX(-50%);z-index:2;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.15))}
+.scenebar .pipstage{animation:cagewalk 9s ease-in-out infinite alternate}
 .scenebar.slim .pipstage{width:150px}
 .hero{background:var(--pass);color:#fff;--ink:#fff;--mute:rgba(255,255,255,.75);margin:0 0 16px;padding:22px 22px 20px;position:relative;z-index:1;border-radius:26px;box-shadow:0 18px 34px -16px rgba(10,20,60,.55)}
 .hero .tlab{color:rgba(255,255,255,.75);margin:0 0 4px}
@@ -2244,7 +2247,7 @@ function tripHTML(){
   const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}"><img class="art" src="media/cage-bg.webp" alt="" aria-hidden="true"><img class="pipstage" src="media/pip-wave.webp" alt=""></div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}"><div class="cage"><img class="art" src="media/cage-bg.webp" alt="" aria-hidden="true"></div><img class="pipstage" src="media/pip-wave.webp" alt=""></div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);

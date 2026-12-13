@@ -1281,7 +1281,7 @@ body.onbo #app{padding-top:0}
 .olist p{margin:6px 0 0;color:var(--mute);font-size:0.9375rem;line-height:1.45}
 .onote{margin:14px 0 0;color:var(--mute);font-size:0.9375rem;text-align:center}
 .coach.hello{display:flex;align-items:center;gap:10px}
-.coach.hello svg{width:48px;height:44px;flex:none}
+.coach.hello svg,.coach.hello img.coachpip{width:48px;height:48px;flex:none;object-fit:contain}
 .coach.hello p{margin:0;flex:1}
 
 /* setup steps: white page like Heading out's sheet, grey fields */
@@ -2241,7 +2241,7 @@ function packHTML(t){
   if(get.length)h+=sec('get',true,'Buy or prep',get.length,`<p class="note">${(()=>{const bb=addDays(t.start,-1),dd=daysTo(bb);return daysTo(t.start)<=0?'Pick up when you can':dd<=0?'Buy today':'Buy by '+fmt(bb)})()} · <button class="copy" data-act="shop">Copy shopping list</button></p><ul class="list">${rows(T,get,'Ready')}</ul>`);
   const ADD=`<form class="add" data-act="additem"><input type="text" id="ai-name" pattern=".*[^ ].*" list="names" placeholder="Add an item" maxlength="40" required aria-label="Item name" autocomplete="off">${kitSelect('ai-kit',S.prefs.lastKit||'Other')}${people(t).length>1?`<select id="ai-who" aria-label="Who is this for"><option value="">Shared</option>${people(t).map(p=>`<option value="${esc(p.id)}"${pf===p.id?' selected':''}>${esc(p.name)}</option>`).join('')}</select>`:''}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>`;
   if(!S.prefs.coach&&T.items.filter(i=>i.stage==='packed').length>=3){S.prefs.coach=1;put('prefs')}
-  const COACH=!S.prefs.coach&&to.length?`<div class="coach hello"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.4">${HAM()}</g></svg><p>Tap the circle when it’s in. I’ll squeak.</p><button data-act="coachok">OK</button></div>`:'';
+  const COACH=!S.prefs.coach&&to.length?`<div class="coach hello"><img class="coachpip" src="media/pip-wave.webp" alt="" width="48" height="48"><p>Tap the circle when it’s in. I’ll squeak.</p><button data-act="coachok">OK</button></div>`:'';
   const gone=away||!!T.outAt;h+=sec('pack',!gone,gone?'Left behind':'To pack',to.length,COACH+ADD+`${to.length?kGroups(T,to):`<ul class="list">${(last.length?`<li class="note">Only pack-last things left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>All in.</b> My cheeks are full.</p>${daysTo(T.start)>=0&&daysTo(T.start)<=1&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>`}${!gone&&to.length>1&&to.length<=8?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-n="${to.length}" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
   if(last.length)h+=sec('last',true,'Pack last',last.length,`<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>`);
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
@@ -2689,7 +2689,7 @@ $('#appr-btn').addEventListener('click',()=>openSettings());
 const syncModes=()=>document.querySelectorAll('#s-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));
 const syncSnd=()=>document.querySelectorAll('#s-sound [data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='on')===sndOn));syncSnd();
 $('#s-sound').addEventListener('click',e=>{const b=e.target.closest('[data-snd]');if(!b)return;sndOn=b.dataset.snd==='on';try{localStorage.setItem('pw:sound',sndOn?'on':'off')}catch(x){}syncSnd();if(sndOn)squeak('pack')});
-document.addEventListener('click',e=>{const g=e.target.closest('.hero svg.ham .sham,.ohi svg,.coach svg,#cheers .chart svg,#tabs .tpw');if(!g)return;const n=performance.now();if(n<(window._pipCool||0))return;window._pipTaps=(window._pipTaps||[]).filter(x=>n-x<2000).concat(n);const c=window._pipTaps.length;
+document.addEventListener('click',e=>{const g=e.target.closest('.hero svg.ham .sham,.ohi svg,.coach svg,.coach img.coachpip,#cheers .chart svg,#tabs .tpw');if(!g)return;const n=performance.now();if(n<(window._pipCool||0))return;window._pipTaps=(window._pipTaps||[]).filter(x=>n-x<2000).concat(n);const c=window._pipTaps.length;
   if(c>=5){window._pipCool=n+10000;window._pipTaps=[];g.classList.remove('squish','huff');void g.getBoundingClientRect();g.classList.add('huff');setTimeout(()=>g.classList.remove('huff'),900);return}
   g.classList.remove('squish');void g.getBoundingClientRect();g.classList.add('squish');squeak('cheek',{up:c>=3?4:0});tap()});
 $('#s-modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setTheme(b.dataset.mode);syncModes()});

@@ -260,7 +260,7 @@ body[data-view=trip] header.top .ctitle{display:none}
 .hero .edit.share{right:62px}
 .hero .prog,.hero .prog.asphalt,.hero .prog.rails,.hero .prog.route,.hero .prog.wake{height:6px;margin:18px 0 0;background:rgba(255,255,255,.28);border-radius:3px;overflow:hidden}
 .hero .prog::before{display:none}
-.hero .prog i{top:0;margin:0;height:6px;background:#fff;border-radius:3px}
+.hero .prog i{top:0;margin:0;height:6px;width:100%;transform-origin:0 50%;background:#fff;border-radius:3px}
 .hero .prog .end,.hero .prog .mover{display:none}
 .hero .stubrow{margin-top:14px}
 .hero .stubrow p{color:#fff;font-weight:700}
@@ -285,12 +285,12 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
   .hero .fields b{font-size:1rem}
 }
 .hero .from2{margin:8px 0 0;font-size:0.9375rem;color:var(--mute);font-weight:600}
-.hero .mover{position:absolute;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff;box-shadow:0 4px 12px -2px color-mix(in srgb,var(--tc) 60%,transparent);transition:left .45s var(--ease)}
+.hero .mover{position:absolute;left:0;top:50%;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;display:grid;place-items:center;background:var(--tc);color:#fff;box-shadow:0 4px 12px -2px color-mix(in srgb,var(--tc) 60%,transparent);translate:calc(var(--mp,0) * 1cqw) 0;transition:translate .45s var(--ease)}
 .hero .mover .ic{width:20px;height:20px;stroke-width:2}
-.hero .prog{position:relative;height:30px}
+.hero .prog{position:relative;height:30px;container-type:inline-size}
 .hero .prog .end{position:absolute;right:-14px;top:50%;margin-top:-14px;width:28px;height:28px;color:var(--tc)}
 .hero .prog::before{content:'';position:absolute;left:0;right:0;top:50%;border-top:3px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
-.hero .prog i{position:absolute;left:0;top:50%;height:3px;margin-top:-1.5px;background:var(--tc);border-radius:2px;transition:width .45s var(--ease)}
+.hero .prog i{position:absolute;left:0;top:50%;height:3px;width:100%;transform-origin:0 50%;margin-top:-1.5px;background:var(--tc);border-radius:2px;transition:transform .45s var(--ease)}
 .hero .prog.route::before{border-top-style:dotted}
 .hero .prog.asphalt{height:34px;background:var(--is);border-radius:8px}
 .hero .prog.asphalt::before{left:10px;right:10px;border:0;height:3px;margin-top:-1.5px;background:repeating-linear-gradient(90deg,#ffd23f 0 16px,transparent 16px 30px)}
@@ -1643,7 +1643,7 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 #app .hero .edit .ic{color:#fff}
 #app .hero .prog{display:block;height:6px;margin:18px 0 0;background:rgba(255,255,255,.28);border-radius:3px;overflow:hidden}
 #app .hero .prog::before{display:none}
-#app .hero .prog i{top:0;margin:0;height:6px;background:#fff;border-radius:3px}
+#app .hero .prog i{top:0;margin:0;height:6px;width:100%;transform-origin:0 50%;background:#fff;border-radius:3px}
 #app .hero .prog .end,#app .hero .prog .mover{display:none}
 #app .hero .stubrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
 #app .hero .stubrow>p:first-child{margin:0;font-size:0.9375rem;font-weight:700;color:#fff}
@@ -2498,7 +2498,7 @@ function tripHTML(){
   const TAG=`<span class="ttag" style="--tc:${tOf(t).c}"><i>${tIcon(ty)}</i>${tOf(t).n}</span>`;
   const FIELDS=`<p class="fline"><span class="ms ic" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span><span>${fmt(t.start)} · ${ty==='day'?'day trip':`${+t.nights||0} night${t.nights==1?'':'s'}`} · <b>${over?'Ended '+fmt(tripEnd(t)):when}</b></span></p>`+`<div class="fields"><div><span class="lab">${ty==='day'?'Date':'Departs'}</span><b>${fmt(t.start)}</b></div>${ty==='day'?`<div><span class="lab">Packs</span><b>${(t.packs||[]).length||'None'}</b></div>`:`<div><span class="lab">Nights</span><b>${+t.nights||0}</b></div>`}<div><span class="lab">${over?'Trip':TRIP_TYPES[ty].go}</span><b>${over?'Ended '+fmt(tripEnd(t)).replace(' ','\u00a0'):when}</b></div></div>`;
   const AL=`role="img" aria-label="${t.phase==='review'?'Trip complete':Math.round(pct)+'% packed'}"`;
-  const MOVER=`<span class="mover" style="left:${pct}%">${tIcon(ty)}</span>`;
+  const MOVER=`<span class="mover" style="--mp:${pct}">${tIcon(ty)}</span>`;
   const STUB=`<div class="stubrow"><p>${t.phase==='review'?(rv.some(i=>i.verdict==='no')?`<b>${rvGroups(t,rv).filter(g=>g.some(x=>x.verdict==='no')).length}</b> unused`:`<b>${rv.length}</b> packed`):`<b>${k} of ${n}</b> <span>items packed</span>`}</p>${t.phase!=='review'&&t.outAt&&daysTo(tripEnd(t))<=1?`<button class="fcall otw" data-act="phase" data-v="review"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Home? Review trip</button>`:t.phase!=='review'&&!t.outAt&&daysTo(t.start)>=0&&daysTo(t.start)<=1&&!(daysTo(t.start)===0&&t.wasRv)&&!(n&&t.items.every(i=>i.stage==='packed'))?`<button class="fcall${daysTo(t.start)>1&&(!n||k/n<.75)?' soft':''}" data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button>`:!(daysTo(t.start)<0||t.outAt)?'':`<div class="phase" role="group" aria-label="Trip stage"><button data-act="phase" data-v="pack" aria-pressed="${t.phase==='pack'}">Packing</button><button data-act="phase" data-v="review" aria-pressed="${t.phase==='review'}">Review</button></div>`}${people(t).length>1&&t.phase!=='review'?`<p class="ppl">${people(t).map(p=>{const m=t.items.filter(i=>i.who===p.id);return `${esc(p.name)} ${m.filter(i=>i.stage==='packed').length}/${m.length}`}).join(' · ')}${t.items.some(i=>!i.who)?` · Shared ${t.items.filter(i=>!i.who&&i.stage==='packed').length}/${t.items.filter(i=>!i.who).length}`:''}</p>`:''}${t.phase!=='review'&&daysTo(t.start)>=1&&!t.outAt?(t.remind?`<p class="remind on"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-check"/></svg></span>Reminder saved for 8 pm, ${fmt(addDays(t.start,-1))}. Open the file to add it to your calendar.</p>`:dl&&k>=3?`<button class="remind" data-act="ics"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-event"/></svg></span>Remind me the night before</button>`:''):''}${!over&&(daysTo(t.start)<0||t.outAt)&&t.phase!=='review'?`<div class="awayb"><button data-act="ckday"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-backpack"/></svg></span>Day bag</button><button data-act="cksweep"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-search"/></svg></span>Checkout sweep</button></div>`:''}<!--strip-->`;
   const FROMLINE=!TRIP_TYPES[ty].fromWord?'':(t.from||(FROM[ty]||[])[2]&&S.prefs.home)?`<p class="from2">${TRIP_TYPES[ty].fromWord}${esc(t.from||S.prefs.home)}</p>`:'';
   const AR='<span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-north_east"/></svg></span>';
@@ -2508,7 +2508,7 @@ function tripHTML(){
   const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}" data-trip="${esc(t.id)}" data-at="${PIP.at}" style="--p:${PIP.p};--pl:${pipPL(PIP.p)}"><div class="cage"><img class="art" src="media/cage-back.webp" alt="" aria-hidden="true"><img class="art wp" src="media/cage-wheel.webp" alt="" aria-hidden="true"></div>${pipMarkup()}</div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="width:${pct}%"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}" data-trip="${esc(t.id)}" data-at="${PIP.at}" style="--p:${PIP.p};--pl:${pipPL(PIP.p)}"><div class="cage"><img class="art" src="media/cage-back.webp" alt="" aria-hidden="true"><img class="art wp" src="media/cage-wheel.webp" alt="" aria-hidden="true"></div>${pipMarkup()}</div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="transform:scaleX(${(pct/100).toFixed(4)})"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);

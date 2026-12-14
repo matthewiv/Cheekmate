@@ -1667,9 +1667,16 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 @media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media (prefers-contrast:more){.toast,#ctx .menu{box-shadow:0 0 0 1px var(--ink)}}
 .opip{display:block;height:150px;width:auto;margin:0 auto 6px}
+#splash{position:fixed;inset:0;z-index:999;background:#e9e8f7 url(media/splash.webp) center/cover no-repeat;transition:opacity .45s ease}
+#splash.gone{opacity:0;pointer-events:none}
+#splash .sbar{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);width:120px;height:6px;border-radius:3px;background:rgba(184,85,47,.2);overflow:hidden}
+#splash .sbar i{display:block;height:100%;width:40%;border-radius:3px;background:#b8552f;animation:splashbar 1.4s ease-in-out infinite}
+@keyframes splashbar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
+@media (prefers-reduced-motion:reduce){#splash .sbar i{animation:none;width:100%;opacity:.5}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><div class="sbar"><i></i></div></div>
 <span id="msprite-slot" hidden></span><script>fetch('media/icons.svg').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const s=document.getElementById('msprite-slot');s.outerHTML=t}).catch(()=>{})</script>
 
 <header class="top band">
@@ -3277,6 +3284,8 @@ $('#s-reset').addEventListener('click',async e=>{if(!(await askSure({title:'Eras
     else{t.style.transition='transform .25s var(--ease),opacity .25s';t.style.transform='';t.style.opacity='';setTimeout(()=>{t.style.transition=''},260)}})})();
 
 render();boot();
+/* opening splash: hide after the first render, minimum display time */
+{const sp=document.getElementById('splash');if(sp){setTimeout(()=>{sp.classList.add('gone');setTimeout(()=>sp.remove(),500)},1400)}}
 }
 </script>
 </body>

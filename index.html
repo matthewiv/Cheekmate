@@ -2417,7 +2417,7 @@ const guessType=d=>{for(const [re,k] of TGUESS)if(re.test(d))return k;return nul
 function onbTypeBox(){const o=ONB;return `<div id="o-tbox"><div class="ofield"><span>Kind of trip</span><div class="otype2" role="radiogroup" aria-label="Kind of trip">${Object.entries(TYPES).filter(([k,v])=>!v.hide&&k!=='day').map(([k,v])=>`<button type="button" role="radio" data-onb="type" data-v="${k}" aria-checked="${o.type===k}" tabindex="${(o.type||'flight')===k?0:-1}" style="--tc:${v.c}"><i>${tIcon(k)}</i>${v.n}</button>`).join('')}</div></div>
   ${o.type&&hasVia(o.type)?`<div class="ofield"><span>Getting there</span><div class="vias" role="radiogroup" aria-label="Getting there">${Object.entries(VIAS).map(([k,[n,icn]])=>`<button type="button" role="radio" data-onb="via" data-v="${k}" aria-checked="${o.via===k}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${icn}"/></svg></span>${n}</button>`).join('')}</div></div>`:''}</div>`}
 function onbTBox(){const x=$('#o-tbox');if(x)x.outerHTML=onbTypeBox();const b=$('.onb [data-onb=next]');if(b&&ONB.step===3)b.disabled=!ONB.type}
-const onbPip=n=>`<img class="opip" src="media/pip-sprites/pip-${n}.webp" alt="" width="92" height="104">`;
+const onbPip=n=>`<img class="opip" src="media/pip-sprite-${n}.webp" alt="" width="92" height="104">`;
 function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
   const dots=`<div class="odots" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i${n<=st?' class="on"':''}></i>`).join('')}</div>`;
   const top=`<div class="otop"><button class="round" data-onb="back" aria-label="Back"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_back"/></svg></span></button>${dots}<span class="ostep" aria-hidden="true"></span></div>`;

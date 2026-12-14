@@ -1665,6 +1665,13 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 @media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media (prefers-contrast:more){.toast,#ctx .menu{box-shadow:0 0 0 1px var(--ink)}}
 .opip{display:block;height:104px;width:auto;margin:0 auto 6px}
+.kgrp{margin:0}
+.kgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:44px;border-radius:12px;margin:18px 4px 6px}
+.kgrp>summary::-webkit-details-marker{display:none}
+.kgrp>summary .khc{margin-left:auto}
+.kgrp>summary::after{content:'';flex:none;align-self:center;width:18px;height:18px;margin-left:0;background:no-repeat center/18px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10l4 4 4-4' fill='none' stroke='%23696a71' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");transition:transform .2s var(--ease)}
+.kgrp[open]>summary::after{transform:rotate(180deg)}
+.kgrp>summary:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -2562,7 +2569,7 @@ function installHTML(){let framed=false;try{framed=window.top!==window}catch(x){
 function kGroups(T,to){const ord=Object.keys(KITS),ks=[...new Set(to.map(i=>i.kit))].sort((a,b)=>(ord.indexOf(a)+99*(ord.indexOf(a)<0))-(ord.indexOf(b)+99*(ord.indexOf(b)<0)));
   if(ks.length<2||to.length<8)return `<ul class="list">${rows(T,to,'Pack')}</ul>`;
   const all=T.items.filter(i=>forWho(T,i)&&!i.last&&i.stage!=='get');
-  return ks.map(k=>{const its=to.filter(i=>i.kit===k),tot=all.filter(i=>i.kit===k).length,dn=all.filter(i=>i.kit===k&&i.stage==='packed').length;return `<h3 class="kh"><span class="khn">${esc(k)}</span><span class="khc">${tot-dn} left</span></h3><ul class="list">${rows(T,its,'Pack')}</ul>`}).join('')}
+  return ks.map(k=>{const its=to.filter(i=>i.kit===k),tot=all.filter(i=>i.kit===k).length,dn=all.filter(i=>i.kit===k&&i.stage==='packed').length;return `<details class="kgrp" data-fold="trip-kit-${esc(k)}"${isOpen('trip-kit-'+k,true)?' open':''}><summary class="kh"><span class="khn">${esc(k)}</span><span class="khc">${tot-dn} left</span></summary><ul class="list">${rows(T,its,'Pack')}</ul></details>`}).join('')}
 function packHTML(t){
   const T=t;t={...t,items:t.items.filter(i=>forWho(T,i))};
   const get=t.items.filter(i=>i.stage==='get'),to=t.items.filter(i=>i.stage==='pack'&&!i.last),last=t.items.filter(i=>i.stage==='pack'&&i.last),pk=t.items.filter(i=>i.stage==='packed');
@@ -3021,7 +3028,7 @@ $('#appr-btn').addEventListener('click',()=>openSettings());
 const syncModes=()=>document.querySelectorAll('#s-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));
 const syncSnd=()=>document.querySelectorAll('#s-sound [data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='on')===sndOn));syncSnd();
 let tiltOn=false;try{tiltOn=localStorage.getItem('pw:tilt')==='on'}catch(x){}
-const syncTilt=()=>document.querySelectorAll('#s-tilt [data-tilt]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tilt==='on')===tiltOn));syncTilt();if(tiltOn)pipTiltStart();
+const syncTilt=()=>document.querySelectorAll('#s-tilt [data-tilt]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.tilt==='on')===tiltOn));syncTilt();if(tiltOn){pipTiltStart();if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){const askOnTap=async()=>{document.removeEventListener('pointerdown',askOnTap,true);if(!await pipTiltAsk())pipTiltStop()};document.addEventListener('pointerdown',askOnTap,true)}}
 $('#s-tilt').addEventListener('click',async e=>{const b=e.target.closest('[data-tilt]');if(!b)return;const want=b.dataset.tilt==='on',note=$('#s-tilt-note');
   if(want&&!await pipTiltAsk()){note.textContent='Motion access is blocked, so tilting can’t work. You can allow it in your phone’s settings.';return}
   note.textContent='Tilt your phone left or right and Pip walks that way.';tiltOn=want;try{localStorage.setItem('pw:tilt',want?'on':'off')}catch(x){}syncTilt();want?pipTiltStart():pipTiltStop()});

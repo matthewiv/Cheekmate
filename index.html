@@ -2,7 +2,7 @@
 <html lang="en" data-type="flight">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <title>Pipsqueak</title>
 <meta name="description" content="Your packing pal. Pack for every trip without forgetting the last-minute things.">
 <meta name="theme-color" content="#f2f1ee" media="(prefers-color-scheme: light)">
@@ -59,7 +59,7 @@ button:active{transform:scale(.96)}
 .top .round{background:var(--surface);box-shadow:var(--shadow)}
 .tabs{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6;display:flex;padding:6px;border-radius:999px;background:light-dark(rgba(23,23,26,.92),rgba(40,41,48,.88));-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 12px 32px -10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.08)}
 .tabs button{display:flex;align-items:center;border:0;background:transparent;color:rgba(255,255,255,.72);min-height:52px;min-width:52px;justify-content:center}
-.tabs button span{overflow:hidden;white-space:nowrap;transition:max-width .3s var(--ease)}
+.tabs button span{overflow:hidden;white-space:nowrap;transition:max-width .22s var(--ease)}
 .tabs button[aria-current=page] span{max-width:120px}
 .tabs .ic{width:22px;height:22px}
 .note{font-size:0.9375rem;color:var(--mute);margin:0}
@@ -113,7 +113,7 @@ details.sec::details-content{height:0;overflow:clip;transition:height .3s var(--
 details.sec[open]::details-content{height:auto}
 details.sec>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;border-radius:12px}
 details.sec>summary::-webkit-details-marker{display:none}
-details.sec>summary::after{content:'';border-radius:50%;margin-left:auto;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10l4 4 4-4' fill='none' stroke='%23696a71' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .3s var(--ease);transform:rotate(-90deg)}
+details.sec>summary::after{content:'';border-radius:50%;margin-left:auto;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 10l4 4 4-4' fill='none' stroke='%23696a71' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transition:transform .2s var(--ease);transform:rotate(-90deg)}
 details.sec[open]>summary::after{transform:none}
 details.sec>summary .st{font-size:1.375rem;letter-spacing:-.02em;display:flex;align-items:center;gap:10px}
 details.sec>.note,details.sec .note:first-child{margin:-2px 0 10px}
@@ -326,7 +326,7 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
 .swbg.on.pack{background:var(--tc)}
 .swbg.on.undo{background:light-dark(#5d6170,#4a4e5a)}
 .swbg.on.del{background:light-dark(#d2452a,#b83c22)}
-.swbg.on .ic{animation:pop .32s var(--spring)}
+.swbg.on .ic{animation:pop .25s var(--spring)}
 dialog .grab{cursor:grab;touch-action:none;width:auto;height:auto;background:none;display:grid;place-items:center}
 dialog .grab::before{content:'';width:40px;height:5px;border-radius:3px;background:var(--line)}
 dialog.drag{transition:none}
@@ -349,7 +349,7 @@ dialog.drag{transition:none}
 .done .main .nm{text-decoration-color:color-mix(in srgb,var(--mute) 55%,transparent)}
 .done,.off{background:none;box-shadow:none}
 .ring{width:26px;height:26px}
-.it.packing .ring{background:var(--tc);border-color:var(--tc);animation:pop .35s var(--spring)}
+.it.packing .ring{background:var(--tc);border-color:var(--tc);animation:pop .25s var(--spring)}
 .it.packing .ring::after{content:'';width:10px;height:6px;border-left:2.5px solid #fff;border-bottom:2.5px solid #fff;transform:rotate(-45deg) translate(1px,-1px)}
 .list .it.leaving,.it.leaving{overflow:hidden;opacity:0;padding-top:0;padding-bottom:0;transition:height .23s var(--ease),opacity .18s,padding .23s var(--ease)}
 .vd{background:none;color:var(--mute);padding:0;box-shadow:none;font-weight:700}
@@ -513,7 +513,7 @@ dialog b{font-weight:700}
 .heads>button:last-child,.banner>button:last-child{margin-left:auto}
 .it+.it::before{left:66px}
 /* motion pass */
-.list .it.sw.fly{transition:transform .2s cubic-bezier(.4,0,1,1)}
+.list .it.sw.fly{transition:transform .2s var(--ease)}
 .list .it.sw.leaving{transition:height .24s var(--ease),padding .24s var(--ease),opacity .15s}
 .list .it.sw{box-shadow:0 0 0 .5px var(--line),0 8px 18px -10px rgba(0,0,0,.3)}
 .swbg{opacity:1}
@@ -568,7 +568,7 @@ header.top.titled .brand>span{opacity:0}
 .list .it.lp{animation:lp .35s var(--spring)}
 @keyframes lp{0%{transform:scale(.975)}60%{transform:scale(1.01)}100%{transform:none}}
 .leave{animation:slidein .34s var(--ease)}
-.leave.out{animation:slideout .24s cubic-bezier(.4,0,1,1) forwards}
+.leave.out{animation:slideout .24s var(--ease) forwards}
 @keyframes slidein{from{transform:translateX(100%)}to{transform:none}}
 @keyframes slideout{to{transform:translateX(100%)}}
 .skel{display:grid;gap:16px}

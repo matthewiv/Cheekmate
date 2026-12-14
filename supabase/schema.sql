@@ -1,4 +1,4 @@
--- Packwise shared trips (phase 2). Run in the Supabase SQL editor.
+-- Pipsqueak shared trips (phase 2). Run in the Supabase SQL editor.
 -- Each item is its own row so two people ticking at once never overwrite each other.
 
 create extension if not exists pgcrypto;
@@ -6,7 +6,7 @@ create extension if not exists pgcrypto;
 create table public.trips (
   id uuid primary key default gen_random_uuid(),
   owner uuid not null default auth.uid() references auth.users on delete cascade,
-  share_code text unique not null default encode(gen_random_bytes(6), 'hex'),
+  share_code text unique not null default encode(gen_random_bytes(16), 'hex'),  -- 128 bits: too many to guess
   meta jsonb not null default '{}'::jsonb,        -- name, type, start, nights, people
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()

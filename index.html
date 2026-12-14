@@ -2083,11 +2083,11 @@ const PSTOP={water:0,mid:.5,wheel:1};
 const pipPL=p=>p<.5?40+20*p:50+26*(p-.5);
 function pipSetP(sb,p){p=Math.max(0,Math.min(1,p));PIP.p=p;sb.style.setProperty('--p',p.toFixed(4));sb.style.setProperty('--pl',pipPL(p).toFixed(3));const a=p<.25?'water':p>.75?'wheel':'mid';if(a!==PIP.at){PIP.at=a;sb.dataset.at=a}}
 const PW=172,PH=PW*1910/1650,PHC=[.432*PW,.378*PH];
-const PPART=[['tuft',1,42.42,9.53,.3],['earL',1,19.7,19.11,.3],['earR',1,64.55,15.97,.3],['arm',6,69.58,58.9],['base',3],['cheekL',4,18.18,42.93],['cheekR',4,73.33,36.13],['paw',5,35.3,71.3],['nose',6,46.97,33.09,1.1],['mouth',7,46.67,37.7,1.15],['browL',8,30.3,19.63,1],['browR',8,56.48,17.02,1],['eyeL',9,31.21,29.32,1],['eyeR',9,57.76,26.44,1]];
+const PPART=[['tuft',1,42.42,9.53,.3],['earL',1,19.7,19.11,.3],['earR',1,64.55,15.97,.3],['arm',2,69.58,58.9],['base',3],['cheekL',4,18.18,42.93],['cheekR',4,73.33,36.13],['paw',5,35.3,71.3],['nose',6,46.97,33.09,1.1],['mouth',7,46.67,37.7,1.15],['browL',8,30.3,19.63,1],['browR',8,56.48,17.02,1],['eyeL',9,31.21,29.32,1],['eyeR',9,57.76,26.44,1]];
 const pipMarkup=()=>`<div class="piprig" role="img" aria-label="Pip"><div class="spr pwv"><img src="media/pip-s-wave.webp" alt=""></div><div class="spr pwk"><img src="media/pip-s-walk.webp" alt=""></div><div class="spr pslp"><img src="media/pip-s-sleep.webp" alt=""><img class="zi" src="media/pip-s-zz.webp" alt=""></div><div class="pipbob"><div class="piplean"><div class="pipsq"><div class="pipbr">${PPART.map(p=>`<div class="pt" data-p="${p[0]}" style="z-index:${p[1]}${p[2]!=null?`;--o:${p[2]}% ${p[3]}%`:''}"><img src="media/pip-${p[0]}.webp" alt=""></div>`).join('')}<span class="zz" aria-hidden="true">z</span></div></div></div></div></div>`;
 const PFK={lidL:1,lidR:1,esL:1,esR:1,bLy:0,bLr:0,bRy:0,bRr:0,mx:1,my:1,mty:0,mr:0,chL:1,chR:1,earL:0,earR:0,tuft:0};
 const PLK={hx:0,hy:0,hr:0,ex:0,ey:0,lean:0,lx:0};
-const PAK={armr:118,armx:-4,pawr:-10,pawx:-2,pawy:4,paws:1,fx:1};
+const PAK={armr:92,armx:4,pawr:-10,pawx:-2,pawy:4,paws:1,fx:1};
 /* nine faces, all made from the face Pip already has: eyes, lids, brows, mouth, cheeks, ears */
 const PFACE={
   neutral:{},
@@ -2168,7 +2168,7 @@ const PIDLE={
     if(Math.random()<.55){pipSet(R,{ex:-d*5},.12);await c.wait(320);pipSet(R,{hx:-d*4,hr:-d*3,lean:-d*1.2},.4,PCALM);await c.wait(900)}
     pipSet(R,{ex:0,ey:0},.14);await c.wait(300);pipSet(R,{hx:0,hr:0,lean:0},.4,PCALM);await c.wait(450)},
   async bounce(R,c){pipFace(R,'happy',.2);const n=1+(Math.random()<.4?1:0);
-    for(let i=0;i<n;i++){const j=c.jump(12-i*2,640,.8);await c.wait(150);pipSet(R,{armr:24,pawr:-13.2},.16);c.wob('earL',9,420);c.wob('earR',9,420);await c.wait(280);pipSet(R,{armr:118,pawr:-10,pawx:-2,pawy:4},.22);c.puff(1.1,380);await j}
+    for(let i=0;i<n;i++){const j=c.jump(12-i*2,640,.8);await c.wait(150);pipSet(R,{armr:24,pawr:-13.2},.16);c.wob('earL',9,420);c.wob('earR',9,420);await c.wait(280);pipSet(R,{armr:92,pawr:-10,pawx:-2,pawy:4},.22);c.puff(1.1,380);await j}
     await c.wait(350);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
   /* his hand pivots at the wrist, so it stays attached whatever it does */
   async paw(R,c){const v=Math.floor(Math.random()*4);pipFace(R,v===3?'happy':'content',.3,PCALM);
@@ -2176,22 +2176,22 @@ const PIDLE={
     else if(v===1){for(let i=0;i<3;i++){pipSet(R,{pawr:-16},.12);await c.wait(130);pipSet(R,{pawr:8,paws:1.03},.1);c.puff(1.05,260);await c.wait(210)}await c.wait(200)}
     else if(v===2){pipSet(R,{pawr:-44,paws:1.06,armr:100},.36);c.wob('earR',5,400);await c.wait(520);for(let i=0;i<3;i++){pipSet(R,{pawr:i%2?-30:-52},.16);await c.wait(190)}await c.wait(350)}
     else{pipSet(R,{pawr:-20},.25);await c.wait(300);pipSet(R,{pawr:-26,paws:1.04},.5,PCALM);await c.wait(900)}
-    pipSet(R,{pawr:-10,pawx:-2,pawy:4,paws:1,armr:118},.38,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(450)},
+    pipSet(R,{pawr:-10,pawx:-2,pawy:4,paws:1,armr:92},.38,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(450)},
   /* the other arm drifts away from his side now and then */
   async arm(R,c){const v=Math.floor(Math.random()*3);pipFace(R,'soft',.3,PCALM);
     if(v===0){pipSet(R,{armr:92,lean:-1.5},.5,PCALM);c.wob('earR',4,500);await c.wait(900);pipSet(R,{armr:108},.45,PCALM);await c.wait(500)}
     else if(v===1){pipSet(R,{armr:76,hx:-2,hr:-2},.4,PCALM);await c.wait(300);await c.anim(c.img('arm'),[{transform:'rotate(0deg)'},{transform:'rotate(-9deg)'},{transform:'rotate(7deg)'},{transform:'rotate(0deg)'}],{duration:900,easing:'ease-in-out'});await c.wait(250)}
     else{pipSet(R,{armr:130,lean:1.5,lx:1},.5,PCALM);await c.wait(700);pipSet(R,{armr:96},.35);await c.wait(500)}
-    pipSet(R,{armr:118,lean:0,lx:0,hx:0,hr:0},.45,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(350)},
+    pipSet(R,{armr:92,lean:0,lx:0,hx:0,hr:0},.45,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(350)},
   async sleepy(R,c){pipFace(R,'sleepy',.5,PCALM);await c.blink(720,.2);pipSet(R,{hy:3,hr:5,lean:2.5},.9,PCALM);await c.wait(1300);await c.blink(760,.2);await c.wait(500);
     pipSet(R,{hy:0,hr:0,lean:0},.2);pipSet(R,{lidL:1,lidR:1,esL:1.08,esR:1.08,bLy:-4,bRy:-4},.2);c.wob('earL',6,360);c.wob('earR',6,360);await c.wait(520);pipFace(R,'neutral',.4,PCALM);await c.wait(300)},
-  async wave(R,c,ms=1900){R.el.classList.add('sh-wave');c.fin.push(()=>R.el.classList.remove('sh-wave'));c.anim(R.el.querySelector('.spr.pwv'),[{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}],{duration:420,iterations:Math.round(ms/420),easing:'ease-in-out'});pipFace(R,'happy',.25);pipSet(R,{armr:0},.4);await c.wait(430);const a=c.anim(c.img('arm'),[{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'}],{duration:420,iterations:Math.round(ms/420),direction:'alternate',easing:'ease-in-out'});c.wob('earR',5,500);await a;pipSet(R,{armr:118},.35,PCALM);await c.wait(300);pipFace(R,'neutral',.4,PCALM)},
-  async stretch(R,c){pipFace(R,'content',.4,PCALM);pipSet(R,{armr:10,pawr:-13.2},.4,PCALM);const s=c.anim(R.sq,[{transform:'none'},{transform:'scale(.96,1.09)',offset:.3},{transform:'scale(.96,1.09)',offset:.7},{transform:'scale(1.03,.97)',offset:.88},{transform:'none'}],{duration:1500,easing:'ease-in-out'});await s;pipSet(R,{armr:118,pawr:-10,pawx:-2,pawy:4},.3);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
+  async wave(R,c,ms=1900){R.el.classList.add('sh-wave');c.fin.push(()=>R.el.classList.remove('sh-wave'));c.anim(R.el.querySelector('.spr.pwv'),[{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}],{duration:420,iterations:Math.round(ms/420),easing:'ease-in-out'});pipFace(R,'happy',.25);pipSet(R,{armr:0},.4);await c.wait(430);const a=c.anim(c.img('arm'),[{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'}],{duration:420,iterations:Math.round(ms/420),direction:'alternate',easing:'ease-in-out'});c.wob('earR',5,500);await a;pipSet(R,{armr:92},.35,PCALM);await c.wait(300);pipFace(R,'neutral',.4,PCALM)},
+  async stretch(R,c){pipFace(R,'content',.4,PCALM);pipSet(R,{armr:10,pawr:-13.2},.4,PCALM);const s=c.anim(R.sq,[{transform:'none'},{transform:'scale(.96,1.09)',offset:.3},{transform:'scale(.96,1.09)',offset:.7},{transform:'scale(1.03,.97)',offset:.88},{transform:'none'}],{duration:1500,easing:'ease-in-out'});await s;pipSet(R,{armr:92,pawr:-10,pawx:-2,pawy:4},.3);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
   async sniff(R,c){const d=pdir();pipFace(R,'curious',.2);pipSet(R,{hx:d*2,hr:d*2},.2);const n=c.img('nose');await c.anim(n,[{transform:'translateY(0) scale(1)'},{transform:'translateY(-1.6px) scale(1.08)'}],{duration:130,iterations:8,direction:'alternate'});c.wob('earL',5,360);await c.wait(200);pipSet(R,{hx:0,hr:0},.3,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
   async drink(R,c){pipFace(R,'drink',.4,PCALM);pipSet(R,{lx:-12,lean:-7,hr:-3,armr:67},.5,PCALM);await c.wait(520);
     await c.anim(R.sq,[{transform:'translateY(0)'},{transform:'translateY(2px)'}],{duration:480,iterations:6,direction:'alternate',easing:'ease-in-out'});
-    pipSet(R,{lx:0,lean:0,hr:0,armr:118},.5,PCALM);pipFace(R,'happy',.3);await c.wait(500);pipFace(R,'neutral',.4,PCALM)},
-  async wheel(R,c){pipSet(R,{ex:-6,hx:-4,hr:-3},.25);pipFace(R,'curious',.25);await c.wait(800);pipFace(R,'excited',.15);for(let i=0;i<2;i++){const j=c.jump(16,620,.9);await c.wait(140);pipSet(R,{armr:20,pawr:-17.6},.14);await c.wait(250);pipSet(R,{armr:118,pawr:-10,pawx:-2,pawy:4},.2);c.puff(1.1,380);await j}
+    pipSet(R,{lx:0,lean:0,hr:0,armr:92},.5,PCALM);pipFace(R,'happy',.3);await c.wait(500);pipFace(R,'neutral',.4,PCALM)},
+  async wheel(R,c){pipSet(R,{ex:-6,hx:-4,hr:-3},.25);pipFace(R,'curious',.25);await c.wait(800);pipFace(R,'excited',.15);for(let i=0;i<2;i++){const j=c.jump(16,620,.9);await c.wait(140);pipSet(R,{armr:20,pawr:-17.6},.14);await c.wait(250);pipSet(R,{armr:92,pawr:-10,pawx:-2,pawy:4},.2);c.puff(1.1,380);await j}
     pipSet(R,{ex:0,hx:0,hr:0},.3,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
   /* he turns his head first, leans back, then leans into the trip with a bouncy step and settles with a little overshoot */
   /* he turns his head first, leans back, then leans into the trip with a bouncy step and settles with a little overshoot */
@@ -2204,7 +2204,7 @@ const PIDLE={
       pipSet(R,{armr:k%2?100:128,pawr:k%2?-8:4,lean:d*(5-2*p)},per/1000,PCALM);
       c.anim(R.el.querySelector('.spr.pwk'),[{transform:'translateY(0)',easing:'ease-out'},{transform:`translateY(${-amp}px)`,easing:'ease-in'},{transform:'translateY(0)'}],{duration:per});
       if(k%2)c.wob(k%4===1?'earL':'earR',4,per*1.3,2);k++;await c.wait(per)}
-    await mv;pipSet(R,{ex:0,hx:0,hr:0,armr:118,pawr:-10,pawx:-2,pawy:4,lx:0,lean:-d*3},.28);c.squash(1.08,.9,380);c.wob('earL',7,480);c.wob('earR',7,480);c.puff(1.1,420);
+    await mv;pipSet(R,{ex:0,hx:0,hr:0,armr:92,pawr:-10,pawx:-2,pawy:4,lx:0,lean:-d*3},.28);c.squash(1.08,.9,380);c.wob('earL',7,480);c.wob('earR',7,480);c.puff(1.1,420);
     await c.wait(300);pipSet(R,{lean:0},.4);pipFace(R,'neutral',.5,PCALM);await c.wait(500)},
   async doze(R,c){R.el.classList.add('doze');c.fin.push(()=>R.el.classList.remove('doze'));pipFace(R,'sleepy',1,PCALM);pipSet(R,{lidL:.08,lidR:.08,hy:3,hr:4,lean:3},1.2,PCALM);
     while(c.alive()&&performance.now()-PIP.user>60000)await c.wait(800);
@@ -2236,10 +2236,10 @@ PIDLE.nap=async function(R,c){const sb=R.sb,el=R.el;R.napping=1;c.fin.push(()=>{
 /* taps: the squeak and haptic stay exactly as they were; this is the body language on top */
 const PTAP={
   async excited(R,c){const d=pdir();pipFace(R,'excited',.12);const j=c.jump(28,900,1);await c.wait(130);pipSet(R,{armr:7,pawr:-26.4},.15);c.anim(c.img('arm'),[{transform:'rotate(0)'},{transform:'rotate(-18deg)'},{transform:'rotate(12deg)'},{transform:'rotate(-8deg)'},{transform:'rotate(0)'}],{duration:560,easing:'ease-in-out'});c.wob('earL',14,520);c.wob('earR',14,520);
-    await c.wait(480);pipSet(R,{armr:118,pawr:-10,pawx:-2,pawy:4},.25);await c.wait(150);c.puff(1.12,420);c.wob('earL',8,420);c.wob('earR',8,420);await j;pipFace(R,'happy',.2);await c.wait(520);await c.blink(170);pipFace(R,'neutral',.4,PCALM)},
+    await c.wait(480);pipSet(R,{armr:92,pawr:-10,pawx:-2,pawy:4},.25);await c.wait(150);c.puff(1.12,420);c.wob('earL',8,420);c.wob('earR',8,420);await j;pipFace(R,'happy',.2);await c.wait(520);await c.blink(170);pipFace(R,'neutral',.4,PCALM)},
   async surprised(R,c){const d=pdir();pipFace(R,'surprised',.08);if(!R.walking)pipSet(R,{lean:-d*3},.1);const j=c.jump(22,820,.85);await c.wait(120);if(!R.walking)pipSet(R,{lean:d*2},.2);pipSet(R,{armr:3,pawr:-30.8},.14);c.wob('earL',12,480);c.wob('earR',12,480);
-    await c.wait(420);pipSet(R,{armr:118,pawr:-10,pawx:-2,pawy:4},.25);if(!R.walking)pipSet(R,{lean:0},.3);await j;await c.blink(150);await c.wait(120);await c.blink(150);pipFace(R,'happy',.25);await c.wait(450);pipFace(R,'neutral',.4,PCALM)},
-  async extra(R,c){pipFace(R,'happy',.1);for(let i=0;i<2;i++){const j=c.jump(i?13:19,i?560:640,.8);if(i)pipFace(R,'excited',.1);await c.wait(130);pipSet(R,{armr:17,pawr:-19.8},.14);c.wob('earL',10,400);c.wob('earR',10,400);await c.wait(260);pipSet(R,{armr:118,pawr:-10,pawx:-2,pawy:4},.2);c.puff(1.14,380);await j}
+    await c.wait(420);pipSet(R,{armr:92,pawr:-10,pawx:-2,pawy:4},.25);if(!R.walking)pipSet(R,{lean:0},.3);await j;await c.blink(150);await c.wait(120);await c.blink(150);pipFace(R,'happy',.25);await c.wait(450);pipFace(R,'neutral',.4,PCALM)},
+  async extra(R,c){pipFace(R,'happy',.1);for(let i=0;i<2;i++){const j=c.jump(i?13:19,i?560:640,.8);if(i)pipFace(R,'excited',.1);await c.wait(130);pipSet(R,{armr:17,pawr:-19.8},.14);c.wob('earL',10,400);c.wob('earR',10,400);await c.wait(260);pipSet(R,{armr:92,pawr:-10,pawx:-2,pawy:4},.2);c.puff(1.14,380);await j}
     pipFace(R,'content',.25);c.puff(1.12,500);await c.wait(650);pipFace(R,'neutral',.4,PCALM)},
   async startled(R,c){const d=pdir();pipFace(R,'surprised',.06);if(!R.walking)pipSet(R,{lean:-d*5,lx:-d*3,ex:d*0},.1);c.anim(R.sq,[{transform:'none'},{transform:'translateY(-3px) scale(.93,1.1)',offset:.2},{transform:'scale(1.04,.96)',offset:.5},{transform:'none'}],{duration:440,easing:'ease-out'});c.wob('earL',13,520);c.wob('earR',13,520);
     await c.wait(520);if(!R.walking)pipSet(R,{lean:0,lx:0},.4,PCALM);await c.wait(240);await c.blink(160);pipFace(R,'embarrassed',.25);await c.wait(520);pipFace(R,'happy',.25);await c.wait(350);pipFace(R,'neutral',.4,PCALM)},
@@ -2268,7 +2268,7 @@ function pipTiltEvent(e){if(e.gamma==null)return;const a=(screen.orientation&&ty
 async function pipTiltAsk(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')return(await DeviceOrientationEvent.requestPermission())==='granted'}catch(x){return false}return'DeviceOrientationEvent' in window}
 function pipTiltStart(){if(PTILT.on||pipRM())return;PTILT.on=1;addEventListener('deviceorientation',pipTiltEvent);PTILT.raf=requestAnimationFrame(pipTiltFrame)}
 function pipTiltStop(){PTILT.on=0;removeEventListener('deviceorientation',pipTiltEvent);cancelAnimationFrame(PTILT.raf);const sb=document.querySelector('#app .scenebar'),R=sb&&pipRig(sb);if(R&&R.tilting)pipTiltEnd(R,0)}
-function pipTiltEnd(R,dir){R.tilting=0;R.walking=0;R.el.classList.remove('sh-walk');pipSet(R,{lean:-dir*2.5,lx:0,hx:0,hr:0,ex:0,armr:118,pawr:-10,pawx:-2,pawy:4},.25);R.bg.squash(1.06,.93,320);setTimeout(()=>{if(!R.tilting){pipSet(R,{lean:0},.4,PCALM);pipFace(R,'neutral',.5,PCALM)}},320)}
+function pipTiltEnd(R,dir){R.tilting=0;R.walking=0;R.el.classList.remove('sh-walk');pipSet(R,{lean:-dir*2.5,lx:0,hx:0,hr:0,ex:0,armr:92,pawr:-10,pawx:-2,pawy:4},.25);R.bg.squash(1.06,.93,320);setTimeout(()=>{if(!R.tilting){pipSet(R,{lean:0},.4,PCALM);pipFace(R,'neutral',.5,PCALM)}},320)}
 function pipTiltFrame(now){PTILT.raf=requestAnimationFrame(pipTiltFrame);
   if(now-PTILT.visAt>250){PTILT.visAt=now;PTILT.vis=pipLive()?1:0}
   const sb=PTILT.vis&&document.querySelector('#app .scenebar'),R=sb&&pipRig(sb);if(!R){PTILT.t=0;return}if(R.napping)return;

@@ -233,8 +233,14 @@ body[data-view=trip] header.top .ctitle{display:none}
 .pt img{position:absolute;inset:0;width:100%;height:100%;display:block;transform-origin:var(--o);pointer-events:none;-webkit-user-drag:none;user-select:none}
 .pipbr .zz{position:absolute;left:62%;top:-2%;z-index:20;font:700 18px/1 'Figtree',system-ui,sans-serif;color:#7b8794;opacity:0;pointer-events:none}
 .piprig.doze .zz{animation:pipzz 2.6s ease-out infinite}
-.piprig.nap{z-index:0}
+.piprig.nap{z-index:3}
 .scenebar .art.wp{z-index:1}
+.spr{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .18s ease}
+.spr img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .28s cubic-bezier(.3,.6,.3,1);-webkit-user-drag:none}
+.spr.pwk img{transform-origin:50% 100%;transform:scale(calc(1.3*var(--sf,1)),1.3)}
+.piprig.sh-wave .pwv,.piprig.sh-sleep .pslp,.piprig.sh-walk .pwk{opacity:1}
+.piprig.sh-wave .pipbob,.piprig.sh-sleep .pipbob,.piprig.sh-walk .pipbob{opacity:0}
+.pipbob{transition:opacity .18s ease}
 @keyframes pipbreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(.992,1.016)}}
 @keyframes pipzz{0%{opacity:0;transform:translate(0,0) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(16px,-34px) scale(1.25)}}
 @media (prefers-reduced-motion:reduce){.piplean,.pt{transition:none}.pipbr,.piprig.doze .zz{animation:none}}
@@ -2074,7 +2080,7 @@ const pipPL=p=>p<.5?40+20*p:50+26*(p-.5);
 function pipSetP(sb,p){p=Math.max(0,Math.min(1,p));PIP.p=p;sb.style.setProperty('--p',p.toFixed(4));sb.style.setProperty('--pl',pipPL(p).toFixed(3));const a=p<.25?'water':p>.75?'wheel':'mid';if(a!==PIP.at){PIP.at=a;sb.dataset.at=a}}
 const PW=172,PH=PW*1910/1650,PHC=[.432*PW,.378*PH];
 const PPART=[['tuft',1,42.42,9.53,.3],['earL',1,19.7,19.11,.3],['earR',1,64.55,15.97,.3],['arm',6,69.58,58.9],['base',3],['cheekL',4,18.18,42.93],['cheekR',4,73.33,36.13],['paw',5,35.3,71.3],['nose',6,46.97,33.09,1.1],['mouth',7,46.67,37.7,1.15],['browL',8,30.3,19.63,1],['browR',8,56.48,17.02,1],['eyeL',9,31.21,29.32,1],['eyeR',9,57.76,26.44,1]];
-const pipMarkup=()=>`<div class="piprig" role="img" aria-label="Pip"><div class="pipbob"><div class="piplean"><div class="pipsq"><div class="pipbr">${PPART.map(p=>`<div class="pt" data-p="${p[0]}" style="z-index:${p[1]}${p[2]!=null?`;--o:${p[2]}% ${p[3]}%`:''}"><img src="media/pip-${p[0]}.webp" alt=""></div>`).join('')}<span class="zz" aria-hidden="true">z</span></div></div></div></div></div>`;
+const pipMarkup=()=>`<div class="piprig" role="img" aria-label="Pip"><div class="spr pwv"><img src="media/pip-s-wave.webp" alt=""></div><div class="spr pwk"><img src="media/pip-s-walk.webp" alt=""></div><div class="spr pslp"><img src="media/pip-s-sleep.webp" alt=""></div><div class="pipbob"><div class="piplean"><div class="pipsq"><div class="pipbr">${PPART.map(p=>`<div class="pt" data-p="${p[0]}" style="z-index:${p[1]}${p[2]!=null?`;--o:${p[2]}% ${p[3]}%`:''}"><img src="media/pip-${p[0]}.webp" alt=""></div>`).join('')}<span class="zz" aria-hidden="true">z</span></div></div></div></div></div>`;
 const PFK={lidL:1,lidR:1,esL:1,esR:1,bLy:0,bLr:0,bRy:0,bRr:0,mx:1,my:1,mty:0,mr:0,chL:1,chR:1,earL:0,earR:0,tuft:0};
 const PLK={hx:0,hy:0,hr:0,ex:0,ey:0,lean:0,lx:0};
 const PAK={armr:118,armx:-4,pawr:-10,pawx:-2,pawy:4,paws:1,fx:1};
@@ -2175,7 +2181,7 @@ const PIDLE={
     pipSet(R,{armr:118,lean:0,lx:0,hx:0,hr:0},.45,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(350)},
   async sleepy(R,c){pipFace(R,'sleepy',.5,PCALM);await c.blink(720,.2);pipSet(R,{hy:3,hr:5,lean:2.5},.9,PCALM);await c.wait(1300);await c.blink(760,.2);await c.wait(500);
     pipSet(R,{hy:0,hr:0,lean:0},.2);pipSet(R,{lidL:1,lidR:1,esL:1.08,esR:1.08,bLy:-4,bRy:-4},.2);c.wob('earL',6,360);c.wob('earR',6,360);await c.wait(520);pipFace(R,'neutral',.4,PCALM);await c.wait(300)},
-  async wave(R,c,ms=1900){pipFace(R,'happy',.25);pipSet(R,{armr:0},.4);await c.wait(430);const a=c.anim(c.img('arm'),[{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'}],{duration:420,iterations:Math.round(ms/420),direction:'alternate',easing:'ease-in-out'});c.wob('earR',5,500);await a;pipSet(R,{armr:118},.35,PCALM);await c.wait(300);pipFace(R,'neutral',.4,PCALM)},
+  async wave(R,c,ms=1900){R.el.classList.add('sh-wave');c.fin.push(()=>R.el.classList.remove('sh-wave'));c.anim(R.el.querySelector('.spr.pwv'),[{transform:'translateY(0)'},{transform:'translateY(-4px)'},{transform:'translateY(0)'}],{duration:420,iterations:Math.round(ms/420),easing:'ease-in-out'});pipFace(R,'happy',.25);pipSet(R,{armr:0},.4);await c.wait(430);const a=c.anim(c.img('arm'),[{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'}],{duration:420,iterations:Math.round(ms/420),direction:'alternate',easing:'ease-in-out'});c.wob('earR',5,500);await a;pipSet(R,{armr:118},.35,PCALM);await c.wait(300);pipFace(R,'neutral',.4,PCALM)},
   async stretch(R,c){pipFace(R,'content',.4,PCALM);pipSet(R,{armr:10,pawr:-13.2},.4,PCALM);const s=c.anim(R.sq,[{transform:'none'},{transform:'scale(.96,1.09)',offset:.3},{transform:'scale(.96,1.09)',offset:.7},{transform:'scale(1.03,.97)',offset:.88},{transform:'none'}],{duration:1500,easing:'ease-in-out'});await s;pipSet(R,{armr:118,pawr:-10,pawx:-2,pawy:4},.3);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
   async sniff(R,c){const d=pdir();pipFace(R,'curious',.2);pipSet(R,{hx:d*2,hr:d*2},.2);const n=c.img('nose');await c.anim(n,[{transform:'translateY(0) scale(1)'},{transform:'translateY(-1.6px) scale(1.08)'}],{duration:130,iterations:8,direction:'alternate'});c.wob('earL',5,360);await c.wait(200);pipSet(R,{hx:0,hr:0},.3,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
   async drink(R,c){pipFace(R,'drink',.4,PCALM);pipSet(R,{lx:-12,lean:-7,hr:-3,armr:67},.5,PCALM);await c.wait(520);
@@ -2185,14 +2191,14 @@ const PIDLE={
     pipSet(R,{ex:0,hx:0,hr:0},.3,PCALM);pipFace(R,'neutral',.4,PCALM);await c.wait(250)},
   /* he turns his head first, leans back, then leans into the trip with a bouncy step and settles with a little overshoot */
   /* he turns his head first, leans back, then leans into the trip with a bouncy step and settles with a little overshoot */
-  async walk(R,c,to){const sb=R.sb,p0=PIP.p,p1=PSTOP[to],d=Math.sign(p1-p0)||1,T=2800*Math.pow(Math.max(.3,Math.abs(p1-p0))/.5,.8);PIP.walked=performance.now();R.walking=1;c.fin.push(()=>{R.walking=0});
+  async walk(R,c,to){const sb=R.sb,p0=PIP.p,p1=PSTOP[to],d=Math.sign(p1-p0)||1,T=2800*Math.pow(Math.max(.3,Math.abs(p1-p0))/.5,.8);PIP.walked=performance.now();R.walking=1;c.fin.push(()=>{R.walking=0});R.el.style.setProperty('--sf',d<0?1:-1);R.el.classList.add('sh-walk');c.fin.push(()=>R.el.classList.remove('sh-walk'));
     pipFace(R,'happy',.2);pipSet(R,{ex:d*4,hx:d*5,hr:d*3,fx:d>0?1:-1},.3);await c.wait(130);pipSet(R,{lean:-d*3.5},.2);c.squash(1.05,.92,260);await c.wait(260);
     pipSet(R,{lean:d*5,lx:d*3},.18);
     const mv=c.tween(T,u=>pipSetP(sb,p0+(p1-p0)*(1-Math.pow(1-u,2.6))));mv.catch(()=>{});
     const t0=performance.now();let k=0;
     while(performance.now()-t0<T-380){const p=(performance.now()-t0)/T,per=300+260*p*p,amp=9*(1-.55*p);
       pipSet(R,{armr:k%2?100:128,pawr:k%2?-8:4,lean:d*(5-2*p)},per/1000,PCALM);
-      c.anim(R.bob,[{transform:'translateY(0)',easing:'ease-out'},{transform:`translateY(${-amp}px)`,easing:'ease-in'},{transform:'translateY(0)'}],{duration:per});
+      c.anim(R.el.querySelector('.spr.pwk'),[{transform:'translateY(0)',easing:'ease-out'},{transform:`translateY(${-amp}px)`,easing:'ease-in'},{transform:'translateY(0)'}],{duration:per});
       if(k%2)c.wob(k%4===1?'earL':'earR',4,per*1.3,2);k++;await c.wait(per)}
     await mv;pipSet(R,{ex:0,hx:0,hr:0,armr:118,pawr:-10,pawx:-2,pawy:4,lx:0,lean:-d*3},.28);c.squash(1.08,.9,380);c.wob('earL',7,480);c.wob('earR',7,480);c.puff(1.1,420);
     await c.wait(300);pipSet(R,{lean:0},.4);pipFace(R,'neutral',.5,PCALM);await c.wait(500)},
@@ -2202,12 +2208,12 @@ const PIDLE={
 };
 
 /* napping: when he has been scrolled out of view, sometimes he is asleep in the wheel when you scroll back */
-function napClear(R){const el=R.el;el.classList.remove('nap','doze');['left','top','bottom','transition'].forEach(k=>el.style[k]='')}
+function napClear(R){const el=R.el;el.classList.remove('nap','doze','sh-sleep');['left','top','bottom','transition'].forEach(k=>el.style[k]='')}
 function pipWatch(sb){if(!sb||sb._pw||!('IntersectionObserver' in window))return;sb._pw=1;pipRig(sb);new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)pipMaybeNap(sb)})).observe(sb)}
 function pipMaybeNap(sb){const R=pipRig(sb);if(!R||pipRM()||R.napping||R.tapCh||R.tilting||PTILT.live()||Math.random()>.45)return;pipRun(R,'nap',PIDLE.nap,'idle')}
 PIDLE.nap=async function(R,c){const sb=R.sb,el=R.el;R.napping=1;c.fin.push(()=>{R.napping=0;napClear(R)});
   pipSetP(sb,1);pipNeutral(R,.01);pipFace(R,'sleepy',.01);
-  el.style.transition='none';el.style.bottom='auto';el.classList.add('nap','doze');
+  el.style.transition='none';el.style.bottom='auto';el.classList.add('nap','doze','sh-sleep');
   const w=sb.querySelector('.art.wp').getBoundingClientRect(),s=sb.getBoundingClientRect();
   el.style.left=(w.left+w.width*.581-s.left)+'px';el.style.top=(w.top+w.height*.616-s.top-el.offsetHeight/2)+'px';
   pipSet(R,{lidL:.06,lidR:.06,hr:5,lean:4,fx:1},1.2,PCALM);
@@ -2257,7 +2263,7 @@ function pipTiltEvent(e){if(e.gamma==null)return;const a=(screen.orientation&&ty
 async function pipTiltAsk(){try{if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function')return(await DeviceOrientationEvent.requestPermission())==='granted'}catch(x){return false}return'DeviceOrientationEvent' in window}
 function pipTiltStart(){if(PTILT.on||pipRM())return;PTILT.on=1;addEventListener('deviceorientation',pipTiltEvent);PTILT.raf=requestAnimationFrame(pipTiltFrame)}
 function pipTiltStop(){PTILT.on=0;removeEventListener('deviceorientation',pipTiltEvent);cancelAnimationFrame(PTILT.raf);const sb=document.querySelector('#app .scenebar'),R=sb&&pipRig(sb);if(R&&R.tilting)pipTiltEnd(R,0)}
-function pipTiltEnd(R,dir){R.tilting=0;R.walking=0;pipSet(R,{lean:-dir*2.5,lx:0,hx:0,hr:0,ex:0,armr:118,pawr:-10,pawx:-2,pawy:4},.25);R.bg.squash(1.06,.93,320);setTimeout(()=>{if(!R.tilting){pipSet(R,{lean:0},.4,PCALM);pipFace(R,'neutral',.5,PCALM)}},320)}
+function pipTiltEnd(R,dir){R.tilting=0;R.walking=0;R.el.classList.remove('sh-walk');pipSet(R,{lean:-dir*2.5,lx:0,hx:0,hr:0,ex:0,armr:118,pawr:-10,pawx:-2,pawy:4},.25);R.bg.squash(1.06,.93,320);setTimeout(()=>{if(!R.tilting){pipSet(R,{lean:0},.4,PCALM);pipFace(R,'neutral',.5,PCALM)}},320)}
 function pipTiltFrame(now){PTILT.raf=requestAnimationFrame(pipTiltFrame);
   if(now-PTILT.visAt>250){PTILT.visAt=now;PTILT.vis=pipLive()?1:0}
   const sb=PTILT.vis&&document.querySelector('#app .scenebar'),R=sb&&pipRig(sb);if(!R){PTILT.t=0;return}if(R.napping)return;
@@ -2266,11 +2272,11 @@ function pipTiltFrame(now){PTILT.raf=requestAnimationFrame(pipTiltFrame);
   if(!R.tilting){if(Math.abs(diff)<.05)return;R.tilting=1;R.walking=1;R.dist=0;if(R.cur){R.cur.cancel();R.cur=null}pipNeutral(R,.12);pipFace(R,'happy',.2)}
   PIP.user=performance.now();
   const p0=PIP.p,np=p0+diff*(1-Math.exp(-dt*4.5));pipSetP(sb,np);const v=(np-p0)/dt,sp=Math.abs(v),dir=Math.sign(v);
-  if(sp>.05){const lean=Math.round(Math.max(-5.5,Math.min(5.5,v*16))*2)/2;
+  if(sp>.05){R.el.style.setProperty('--sf',dir<0?1:-1);R.el.classList.add('sh-walk');const lean=Math.round(Math.max(-5.5,Math.min(5.5,v*16))*2)/2;
     const F=dir<0?-1:1;if(lean!==R.tl||F!==R.fx){R.tl=lean;R.fx=F;pipSet(R,{lean,lx:dir*2,hx:dir*4.5,hr:dir*2.5,ex:dir*4,fx:F},.2,PCALM)}
     R.dist+=Math.abs(np-p0);
     if(R.dist>.04&&!R.hopBusy){R.dist=0;R.hopBusy=1;R.hk=(R.hk||0)+1;const amp=3+Math.min(6,sp*10);pipSet(R,{armr:R.hk%2?100:128,pawr:R.hk%2?-8:4},.2,PCALM);
-      R.bg.anim(R.bob,[{transform:'translateY(0)',easing:'ease-out'},{transform:`translateY(${-amp}px)`,easing:'ease-in'},{transform:'translateY(0)'}],{duration:300-Math.min(80,sp*90)}).then(()=>{R.hopBusy=0});if(R.hk%2)R.bg.wob(R.hk%4===1?'earL':'earR',4,380,2)}
+      R.bg.anim(R.el.querySelector('.spr.pwk'),[{transform:'translateY(0)',easing:'ease-out'},{transform:`translateY(${-amp}px)`,easing:'ease-in'},{transform:'translateY(0)'}],{duration:300-Math.min(80,sp*90)}).then(()=>{R.hopBusy=0});if(R.hk%2)R.bg.wob(R.hk%4===1?'earL':'earR',4,380,2)}
     R.still=0}
   else{R.still=(R.still||0)+dt;if(R.still>.35){R.tl=null;pipTiltEnd(R,Math.sign(diff)||1)}}}
 PIP.api={tilt:PTILT,setP:pipSetP,set:pipSet,face:pipFace,neutral:pipNeutral,run:pipRun,idle:PIDLE,taps:PTAP,rig:pipRig,tap:pipTap,faces:PFACE};

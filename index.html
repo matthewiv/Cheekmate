@@ -235,9 +235,13 @@ body[data-view=trip] header.top .ctitle{display:none}
 .piprig.doze .zz{animation:pipzz 2.6s ease-out infinite}
 .piprig.nap{z-index:3}
 .scenebar .art.wp{z-index:1}
+.pt[data-p=arm]{display:none!important}
 .spr{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .18s ease}
 .spr img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .28s cubic-bezier(.3,.6,.3,1);-webkit-user-drag:none}
-.spr.pwk img{transform-origin:50% 100%;transform:scale(calc(1.3*var(--sf,1)),1.3)}
+.spr.pwk img{transform-origin:50% 100%;transform:translateY(16px) scale(calc(1.02*var(--sf,1)),1.02)}
+.spr.pslp .zi{position:absolute;left:55.1%;top:5.8%;width:20.4%;height:auto;opacity:0;bottom:auto;transition:none}
+.piprig.sh-sleep .pslp .zi{animation:pipzs 3.2s ease-out infinite}
+@keyframes pipzs{0%{opacity:0;transform:translate(-14px,22px) scale(.55)}20%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(10px,-26px) scale(1.1)}}
 .piprig.sh-wave .pwv,.piprig.sh-sleep .pslp,.piprig.sh-walk .pwk{opacity:1}
 .piprig.sh-wave .pipbob,.piprig.sh-sleep .pipbob,.piprig.sh-walk .pipbob{opacity:0}
 .pipbob{transition:opacity .18s ease}
@@ -2080,7 +2084,7 @@ const pipPL=p=>p<.5?40+20*p:50+26*(p-.5);
 function pipSetP(sb,p){p=Math.max(0,Math.min(1,p));PIP.p=p;sb.style.setProperty('--p',p.toFixed(4));sb.style.setProperty('--pl',pipPL(p).toFixed(3));const a=p<.25?'water':p>.75?'wheel':'mid';if(a!==PIP.at){PIP.at=a;sb.dataset.at=a}}
 const PW=172,PH=PW*1910/1650,PHC=[.432*PW,.378*PH];
 const PPART=[['tuft',1,42.42,9.53,.3],['earL',1,19.7,19.11,.3],['earR',1,64.55,15.97,.3],['arm',6,69.58,58.9],['base',3],['cheekL',4,18.18,42.93],['cheekR',4,73.33,36.13],['paw',5,35.3,71.3],['nose',6,46.97,33.09,1.1],['mouth',7,46.67,37.7,1.15],['browL',8,30.3,19.63,1],['browR',8,56.48,17.02,1],['eyeL',9,31.21,29.32,1],['eyeR',9,57.76,26.44,1]];
-const pipMarkup=()=>`<div class="piprig" role="img" aria-label="Pip"><div class="spr pwv"><img src="media/pip-s-wave.webp" alt=""></div><div class="spr pwk"><img src="media/pip-s-walk.webp" alt=""></div><div class="spr pslp"><img src="media/pip-s-sleep.webp" alt=""></div><div class="pipbob"><div class="piplean"><div class="pipsq"><div class="pipbr">${PPART.map(p=>`<div class="pt" data-p="${p[0]}" style="z-index:${p[1]}${p[2]!=null?`;--o:${p[2]}% ${p[3]}%`:''}"><img src="media/pip-${p[0]}.webp" alt=""></div>`).join('')}<span class="zz" aria-hidden="true">z</span></div></div></div></div></div>`;
+const pipMarkup=()=>`<div class="piprig" role="img" aria-label="Pip"><div class="spr pwv"><img src="media/pip-s-wave.webp" alt=""></div><div class="spr pwk"><img src="media/pip-s-walk.webp" alt=""></div><div class="spr pslp"><img src="media/pip-s-sleep.webp" alt=""><img class="zi" src="media/pip-s-zz.webp" alt=""></div><div class="pipbob"><div class="piplean"><div class="pipsq"><div class="pipbr">${PPART.map(p=>`<div class="pt" data-p="${p[0]}" style="z-index:${p[1]}${p[2]!=null?`;--o:${p[2]}% ${p[3]}%`:''}"><img src="media/pip-${p[0]}.webp" alt=""></div>`).join('')}<span class="zz" aria-hidden="true">z</span></div></div></div></div></div>`;
 const PFK={lidL:1,lidR:1,esL:1,esR:1,bLy:0,bLr:0,bRy:0,bRr:0,mx:1,my:1,mty:0,mr:0,chL:1,chR:1,earL:0,earR:0,tuft:0};
 const PLK={hx:0,hy:0,hr:0,ex:0,ey:0,lean:0,lx:0};
 const PAK={armr:118,armx:-4,pawr:-10,pawx:-2,pawy:4,paws:1,fx:1};
@@ -2213,9 +2217,9 @@ function pipWatch(sb){if(!sb||sb._pw||!('IntersectionObserver' in window))return
 function pipMaybeNap(sb){const R=pipRig(sb);if(!R||pipRM()||R.napping||R.tapCh||R.tilting||PTILT.live()||Math.random()>.45)return;pipRun(R,'nap',PIDLE.nap,'idle')}
 PIDLE.nap=async function(R,c){const sb=R.sb,el=R.el;R.napping=1;c.fin.push(()=>{R.napping=0;napClear(R)});
   pipSetP(sb,1);pipNeutral(R,.01);pipFace(R,'sleepy',.01);
-  el.style.transition='none';el.style.bottom='auto';el.classList.add('nap','doze','sh-sleep');
+  el.style.transition='none';el.style.bottom='auto';el.classList.add('nap','sh-sleep');
   const w=sb.querySelector('.art.wp').getBoundingClientRect(),s=sb.getBoundingClientRect();
-  el.style.left=(w.left+w.width*.581-s.left)+'px';el.style.top=(w.top+w.height*.616-s.top-el.offsetHeight/2)+'px';
+  el.style.left=(w.left+w.width*.581-s.left)+'px';el.style.top=(w.top+w.height*.616-s.top-el.offsetHeight/2-57)+'px';
   pipSet(R,{lidL:.06,lidR:.06,hr:5,lean:4,fx:1},1.2,PCALM);
   let vis=0;const need=rnd(7000,11000);
   while(c.alive()&&vis<need){await c.wait(300);if(pipLive())vis+=300}

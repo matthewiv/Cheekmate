@@ -1664,6 +1664,7 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 .osum{border:0.5px solid var(--border);border-radius:12px;overflow:hidden}.osum>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-bottom:0.5px solid var(--border)}.osum>div:last-child{border-bottom:0}.osum small{display:block;color:var(--text-secondary);font-size:12px}.osum button{background:none;border:0;color:var(--text-accent);font-size:14px;padding:6px}.cnt,.ohn,#o-n,.ostep2 b{font-variant-numeric:tabular-nums}
 @media (prefers-reduced-transparency:reduce){*{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}}
 @media (prefers-contrast:more){.toast,#ctx .menu{box-shadow:0 0 0 1px var(--ink)}}
+.opip{display:block;height:104px;width:auto;margin:0 auto 6px}
 </style>
 </head>
 <body>
@@ -2416,24 +2417,25 @@ const guessType=d=>{for(const [re,k] of TGUESS)if(re.test(d))return k;return nul
 function onbTypeBox(){const o=ONB;return `<div id="o-tbox"><div class="ofield"><span>Kind of trip</span><div class="otype2" role="radiogroup" aria-label="Kind of trip">${Object.entries(TYPES).filter(([k,v])=>!v.hide&&k!=='day').map(([k,v])=>`<button type="button" role="radio" data-onb="type" data-v="${k}" aria-checked="${o.type===k}" tabindex="${(o.type||'flight')===k?0:-1}" style="--tc:${v.c}"><i>${tIcon(k)}</i>${v.n}</button>`).join('')}</div></div>
   ${o.type&&hasVia(o.type)?`<div class="ofield"><span>Getting there</span><div class="vias" role="radiogroup" aria-label="Getting there">${Object.entries(VIAS).map(([k,[n,icn]])=>`<button type="button" role="radio" data-onb="via" data-v="${k}" aria-checked="${o.via===k}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${icn}"/></svg></span>${n}</button>`).join('')}</div></div>`:''}</div>`}
 function onbTBox(){const x=$('#o-tbox');if(x)x.outerHTML=onbTypeBox();const b=$('.onb [data-onb=next]');if(b&&ONB.step===3)b.disabled=!ONB.type}
+const onbPip=n=>`<img class="opip" src="media/pip-sprites/pip-${n}.webp" alt="" width="92" height="104">`;
 function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
   const dots=`<div class="odots" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i${n<=st?' class="on"':''}></i>`).join('')}</div>`;
   const top=`<div class="otop"><button class="round" data-onb="back" aria-label="Back"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_back"/></svg></span></button>${dots}<span class="ostep" aria-hidden="true"></span></div>`;
   const next=(lbl,ok)=>`<div class="ofoot"><button class="pri go wide" data-onb="next"${ok?'':' disabled'}>${lbl}</button></div>`;
   let body='';
-  if(st===1)body=`<h1 tabindex="-1">Where are you headed?</h1>
+  if(st===1)body=`${onbPip('idle-1')}<h1 tabindex="-1">Where are you headed?</h1>
     <label class="ofield">Going to<input type="text" id="o-dest" maxlength="40" placeholder="e.g. Chicago" value="${esc(o.dest)}" autocomplete="off"></label>
     <p class="note">A city, region or place is enough. You can be more specific later.</p>`+next('Next',o.dest.trim());
-  if(st===2)body=`<h1 tabindex="-1">When are you going?</h1>
+  if(st===2)body=`${onbPip('idle-2')}<h1 tabindex="-1">When are you going?</h1>
     <div class="ofield"><span>Leaving</span><div class="odays" role="group" aria-label="Leaving">${odays()}</div></div>
     <div class="ofield"><span>Nights</span><div class="onights"><div class="ostep2" role="group" aria-label="Nights"><button type="button" data-onb="n-" aria-label="Fewer nights">−</button><b id="o-n" aria-live="polite">${o.nights}</b><button type="button" data-onb="n+" aria-label="More nights">+</button></div><p class="oback" id="o-back">${esc(oback())}</p></div></div>`+next('Next',true);
-  if(st===3)body=`<h1 tabindex="-1">What kind of trip?</h1>${onbTypeBox()}`+next('Next',o.type);
-  if(st===4)body=`<h1 tabindex="-1">Who’s going?</h1>
+  if(st===3)body=`${onbPip('thinking')}<h1 tabindex="-1">What kind of trip?</h1>${onbTypeBox()}`+next('Next',o.type);
+  if(st===4)body=`${onbPip('wave')}<h1 tabindex="-1">Who’s going?</h1>
     <label class="ofield">You<input type="text" id="o-name" maxlength="20" placeholder="Your first name" autocomplete="given-name" value="${esc(o.name)}"></label>
     ${o.ppl.length?`<ul class="oppl">${o.ppl.map((p,n)=>`<li><span>${esc(p.name)}${p.kid?` <small>${AGEN[ageOf(p)].toLowerCase()}</small>`:''}</span><button type="button" data-onb="prm" data-v="${n}" aria-label="Remove ${esc(p.name)}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-close"/></svg></span></button></li>`).join('')}</ul>`:''}
     <div class="ofield"><span>Anyone else?</span><input type="text" id="o-pname" maxlength="20" placeholder="Their name" autocomplete="off"><div class="pages" role="group" aria-label="Add as">${[['adult','Adult'],['baby','Baby'],['toddler','Toddler'],['kid','Kid 5+']].map(([v,l])=>`<button type="button" data-onb="padd" data-v="${v}">${l}</button>`).join('')}</div></div>`+next(o.ppl.length?'Next':'Just me',true);
   if(st===5){const tn=TYPES[o.type]?TYPES[o.type].n:'';const who=[o.name.trim()||'You',...o.ppl.map(p=>p.name)].map(esc).join(', ');const dates=o.start?fdate(o.start)+(o.nights?' to '+fdate(addDays(o.start,o.nights)):''):'';
-    body=`<h1 tabindex="-1">Look right?</h1>
+    body=`${onbPip('jump')}<h1 tabindex="-1">Look right?</h1>
     <div class="osum">
       <div><span><small>Going to</small>${esc(o.dest.trim())}</span><button type="button" data-onb="goto" data-v="1">Edit</button></div>
       <div><span><small>Dates</small>${esc(dates)} · ${o.nights} ${o.nights===1?'night':'nights'}</span><button type="button" data-onb="goto" data-v="2">Edit</button></div>
@@ -2444,7 +2446,7 @@ function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
     dry.slice().sort((x,y)=>ord.indexOf(x.kit)-ord.indexOf(y.kit)).forEach(i=>{const L=it[i.kit]=it[i.kit]||[];if(!L.includes(i.name))L.push(i.name)});
     const per=np>1?' · '+[{id:'p0',name:o.name.trim()||'You'},...o.ppl].map(p=>esc(p.name)+' '+dry.filter(i=>i.who===p.id).length).join(', ')+(dry.some(i=>!i.who)?', shared '+dry.filter(i=>!i.who).length:''):'';
     const shown=Object.keys(STARTER).filter(k=>o.showAll||on.has(k)||!['Work','Sport','Car','Cruise','Theme park','Outdoors','Beach','Kids'].includes(k)||tKits(o.type).includes(k));
-    body=`<div class="ohi"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.55">${HAM()}</g></svg><div><h1 tabindex="-1"><span class="ohn" data-n="${n}">${n}</span> things for ${esc(o.dest||'your trip')}</h1><p>I’ve got room.${per?'<br><span class="oper2">'+per.replace(/^ · /,'')+'</span>':''}</p></div></div>
+    body=`<div class="ohi">${onbPip('thumbs-up')}<div><h1 tabindex="-1"><span class="ohn" data-n="${n}">${n}</span> things for ${esc(o.dest||'your trip')}</h1><p>I’ve got room.${per?'<br><span class="oper2">'+per.replace(/^ · /,'')+'</span>':''}</p></div></div>
     <div class="olist">${Object.entries(it).map(([k,L])=>`<div><b>${ic(k,'')}${k}</b><p>${L.map(esc).join(', ')}</p></div>`).join('')||'<p class="note">Pick a group below.</p>'}</div>
     <div class="ofield"><span>Groups</span><div class="chips okits">${shown.map(k=>`<label><input type="checkbox" data-onb="kit" value="${k}"${on.has(k)?' checked':''}>${k}</label>`).join('')}${shown.length<Object.keys(STARTER).length?'<button type="button" class="okmore" data-onb="morekits">More</button>':''}</div></div>
 `+next('Start packing',n>0)}

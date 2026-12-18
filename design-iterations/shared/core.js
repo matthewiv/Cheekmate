@@ -3,7 +3,7 @@
    and supplies only its own templates (window.DIR) and stylesheet. Vanilla JS, no build. */
 (() => {
 'use strict';
-const A = '../assets/';
+const A = window.PQ_ASSETS || '../assets/';
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- data (mirrors the app's TRIP_TYPES and STARTER lists) ---------- */
@@ -168,7 +168,7 @@ function filters() {
 }
 function closetData() { return Object.keys(STARTER).map(g => ({ g, icon: GROUP_ICON[g], items: STARTER[g].map(x => x[0]) })); }
 
-const H = { fields, row, filters, closetData, S, A, TYPES, GROUP_ICON, esc, icon, sprite, asset, rig, stats, sections, groupStats, personStats, status, mood, whoText, qtyText, itemIcon, dates, tabs, onbStep, people: P, ONB, pick };
+const H = { render: () => render(), toast: (m, o) => toast(m, o), fields, row, filters, closetData, S, A, TYPES, GROUP_ICON, esc, icon, sprite, asset, rig, stats, sections, groupStats, personStats, status, mood, whoText, qtyText, itemIcon, dates, tabs, onbStep, people: P, ONB, pick };
 
 /* ---------- render ---------- */
 const root = () => document.getElementById('app');
@@ -207,7 +207,7 @@ function milestone(before, after, item) {
   if (after.all && !before.all) return toast(pick(LINES.out), { pip: 1 });
   if (after.left === 0 && after.total && before.left > 0) return toast(pick(LINES.full), { pip: 1, undo: 1 });
   const g = countable().filter(x => x.g === item.g);
-  if (g.length > 1 && g.every(x => x.st === 'packed')) return toast(pick(LINES.grp).replace('{G}', item.g).replace('{g}', item.g.toLowerCase()), { pip: 1, undo: 1 });
+  if (!item.last && g.length > 1 && g.every(x => x.st === 'packed')) return toast(pick(LINES.grp).replace('{G}', item.g).replace('{g}', item.g.toLowerCase()), { pip: 1, undo: 1 });
   if (after.left > 0 && after.left <= 3 && before.left > 3) return toast(pick(LINES.three), { pip: 1, undo: 1 });
   if (after.p >= 0.5 && before.p < 0.5) return toast(pick(LINES.half), { pip: 1, undo: 1 });
   toast(`Packed ${item.name}${item.who.length > 1 ? ' for ' + whoText(item).replace(/ · /g, ', ') : ''}`, { undo: 1 });
@@ -216,7 +216,8 @@ function setStage(id, st, src) {
   const i = S.items.find(x => x.id === id); if (!i) return;
   const before = stats(); undoState = { id, st: i.st };
   i.st = st; S.just = st === 'packed' ? id : null;
-  if (st === 'packed') { const r = src && src.getBoundingClientRect(); milestone(before, stats(), i); render(); if (r) fly(r, i); bump(); }
+  if (st === 'packed') { const r = src && src.getBoundingClientRect(), after = stats(); milestone(before, after, i); render();
+    if (window.DIR.onPack) window.DIR.onPack(r, i, before, after); else { if (r) fly(r, i); bump(); } }
   else render();
 }
 function bump() { const r = root().querySelector('.rig'); if (!r || RM.matches) return; r.classList.remove('puff'); void r.offsetWidth; r.classList.add('puff'); }

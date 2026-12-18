@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipsqueak · The Burrow, refined</title>
+<meta name="claude:search" content="A side-by-side comparison of three clickable phone prototypes refining one packing-app design with a hamster mascot: balanced, character first and utility first. Pick a screen and all three phones jump to it; tap items to feed the hamster and scroll to collapse its room. Also called a design variation review.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600..1000&family=Nunito+Sans:opsz,wght@6..12,400..800&display=swap">
+<style>
+:root{--bg:#0c4a50;--panel:#13656d;--ink:#fff;--mute:#e2f3f3;--gold:#ffb84e;--cream:#fff8ea}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Nunito',system-ui,sans-serif;margin:0}
+a{color:var(--gold)}
+header{max-width:1240px;margin:0 auto;padding:36px 24px 8px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+header img{width:88px}
+header h1{font-size:2rem;font-weight:900}
+header p{margin:6px 0 0;color:var(--mute);max-width:72ch}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid #ffffff22;margin-top:20px}
+.bar-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.bar label{font:800 .875rem 'Nunito',sans-serif;color:var(--mute);margin-right:6px}
+.bar button{font:800 .9rem 'Nunito',sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:0;background:#ffffff1f;color:#fff;cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--gold);color:#3b2412;box-shadow:0 3px 0 #d98a1c}
+button:focus-visible,a:focus-visible{outline:3px solid #ffd28a;outline-offset:2px}
+.grid{max-width:1240px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.var{display:flex;flex-direction:column;gap:12px}
+.phone{--w:300px;--s:.7231;width:var(--w);height:calc((var(--w) - 18px)*844/390 + 18px);margin:0 auto;border-radius:38px;padding:9px;background:#071f22;box-shadow:0 18px 40px -20px #000a}
+.scr{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative}
+.scr iframe{border:0;width:390px;height:844px;transform-origin:0 0;transform:scale(var(--s));position:absolute;top:0;left:0}
+.var h2{font-size:1.375rem;font-weight:900}
+.var h2 span{display:block;font-size:.875rem;color:var(--gold);font-weight:800}
+.var p{margin:0;color:var(--mute)}
+.var ul{margin:0;padding-left:18px;color:var(--mute);font-size:.95rem}
+.var li b{color:#fff}
+.open{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-family:'Nunito',sans-serif}
+.docs{max-width:1240px;margin:0 auto;padding:8px 24px 60px;color:var(--mute)}
+.docs a{display:inline-flex;min-height:44px;align-items:center;margin-right:18px;font-weight:800}
+</style>
+</head>
+<body>
+<header>
+  <img src="../assets/pip-sprite-thumbs-up.webp" alt="">
+  <div>
+    <h1>The Burrow, refined: three variations</h1>
+    <p>One brand, one engine, three balances of character and utility. Every phone is live: tap an item to feed Pip, swipe to pack or skip, tap ⋯ for options, tap Pip to say hi, and scroll the Trip screen to collapse his room. The production app is untouched.</p>
+  </div>
+</header>
+<div class="bar"><div class="bar-in" role="group" aria-label="Screen"><label>Screen</label><span id="scr" style="display:contents"></span></div></div>
+<main class="grid" id="grid"></main>
+<p class="docs"><a href="REVIEW.md">Design review findings</a><a href="ASSETS.md">Higgsfield asset checklist</a></p>
+<script>
+{
+const SCREENS=[['hello','Welcome'],['where','Where'],['when','When'],['type','Trip type'],['who','Who'],['list','Cheek lesson'],['trip','Trip'],['trip~','Trip, scrolled'],['half','Half packed'],['full','Main list done'],['out','Heading out'],['closet','Closet'],['history','Past trips']];
+const V=[
+ {id:'v1-balanced',n:'Balanced',t:'Variation 1',c:'Pip and the list share the screen. The room collapses into a slim bar with a mini Pip and the meter; a quest card keeps the trip summary.',l:[['List starts','62% down the first screen (4 rows visible)'],['Best for','the default app: clear and warm']]},
+ {id:'v2-character',n:'Character first',t:'Variation 2',c:'A bigger room that fills with the trip (postcard, calendar, tag, bunting), a bigger Pip, louder feeding with crumbs and poses, and Pip speaks the toasts.',l:[['List starts','79% down; 1 row visible, the room is the hero'],['Best for','delight and first impressions; slower to scan']]},
+ {id:'v3-utility',n:'Utility first',t:'Variation 3',c:'Pip lives in a short band beside the meter and his status line. 52 px rows with names and people on one line; the list starts near the top.',l:[['List starts','37% down; 7 rows visible'],['Best for','big lists and quick packing; Pip is smaller']]}
+];
+let cur='trip';
+const g=document.getElementById('grid'),sc=document.getElementById('scr');
+g.innerHTML=V.map(v=>`<article class="var" data-id="${v.id}"><div class="phone"><div class="scr"><iframe title="${v.n} prototype" src="${v.id}/index.html#trip"></iframe></div></div>
+ <h2><span>${v.t}</span>${v.n}</h2><p>${v.c}</p><ul>${v.l.map(([a,b])=>`<li><b>${a}:</b> ${b}</li>`).join('')}</ul>
+ <a class="open" href="${v.id}/index.html#trip" target="_blank" rel="noopener">Open full screen ↗</a></article>`).join('');
+sc.innerHTML=SCREENS.map(([h,l])=>`<button type="button" data-h="${h}" aria-pressed="${h===cur}">${l}</button>`).join('');
+sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.h;const scroll=cur.endsWith('~'),h=cur.replace('~','');
+ sc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ g.querySelectorAll('.var').forEach(a=>{const w=a.querySelector('iframe').contentWindow;try{w.location.hash=h;setTimeout(()=>w.scrollTo(0,scroll?520:0),120)}catch(_){}a.querySelector('.open').href=a.dataset.id+'/index.html#'+h});});
+}
+</script>
+</body>
+</html>

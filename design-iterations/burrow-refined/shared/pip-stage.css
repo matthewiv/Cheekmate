@@ -1,0 +1,39 @@
+/* PipStage: character animation only (no layout, no colour). Snappy: short moves, held poses, small overshoot. */
+.ps-slot { position: relative; }
+.ps-slot .ps-media, .ps-slot .rig { display: block; width: 100%; }
+.ps-slot .rig { transform-origin: 50% 100%; }
+
+/* idle: still most of the time, then a quick double-bob (reads as alive, not floaty) */
+.ps-idle .rig { animation: ps-idle 3.4s steps(1, end) infinite; }
+@keyframes ps-idle { 0%, 84% { transform: none } 86% { transform: translateY(-2%) scaleY(1.02) } 90% { transform: none } 92% { transform: translateY(-1.5%) } 95%, 100% { transform: none } }
+
+/* cheeks: overshoot to the new fullness in 260 ms */
+.ps-slot .rig .p-cheekL, .ps-slot .rig .p-cheekR { transition: transform .26s cubic-bezier(.3, 1.9, .5, 1); }
+
+/* gulp: squash 120 ms, stretch 120 ms, settle */
+.rig.ps-gulp, .ps-media.ps-gulp { animation: ps-gulp .36s linear; transform-origin: 50% 100%; }
+@keyframes ps-gulp { 0% { transform: none } 30% { transform: scale(1.07, .9) } 62% { transform: scale(.96, 1.06) } 100% { transform: none } }
+.rig.ps-gulp .p-mouth { animation: ps-chew .36s steps(3, end); transform-origin: 46% 43%; }
+@keyframes ps-chew { 0% { transform: scale(1.3, 1.45) } 100% { transform: scale(1) } }
+.rig.ps-pop .p-cheekL, .rig.ps-pop .p-cheekR { filter: brightness(1.05); }
+
+/* poke: ears flick and a short hop */
+.rig.ps-poke { animation: ps-hop .3s cubic-bezier(.3, 1.6, .5, 1); }
+.rig.ps-poke .p-earL { animation: ps-earL .3s steps(2, end); }
+.rig.ps-poke .p-earR { animation: ps-earR .3s steps(2, end); }
+@keyframes ps-hop { 40% { transform: translateY(-9%) scaleY(1.04) } }
+@keyframes ps-earL { 50% { transform: rotate(-14deg) } }
+@keyframes ps-earR { 50% { transform: rotate(14deg) } }
+
+/* one-shot pose over the rig */
+.ps-once { position: absolute; left: 50%; bottom: 0; width: 104%; transform: translateX(-50%); animation: ps-in .16s ease-out; }
+.ps-slot.is-once .rig { visibility: hidden; }
+@keyframes ps-in { from { transform: translateX(-50%) scale(.9) } }
+
+/* the thing being fed */
+.ps-seed { position: fixed; left: 0; top: 0; z-index: 90; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  background: var(--gold, #ffb84e); color: #3b2412; box-shadow: 0 3px 0 var(--gold-d, #d98a1c); }
+.ps-seed .mi { width: 20px; height: 20px; }
+.ps-crumb { position: fixed; left: 0; top: 0; z-index: 89; width: 7px; height: 7px; border-radius: 50%; background: var(--gold, #ffb84e); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .ps-idle .rig { animation: none; } }

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pipsqueak · The Burrow · Character first</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap">
+<link rel="stylesheet" href="../../shared/core.css">
+<link rel="stylesheet" href="../shared/pip-stage.css">
+<link rel="stylesheet" href="../shared/burrow.css">
+<style>
+/* Variation 2 · Character first: a bigger room that fills up with the trip, a bigger Pip, louder feeding, Pip speaks the toasts. */
+:root { --rmax: 380px; --rmin: 120px; --pw: 200px; --pwm: 74px; --pxm: 52px; --mx: 102px; --pbm: 16px;
+  --onb-room: clamp(290px, 46vh, 400px); --hello-room: 64vh; --onb-pip: clamp(150px, 40vw, 186px); --row: 64px; }
+.bubble { font-size: var(--t18); max-width: 52%; padding: 12px 16px; }
+.trip .bubble { top: calc(64px + var(--safe-t)); }
+.s-list .bubble { left: auto; right: 16px; top: calc(112px + var(--safe-t)); }
+.row-ic { width: 40px; height: 40px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: #fff1d6; color: #a8620f; }
+.row-ic .mi { width: 22px; height: 22px; }
+.out-stage { height: 300px; } .out-stage::before { width: 250px; height: 250px; margin-left: -125px; } .out-pip { width: 186px; }
+/* toasts become Pip talking */
+.pq-toast { background: #fff; color: var(--ink); box-shadow: 0 5px 0 var(--edge-teal); border-radius: 22px; }
+.pq-toast span { font-family: var(--font-head); font-weight: 800; }
+.pq-toast button { color: var(--teal); }
+.pq-toast-pip { width: 54px; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>window.PQ_ASSETS = '../../assets/'; window.VARIANT = { id: 'character', props: 'build', demo: 3, quest: true, react: 'all', bigFeed: true };</script>
+<script src="../shared/pip-stage.js"></script>
+<script src="../shared/burrow.js"></script>
+<script src="../../shared/core.js"></script>
+</body>
+</html>

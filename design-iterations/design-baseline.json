@@ -1,0 +1,157 @@
+{
+ "tool": "mobile-design-review",
+ "version": 1,
+ "date": "2026-12-18",
+ "app": "index.html (vanilla HTML/CSS/JS PWA)",
+ "designScore": "B",
+ "designScoreRaw": 3.2,
+ "slopScore": "A",
+ "slopScoreRaw": 3.8,
+ "categories": {
+  "navigation": "A-",
+  "anatomy": "C+",
+  "typography": "C+",
+  "color": "C+",
+  "surfaces": "B",
+  "states": "A",
+  "interaction": "B",
+  "forms": "A-",
+  "performance": "A",
+  "copy": "A-"
+ },
+ "findings": [
+  {
+   "id": "FINDING-001",
+   "impact": "high",
+   "category": "anatomy",
+   "summary": "Packing list starts below the fold on the Trip screen",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-002",
+   "impact": "medium",
+   "category": "anatomy",
+   "summary": "Floating tab bar and Pip peek cover content",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-003",
+   "impact": "medium",
+   "category": "typography",
+   "summary": "Display face drifts from both brand sources",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-004",
+   "impact": "medium",
+   "category": "typography",
+   "summary": "17 font sizes, no type tokens",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-005",
+   "impact": "medium",
+   "category": "typography",
+   "summary": "Large text breaks the pass",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-006",
+   "impact": "medium",
+   "category": "color",
+   "summary": "Primary button colour changes between setup steps",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-007",
+   "impact": "medium",
+   "category": "color",
+   "summary": "Trip-type colour overrides the brand accent",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-008",
+   "impact": "medium",
+   "category": "color",
+   "summary": "132 hex values, 222 outside tokens (tell 6)",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-009",
+   "impact": "medium",
+   "category": "surfaces",
+   "summary": "Card stack with tinted icon chips (tells 3, 4)",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-010",
+   "impact": "medium",
+   "category": "surfaces",
+   "summary": "Blur on 12 selectors, 98 shadows (tell 9)",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-011",
+   "impact": "medium",
+   "category": "interaction",
+   "summary": "Row tap opens options; packing needs the small ring",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-012",
+   "impact": "medium",
+   "category": "interaction",
+   "summary": "Pip's progression is hard to read",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-013",
+   "impact": "medium",
+   "category": "forms",
+   "summary": "Controls under 44 pt (tell 19)",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-014",
+   "impact": "medium",
+   "category": "copy",
+   "summary": "Welcome drops Pip's introduction",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-015",
+   "impact": "medium",
+   "category": "navigation",
+   "summary": "Settings is a long bottom sheet",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-016",
+   "impact": "polish",
+   "category": "copy",
+   "summary": "Setup copy less Pip-voiced than the ZIP",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-017",
+   "impact": "polish",
+   "category": "surfaces",
+   "summary": "Radius drift (tell 11)",
+   "status": "open"
+  },
+  {
+   "id": "FINDING-018",
+   "impact": "polish",
+   "category": "performance",
+   "summary": "395 KB single-file app",
+   "status": "open"
+  }
+ ],
+ "unverified": [
+  "real iOS/Android device",
+  "system Dynamic Type in installed web app",
+  "VoiceOver end to end",
+  "scroll performance on low-end hardware",
+  "dark mode screenshots"
+ ]
+}

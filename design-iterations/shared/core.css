@@ -1,0 +1,73 @@
+/* Pipsqueak prototypes: shared base. Each direction skins these with its own tokens.
+   Type system (fixed across all five): Nunito for headlines, Nunito Sans for body copy. */
+:root {
+  --font-head: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+  --spring: cubic-bezier(.3, 1.35, .5, 1);
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  --safe-t: env(safe-area-inset-top, 0px);
+  -webkit-text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: var(--font-body); font-size: 1rem; line-height: 1.45; -webkit-tap-highlight-color: transparent; overflow-x: clip; }
+h1, h2, h3, h4, .head { font-family: var(--font-head); margin: 0; line-height: 1.08; }
+p { margin: 0; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; border: 0; background: none; padding: 0; }
+img { max-width: 100%; display: block; }
+.mi { width: 1.5em; height: 1.5em; fill: currentColor; flex: none; display: block; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--focus, #1d5fd6); outline-offset: 3px; border-radius: 12px; }
+html.pq-lock body { overflow: hidden; }
+#app { min-height: 100dvh; }
+
+/* Pip rig: the app's own layered artwork; cheeks scale with progress */
+.rig { position: relative; aspect-ratio: 640 / 741; width: 100%; }
+.rig .pt { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+.rig .p-cheekL, .rig .p-cheekR { transform: scale(var(--ch, 1)); transition: transform .7s var(--spring); }
+.rig.puff .p-cheekL, .rig.puff .p-cheekR { animation: pq-puff .55s var(--spring); }
+.rig.puff { animation: pq-hop .5s var(--ease); }
+@keyframes pq-puff { 40% { transform: scale(calc(var(--ch) * 1.14)); } }
+@keyframes pq-hop { 35% { transform: translateY(-6%) scaleY(1.03); } 70% { transform: translateY(0) scaleY(.97); } }
+.bob { animation: pq-bob 3.2s ease-in-out infinite; }
+@keyframes pq-bob { 50% { transform: translateY(-3%); } }
+.sprite { user-select: none; pointer-events: none; }
+
+/* item flying into Pip's cheek */
+.pq-fly { position: fixed; left: 0; top: 0; z-index: 90; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; pointer-events: none;
+  background: var(--fly-bg, #fdb45a); color: var(--fly-ink, #3b2412); box-shadow: 0 6px 16px rgba(0,0,0,.18); }
+.pq-fly .mi { width: 22px; height: 22px; }
+
+/* swipe track: rows set --dx while dragging; directions style [data-sw] backgrounds */
+[data-swipe] { position: relative; touch-action: pan-y; }
+[data-swipe] > .sw-face { transform: translateX(var(--dx, 0)); transition: transform .25s var(--ease); position: relative; z-index: 1; }
+[data-swipe].is-swiping > .sw-face { transition: none; }
+[data-swipe] > .sw-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 22px; font-weight: 800; opacity: 0; }
+[data-swipe][data-sw] > .sw-bg { opacity: 1; }
+[data-swipe][data-sw=pack] .sw-skip, [data-swipe][data-sw=skip] .sw-pack { visibility: hidden; }
+
+/* toast region */
+.pq-live { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar-h, 0px) + 14px + var(--safe-b)); z-index: 65; display: flex; justify-content: center; pointer-events: none; padding: 0 14px; }
+.pq-toast { pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: 440px; width: 100%; min-height: 52px; padding: 8px 8px 8px 16px; animation: pq-toast .35s var(--spring); }
+.pq-toast span { flex: 1; font-weight: 700; }
+.pq-toast button { min-height: 44px; padding: 0 16px; font-weight: 800; }
+.pq-toast-pip { width: 46px; margin: -10px 0 -6px -6px; }
+@keyframes pq-toast { from { transform: translateY(16px); opacity: 0; } }
+
+/* options sheet */
+.pq-scrim { position: fixed; inset: 0; z-index: 70; background: rgba(20, 14, 8, .38); animation: pq-fade .2s; }
+.pq-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 71; margin: 0 auto; max-width: 520px; padding: 18px 16px calc(16px + var(--safe-b)); display: grid; gap: 6px; animation: pq-up .32s var(--ease); }
+.pq-sheet-h { display: flex; gap: 12px; align-items: center; padding: 4px 6px 12px; }
+.pq-sheet-h b { display: block; font-family: var(--font-head); font-size: 1.2rem; }
+.pq-sheet-h small { display: block; opacity: .75; }
+.pq-sheet-ic { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 14px; }
+.pq-sheet button { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 16px; text-align: left; font-weight: 700; }
+.pq-sheet .pq-sheet-cancel { justify-content: center; margin-top: 6px; }
+@keyframes pq-fade { from { opacity: 0; } }
+@keyframes pq-up { from { transform: translateY(100%); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+}

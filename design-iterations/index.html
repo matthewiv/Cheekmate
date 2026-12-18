@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipsqueak · Five design directions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap">
+<style>
+:root{--bg:#f4f1ec;--ink:#2e2b28;--mute:#6b645c;--line:#e2dcd3;--card:#fff;--accent:#fdb45a;--accent-ink:#3b2412}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Nunito',system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+a{color:#8a4508}
+header{max-width:1240px;margin:0 auto;padding:40px 24px 8px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center}
+header img{width:84px}
+header h1{font-size:2rem;font-weight:900}
+header p{margin:4px 0 0;color:var(--mute);max-width:70ch}
+.audit{max-width:1240px;margin:16px auto 0;padding:0 24px}
+.audit details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 20px}
+.audit summary{cursor:pointer;font:800 1.05rem 'Nunito',sans-serif;min-height:44px;display:flex;align-items:center;gap:12px}
+.score{display:inline-flex;gap:8px}
+.score b{background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:.9rem}
+.audit ul{margin:8px 0 4px;padding-left:20px}
+.audit li{margin:4px 0}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:1px solid var(--line);margin-top:24px}
+.bar-in{max-width:1240px;margin:0 auto;padding:10px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.bar label{font:800 .85rem 'Nunito',sans-serif;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{font:700 .9rem 'Nunito',sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.seg button:focus-visible,.open:focus-visible,summary:focus-visible{outline:3px solid #8a4508;outline-offset:2px}
+.view{margin-left:auto;display:flex;gap:6px}
+.grid{max-width:1640px;margin:0 auto;padding:24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(282px,1fr));gap:24px}
+.grid.one{grid-template-columns:minmax(0,420px) minmax(0,1fr);max-width:1000px}
+.grid.one .dir:not(.sel){display:none}
+.dir{display:flex;flex-direction:column;gap:12px}
+.phone{--w:282px;--s:.677;width:var(--w);height:calc((var(--w) - 18px)*844/390 + 18px);margin:0 auto;border-radius:38px;padding:9px;background:#1c1a18;box-shadow:0 18px 40px -20px #0006}
+.grid.one .phone{--w:390px;--s:.9538}
+.phone .scr{width:100%;height:100%;border-radius:30px;overflow:hidden;position:relative}
+.phone iframe{border:0;width:390px;height:844px;transform-origin:0 0;transform:scale(var(--s));position:absolute;top:0;left:0}
+.meta h2{font-size:1.35rem;font-weight:900;display:flex;gap:10px;align-items:baseline}
+.meta h2 span{font-size:.85rem;color:var(--mute);font-weight:800}
+.meta p{margin:4px 0 8px;color:var(--mute);font-size:.95rem}
+.sw{display:flex;gap:4px;margin:6px 0}
+.sw i{width:26px;height:26px;border-radius:8px;border:1px solid #0002}
+.dials{display:flex;gap:12px;font-size:.82rem;color:var(--mute)}
+.dials b{color:var(--ink)}
+.note{font-size:.85rem;background:#fff5e4;border-left:3px solid var(--accent);padding:6px 10px;border-radius:6px;margin:8px 0}
+.open{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-family:'Nunito',sans-serif}
+.pick{display:inline-flex;align-items:center;min-height:44px;margin-left:12px;font:800 .9rem 'Nunito',sans-serif;background:none;border:0;color:#8a4508;cursor:pointer;text-decoration:underline}
+footer{max-width:1240px;margin:0 auto;padding:16px 24px 60px;color:var(--mute);font-size:.9rem}
+@media (max-width:700px){.grid.one{grid-template-columns:1fr}.grid.one .phone{--w:330px;--s:.8}}
+</style>
+</head>
+<body>
+<header>
+  <img src="assets/pip-sprite-wave.webp" alt="">
+  <div>
+    <h1>Pipsqueak: five design directions</h1>
+    <p>Each direction is an isolated, clickable prototype built on the same content and mechanics: onboarding, the Trip screen, packing (pack, skip, pack last, need to buy, undo), Pip’s cheeks filling up, and Heading out. The production app is untouched. Headlines use Nunito and body copy uses Nunito Sans.</p>
+  </div>
+</header>
+
+<section class="audit" aria-label="Audit summary">
+  <details>
+    <summary>Audit of the current app <span class="score"><b>Design B</b><b>AI slop A</b></span></summary>
+    <ul>
+      <li><strong>High:</strong> on the Trip screen the packing list starts below the fold (F-001).</li>
+      <li>The floating tab bar covers the last rows; font drift and 17 font sizes; layout breaks at 130% text size (F-002 to F-005).</li>
+      <li>Accent colour changes between steps and trip types; 132 hex values; heavy blur and shadows (F-006 to F-010).</li>
+      <li>Packing needs the small ring; tapping the row opens options. Pip’s progress is hard to read (F-011, F-012).</li>
+      <li>Some controls are under 44 pt; the welcome skips Pip’s intro; Settings is a long sheet (F-013 to F-015).</li>
+      <li>Navigation is sound: keep the three tabs and their order. HIG Doctor: mostly false positives; the welcome video has no captions track.</li>
+    </ul>
+    <p>Full report: <a href="AUDIT.md">AUDIT.md</a></p>
+  </details>
+</section>
+
+<div class="bar">
+  <div class="bar-in">
+    <label id="scr-l">Screen</label>
+    <div class="seg" role="group" aria-labelledby="scr-l" id="screens"></div>
+    <div class="view seg" role="group" aria-label="Layout">
+      <button type="button" data-view="all" aria-pressed="true">All five</button>
+      <button type="button" data-view="one" aria-pressed="false">One at a time</button>
+    </div>
+  </div>
+</div>
+
+<main class="grid" id="grid"></main>
+
+<footer>Prototypes load fonts from Google Fonts, so they need an internet connection. Tap inside a phone to use it: tap or swipe rows to pack, use ⋯ (or press and hold in Cheek Meter) for options. Dark mode is not included in these explorations.</footer>
+
+<script>
+const SCREENS=[['hello','Welcome'],['where','Where'],['when','When'],['type','Trip type'],['who','Who'],['list','Starter list'],['trip','Trip, empty'],['half','Half packed'],['full','Full'],['out','Heading out'],['closet','Closet'],['history','Past trips']];
+const DIRS=[
+ {id:'1-pocket-pal',n:'Pocket Pal',c:'Closest to the reference onboarding: calm off-white, goldenrod accent, Pip in a cream disc above a plain list. The safest evolution of today’s app.',sw:['#fbfbfa','#fdb45a','#fff3e2','#2e2b28','#a3540e'],d:[4,4,4]},
+ {id:'2-burrow',n:'The Burrow',c:'Pip lives in a cozy room with a wheel and talks to you in a speech bubble. Packing is a quest board with a goldenrod meter and chunky, tactile buttons.',sw:['#a7d8dd','#13656d','#ffb84e','#fff8ea','#123a3f'],d:[7,6,6]},
+ {id:'3-field-notes',n:'Field Notes',c:'A travel journal: luggage-tag chips, a taped polaroid of Pip, a passport stamp for each finished group, ticket-stub lists and notebook tabs.',sw:['#f6eedf','#e8613f','#ffc76e','#2c6d72','#22364a'],d:[8,5,5]},
+ {id:'4-color-block',n:'Color Block',c:'Bold blocks of colour with ink outlines. Groups are tiles; open one to pack a card at a time (packed, skip, pack last), or switch to the full list.',sw:['#fbf3e4','#f57550','#ffb84e','#90c6cf','#171513'],d:[9,6,5],note:'Adds a one-card-at-a-time deck. The full list stays one tap away.'},
+ {id:'5-cheek-meter',n:'Cheek Meter',c:'Pip is the progress bar. A huge Pip, a big percentage, and pastel columns that fill for each person (and filter the list). Items are seeds you tap to feed Pip.',sw:['#fff3e6','#fdb45a','#f9c9cf','#c4e7e1','#3a2418'],d:[8,8,6],note:'Replaces swipe with tap to pack and press-and-hold for options. Needs your approval.'}
+];
+let cur='trip';
+const grid=document.getElementById('grid');
+grid.innerHTML=DIRS.map((x,i)=>`<article class="dir${i===0?' sel':''}" data-dir="${x.id}">
+ <div class="phone"><div class="scr"><iframe title="${x.n} prototype" src="${x.id}/index.html#${cur}" loading="lazy"></iframe></div></div>
+ <div class="meta"><h2>${x.n}<span>${i+1} of 5</span></h2><p>${x.c}</p>
+ <div class="sw" aria-label="Palette">${x.sw.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('')}</div>
+ <div class="dials"><span>Variance <b>${x.d[0]}</b></span><span>Motion <b>${x.d[1]}</b></span><span>Density <b>${x.d[2]}</b></span></div>
+ ${x.note?`<div class="note">${x.note}</div>`:''}
+ <a class="open" href="${x.id}/index.html#${cur}" target="_blank" rel="noopener">Open full screen ↗</a><button type="button" class="pick" data-pick="${i}">View alone</button></div>
+</article>`).join('');
+const sc=document.getElementById('screens');
+sc.innerHTML=SCREENS.map(([h,l])=>`<button type="button" data-h="${h}" aria-pressed="${h===cur}">${l}</button>`).join('');
+sc.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.h;
+ sc.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ grid.querySelectorAll('.dir').forEach(a=>{const f=a.querySelector('iframe');try{f.contentWindow.location.hash=cur}catch(_){f.src=a.dataset.dir+'/index.html#'+cur}
+  a.querySelector('.open').href=a.dataset.dir+'/index.html#'+cur});});
+const vb=document.querySelectorAll('[data-view]');
+function setView(v){grid.classList.toggle('one',v==='one');vb.forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===v))}
+vb.forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+grid.addEventListener('click',e=>{const p=e.target.closest('[data-pick]');if(!p)return;
+ grid.querySelectorAll('.dir').forEach((a,i)=>a.classList.toggle('sel',i==+p.dataset.pick));setView('one');scrollTo({top:grid.offsetTop-80,behavior:'smooth'})});
+</script>
+</body>
+</html>

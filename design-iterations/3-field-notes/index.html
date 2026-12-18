@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pipsqueak · Direction 3 · Field Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap">
+<link rel="stylesheet" href="../shared/core.css">
+<style>
+/* DIRECTION 3 · FIELD NOTES
+   Concept: Pip's travel journal. Warm paper, luggage tags for choices, ticket stubs for the list,
+   Pip as a die-cut sticker taped into the page, and a passport stamp for every group you finish.
+   Dials: expression 8 · motion 5 · density 5 */
+:root{--paper:#f6eedf;--paper2:#fffaf1;--ink:#22364a;--mute:#5d6b78;--coral:#e8613f;--coral-t:#b4421f;--tape:#ffc76e;--peach:#f9cfae;--teal:#2c6d72;--rule:#e4d7c1;--focus:#b4421f;--fly-bg:#e8613f;--fly-ink:#fff;--tabbar-h:74px}
+body{background:var(--paper);color:var(--ink);background-image:radial-gradient(#00000008 1px,transparent 1.2px);background-size:7px 7px}
+.note{font-family:var(--font-head);font-style:italic;font-weight:700;color:var(--coral-t)}
+.label{font:900 .72rem var(--font-head);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.btn{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;border-radius:14px;background:var(--ink);color:var(--paper2);font:900 1.15rem var(--font-head);letter-spacing:.02em}
+.btn::before{content:"";position:absolute;inset:5px;border:1.5px dashed #ffffff55;border-radius:10px;pointer-events:none}
+.btn:active{transform:scale(.98)}
+.btn:disabled{background:#cfc5b4;color:#6d6455;cursor:default}
+.iconbtn{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink)}
+.sticker{filter:drop-shadow(0 0 0 #fff) drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 6px 8px #0002)}
+.taped{position:relative}
+.taped::before,.taped::after{content:"";position:absolute;width:74px;height:24px;background:#ffc76ecc;z-index:3;box-shadow:0 1px 2px #0001}
+.taped::before{top:-8px;left:10%;transform:rotate(-8deg)}
+.taped::after{top:-6px;right:8%;transform:rotate(7deg)}
+
+/* onboarding */
+.onb{min-height:100dvh;max-width:520px;margin:0 auto;padding:calc(10px + var(--safe-t)) 22px calc(20px + var(--safe-b));display:flex;flex-direction:column}
+.onb-top{display:flex;align-items:center;justify-content:space-between;height:48px}
+.page-no{font:italic 700 .95rem var(--font-head);color:var(--mute)}
+.onb .pipcard{align-self:center;width:150px;margin:6px 0 10px;transform:rotate(-3deg)}
+.onb .pipcard .sprite{width:100%}
+.onb h1{font-weight:900;font-size:clamp(1.9rem,8vw,2.3rem);letter-spacing:-.015em;text-wrap:balance}
+.onb .sub{margin:6px 0 20px}
+.onb .body{display:grid;gap:20px}
+.onb .btn{margin-top:auto}
+.onb .body+.btn{margin-top:28px}
+.s-hello{justify-content:center;text-align:center}
+.s-hello .pipcard{width:min(66vw,260px);margin:auto 0 18px;transform:rotate(-4deg)}
+.s-hello h1{font-size:clamp(2.3rem,10vw,2.8rem)}
+.s-hello .btn{margin-top:28px}
+.f{display:grid;gap:4px}
+.f-label{font:900 .72rem var(--font-head);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.f-hint{font:italic 700 .95rem var(--font-head);color:var(--coral-t);margin-top:6px}
+.f-input{min-height:56px;border:0;border-bottom:2.5px solid var(--ink);background:transparent;padding:0 2px;font:800 1.5rem var(--font-head);color:var(--ink);outline:none;border-radius:0}
+.f-input::placeholder{color:#b9ad99;font-style:italic}
+.f-input:focus{border-bottom-color:var(--coral)}
+/* luggage tags */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.chip,.type{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:6px 18px 6px 34px;background:var(--paper2);border:2px solid var(--ink);border-radius:8px 18px 18px 8px;font:800 1rem/1.1 var(--font-head);color:var(--ink);clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%)}
+.chip::before,.type::before{content:"";position:absolute;left:14px;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;border:2px solid var(--ink);background:var(--paper)}
+.chip .mi{width:18px;height:18px}
+.chip[aria-pressed=true],.type[aria-pressed=true]{background:var(--coral);border-color:var(--coral);color:#fff}
+.chip[aria-pressed=true]::before,.type[aria-pressed=true]::before{border-color:#fff}
+.stepper{display:inline-flex;align-items:center;gap:4px;margin-top:6px}
+.stepper button{width:52px;height:52px;border-radius:50%;border:2px solid var(--ink);font:900 1.5rem var(--font-head)}
+.stepper button:disabled{opacity:.35}
+.stepper output{min-width:64px;text-align:center;font:900 2.4rem var(--font-head)}
+.types{display:flex;flex-wrap:wrap;gap:12px}
+.type{min-height:60px;font-size:1.05rem}
+.type .type-ic .mi{width:22px;height:22px}
+.ppl{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pp{display:flex;align-items:center;padding-left:14px;border:2px solid var(--ink);border-radius:99px;font-weight:800;background:var(--paper2)}
+.pp small{font-style:italic;color:var(--coral-t)}
+.pp button{width:44px;height:44px;display:grid;place-items:center}
+.pp .mi{width:18px;height:18px}
+.padd{display:grid;gap:6px}
+.lp{list-style:none;margin:0;padding:0}
+.lp-g{display:flex;gap:12px;padding:12px 0;border-bottom:1.5px dashed var(--rule)}
+.lp-ic{width:40px;height:40px;border-radius:50%;border:2px dashed var(--coral);color:var(--coral-t);display:grid;place-items:center;flex:none}
+.lp-ic .mi{width:20px;height:20px}
+.lp-t b{font:900 1.05rem var(--font-head)}
+.lp-t small{display:block;color:var(--mute);font-size:.9rem}
+.s-list .pipcard{width:110px;position:absolute;right:18px;top:calc(46px + var(--safe-t));transform:rotate(6deg)}
+.s-list h1{padding-right:110px}
+.s-list .btn{position:sticky;bottom:calc(12px + var(--safe-b))}
+
+/* trip page */
+.page{max-width:560px;margin:0 auto;padding:calc(8px + var(--safe-t)) 18px calc(var(--tabbar-h) + 30px + var(--safe-b))}
+.bar{display:flex;align-items:center;justify-content:space-between;height:52px}
+.tsw{display:flex;align-items:center;gap:2px;min-height:44px;font:900 1.05rem var(--font-head)}
+.tsw .mi{width:20px;height:20px}
+.dateline{display:flex;gap:10px;align-items:center;margin:2px 0 4px}
+.dateline .label{color:var(--coral-t)}
+.ptitle{font-weight:1000;font-size:clamp(2.3rem,11vw,3rem);letter-spacing:-.03em;line-height:1}
+.spread{display:grid;grid-template-columns:140px minmax(0,1fr);gap:14px;margin:16px 0 8px;align-items:start}
+.polaroid{background:#fff;padding:8px 8px 10px;transform:rotate(-3deg);box-shadow:0 8px 18px -8px #0004}
+.polaroid .shot{background:var(--peach);aspect-ratio:1;overflow:hidden;position:relative}
+.polaroid .rig{position:absolute;width:128%;left:-14%;top:4%}
+.polaroid figcaption{font:italic 800 .95rem var(--font-head);color:var(--ink);text-align:center;margin-top:6px}
+.stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.stamp{aspect-ratio:1;border-radius:50%;border:2px dashed #c8b89e;display:grid;place-items:center;align-content:center;text-align:center;color:var(--mute);font:900 .56rem/1.1 var(--font-head);letter-spacing:.04em;text-transform:uppercase;padding:4px}
+.stamp .mi{width:20px;height:20px;margin:0 auto 2px}
+.stamp.done{border:3px double var(--coral);color:var(--coral-t);transform:rotate(-10deg);background:#e8613f12}
+.stamps-note{grid-column:1/-1;font:italic 700 .9rem var(--font-head);color:var(--mute);margin-top:2px}
+.sayline{font:italic 800 1.05rem/1.35 var(--font-head);color:var(--coral-t);margin:4px 0 12px}
+.flt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px -18px 6px;padding:4px 18px 8px}
+.flt-b{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid var(--ink);font-weight:800;white-space:nowrap}
+.flt-b[aria-pressed=true]{background:var(--ink);color:var(--paper2)}
+/* ticket stubs */
+.ticket{position:relative;margin:16px 0;background:var(--paper2);border-radius:14px;box-shadow:0 1px 0 #0000000d,0 8px 20px -12px #0003;
+  -webkit-mask:radial-gradient(circle 10px at 0 34px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 34px,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 10px at 0 34px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 10px at 100% 34px,#0000 98%,#000) right/51% 100% no-repeat}
+.ticket-h{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 12px;border-bottom:2px dashed var(--rule)}
+.ticket-h h2{font-weight:900;font-size:1.2rem}
+.ticket-h .label{color:var(--coral-t)}
+.rows{list-style:none;margin:0;padding:0 6px}
+.row{border-bottom:1.5px dashed var(--rule);overflow:hidden}
+.row:last-child{border-bottom:0}
+.row .sw-face{display:flex;align-items:center;background:var(--paper2)}
+.row-main{flex:1;display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 10px;text-align:left}
+.row-ic{color:var(--teal);display:grid;place-items:center;width:28px;flex:none}
+.row-ic .mi{width:22px;height:22px}
+.row-txt{flex:1}
+.row-txt b{display:block;font:800 1.05rem var(--font-head)}
+.row-txt small{display:block;color:var(--mute);font-size:.86rem}
+.row-qty{white-space:nowrap;font:italic 800 .95rem var(--font-head);color:var(--coral-t)}
+.row-check{width:34px;height:34px;border:2px solid var(--ink);border-radius:8px;display:grid;place-items:center;color:transparent;flex:none;transform:rotate(-3deg)}
+.row-check .mi{width:24px;height:24px}
+.row.is-packed .row-check{border-color:var(--coral);color:var(--coral);background:#e8613f14}
+.row.is-packed .row-txt b{text-decoration:line-through;text-decoration-color:var(--coral);text-decoration-thickness:2.5px;color:var(--mute)}
+.row.is-just .row-check{animation:fn-stamp .45s var(--spring)}
+@keyframes fn-stamp{0%{transform:scale(1.8) rotate(-18deg);opacity:0}}
+.row-more{width:44px;height:44px;display:grid;place-items:center;color:var(--mute)}
+.sw-bg{background:var(--coral);color:#fff}
+[data-sw=skip]>.sw-bg{background:#d8ccb7;color:var(--ink)}
+.sw-bg span{display:flex;align-items:center;gap:6px;font-family:var(--font-head);font-weight:900;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
+.ticket.last{background:#fff3df}
+.ticket.last .row .sw-face{background:#fff3df}
+.outcta{margin:4px 0 10px}
+details.ticket>summary{list-style:none;cursor:pointer}
+details.ticket>summary::-webkit-details-marker{display:none}
+.donenote{font:italic 800 1.1rem var(--font-head);color:var(--teal);padding:10px 2px}
+
+/* notebook index tabs */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;justify-content:center;gap:4px;padding:0 10px calc(var(--safe-b));background:linear-gradient(transparent 0,transparent 12px,var(--ink) 12px)}
+.tab{flex:0 1 128px;min-height:64px;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:900 .8rem var(--font-head);color:var(--ink);transform:translateY(10px);transition:transform .2s var(--ease)}
+.tab:nth-child(1){background:var(--peach)}
+.tab:nth-child(2){background:var(--tape)}
+.tab:nth-child(3){background:#b9dcd7}
+.tab .mi{width:24px;height:24px}
+.tab[aria-current=page]{transform:translateY(0);box-shadow:0 -4px 10px #0002}
+
+/* heading out: passport page */
+.out{position:fixed;inset:0;z-index:60;background:var(--paper);overflow:auto;animation:pq-up .4s var(--ease)}
+.out-in{max-width:520px;margin:0 auto;padding:calc(10px + var(--safe-t)) 20px calc(26px + var(--safe-b))}
+.out .top{display:flex;justify-content:space-between;align-items:center}
+.out .depart{display:inline-block;border:3px double var(--coral);color:var(--coral-t);font:1000 1rem var(--font-head);letter-spacing:.2em;padding:6px 12px;border-radius:8px;transform:rotate(-6deg)}
+.out .case{width:190px;margin:10px auto 0;transform:rotate(2deg)}
+.out h1{font-weight:1000;font-size:2.6rem;text-align:center;letter-spacing:-.03em}
+.out .sayline{text-align:center}
+.out .btn{margin-top:18px}
+
+.plain{max-width:560px;margin:0 auto;padding:calc(16px + var(--safe-t)) 18px calc(var(--tabbar-h) + 30px)}
+.plain h1{font-weight:1000;font-size:2.4rem;letter-spacing:-.03em;margin:8px 0 14px}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;gap:12px;align-items:center;padding:14px 2px;border-bottom:1.5px dashed var(--rule)}
+.cl b{font:900 1.05rem var(--font-head)}
+.cl small{display:block;color:var(--mute);font-size:.88rem}
+.empty{text-align:center;padding:24px 10px}
+.empty img{width:170px;margin:0 auto 14px;transform:rotate(-4deg)}
+.empty h2{font-weight:900;font-size:1.5rem}
+
+.pq-toast{background:var(--ink);color:var(--paper2);border-radius:12px;box-shadow:0 10px 24px -10px #0006}
+.pq-toast button{color:var(--tape)}
+.pq-sheet{background:var(--paper2);border-radius:22px 22px 0 0}
+.pq-sheet-ic{border:2px dashed var(--coral);color:var(--coral-t);border-radius:50%}
+.pq-sheet button{border-bottom:1.5px dashed var(--rule);border-radius:0}
+.pq-sheet button .mi{color:var(--coral-t)}
+.pq-sheet .pq-sheet-cancel{border:2px solid var(--ink);border-radius:14px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.DIR = {
+  onb(H) {
+    const o = H.onbStep(), S = H.S;
+    if (o.k === 'hello') return `<main class="onb s-hello"><div class="pipcard taped">${H.sprite('wave', 'sticker', 'Pip waving hello')}</div><p class="label">Page one</p><h1 style="margin-top:6px">${o.h}<br>${o.h2}</h1><p class="note" style="margin-top:10px">Let’s write this trip down together.</p><button type="button" class="btn" data-act="next">Open the journal</button></main>`;
+    const label = o.k === 'list' ? 'Start packing' : o.k === 'who' && !S.trip.people.length ? 'Just me' : 'Continue';
+    return `<main class="onb s-${o.k}"><div class="onb-top"><button type="button" class="iconbtn" data-act="back" aria-label="Back">${H.icon('arrow_back')}</button><span class="page-no">page ${o.n + 1} of ${o.of + 1}</span></div>
+      ${o.k === 'list' ? '' : `<div class="pipcard">${H.sprite(o.pip, 'sticker')}</div>`}${o.k === 'list' ? `<div class="pipcard">${H.sprite(o.pip, 'sticker')}</div>` : ''}
+      <h1 tabindex="-1">${H.esc(o.h)}</h1>${o.h2 ? `<p class="note sub">${o.h2}</p>` : '<div style="height:18px"></div>'}
+      <div class="body">${H.fields()}</div><button type="button" class="btn" data-act="next"${o.canNext ? '' : ' disabled'}>${label}</button></main>`;
+  },
+  tabs(H) { return `<nav class="tabs" aria-label="Sections">${H.tabs().map(t => `<button type="button" class="tab" data-act="tab" data-v="${t.id}"${t.active ? ' aria-current="page"' : ''}>${H.icon(t.icon)}${t.label}</button>`).join('')}</nav>`; },
+  trip(H) {
+    const st = H.stats(), d = H.dates(), sx = H.sections(), S = H.S, gs = H.groupStats();
+    const stamps = gs.slice(0, 6).map(g => { const done = g.done === g.total; return `<li class="stamp${done ? ' done' : ''}" aria-label="${g.g}: ${g.done} of ${g.total}${done ? ', stamped' : ''}">${H.icon(g.icon)}${done ? 'Packed' : `${g.done}/${g.total}`}<br>${g.g}</li>`; }).join('');
+    const ticket = (title, sub, items, cls = '') => `<section class="ticket ${cls}"><div class="ticket-h"><h2>${title}</h2><span class="label">${sub}</span></div><ul class="rows">${items.map(i => H.row(i)).join('')}</ul></section>`;
+    return `<main class="page"><div class="bar"><button type="button" class="tsw" aria-label="Switch trip, current trip ${H.esc(S.trip.dest)}">${H.icon('menu_book')}&nbsp;Trips${H.icon('expand_more')}</button><button type="button" class="iconbtn" aria-label="Settings">${H.icon('settings')}</button></div>
+      <div class="dateline"><span class="label">${H.esc(d.startTxt)} · ${H.TYPES[S.trip.type].n} · ${S.trip.nights} nights</span></div>
+      <h1 class="ptitle">${H.esc(S.trip.dest)}</h1>
+      <div class="spread"><figure class="polaroid taped" style="margin:0"><div class="shot">${H.rig()}</div><figcaption>${st.done} of ${st.total} in my cheeks</figcaption></figure>
+        <div><ul class="stamps" style="list-style:none;margin:0;padding:0" aria-label="Group stamps">${stamps}</ul><p class="stamps-note">A stamp for every group you finish.</p></div></div>
+      <p class="sayline">“${H.esc(H.status(st))}”</p>
+      ${H.filters()}
+      ${sx.groups.map(g => ticket(g.g, `${g.items.length} to pack`, g.items)).join('')}
+      ${sx.groups.length ? '' : `<p class="donenote">Main list: all stamped.</p>`}
+      ${st.lastTotal ? ticket('Pack last', `${st.lastTotal - st.lastDone} to grab`, sx.last, 'last') + `<div class="outcta"><button type="button" class="btn" data-act="out">${H.icon('luggage')}Heading out</button></div>` : ''}
+      ${sx.get.length ? ticket('Buy or prep', `${sx.get.length}`, sx.get) : ''}
+      ${sx.packed.length ? `<details class="ticket"><summary class="ticket-h"><h2>Packed</h2><span class="label">${sx.packed.length} · show</span></summary><ul class="rows">${sx.packed.map(i => H.row(i)).join('')}</ul></details>` : ''}
+    </main>${this.tabs(H)}`;
+  },
+  out(H) {
+    const st = H.stats(), last = H.S.items.filter(i => i.last && i.st !== 'skip');
+    return `<div class="out" role="dialog" aria-modal="true" aria-labelledby="out-h"><div class="out-in"><div class="top"><span class="depart">Departure</span><button type="button" class="iconbtn" data-act="outclose" aria-label="Close">${H.icon('close')}</button></div>
+      <img class="case sticker" src="${H.asset(st.all ? 'suitcase-full.webp' : 'suitcase.webp')}" alt="Pip sitting on the suitcase">
+      <h1 id="out-h">Heading out</h1><p class="sayline">“${st.all ? 'Cheeks full. Let’s go.' : `Grab these on the way out. ${st.lastDone} of ${st.lastTotal}.`}”</p>
+      <section class="ticket last"><div class="ticket-h"><h2>Last-minute things</h2><span class="label">${H.esc(H.dates().when)}</span></div><ul class="rows">${last.map(i => H.row(i)).join('')}</ul></section>
+      <button type="button" class="btn" data-act="outclose">${st.all ? 'Lock up' : 'Back to the list'}</button></div></div>`;
+  },
+  closet(H) { return `<main class="plain"><p class="label">Everything you own for trips</p><h1>Closet</h1><ul class="cl">${H.closetData().map(c => `<li><span class="lp-ic">${H.icon(c.icon)}</span><span><b>${c.g}</b><small>${c.items.length} things · ${H.esc(c.items.slice(0, 3).join(', '))}</small></span></li>`).join('')}</ul></main>${this.tabs(H)}`; },
+  history(H) { return `<main class="plain"><p class="label">The journal so far</p><h1>Past trips</h1><div class="empty"><img class="sticker" src="${H.asset('pip-empty.webp')}" alt=""><h2>Nothing here yet</h2><p class="note">Finish a trip and I’ll keep it.</p></div></main>${this.tabs(H)}`; }
+};
+</script>
+<script src="../shared/core.js"></script>
+</body>
+</html>

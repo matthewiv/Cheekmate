@@ -509,7 +509,7 @@ html body .ckg button[aria-pressed=true] .ckok { background: var(--bw-gold); bor
 html body .ckg button.ckrm { opacity: 1; color: var(--bw-cmute); background: none; box-shadow: none; }
 
 /* ---------- known issue · "changes aren't saving": a floating card, not a block that shoves the cage and board ---------- */
-html body .sfail { position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(var(--v-tabbar-h) + 14px + env(safe-area-inset-bottom)); z-index: 60; max-width: 520px; margin: 0 auto;
+html body .sfail { position: fixed; top: calc(64px + env(safe-area-inset-top)); left: 12px; right: 12px; bottom: auto; z-index: 60;   /* under the trip switcher / settings row; the toast keeps the bottom */ max-width: 520px; margin: 0 auto;
   display: grid; grid-template-columns: 1fr 1fr; gap: var(--bw-s2); padding: 14px; border-radius: var(--v-r-l); background: var(--bw-card); color: var(--bw-cink);
   box-shadow: 0 5px 0 var(--bw-edge), 0 14px 28px -12px #0008; font: 700 var(--v-t16)/1.35 var(--bw-body); }
 html body .sfail[hidden] { display: none; }
@@ -519,7 +519,7 @@ html body .sfail button { min-height: var(--bw-ctl-h); padding: 0 12px; border: 
 html body .sfail button[data-act=sretry] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
 html body .sfail button[data-act=sbackup] { background: var(--bw-tile); color: var(--bw-cink); box-shadow: inset 0 0 0 2px var(--bw-sand), 0 3px 0 var(--bw-sand); }
 html body .sfail button:active { transform: translateY(2px); }
-body:is(.onbo, .wel) .sfail { bottom: calc(14px + env(safe-area-inset-bottom)); }
+body:is(.onbo, .wel) .sfail { top: calc(12px + env(safe-area-inset-top)); }
 
 /* ---------- celebration card: Share is a real secondary button (was pale text on a translucent fill) ---------- */
 html body #cheers .chbtn button:not(.pri) { min-height: var(--bw-btn-h); border-radius: var(--v-r-m); background: #fff; color: var(--bw-teal-d); box-shadow: 0 5px 0 var(--bw-on-teal-edge); font: 900 var(--v-t18) var(--bw-head); }
@@ -602,7 +602,7 @@ html body #app .hero .remind { margin-top: 0; min-height: var(--bw-ctl-h); justi
 html body #app .hero .remind.on { white-space: normal; padding: 10px 14px; }
 
 /* ---------- packing rows: packed reads as done without shouting (one strike on the name, quiet details) ---------- */
-html body .list .it.done .nm .sub, html body .list .it.done .sub { text-decoration: none; }
+html body .list .it.done .nm .sub { display: inline-block; width: 100%; vertical-align: top; text-decoration: none; }   /* an atomic box stops the name's strike from running through the names line */
 html body .list .it.done .qty { color: var(--bw-cmute); }
 html body .list .it.done .badge { opacity: .6; }
 html body .list .it.done .nm { text-decoration-color: color-mix(in srgb, var(--bw-cmute) 70%, transparent); }
@@ -635,3 +635,20 @@ html body .hcard .hc-like:active { transform: translateY(3px); box-shadow: inset
 html body .pvd { gap: var(--bw-s2); }
 html body .pvd button { min-height: var(--bw-ctl-h); padding: 0 14px; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink); box-shadow: inset 0 0 0 2px var(--bw-sand); font: 800 var(--v-t14) var(--bw-head); }
 html body .pvd button[aria-pressed=true] { background: color-mix(in srgb, var(--bw-danger) 12%, var(--bw-tile)); color: var(--bw-danger); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bw-danger) 40%, transparent); }
+
+/* ---------- onboarding · "Look right?": label above value (labels as onboarding's field labels), Edit as a compact chip ---------- */
+html body .v-onb .osum > div { padding: 12px 12px 12px 16px; min-height: 64px; }
+html body .v-onb .osum > div > span { font: 700 var(--v-t16)/1.35 var(--bw-body); color: var(--bw-cink); min-width: 0; overflow-wrap: anywhere; }
+html body .v-onb .osum small { margin-bottom: 2px; font: 900 var(--v-t13) var(--bw-head); color: var(--v-teal); letter-spacing: 0; }
+html body .v-onb .osum button { flex: none; min-height: 40px; padding: 0 14px; border-radius: var(--v-r-s); background: var(--v-teal-l); color: var(--v-teal-d); font: 800 var(--v-t14) var(--bw-head); position: relative; }
+html body .v-onb .osum button::after { content: ""; position: absolute; inset: -2px -2px; }
+html body .v-onb .osum button:active { transform: translateY(1px); background: #c6e5e5; }
+
+/* ---------- Closet / Past trips: the sticky header is solid teal, so the settings button no longer floats over the list ---------- */
+html body:is([data-view=closet], [data-view=history]) header.top { background: var(--bw-teal); }
+
+/* ---------- add-item forms: one focus treatment (teal ring on the field), real field chips for category / person ---------- */
+html body .add input[type=text]:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--bw-teal) !important; }
+html body .add select { min-height: var(--bw-ctl-h); padding: 0 34px 0 12px; border: 0; border-radius: var(--v-r-s); background-color: var(--bw-tile); color: var(--bw-cink);
+  box-shadow: inset 0 0 0 2px var(--bw-sand); font: 700 var(--v-t14) var(--bw-body); background-position: right 10px center; }
+html body .add select:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--bw-teal); }

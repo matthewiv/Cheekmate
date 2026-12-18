@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pipsqueak · Direction 2 · The Burrow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap">
+<link rel="stylesheet" href="../shared/core.css">
+<style>
+/* DIRECTION 2 · THE BURROW
+   Concept: Pip lives in his illustrated room at the top of every screen; the checklist below is a cozy game board.
+   Powder-blue walls, deep-teal panels, goldenrod progress, chunky "pressable" 3D buttons. Packing is a daily quest.
+   Dials: expression 7 · motion 6 · density 6 */
+:root{--wall:#a7d8dd;--teal:#13656d;--teal-d:#0c4a50;--teal-l:#d9efef;--gold:#ffb84e;--gold-d:#d98a1c;--cream:#fff8ea;--ink:#123a3f;--mute:#4f6b6e;--card:#fff;--focus:#0c4a50;--fly-bg:#ffb84e;--tabbar-h:78px}
+body{background:var(--teal);color:var(--ink)}
+.press{transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.press:active{transform:translateY(4px)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:60px;border-radius:20px;background:var(--gold);color:#3b2412;font:900 1.2rem var(--font-head);box-shadow:0 6px 0 var(--gold-d)}
+.btn:active{box-shadow:0 2px 0 var(--gold-d)}
+.btn:disabled{background:#dfe8e8;color:#6d8587;box-shadow:0 6px 0 #c1d0d1;cursor:default}
+.btn.alt{background:#fff;color:var(--teal-d);box-shadow:0 6px 0 #c9dcdc}
+.iconbtn{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:#ffffffcc;color:var(--teal-d);box-shadow:0 3px 0 #0001}
+
+/* Pip's room */
+.room{position:relative;height:var(--rh,320px);background:var(--wall) url(../assets/cage-back.webp) center 38%/cover no-repeat;overflow:hidden}
+.room::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(#0000,#0002)}
+.room .wheel{position:absolute;inset:0;background:url(../assets/cage-wheel.webp) center 38%/cover no-repeat;opacity:.95}
+.room .pip{position:absolute;left:50%;bottom:6px;width:var(--pw,170px);transform:translateX(-50%);z-index:2}
+.room .bubble{position:absolute;z-index:3;left:16px;top:calc(58px + var(--safe-t));max-width:58%;background:#fff;border-radius:18px;padding:10px 14px;font:800 .98rem/1.3 var(--font-head);color:var(--ink);box-shadow:0 4px 0 #0000001a}
+.room .bubble::after{content:"";position:absolute;right:26px;bottom:-9px;width:18px;height:18px;background:#fff;transform:rotate(45deg);border-radius:3px}
+.roomtop{position:absolute;z-index:4;left:14px;right:14px;top:calc(8px + var(--safe-t));display:flex;justify-content:space-between;align-items:center}
+.tsw{display:flex;align-items:center;gap:4px;min-height:44px;padding:0 14px;border-radius:14px;background:#ffffffcc;font:900 1.05rem var(--font-head);color:var(--teal-d);box-shadow:0 3px 0 #0001}
+.tsw .mi{width:20px;height:20px}
+
+/* onboarding */
+.onb{min-height:100dvh;display:flex;flex-direction:column;background:var(--teal)}
+.onb .room{--rh:clamp(230px,38vh,330px)}
+.onb .room .pip{--pw:clamp(130px,34vw,170px)}
+.s-hello .room{--rh:58vh}
+.s-hello .room .pip{--pw:clamp(190px,56vw,250px)}
+.panel{position:relative;z-index:5;flex:1;margin-top:-26px;background:var(--cream);border-radius:30px 30px 0 0;padding:22px 20px calc(18px + var(--safe-b));display:flex;flex-direction:column;gap:18px}
+.steps{display:flex;gap:6px}
+.steps i{flex:1;height:8px;border-radius:99px;background:#e3ddcf}
+.steps i.on{background:var(--gold)}
+.onb h1{font-weight:900;font-size:clamp(1.8rem,7.6vw,2.2rem);letter-spacing:-.015em;text-wrap:balance}
+.s-hello h1{text-align:center}
+.s-hello h1 span{display:block;color:var(--teal)}
+.s-hello p{text-align:center;color:var(--mute);font-weight:600}
+.onb .body{display:grid;gap:16px}
+.onb .acts{margin-top:auto;display:flex;gap:12px}
+.onb .acts .iconbtn{width:60px;height:60px;flex:none;background:#fff;box-shadow:0 6px 0 #e3ddcf;border-radius:20px}
+.f{display:grid;gap:8px}
+.f-label{font:900 .95rem var(--font-head);color:var(--teal)}
+.f-hint{color:var(--mute);font-size:.92rem}
+.f-input{min-height:58px;border-radius:18px;border:0;background:#fff;box-shadow:inset 0 0 0 2px #e6ddca,0 4px 0 #e6ddca;padding:0 18px;font-size:1.1rem;font-weight:700;outline:none}
+.f-input:focus{box-shadow:inset 0 0 0 3px var(--teal),0 4px 0 #e6ddca}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{flex:1 1 0;min-width:94px;min-height:56px;padding:6px 12px;border-radius:18px;background:#fff;box-shadow:0 5px 0 #e3ddcf;font:900 1rem/1.1 var(--font-head);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:4px;transition:transform .12s,box-shadow .12s}
+.chip:active{transform:translateY(3px);box-shadow:0 2px 0 #e3ddcf}
+.chip .mi{width:20px;height:20px}
+.chip[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 5px 0 var(--teal-d)}
+.stepper{display:inline-flex;align-items:center;gap:8px;width:max-content}
+.stepper button{width:56px;height:56px;border-radius:18px;background:var(--gold);color:#3b2412;font:900 1.6rem var(--font-head);box-shadow:0 5px 0 var(--gold-d)}
+.stepper button:active{transform:translateY(3px);box-shadow:0 2px 0 var(--gold-d)}
+.stepper button:disabled{opacity:.45}
+.stepper output{min-width:60px;text-align:center;font:900 1.8rem var(--font-head)}
+.types{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.type{min-height:92px;border-radius:20px;background:#fff;box-shadow:0 5px 0 #e3ddcf;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:900 .95rem var(--font-head)}
+.type .type-ic{width:44px;height:44px;border-radius:14px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center}
+.type[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 5px 0 var(--teal-d)}
+.type[aria-pressed=true] .type-ic{background:#ffffff26;color:#fff}
+.ppl{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.pp{display:flex;align-items:center;background:#fff;border-radius:16px;padding-left:14px;font-weight:800;box-shadow:0 4px 0 #e3ddcf}
+.pp small{color:var(--mute);font-weight:600}
+.pp button{width:44px;height:44px;display:grid;place-items:center}
+.pp .mi{width:18px;height:18px}
+.padd{display:grid;gap:10px}
+.lp{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lp-g{display:flex;gap:12px;background:#fff;border-radius:18px;padding:12px;box-shadow:0 4px 0 #e6ddca}
+.lp-ic{width:44px;height:44px;border-radius:14px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center;flex:none}
+.lp-t b{font:900 1.02rem var(--font-head)}
+.lp-t small{display:block;color:var(--mute);font-size:.88rem;line-height:1.35}
+.s-list .acts{position:sticky;bottom:calc(10px + var(--safe-b))}
+
+/* trip */
+.trip .room{--rh:clamp(250px,36vh,300px)}
+.trip .room .pip{--pw:150px}
+.board{position:relative;z-index:5;margin-top:-26px;background:var(--teal);border-radius:30px 30px 0 0;padding:18px 16px calc(var(--tabbar-h) + 30px + var(--safe-b));min-height:60vh}
+.quest{background:var(--teal-d);border-radius:22px;padding:14px 16px;color:#fff;display:grid;gap:10px}
+.quest-top{display:flex;align-items:center;gap:12px}
+.quest-top .seed{width:44px;height:44px;border-radius:14px;background:var(--gold);color:#3b2412;display:grid;place-items:center;flex:none}
+.quest-top b{display:block;font:900 1.15rem var(--font-head)}
+.quest-top small{color:#bfe3e3;font-weight:700}
+.meter{position:relative;height:30px;border-radius:99px;background:#fff;overflow:hidden}
+.meter i{position:absolute;inset:4px auto 4px 4px;width:calc(var(--w) - 8px);min-width:22px;border-radius:99px;background:var(--gold);box-shadow:inset 0 -4px 0 #0000001a;transition:width .6s var(--spring)}
+.meter span{position:relative;display:block;text-align:center;font:900 .98rem/30px var(--font-head);color:#5a3a10}
+.lefthd{display:flex;align-items:center;gap:10px;color:#fff;margin:20px 4px 10px}
+.lefthd h2{font-weight:900;font-size:1.3rem;flex:1}
+.lefthd .mi{color:var(--gold)}
+.flt{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 12px;padding:2px 16px 8px}
+.flt-b{min-height:44px;padding:0 16px;border-radius:14px;background:#ffffff1f;color:#fff;font-weight:800;white-space:nowrap}
+.flt-b[aria-pressed=true]{background:#fff;color:var(--teal-d);box-shadow:0 4px 0 #0003}
+.gh{color:#bfe3e3;font:900 .8rem var(--font-head);text-transform:uppercase;letter-spacing:.1em;margin:16px 6px 8px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.row{border-radius:22px;overflow:hidden}
+.row .sw-face{display:flex;align-items:center;background:var(--card);border-radius:22px;box-shadow:0 4px 0 #0b3f44}
+.row-main{flex:1;display:flex;align-items:center;gap:12px;min-height:72px;padding:10px 8px 10px 12px;text-align:left}
+.row-ic{width:48px;height:48px;border-radius:16px;background:var(--teal-l);color:var(--teal);display:grid;place-items:center;flex:none}
+.row-txt{flex:1}
+.row-txt b{display:block;font:800 1.08rem/1.2 var(--font-head)}
+.row-txt small{display:block;color:var(--mute);font-size:.86rem}
+.row-qty{white-space:nowrap;font:900 .95rem var(--font-head);color:var(--teal);background:var(--teal-l);border-radius:10px;padding:4px 8px}
+.row-check{width:52px;height:46px;border-radius:14px;background:#edf1f1;box-shadow:0 4px 0 #cfdada;display:grid;place-items:center;color:#b5c4c5;flex:none;transition:transform .12s,box-shadow .12s}
+.row-check .mi{width:28px;height:28px}
+.row-main:active .row-check{transform:translateY(3px);box-shadow:0 1px 0 #cfdada}
+.row.is-packed .row-check{background:var(--gold);color:#3b2412;box-shadow:0 4px 0 var(--gold-d)}
+.row.is-packed .row-txt b{opacity:.55}
+.row.is-just .sw-face{animation:bw-pop .45s var(--spring)}
+@keyframes bw-pop{30%{transform:scale(1.03)}}
+.row-more{width:44px;height:44px;display:grid;place-items:center;color:var(--mute);margin-right:4px}
+.sw-bg{background:var(--gold);color:#3b2412;border-radius:22px}
+[data-sw=skip]>.sw-bg{background:#cfe0e0;color:var(--ink)}
+.sw-bg span{display:flex;align-items:center;gap:6px;font-family:var(--font-head);font-weight:900}
+.outcta{margin-top:16px}
+.donecard{background:#ffffff14;border:2px dashed #ffffff40;color:#fff;border-radius:22px;padding:16px;text-align:center;font-weight:700}
+details.packed{margin-top:18px}
+details.packed>summary{list-style:none;min-height:44px;display:flex;align-items:center;gap:8px;color:#fff;font:900 1.05rem var(--font-head);cursor:pointer}
+details.packed>summary::-webkit-details-marker{display:none}
+details.packed>summary span{background:var(--gold);color:#3b2412;border-radius:10px;padding:2px 8px;font-size:.9rem}
+
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--cream);border-radius:24px 24px 0 0;display:flex;justify-content:space-around;padding:8px 10px calc(8px + var(--safe-b));box-shadow:0 -6px 20px #0003}
+.tab{flex:1;max-width:110px;min-height:60px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:900 .78rem var(--font-head);color:var(--mute)}
+.tab .mi{width:28px;height:28px}
+.tab[aria-current=page]{background:var(--teal-l);color:var(--teal-d);box-shadow:inset 0 -3px 0 #b9dcdc}
+
+/* heading out */
+.out{position:fixed;inset:0;z-index:60;background:var(--teal-d);color:#fff;overflow:auto;animation:pq-up .4s var(--ease)}
+.out-in{max-width:520px;margin:0 auto;padding:calc(12px + var(--safe-t)) 16px calc(26px + var(--safe-b))}
+.out .top{display:flex;justify-content:flex-end}
+.out .door{width:220px;height:220px;margin:0 auto;border-radius:50%;background:var(--gold);display:grid;place-items:end center;overflow:hidden;box-shadow:0 8px 0 var(--gold-d)}
+.out .door img{width:170px;margin-bottom:6px}
+.out h1{text-align:center;font-weight:900;font-size:2.2rem;margin-top:18px}
+.out .say{text-align:center;color:#bfe3e3;font-weight:700;margin:4px 0 18px}
+.out .btn{margin-top:20px}
+.out .rows{color:var(--ink)}
+
+/* closet + history */
+.plain{min-height:100dvh;background:var(--teal);color:#fff;padding:calc(18px + var(--safe-t)) 16px calc(var(--tabbar-h) + 30px)}
+.plain h1{font-weight:900;font-size:2rem;margin:6px 4px 16px}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cl li{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:20px;padding:12px;box-shadow:0 4px 0 #0b3f44}
+.cl b{font:900 1.05rem var(--font-head)}
+.cl small{display:block;color:var(--mute);font-size:.88rem}
+.empty{background:var(--cream);color:var(--ink);border-radius:26px;text-align:center;padding:28px 20px}
+.empty img{width:160px;margin:0 auto 12px}
+.empty h2{font-weight:900;font-size:1.4rem}
+.empty p{color:var(--mute)}
+
+.pq-toast{background:#1b2a2c;color:#fff;border-radius:18px;box-shadow:0 6px 0 #0005}
+.pq-toast button{color:var(--gold)}
+.pq-sheet{background:var(--cream);border-radius:28px 28px 0 0}
+.pq-sheet-ic{background:var(--teal-l);color:var(--teal)}
+.pq-sheet button{background:#fff;border-radius:16px;box-shadow:0 4px 0 #e6ddca;margin-bottom:4px}
+.pq-sheet button .mi{color:var(--teal)}
+.pq-sheet .pq-sheet-cancel{background:var(--teal);color:#fff;box-shadow:0 4px 0 var(--teal-d)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+window.DIR = {
+  room(H, o = {}) {
+    return `<div class="room" aria-hidden="${o.hidden ? 'true' : 'false'}"><div class="wheel"></div>${o.top || ''}${o.say ? `<p class="bubble">${H.esc(o.say)}</p>` : ''}<div class="pip">${o.pip || ''}</div></div>`;
+  },
+  onb(H) {
+    const o = H.onbStep(), S = H.S;
+    const steps = `<div class="steps" role="img" aria-label="Step ${o.n} of ${o.of}">${Array.from({ length: o.of }, (_, n) => `<i class="${n < o.n ? 'on' : ''}"></i>`).join('')}</div>`;
+    if (o.k === 'hello') return `<main class="onb s-hello">${this.room(H, { pip: H.sprite('wave', 'bob', 'Pip waving hello') })}<section class="panel"><h1>${o.h}<span>${o.h2}</span></h1><p>Tell me about the trip and I’ll pack the list.</p><div class="acts"><button type="button" class="btn press" data-act="next">Let’s pack</button></div></section></main>`;
+    const label = o.k === 'list' ? 'Start packing' : o.k === 'who' && !S.trip.people.length ? 'Just me' : 'Continue';
+    return `<main class="onb s-${o.k}">${this.room(H, { hidden: 1, pip: H.sprite(o.pip, 'bob') })}<section class="panel">${steps}
+      <h1 tabindex="-1">${H.esc(o.h)}${o.h2 ? ` <span style="color:var(--teal)">${o.h2}</span>` : ''}</h1><div class="body">${H.fields()}</div>
+      <div class="acts"><button type="button" class="iconbtn press" data-act="back" aria-label="Back">${H.icon('arrow_back')}</button><button type="button" class="btn press" data-act="next"${o.canNext ? '' : ' disabled'}>${label}</button></div></section></main>`;
+  },
+  tabs(H) { return `<nav class="tabs" aria-label="Sections">${H.tabs().map(t => `<button type="button" class="tab" data-act="tab" data-v="${t.id}"${t.active ? ' aria-current="page"' : ''}>${H.icon(t.icon)}${t.label}</button>`).join('')}</nav>`; },
+  trip(H) {
+    const st = H.stats(), d = H.dates(), sx = H.sections(), S = H.S;
+    const top = `<div class="roomtop"><button type="button" class="tsw" aria-label="Switch trip, current trip ${H.esc(S.trip.dest)}">${H.esc(S.trip.dest)}${H.icon('expand_more')}</button><button type="button" class="iconbtn" aria-label="Settings">${H.icon('settings')}</button></div>`;
+    return `<main class="trip"><h1 class="sr">${H.esc(S.trip.dest)} trip</h1>${this.room(H, { top, say: H.status(st), pip: H.rig() })}
+      <section class="board"><div class="quest"><div class="quest-top"><span class="seed">${H.icon(H.TYPES[S.trip.type].icon)}</span><span><b>${H.esc(S.trip.dest)} · ${d.when}</b><small>${S.trip.nights} nights · ${H.TYPES[S.trip.type].n}</small></span></div>
+        <div class="meter" role="progressbar" aria-label="Packed" aria-valuenow="${st.pct}" aria-valuemin="0" aria-valuemax="100" style="--w:${Math.max(st.pct, 0)}%"><i></i><span>${st.done} / ${st.total} in Pip’s cheeks</span></div></div>
+        <div class="lefthd">${H.icon('event')}<h2>${st.left ? `${st.left} things left to pack!` : 'Main list done!'}</h2></div>
+        ${H.filters()}
+        ${sx.groups.map(g => `<h3 class="gh">${g.g}</h3><ul class="rows">${g.items.map(i => H.row(i)).join('')}</ul>`).join('')}
+        ${sx.groups.length ? '' : `<p class="donecard">Everything on the main list is in. Nice.</p>`}
+        ${st.lastTotal ? `<h3 class="gh">Pack last · ${st.lastTotal - st.lastDone} to grab</h3><ul class="rows">${sx.last.map(i => H.row(i)).join('')}</ul><div class="outcta"><button type="button" class="btn press" data-act="out">${H.icon('luggage')}Heading out</button></div>` : ''}
+        ${sx.get.length ? `<h3 class="gh">Buy or prep</h3><ul class="rows">${sx.get.map(i => H.row(i)).join('')}</ul>` : ''}
+        ${sx.packed.length ? `<details class="packed"><summary>In Pip’s cheeks <span>${sx.packed.length}</span></summary><ul class="rows">${sx.packed.map(i => H.row(i)).join('')}</ul></details>` : ''}
+      </section></main>${this.tabs(H)}`;
+  },
+  out(H) {
+    const st = H.stats(), last = H.S.items.filter(i => i.last && i.st !== 'skip');
+    return `<div class="out" role="dialog" aria-modal="true" aria-labelledby="out-h"><div class="out-in"><div class="top"><button type="button" class="iconbtn" data-act="outclose" aria-label="Close">${H.icon('close')}</button></div>
+      <div class="door"><img src="${H.asset(st.all ? 'suitcase-full.webp' : 'suitcase.webp')}" alt="Pip sitting on the suitcase"></div>
+      <h1 id="out-h">Heading out</h1><p class="say">${st.all ? 'Cheeks full. Let’s go.' : `Grab these on the way out · ${st.lastDone} of ${st.lastTotal}`}</p>
+      <ul class="rows">${last.map(i => H.row(i)).join('')}</ul>
+      <button type="button" class="btn press" data-act="outclose">${st.all ? 'Lock up' : 'Back to the list'}</button></div></div>`;
+  },
+  closet(H) { return `<main class="plain"><h1>Closet</h1><ul class="cl">${H.closetData().map(c => `<li><span class="row-ic">${H.icon(c.icon)}</span><span><b>${c.g}</b><small>${c.items.length} things · ${H.esc(c.items.slice(0, 3).join(', '))}</small></span></li>`).join('')}</ul></main>${this.tabs(H)}`; },
+  history(H) { return `<main class="plain"><h1>Past trips</h1><div class="empty"><img src="${H.asset('pip-empty.webp')}" alt=""><h2>Nothing here yet</h2><p>Finish a trip and I’ll keep it.</p></div></main>${this.tabs(H)}`; }
+};
+</script>
+<script src="../shared/core.js"></script>
+</body>
+</html>

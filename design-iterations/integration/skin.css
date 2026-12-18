@@ -434,3 +434,204 @@ html body .wxb button.txt { background: none; color: var(--bw-teal-d); opacity: 
 /* past trips: one teal accent instead of the per-trip-type colours */
 html body[data-view=history] .hcard { --tc: var(--bw-teal) !important; }
 html body .ckx { background: var(--bw-tile); color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-sand); }
+
+/* =====================================================================================================
+   Premium polish pass. Interface only: Pip, his rig, sprites, the cage art and .scenebar geometry are not touched.
+   Standards (the strongest existing components are the reference):
+   · primary   = .v-btn / .pri: gold, r16, 52–56px, 5px gold edge, Nunito 900 18
+   · secondary = white tile, r16, 52px, 4px sand edge, Nunito 800 16 (on teal: white, 3px #0003 edge, teal-d ink)
+   · compact   = 44px, r12, 3px edge, Nunito 800 14 (chips, filters, inline actions)
+   · text action = Nunito 800, teal on light / white on teal, 44px hit area
+   · destructive = danger red; a destructive confirm is a filled danger button
+   · icon button = 44px, r12, white, 3px edge
+   ===================================================================================================== */
+:root, html:root[data-type] {
+  --bw-danger-d: light-dark(#86190f, #c4554b);      /* the press edge under a filled danger button */
+  --bw-on-teal-edge: #00000033;                     /* raised edge for white tiles that sit on teal */
+  --bw-ctl-h: 44px; --bw-btn-h: 52px;
+  --bw-link: light-dark(#0c4a50, #9ad7db);         /* text actions and teal ink on cream / white / dark-card surfaces */
+}
+
+/* ---------- known issue · Away: Day bag / Checkout sweep were white text on a pale fill ---------- */
+html body #app .hero .awayb { gap: var(--bw-s2); margin-top: 0; }
+html body #app .hero .awayb button { min-height: var(--bw-ctl-h); padding: 0 14px; border: 0; border-radius: var(--v-r-s); background: #fff; color: var(--bw-teal-d);
+  box-shadow: 0 3px 0 var(--bw-on-teal-edge); font: 800 var(--v-t14) var(--bw-head); }
+html body #app .hero .awayb .ic { width: 22px; height: 22px; color: var(--bw-teal); }
+html body #app .hero .awayb button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-on-teal-edge); }
+/* the Packing / Review switch on the quest card: the filter-chip pair, 44px */
+html body #app .hero .phase { gap: var(--bw-s1); padding: 4px; border-radius: 16px; background: #00000033; }
+html body #app .hero .phase button { min-height: 36px; padding: 0 14px; border-radius: var(--v-r-s); color: #fff; font: 800 var(--v-t14) var(--bw-head); background: none; box-shadow: none; }
+html body #app .hero .phase button[aria-pressed=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
+
+/* ---------- known issue · weather suggestions: real buttons, clear hierarchy ---------- */
+html body .wxp { padding: 14px 16px 16px; }
+html body .wxp > p { margin: 0 0 12px; font: 800 var(--v-t16) var(--bw-head); color: var(--bw-cink); display: flex; align-items: center; gap: 8px; }
+html body .wxp > p .ic { width: 22px; height: 22px; color: var(--bw-teal); }
+html body .wxb { gap: var(--bw-s2); align-items: center; }
+html body .wxb button { min-height: var(--bw-ctl-h); padding: 0 14px 0 10px; gap: 6px; border: 0; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink);
+  box-shadow: inset 0 0 0 2px var(--bw-sand), 0 3px 0 var(--bw-sand); font: 800 var(--v-t14) var(--bw-head); }
+html body .wxb button .ic { width: 20px; height: 20px; color: var(--bw-teal); }
+html body .wxb button:active { transform: translateY(2px); box-shadow: inset 0 0 0 2px var(--bw-sand), 0 1px 0 var(--bw-sand); }
+html body .wxb button[data-v="*"] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); padding: 0 16px; opacity: 1; }
+html body .wxb button[data-v="*"]:active { box-shadow: 0 1px 0 var(--bw-gold-d); }
+html body .wxb button[data-act=wxno] { background: none; box-shadow: none; padding: 0 10px; color: var(--bw-link); opacity: 1; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+html body .wxb button[data-act=wxno]:active { transform: none; }
+
+/* ---------- known issue · Closet: Copy list / Clear list and the section actions were near-invisible ---------- */
+html body[data-view=closet] details.sec:not(.feat) :is(.copy, .txt, .foldall) { color: var(--bw-link); font: 800 var(--v-t14) var(--bw-head); }
+html body[data-view=closet] details.sec:not(.feat) .txt.danger { color: var(--bw-danger); }
+html body[data-view=closet] details.sec:not(.feat) > .note:first-of-type { margin: 0 0 4px; }
+html body :is(#app > .ctl .foldall, #app .ctl .foldall, .secw > .foldall, #app .foldall) { color: #fff; font: 800 var(--v-t14) var(--bw-head); }
+html body :is(.list, dialog, .empty) .foldall { color: var(--bw-link); }
+/* "Copy shopping list" on the teal page reads as a link, not as pale body copy */
+html body #app details.sec > .note .copy { color: #fff; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: #ffffff66; }
+html body[data-view=closet] #app details.sec:not(.feat) > .note .copy { color: var(--bw-link); text-decoration-color: color-mix(in srgb, var(--bw-link) 35%, transparent); }
+
+/* ---------- known issue · Day bag / Checkout sweep / kid list ---------- */
+html body .ckhd { align-items: center; min-height: 52px; }
+html body .ckl .cked { min-height: var(--bw-ctl-h); padding: 0 16px; border-radius: var(--v-r-s); background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); font: 800 var(--v-t14) var(--bw-head); }
+html body .ckl .cked[aria-pressed=true] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
+html body .ckl .ckx { background: #fff; box-shadow: 0 3px 0 var(--bw-on-teal-edge); border-radius: var(--v-r-s); }
+html body .ckl :is(.cked, .ckx):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-on-teal-edge); }
+html body .ckl h2 { font: 900 var(--v-t28)/1.15 var(--bw-head); color: #fff; }
+html body .ckl .cks { color: var(--bw-on); font: 700 var(--v-t14) var(--bw-body); }
+html body .ckpk { gap: var(--bw-s2); padding: 2px 20px 6px; }
+html body .ckpk button { min-height: var(--bw-ctl-h); padding: 0 14px 0 10px; border-radius: var(--v-r-s); background: #ffffff1f; color: #fff; box-shadow: none; font: 800 var(--v-t14) var(--bw-head); }
+html body .ckpk button .ic { width: 20px; height: 20px; color: #fff; }
+html body .ckpk button[aria-pressed=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
+html body .ckpk button[aria-pressed=true] .ic { color: var(--pc, var(--bw-teal)); }
+html body .ckgh { margin: 18px 4px 8px; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .02em; text-transform: none; color: var(--bw-on); }
+html body .ckg button { border-radius: var(--v-r-m); border: 0; font: 800 var(--v-t16)/1.2 var(--bw-head); }
+html body .ckg button:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bw-sand); }
+html body .ckg .ckok { width: 28px; height: 28px; border: 2px solid var(--bw-box); background: var(--bw-tile); }
+html body .ckg button[aria-pressed=true] { background: var(--bw-teal-l); box-shadow: 0 4px 0 light-dark(#b9dcdc, #0b3236); }
+html body .ckg button[aria-pressed=true] .ckok { background: var(--bw-gold); border-color: var(--bw-gold-d); color: var(--bw-brown); }
+html body .ckg button.ckrm { opacity: 1; color: var(--bw-cmute); background: none; box-shadow: none; }
+
+/* ---------- known issue · "changes aren't saving": a floating card, not a block that shoves the cage and board ---------- */
+html body .sfail { position: fixed; top: auto; left: 12px; right: 12px; bottom: calc(var(--v-tabbar-h) + 14px + env(safe-area-inset-bottom)); z-index: 60; max-width: 520px; margin: 0 auto;
+  display: grid; grid-template-columns: 1fr 1fr; gap: var(--bw-s2); padding: 14px; border-radius: var(--v-r-l); background: var(--bw-card); color: var(--bw-cink);
+  box-shadow: 0 5px 0 var(--bw-edge), 0 14px 28px -12px #0008; font: 700 var(--v-t16)/1.35 var(--bw-body); }
+html body .sfail[hidden] { display: none; }
+html body .sfail > span { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 2px 2px; }
+html body .sfail > span::before { content: "!"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bw-danger); color: #fff; font: 900 var(--v-t16)/1 var(--bw-head); }
+html body .sfail button { min-height: var(--bw-ctl-h); padding: 0 12px; border: 0; border-radius: var(--v-r-s); font: 900 var(--v-t14) var(--bw-head); }
+html body .sfail button[data-act=sretry] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
+html body .sfail button[data-act=sbackup] { background: var(--bw-tile); color: var(--bw-cink); box-shadow: inset 0 0 0 2px var(--bw-sand), 0 3px 0 var(--bw-sand); }
+html body .sfail button:active { transform: translateY(2px); }
+body:is(.onbo, .wel) .sfail { bottom: calc(14px + env(safe-area-inset-bottom)); }
+
+/* ---------- celebration card: Share is a real secondary button (was pale text on a translucent fill) ---------- */
+html body #cheers .chbtn button:not(.pri) { min-height: var(--bw-btn-h); border-radius: var(--v-r-m); background: #fff; color: var(--bw-teal-d); box-shadow: 0 5px 0 var(--bw-on-teal-edge); font: 900 var(--v-t18) var(--bw-head); }
+html body #cheers .chbtn button:not(.pri):active { transform: translateY(3px); box-shadow: 0 2px 0 var(--bw-on-teal-edge); }
+html body #cheers h2 { font: 900 var(--v-t32)/1.1 var(--bw-head); letter-spacing: -.01em; font-variation-settings: normal; }
+html body #cheers p { color: var(--bw-on); font-size: var(--v-t16); }
+
+/* ---------- Away row: the two actions share the card's width ---------- */
+html body #app .hero .stubrow .awayb { flex: 1 1 100%; grid-template-columns: 1fr 1fr; }
+
+/* ---------- toggle chips (.opts, item and Closet options): one state language ---------- */
+/* unchosen = white chip with a ring; chosen = teal chip with a tick in its own ink (the tick was teal on teal) */
+html body .opts button[aria-pressed]::before { box-shadow: inset 0 0 0 2px var(--bw-box); opacity: 1; }
+html body .opts button[aria-pressed=true]::before { background: currentColor; box-shadow: none; }
+html body #app .opts :is(button.danger, [data-act=rm], [data-act=rmc], [data-act=grm]) { color: var(--bw-danger); }
+
+/* ---------- item menu (#ctx): a Burrow card, not a translucent system list ---------- */
+html body #ctx .menu { background: var(--bw-card); -webkit-backdrop-filter: none; backdrop-filter: none; border-radius: var(--v-r-l); padding: 6px;
+  box-shadow: 0 5px 0 var(--bw-edge), 0 18px 36px -14px #0009; }
+html body #ctx .menu button { min-height: 48px; padding: 0 14px; border-radius: var(--v-r-s); color: var(--bw-cink); font: 700 var(--v-t16) var(--bw-body); }
+html body #ctx .menu button + button { box-shadow: none; }
+html body #ctx .menu button:not(:last-child) { position: relative; }
+html body #ctx .menu button:not(:last-child)::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 0; height: 1px; background: var(--bw-rule); pointer-events: none; }
+html body #ctx .menu button:active { background: var(--bw-teal-l); }
+html body #ctx .menu button:focus-visible { outline-offset: -3px; }
+html body #ctx .menu button.danger { color: var(--bw-danger); }
+html body #ctx .menu button .on, html body #ctx .menu button .ic { color: var(--bw-teal); }
+html body #ctx .menu .mh { padding: 8px 14px 6px; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .02em; text-transform: none; color: var(--bw-cmute); }
+html body #ctx .dim { background: var(--bw-scrim); }
+html body #ctx .ghost { border-radius: var(--v-r-l); box-shadow: 0 5px 0 var(--bw-edge), 0 18px 36px -14px #0009; }
+
+/* ---------- confirmations (dialog.asheet): a cream sheet with a clear destructive action ---------- */
+html body dialog.asheet { padding: 0 12px calc(12px + env(safe-area-inset-bottom)); gap: 10px; width: min(100%, 480px); }
+html body dialog.asheet .asbox { background: var(--bw-sheet); border-radius: var(--v-r-xl); padding: 22px 16px 16px; display: grid; gap: 16px; text-align: center; box-shadow: 0 18px 40px -16px #0009; }
+html body dialog.asheet .asmsg { padding: 0 6px; border: 0; gap: 6px; }
+html body dialog.asheet .asmsg b { font: 900 var(--v-t22)/1.2 var(--bw-head); color: var(--bw-cink); letter-spacing: -.01em; }
+html body dialog.asheet .asmsg p { font: 400 var(--v-t16)/1.45 var(--bw-body); color: var(--bw-cmute); }
+html body dialog.asheet button { min-height: var(--bw-btn-h); border-radius: var(--v-r-m) !important; font: 900 var(--v-t18) var(--bw-head) !important; }
+html body dialog.asheet .asgo { background: var(--bw-danger); color: #fff; box-shadow: 0 5px 0 var(--bw-danger-d); }
+html body dialog.asheet .ascancel { background: var(--bw-tile); color: var(--bw-cink); box-shadow: 0 5px 0 var(--bw-sand); }
+html body dialog.asheet button:active { transform: translateY(3px); }
+html body dialog.asheet .asgo:active { box-shadow: 0 2px 0 var(--bw-danger-d); }
+html body dialog.asheet .ascancel:active { box-shadow: 0 2px 0 var(--bw-sand); }
+html body dialog.asheet::backdrop { background: var(--bw-scrim); }
+
+/* ---------- day-pack editor: Delete pack is a real (destructive) text action ---------- */
+html body #pkd .pkf .txt.danger { min-height: var(--bw-ctl-h); padding: 0 8px; color: var(--bw-danger); font: 800 var(--v-t16) var(--bw-head); }
+html body #pkd .pkl li { border-bottom-color: var(--bw-rule); font: 700 var(--v-t16) var(--bw-body); }
+html body #pkd .pkl { background: var(--bw-tile); box-shadow: 0 4px 0 var(--bw-sand); }
+html body #pkd .pkl button { width: 44px; height: 44px; color: var(--bw-cmute); }
+
+/* ---------- Heading out: the top bar belongs to the teal sky, not a grey band ---------- */
+html body #leave .gate { background: var(--bw-teal); -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body #leave .gate span { color: #fff; font: 800 var(--v-t14) var(--bw-head); }
+html body #leave .close { background: #fff; box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
+html body #leave .syn :is(span, .tile::after) { color: var(--bw-cmute); }
+html body #leave .syn span { font: 700 var(--v-t13)/1.3 var(--bw-body); }
+html body #leave .syn b { font-family: var(--bw-head); font-weight: 900; color: var(--bw-cink); }
+html body #leave .syn b small { color: var(--bw-cmute); opacity: 1; }
+html body #leave .lvmain { font: 700 var(--v-t16) var(--bw-body); min-height: 52px; }
+html body #leave .lvmain .ic { color: var(--bw-teal); opacity: 1; }
+html body #leave .lvh { color: var(--bw-cink); font: 900 var(--v-t22) var(--bw-head); }
+html body #leave p { color: var(--bw-cmute); }
+html body #leave li button b { border-color: var(--bw-box); color: var(--bw-cink); }
+html body #leave li button[aria-pressed=true] b { background: var(--bw-pick); border-color: var(--bw-pick); color: var(--bw-pick-ink); }
+html body #leave li button .ic { color: var(--bw-teal); opacity: 1; }
+
+/* ---------- dark mode: teal-d ink was used on surfaces that turn dark ---------- */
+html body .list .qty { color: var(--bw-link); }
+html body[data-view=closet] #app details.sec:not(.feat) > summary .cnt { color: var(--bw-link); }
+html body .tlist button, html body #tripsd .tl-new { color: var(--bw-cink); }
+html body #leave li button b .ic { color: inherit; }
+html body #tripsd .tl-new { background: var(--bw-tile); box-shadow: 0 3px 0 var(--bw-sand); }
+html body #tripsd .tl-new .ic { color: var(--bw-teal); }
+
+/* ---------- Home · quest card rhythm: one 10px step between every line (the reminder sat 22px down) ---------- */
+html body #app .hero .stubrow { gap: var(--bw-s2); }
+html body #app .hero .remind { margin-top: 0; min-height: var(--bw-ctl-h); justify-content: flex-start; padding: 0 14px; border: 0; border-radius: var(--v-r-s);
+  background: #ffffff14; font: 700 var(--v-t14) var(--bw-body); }
+html body #app .hero .remind.on { white-space: normal; padding: 10px 14px; }
+
+/* ---------- packing rows: packed reads as done without shouting (one strike on the name, quiet details) ---------- */
+html body .list .it.done .nm .sub, html body .list .it.done .sub { text-decoration: none; }
+html body .list .it.done .qty { color: var(--bw-cmute); }
+html body .list .it.done .badge { opacity: .6; }
+html body .list .it.done .nm { text-decoration-color: color-mix(in srgb, var(--bw-cmute) 70%, transparent); }
+
+/* ---------- Past trips: a collection of travel records, on the Burrow card system ---------- */
+html body[data-view=history] .pf button :is(.ic, svg) { color: currentColor !important; }
+html body .hcards { gap: var(--bw-s4); }
+html body .hcard { border-radius: var(--v-r-l); padding: 16px 16px 16px; background: var(--bw-card); box-shadow: 0 4px 0 var(--bw-edge); }
+html body .hcard .hc-top { margin: 0; }
+html body .hcard .ttag { min-height: 32px; padding: 0 12px 0 4px; gap: 8px; border-radius: 99px; background: var(--bw-teal-l); color: var(--bw-link); box-shadow: none; font: 800 var(--v-t13) var(--bw-head); }
+html body .hcard .ttag i { width: 24px; height: 24px; background: var(--bw-teal); color: #fff; }
+html body .hcard .hc-x { width: 44px; height: 44px; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cmute); box-shadow: inset 0 0 0 2px var(--bw-sand); }
+html body .hcard .hc-x .ic { width: 22px; height: 22px; }
+html body .hcard .hc-x:active { background: var(--bw-teal-l); }
+html body .hcard h3 { margin: 14px 0 0; font: 900 var(--v-t28)/1.1 var(--bw-head); letter-spacing: -.01em; color: var(--bw-cink); }
+html body .hcard .fields { margin-top: 14px; }
+html body .hcard .lab, html body .hc-skip .lab { font: 800 var(--v-t13) var(--bw-head); letter-spacing: .02em; text-transform: none; color: var(--bw-cmute); margin-bottom: 2px; }
+html body .hcard .fields b { font: 800 var(--v-t16) var(--bw-body); color: var(--bw-cink); }
+html body .hcard .hc-bar { height: 12px; margin-top: 16px; border-radius: 99px; background: var(--bw-teal-l); padding: 0; }
+html body .hcard .hc-bar i { border-radius: 99px; background: var(--bw-gold); box-shadow: inset 0 -2px 0 #0000001a; }
+html body .hcard .hc-skip { margin-top: 16px; }
+html body .hcard .hc-skip p { gap: var(--bw-s2); margin-top: 6px; }
+html body .hcard .hc-skip p span { padding: 6px 12px; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink); box-shadow: inset 0 0 0 2px var(--bw-sand); font: 700 var(--v-t14) var(--bw-body); }
+html body .hcard .hc-like { margin-top: 16px; min-height: var(--bw-btn-h); padding: 0 16px 0 20px; border-radius: var(--v-r-m); background: var(--bw-tile); color: var(--bw-link);
+  box-shadow: inset 0 0 0 2px var(--bw-sand), 0 4px 0 var(--bw-sand); font: 800 var(--v-t16) var(--bw-head); }
+html body .hcard .hc-like .ic { width: 22px; height: 22px; color: var(--bw-teal); }
+html body .hcard .hc-like:active { transform: translateY(3px); box-shadow: inset 0 0 0 2px var(--bw-sand), 0 1px 0 var(--bw-sand); }
+
+/* ---------- trip review: who didn't use it = compact toggle chips ---------- */
+html body .pvd { gap: var(--bw-s2); }
+html body .pvd button { min-height: var(--bw-ctl-h); padding: 0 14px; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink); box-shadow: inset 0 0 0 2px var(--bw-sand); font: 800 var(--v-t14) var(--bw-head); }
+html body .pvd button[aria-pressed=true] { background: color-mix(in srgb, var(--bw-danger) 12%, var(--bw-tile)); color: var(--bw-danger); box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bw-danger) 40%, transparent); }

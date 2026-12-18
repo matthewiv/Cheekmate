@@ -569,3 +569,189 @@ body[data-view=trip] #app .list .it .more[data-act=more] { position: static; wid
 /* the "changes aren't saving" banner must stay above the fixed room */
 .sfail { z-index: 60; }
 #app .hero .remind .ic { color: var(--bw-gold); }
+
+/* =====================================================================================================
+   UI consistency pass (approved audit items 1–24). One system for every screen: Home + onboarding are the reference.
+   Shared values: --bw-sand edge, --bw-tile, --bw-danger, the 4/8/12/16/24 spacing steps and the motion tokens below.
+   Pip, the cage, Day packs, onboarding structure and navigation are not touched here.
+   ===================================================================================================== */
+:root, html:root[data-type] {
+  --bw-sand: light-dark(#e3ddcf, #0a2c2f);          /* V2's raised edge under white tiles (chips, back button, rows) */
+  --bw-tile: light-dark(#ffffff, #1b4a48);          /* a tile sitting on a cream or white surface */
+  --bw-sheet: var(--bw-cream);                      /* every sheet and the Heading out page (item 14) */
+  --bw-danger: light-dark(#b42318, #ff8a80);
+  --bw-pick: light-dark(#13656d, #7cc8cd); --bw-pick-ink: light-dark(#fff, #072428); --bw-pick-edge: light-dark(#0c4a50, #3f8f94);   /* chosen state, readable in dark mode too */        /* the one destructive red (item 18) */
+  --bw-scrim: rgba(20, 14, 8, .38);                 /* V2's warm backdrop (item 21) */
+  --bw-s1: 4px; --bw-s2: 8px; --bw-s3: 12px; --bw-s4: 16px; --bw-s6: 24px;   /* spacing steps (item 16) */
+  --bw-t-press: .1s; --bw-t-ui: .2s; --bw-t-sheet: .32s; --bw-ease: var(--v-ease); --bw-spring: var(--v-spring);   /* motion (item 24) */
+  /* item 19: production's older names now point at the Burrow set, so nothing falls back to the old palette */
+  --card2: var(--bw-tile); --border: var(--bw-sand); --text-secondary: var(--bw-cmute); --text-accent: var(--bw-teal);
+  --r2: var(--v-r-m); --r3: var(--v-r-l); --ease: var(--bw-ease); --spring: var(--bw-spring);
+}
+body { font-size: var(--v-t16); line-height: 1.45; }
+
+/* ---------- P1 · buttons and controls ---------- */
+/* item 2: one primary button, V2's .v-btn (gold, r16, 5px gold edge, Nunito 900) — 52px in sheets */
+html body :is(.pri, #cheers .chbtn .pri, .ckdone .pri, .list .full .pri), :root:not(.ios) #dlg #tripform #f-go, html body #pkd .pkf .pri {
+  min-height: 52px; padding: 0 24px; border: 0; border-radius: var(--v-r-m); background: var(--bw-gold); color: var(--bw-brown);
+  box-shadow: 0 5px 0 var(--bw-gold-d); font: 900 var(--v-t18) var(--bw-head); letter-spacing: 0;
+  transition: transform var(--bw-t-press) ease-out, box-shadow var(--bw-t-press) ease-out; }
+html body .pri:active, :root:not(.ios) #dlg #tripform #f-go:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--bw-gold-d); }
+html body .pri:disabled { background: #dfe8e8; color: #5d7476; box-shadow: 0 5px 0 #c1d0d1; transform: none; }
+/* item 22: the primary fills the row; Cancel / Delete keep their place beside it */
+dialog .btns { align-items: center; flex-wrap: nowrap; gap: var(--bw-s2); }
+:root:not(.ios) dialog .btns .pri { flex: 1; }
+html body #pkd .pkf .pri { flex: 1; max-width: none; }
+
+/* item 3: one secondary button — a white tile, r16, sand edge */
+html body :is(dialog .btns button:not(.pri):not(.txt):not(.ios #tripform button), .coach button, .heads button, .banner button:not(.pri), .ibtns button, .like, .sapp .hreset, #leave .lvgo button:not(.go2)) {
+  min-height: 52px; padding: 0 20px; border: 0; border-radius: var(--v-r-m); background: var(--bw-tile); color: var(--bw-cink);
+  box-shadow: 0 4px 0 var(--bw-sand); font: 800 var(--v-t16) var(--bw-head); }
+html body .sapp .hreset { min-height: 44px; box-shadow: 0 3px 0 var(--bw-sand); }
+html body :is(dialog .btns button:not(.pri):not(.txt):not(.ios #tripform button), .coach button, .heads button, .banner button:not(.pri), .ibtns button, .like, .sapp .hreset):active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bw-sand); }
+/* list-style action rows (trips sheet, Settings data rows) share the tile too */
+html body #setd .sgrp { gap: var(--bw-s2); }
+html body #setd .sgrp > button, html body #setd .sgrp > button:is(:first-of-type, :last-of-type, :only-of-type) {
+  min-height: 56px; padding: 0 var(--bw-s4); border-radius: var(--v-r-m); background: var(--bw-tile); color: var(--bw-cink);
+  box-shadow: 0 3px 0 var(--bw-sand); font: 700 var(--v-t16) var(--bw-body); }
+html body #setd .sgrp > button .ic { color: var(--bw-teal); }
+html body #setd .sgrp > button.danger, html body #setd .sgrp > button.danger .ic { color: var(--bw-danger); }
+
+/* item 4: close buttons = V2's icon button (44px, r12). On a sheet it sits on cream, so its edge is sand */
+html body #setd .sclose { width: 44px; height: 44px; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-sand); }
+html body #leave .close { width: 44px; height: 44px; border-radius: var(--v-r-s); background: #fffffff0; color: var(--v-teal-d); box-shadow: 0 3px 0 #00000026; }
+html body :is(#setd .sclose, #leave .close):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-sand); }
+
+/* item 1: segmented controls become V2 chips: 44px, white with a sand edge; chosen = teal with a darker edge */
+html body :is(body, #setd, #appr) .seg { gap: var(--bw-s2); padding: 0; border-radius: 0; background: none; }
+html body :is(body, #setd, #appr) .seg button { min-height: 44px; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink);
+  box-shadow: 0 3px 0 var(--bw-sand); font: 800 var(--v-t14) var(--bw-head); }
+html body :is(body, #setd, #appr) .seg button[aria-pressed=true] { background: var(--bw-pick); color: var(--bw-pick-ink); box-shadow: 0 3px 0 var(--bw-pick-edge); }
+html body .seg button:focus-visible { outline-offset: 2px; }
+
+/* item 5: selected states. Cream/white surfaces use the onboarding chip; teal surfaces keep Home's white filter chip */
+html body :is(#leave .pf button, dialog .pages button, .opts button, .chips label) {
+  min-height: 44px; border: 0; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink);
+  box-shadow: 0 3px 0 var(--bw-sand); font: 800 var(--v-t14) var(--bw-head); }
+html body :is(#leave .pf button[aria-pressed=true], dialog .pages button[aria-pressed=true], .opts button[aria-pressed=true], .chips label:has(input:checked)) {
+  background: var(--bw-pick); color: var(--bw-pick-ink); box-shadow: 0 3px 0 var(--bw-pick-edge); }
+html body .chips label:has(input:checked)::before { background: var(--bw-pick-ink); }
+html body .opts :is(.danger, [data-act=rm], [data-act=rmc], [data-act=grm]) { color: var(--bw-danger); }
+/* people in a trip: the onboarding person tile */
+html body .pedit > span { min-height: 44px; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink); box-shadow: 0 3px 0 var(--bw-sand); font: 800 var(--v-t16) var(--bw-head); }
+html body .pedit > span small { font: 700 var(--v-t13) var(--bw-body); color: var(--bw-cmute); }
+html body .pedit > span button { display: grid; place-items: center; align-self: stretch; margin: 0; }
+/* trip type: onboarding's type tile (white, sand edge; chosen = teal) instead of the per-type pastels */
+html body #f-type.types button, html body #f-type.types button:last-child:nth-child(odd) { border: 0; border-radius: var(--v-r-m); background: var(--bw-tile); box-shadow: 0 4px 0 var(--bw-sand); }
+html body #f-type .tc-n { color: var(--bw-cink); font: 800 var(--v-t13) var(--bw-head); }
+html body #f-type .tc-n i { background: var(--bw-teal-l); color: var(--bw-teal); }
+html body #f-type.types button[aria-checked=true] { background: var(--bw-pick); box-shadow: 0 4px 0 var(--bw-pick-edge); }
+html body #f-type.types button[aria-checked=true] .tc-n { color: var(--bw-pick-ink); }
+html body #f-type.types button[aria-checked=true] .tc-n i { background: #ffffff26; color: var(--bw-pick-ink); }
+html body #f-type .tc-ok { background: #fff; color: var(--bw-teal); }
+
+/* item 6: 44px hit areas without changing how the small controls look */
+html body .v-onb .osum button { min-width: 44px; min-height: 44px; }
+html body #pkd .pkic button, html body #pkd .pkcol button { position: relative; }
+html body #pkd .pkic button::after { content: ""; position: absolute; inset: 0 -2px; }
+html body #pkd .pkcol button::after { content: ""; position: absolute; inset: -8px -3px; }   /* as wide as the row allows without wrapping */
+/* item 7: the toast's action reads as V2 text action */
+html body #toast :is(#undo, #alt) { min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--v-r-s); background: none; color: var(--bw-teal); font: 900 var(--v-t16) var(--bw-head); text-decoration: none; }
+
+/* ---------- P2 · typography: Nunito / Nunito Sans only, on the 13·14·16·18·22·28·32 scale ---------- */
+/* item 9: the two leftover fonts */
+html body #pkd input.pkn, html body #pkd input.pkn:focus { font: 900 var(--v-t28)/1.15 var(--bw-head); font-variation-settings: normal; letter-spacing: -.01em; }
+html body :is(.pri, .hero .fcall, .empty b, .fline b, #cheers h2, .list .nm, details.sec > summary .st, .kh .khn) { font-family: var(--bw-head); }
+html body .list .nm { font-family: var(--bw-body); }
+html body .v-onb .olist p { font: 400 var(--v-t14)/1.4 var(--bw-body); }
+html body .v-onb .olist b { font: 900 var(--v-t16) var(--bw-head); }
+html body .v-onb .oper2 { font-size: var(--v-t14); }
+/* item 8: field labels in sheets read like onboarding's (Nunito 900, 14px, teal) */
+html body :is(#dlg form > div > b:first-child, #f-more > div > b:first-child, .sapp > b, .sgrp > b, #s-house > b, #dlg label, #setd .sheet > label, .fitems summary b) {
+  font: 900 var(--v-t14) var(--bw-head); color: var(--hi); letter-spacing: 0; }
+html body dialog label input { font: 600 var(--v-t16) var(--bw-body); }
+html body .v-onb .ofield input[type=text], html body .v-onb .ofield input[type=date], html body .v-onb .osheet .ofield input[type=text] { font-size: var(--v-t16); }
+/* secondary copy: 15px → 14px; body actions: 17px → 16px */
+html body :is(#app .hero .remind, .coach p, .sapp .note, .sgrp .note, dialog .note, .leave .gate span) { font-size: var(--v-t14); }
+html body :is(.leave li button, .leave .lvmain) { font-size: var(--v-t16); }
+html body[data-view=closet] #app details.sec > summary .st { font-size: var(--v-t18); }
+html body :is(#f-type.types button, .txt, .foldall, #app .foldall, #toast > span, .empty .note) { font-size: var(--v-t14); }
+html body #f-type.types button { font-size: var(--v-t13); }
+html body .tl-n b { font-size: var(--v-t16); }
+/* item 10: nothing under 13px */
+html body .v-onb .osum small, html body .leave .syn .tile::after, html body .v-onb .oppl small, html body .pedit > span small { font-size: var(--v-t13); }
+/* item 11: sheet titles 28px, the Heading out title 32px */
+html body dialog h2, html body #tripsd .sheet::before { font: 900 var(--v-t28)/1.15 var(--bw-head); letter-spacing: -.01em; }
+html body #leave #lv-h { font-size: var(--v-t32); line-height: 1.15; }
+
+/* ---------- P3 · cards and containers ---------- */
+/* item 14: sheets are cream, as V2's trips sheet is */
+html body dialog:not(.asheet) { background: var(--bw-sheet); }
+html body dialog .btns { background: var(--bw-sheet); box-shadow: 0 -1px 0 var(--bw-sand); }
+html body #leave { --sheet: var(--bw-sheet); }
+html body :is(#leave, #leave .wrap) { background: var(--bw-sheet); }
+html body #leave .gate span { color: var(--bw-cink); }
+html body #leave .gate { background: color-mix(in srgb, var(--bw-sheet) 88%, transparent); }
+/* items 12 + 13: one field — white, r16, sand ring with a raised sand edge; 52px in sheets (56px in onboarding) */
+html body :is(dialog input[type=text], dialog input[type=date], dialog input[type=number], dialog input:not([type])):not(.pkn) {
+  min-height: 52px; border: 0; border-radius: var(--v-r-m); background: var(--bw-tile); color: var(--bw-cink);
+  box-shadow: inset 0 0 0 2px var(--bw-sand), 0 4px 0 var(--bw-sand); font: 600 var(--v-t16) var(--bw-body); }
+html body :is(dialog input[type=text], dialog input[type=date], dialog input[type=number]):not(.pkn):focus { outline: none; box-shadow: inset 0 0 0 3px var(--bw-teal), 0 4px 0 var(--bw-sand); }
+html body .add input { border-radius: var(--v-r-s); }
+html body .add .addgo { border-radius: var(--v-r-s); background: var(--bw-teal-l); color: var(--bw-teal-d); }
+html body .add:has(input:valid) .addgo { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
+/* Heading out: stat cards and rows are the same white tile */
+html body :is(#leave .syn > div, #leave .syn .tile, #leave .lvmain) { background: var(--bw-tile); color: var(--bw-cink); border-radius: var(--v-r-m); box-shadow: 0 4px 0 var(--bw-sand); }
+html body #leave li button { border: 0; border-radius: var(--v-r-m); background: var(--bw-tile); color: var(--bw-cink); box-shadow: 0 3px 0 var(--bw-sand); }
+html body #leave li button[aria-pressed=true] { background: var(--bw-teal-l); box-shadow: 0 3px 0 light-dark(#b9dcdc, #0b3236); }
+/* item 15: Closet kit rows put their icon on the same seed badge as trip rows */
+html body[data-view=closet] #app .list .it .badge { width: 40px; height: 40px; flex: none; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--bw-seed); color: var(--bw-seed-ink); }
+/* the review step and the pack editor's list sit on the same tiles */
+html body .v-onb .osum { border: 0; }
+html body .v-onb .osum > div { border-bottom-color: var(--bw-sand); }
+html body #pkd .pkic button { background: var(--bw-tile); box-shadow: 0 3px 0 var(--bw-sand); }
+
+/* ---------- P4 · spacing: 4 / 8 / 12 / 16 / 24 ---------- */
+html body :is(dialog form, dialog .sheet) { padding-left: var(--bw-s4); padding-right: var(--bw-s4); gap: var(--bw-s4); }
+html body dialog .btns { margin-left: calc(var(--bw-s4) * -1); margin-right: calc(var(--bw-s4) * -1); padding-left: var(--bw-s4); padding-right: var(--bw-s4); padding-top: var(--bw-s3); }
+html body #pkd .pkw { padding: var(--bw-s2) var(--bw-s4) var(--bw-s4); gap: var(--bw-s3); }
+html body #pkd .pkic { gap: var(--bw-s2); }
+html body .pedit { gap: var(--bw-s2); }
+html body .pages { gap: var(--bw-s2); }
+html body #leave .syn { gap: var(--bw-s2); }
+/* item 23: the trips sheet gets the same drag handle as every other sheet (handle first, then its title) */
+html body #tripsd .grab { order: -1; margin: -10px auto -6px; }
+html body dialog .grab::before { background: var(--bw-sand); }
+
+/* ---------- P5 · colour: gold = main action, teal = chosen, one red ---------- */
+html body .ckg button[aria-pressed=true] { background: var(--bw-teal-l); border-color: var(--bw-teal); }
+html body .ckg button[aria-pressed=true] .ckok { background: var(--bw-pick); border-color: var(--bw-teal); color: var(--bw-pick-ink); }
+html body .odots i.on { background: var(--bw-gold); }
+html body details.sec > summary .cnt.done { background: var(--bw-gold); color: var(--bw-brown); }
+html body #tripsd .tlist button[aria-current=true], html body #tripsd .tlist button { background: var(--bw-tile); box-shadow: 0 3px 0 var(--bw-sand); }   /* V2: the current trip is marked by its tick, not a blue tint */
+html body #tripsd .tlist :is(.tl-c, .tbadge) { color: var(--bw-teal); }   /* the row carries its trip-type colour inline; the sheet uses teal */
+html body #tripsd .tlist .tbadge { box-shadow: none; }
+html body :is(.txt.danger, #f-del, .sgrp button.danger) { color: var(--bw-danger); }
+
+/* ---------- P6 · icons: 22 in buttons, 24 in rows / cards / icon buttons, 26 in the tab bar, 18 for an inline ✕ ---------- */
+html body :is(.pri, .v-btn, .add .addgo, .seg button, .opts button) .ic { width: 22px; height: 22px; }
+html body :is(#setd .sclose, #leave .close, #setd .sgrp > button, #leave .lvmain, #tripsd .tl-new, .tlist .tbadge, .it .more) .ic { width: 24px; height: 24px; }
+html body :is(.pedit > span button, #pkd .pkl button, .v-onb .oppl button) .ic { width: 18px; height: 18px; min-height: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+
+/* ---------- P7 · overlays ---------- */
+/* item 21: one backdrop, V2's warm 38% */
+html body dialog::backdrop, html body #tripsd::backdrop { background: transparent; transition: background-color var(--bw-t-sheet) var(--bw-ease), overlay var(--bw-t-sheet) allow-discrete, display var(--bw-t-sheet) allow-discrete; }
+html body dialog[open]::backdrop, html body #tripsd[open]::backdrop { background: var(--bw-scrim); }
+@starting-style { html body dialog[open]::backdrop { background: transparent; } }
+/* full-screen overlays sit above the room, header and tab bar again (the rebuild had raised those above them) */
+html body .leave { z-index: 50; }
+html body .ckl { z-index: 50; }
+html body #cheers { z-index: 55; }
+
+/* ---------- P8 · motion tokens ---------- */
+html body dialog { transition-duration: var(--bw-t-sheet); transition-timing-function: var(--bw-ease); }
+html body dialog.drag { transition: none; }
+html body button { transition: transform var(--bw-t-press) ease-out, box-shadow var(--bw-t-press) ease-out, background-color var(--bw-t-ui) var(--bw-ease), color var(--bw-t-ui) var(--bw-ease); }
+html body :is(.chips label, .pkt, #f-type .tc-n i, .types button i) { transition: transform var(--bw-t-press) ease-out, box-shadow var(--bw-t-press) ease-out, background-color var(--bw-t-ui) var(--bw-ease), color var(--bw-t-ui) var(--bw-ease); }
+html body #f-type .tc-ok { transition: opacity var(--bw-t-ui) var(--bw-ease), transform var(--bw-t-ui) var(--bw-spring); }
+@media (prefers-reduced-motion: reduce) { html body :is(button, dialog, .chips label, .pkt) { transition-duration: .01ms; } }

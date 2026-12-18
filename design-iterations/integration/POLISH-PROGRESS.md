@@ -8,15 +8,16 @@ Resume file for the "final premium product polish" task. Keep it short; update a
 - Out of scope, never touched: Pip rig, sprites, cage art, `.scenebar` geometry, animation code, onboarding structure, day-pack prominence.
 
 ## Status
-- [x] Phase A baseline verified, light screenshots captured
-- [x] Phase A/B audit and standards (standards block at the top of the polish section in skin.css)
-- [~] Phase C implementation batches: 1 known issues, 2 overlays, 3 Home/Past trips/review done; next: dark recheck, remaining sheets, widths
-- [ ] Phase D visual verification
-- [ ] Phase E second-pass review
-- [ ] Phase F regression
-- [ ] Phase G HIGGSFIELD-ASSET-SPEC.md
+- [x] A baseline and audit · [x] B standards (block at the top of the polish section in skin.css)
+- [x] C implementation (known issues, overlays, Home, Closet, Past trips, review, dark contrast, type-scale stragglers)
+- [x] D before/after verification: 124 light + 124 dark shots vs baseline; Pip/cage faces and positions pixel-identical
+- [x] E second-pass review: `design-iterations/design-baseline.json` refreshed (Design B, raw 3.2 to 3.65, capped by FINDING-001; Slop A)
+- [x] F regression: `tests/test_app.py` 98/98 with axe; 375/430 px overflow check clean
+- [x] G `HIGGSFIELD-ASSET-SPEC.md`
 
 ## Notes
 - The app defaults to the Light theme. Dark mode screenshots need `prefs.theme='dark'` (the scratch lib.js sets it for mode=dark).
 - Text audit: `tools/audit.js <mode>` (font < 13px, non-Nunito fonts, WCAG contrast on solid backgrounds).
 - Empty trip: bubble, meter and list placeholder no longer claim the list is done (`index.html`, tripHTML + list section).
+- Rendered type-size scan: scratch `tools/scan.js` (capture.js with a per-shot check for sizes outside 13/14/16/18/22/27.3/28/32).
+- Accepted: pack colour swatches stay 34x44 (wider would wrap the approved editor row).

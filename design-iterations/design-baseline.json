@@ -4,20 +4,20 @@
  "date": "2026-12-18",
  "app": "index.html (vanilla HTML/CSS/JS PWA)",
  "designScore": "B",
- "designScoreRaw": 3.2,
+ "designScoreRaw": 3.65,
  "slopScore": "A",
- "slopScoreRaw": 3.8,
+ "slopScoreRaw": 3.9,
  "categories": {
   "navigation": "A-",
-  "anatomy": "C+",
-  "typography": "C+",
-  "color": "C+",
-  "surfaces": "B",
+  "anatomy": "B",
+  "typography": "A-",
+  "color": "A-",
+  "surfaces": "A-",
   "states": "A",
-  "interaction": "B",
-  "forms": "A-",
+  "interaction": "A-",
+  "forms": "A",
   "performance": "A",
-  "copy": "A-"
+  "copy": "A"
  },
  "findings": [
   {
@@ -25,105 +25,120 @@
    "impact": "high",
    "category": "anatomy",
    "summary": "Packing list starts below the fold on the Trip screen",
-   "status": "open"
+   "status": "open",
+   "note": "Still below the fold: first list row at y=963 on a 390x844 viewport. Cause is the protected 380px cage room plus the quest card; the room collapses on scroll. Changing it needs layout approval."
   },
   {
    "id": "FINDING-002",
    "impact": "medium",
    "category": "anatomy",
    "summary": "Floating tab bar and Pip peek cover content",
-   "status": "open"
+   "status": "resolved",
+   "note": "Burrow tab bar is opaque; list end clears it (B05, A12)."
   },
   {
    "id": "FINDING-003",
    "impact": "medium",
    "category": "typography",
    "summary": "Display face drifts from both brand sources",
-   "status": "open"
+   "status": "resolved",
+   "note": "Rendered text audit: Nunito / Nunito Sans only."
   },
   {
    "id": "FINDING-004",
    "impact": "medium",
    "category": "typography",
    "summary": "17 font sizes, no type tokens",
-   "status": "open"
+   "status": "resolved",
+   "note": "Rendered-size scan across 124 states: 13/14/16/18/22/28/32 (27.3 only in compaction)."
   },
   {
    "id": "FINDING-005",
    "impact": "medium",
    "category": "typography",
    "summary": "Large text breaks the pass",
-   "status": "open"
+   "status": "open",
+   "note": "Not re-verified: no system Dynamic Type in the web build; needs a device check."
   },
   {
    "id": "FINDING-006",
    "impact": "medium",
    "category": "color",
    "summary": "Primary button colour changes between setup steps",
-   "status": "open"
+   "status": "resolved",
+   "note": "Gold primary on every setup step; grey only when disabled."
   },
   {
    "id": "FINDING-007",
    "impact": "medium",
    "category": "color",
    "summary": "Trip-type colour overrides the brand accent",
-   "status": "open"
+   "status": "resolved",
+   "note": "--tc maps to brand teal; Past trips card and filter icons unified."
   },
   {
    "id": "FINDING-008",
    "impact": "medium",
    "category": "color",
    "summary": "132 hex values, 222 outside tokens (tell 6)",
-   "status": "open"
+   "status": "open",
+   "note": "204 unique hex values remain across index.html base CSS and burrow.css; polish layer uses tokens. Token migration of legacy CSS is a refactor (out of scope)."
   },
   {
    "id": "FINDING-009",
    "impact": "medium",
    "category": "surfaces",
    "summary": "Card stack with tinted icon chips (tells 3, 4)",
-   "status": "open"
+   "status": "open",
+   "note": "Approved Burrow direction keeps cards and tinted icon tiles (day packs, trip badge). Not changed."
   },
   {
    "id": "FINDING-010",
    "impact": "medium",
    "category": "surfaces",
    "summary": "Blur on 12 selectors, 98 shadows (tell 9)",
-   "status": "open"
+   "status": "resolved",
+   "note": "No rendered backdrop-filter on any captured screen; shadows are solid tactile edges."
   },
   {
    "id": "FINDING-011",
    "impact": "medium",
    "category": "interaction",
    "summary": "Row tap opens options; packing needs the small ring",
-   "status": "open"
+   "status": "open",
+   "note": "Interaction model unchanged by request (functionality preserved)."
   },
   {
    "id": "FINDING-012",
    "impact": "medium",
    "category": "interaction",
    "summary": "Pip's progression is hard to read",
-   "status": "open"
+   "status": "resolved",
+   "note": "Quest-card meter reads \"N / M in Pip’s cheeks\"; empty trip now says \"Add things to fill Pip’s cheeks\"."
   },
   {
    "id": "FINDING-013",
    "impact": "medium",
    "category": "forms",
    "summary": "Controls under 44 pt (tell 19)",
-   "status": "open"
+   "status": "resolved",
+   "note": "All controls 44px+ except pack colour swatches (see FINDING-019)."
   },
   {
    "id": "FINDING-014",
    "impact": "medium",
    "category": "copy",
    "summary": "Welcome drops Pip's introduction",
-   "status": "open"
+   "status": "resolved",
+   "note": "Welcome: \"Hi, I’m Pip! Your packing pal.\""
   },
   {
    "id": "FINDING-015",
    "impact": "medium",
    "category": "navigation",
    "summary": "Settings is a long bottom sheet",
-   "status": "open"
+   "status": "open",
+   "note": "Settings remains one long sheet; restructuring is out of scope."
   },
   {
    "id": "FINDING-016",
@@ -137,21 +152,57 @@
    "impact": "polish",
    "category": "surfaces",
    "summary": "Radius drift (tell 11)",
-   "status": "open"
+   "status": "open",
+   "note": "Rendered radii: 12/16/20/28 tokens plus 22 (tab bar) and 18 (day-pack tiles), both approved components; 6/8 are cage props."
   },
   {
    "id": "FINDING-018",
    "impact": "polish",
    "category": "performance",
    "summary": "395 KB single-file app",
+   "status": "open",
+   "note": "index.html 403 KB + burrow.css 95 KB."
+  },
+  {
+   "id": "FINDING-019",
+   "impact": "polish",
+   "category": "forms",
+   "summary": "Day-pack colour swatches are 34x44 (tell 19); above the WCAG 2.5.8 24px minimum, widening them would wrap the approved editor row",
    "status": "open"
+  },
+  {
+   "id": "FINDING-020",
+   "impact": "medium",
+   "category": "color",
+   "summary": "Dark mode: white text on pale teal (Cheeks full) and on pale red (danger confirm, save-failure badge)",
+   "status": "resolved",
+   "note": "Found and fixed in the polish pass."
   }
  ],
  "unverified": [
-  "real iOS/Android device",
-  "system Dynamic Type in installed web app",
-  "VoiceOver end to end",
+  "real iOS/Android device (Safari/Chrome rendering, safe areas, haptics)",
+  "system Dynamic Type / large text",
+  "VoiceOver and TalkBack end to end",
   "scroll performance on low-end hardware",
-  "dark mode screenshots"
- ]
+  "tilt walking on a physical gyroscope"
+ ],
+ "designScoreNote": "Mean 3.65 (A-) capped at B by open high FINDING-001",
+ "previous": {
+  "designScore": "B",
+  "designScoreRaw": 3.2,
+  "slopScore": "A",
+  "slopScoreRaw": 3.8,
+  "categories": {
+   "navigation": "A-",
+   "anatomy": "C+",
+   "typography": "C+",
+   "color": "C+",
+   "surfaces": "B",
+   "states": "A",
+   "interaction": "B",
+   "forms": "A-",
+   "performance": "A",
+   "copy": "A-"
+  }
+ }
 }

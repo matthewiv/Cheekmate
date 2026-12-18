@@ -14,7 +14,8 @@ Pipsqueak is a family trip-packing app with a hamster mascot, Pip. It is a **sin
 - Tests: `python3 tests/test_app.py`. 98 pass in CI; 77 run where axe-core isn't installed (accessibility checks are skipped).
 - Branch `main` is deployed. The working branch `claude/sleepy-hamilton-btrb9d` is ahead of `main` by the review package and the four-issue fix (`2046345`). Do not push to `main` unless the user asks.
 - Final art will be produced separately in Higgsfield. **Do not generate replacement artwork.**
-- Known, unfixed items (ask before touching): the empty-trip meter still reads "0 / 0 in Pip's cheeks"; filter-chip icons on Past trips keep per-type colours; the review-package screenshots predate the latest fixes.
+- Premium polish pass done on this branch (see `design-iterations/integration/POLISH-PROGRESS.md`): one button/control standard, type scale enforced on every rendered state, dark-mode contrast fixes, empty-trip meter and copy fixed, Past trips chip icons unified to teal. Local tag `checkpoint/premium-polish`.
+- Open, needs approval: the Trip list starts below the fold (protected 380px room); Settings is one long sheet; row tap opens options; pack colour swatches are 34x44. The committed review-package screenshots predate the polish pass. Final art: `design-iterations/integration/HIGGSFIELD-ASSET-SPEC.md`.
 
 ## Rules for every change (from the user, binding)
 - Only modify elements explicitly requested.

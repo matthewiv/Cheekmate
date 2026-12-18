@@ -486,6 +486,7 @@ html body[data-view=closet] details.sec:not(.feat) > .note:first-of-type { margi
 html body :is(#app > .ctl .foldall, #app .ctl .foldall, .secw > .foldall, #app .foldall) { color: #fff; font: 800 var(--v-t14) var(--bw-head); }
 html body :is(.list, dialog, .empty) .foldall { color: var(--bw-link); }
 /* "Copy shopping list" on the teal page reads as a link, not as pale body copy */
+html body #app details.sec > .note, html body #app details.sec > .note .copy { font-size: var(--v-t14); }
 html body #app details.sec > .note .copy { color: #fff; font-weight: 800; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; text-decoration-color: #ffffff66; }
 html body[data-view=closet] #app details.sec:not(.feat) > .note .copy { color: var(--bw-link); text-decoration-color: color-mix(in srgb, var(--bw-link) 35%, transparent); }
 
@@ -516,7 +517,7 @@ html body .sfail { position: fixed; top: calc(64px + env(safe-area-inset-top)); 
   box-shadow: 0 5px 0 var(--bw-edge), 0 14px 28px -12px #0008; font: 700 var(--v-t16)/1.35 var(--bw-body); }
 html body .sfail[hidden] { display: none; }
 html body .sfail > span { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; padding: 0 2px 2px; }
-html body .sfail > span::before { content: "!"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bw-danger); color: #fff; font: 900 var(--v-t16)/1 var(--bw-head); }
+html body .sfail > span::before { content: "!"; flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--bw-danger); color: light-dark(#fff, #3b0906); font: 900 var(--v-t16)/1 var(--bw-head); }
 html body .sfail button { min-height: var(--bw-ctl-h); padding: 0 12px; border: 0; border-radius: var(--v-r-s); font: 900 var(--v-t14) var(--bw-head); }
 html body .sfail button[data-act=sretry] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
 html body .sfail button[data-act=sbackup] { background: var(--bw-tile); color: var(--bw-cink); box-shadow: inset 0 0 0 2px var(--bw-sand), 0 3px 0 var(--bw-sand); }
@@ -560,7 +561,7 @@ html body dialog.asheet .asmsg { padding: 0 6px; border: 0; gap: 6px; }
 html body dialog.asheet .asmsg b { font: 900 var(--v-t22)/1.2 var(--bw-head); color: var(--bw-cink); letter-spacing: -.01em; }
 html body dialog.asheet .asmsg p { font: 400 var(--v-t16)/1.45 var(--bw-body); color: var(--bw-cmute); }
 html body dialog.asheet button { min-height: var(--bw-btn-h); border-radius: var(--v-r-m) !important; font: 900 var(--v-t18) var(--bw-head) !important; }
-html body dialog.asheet .asgo { background: var(--bw-danger); color: #fff; box-shadow: 0 5px 0 var(--bw-danger-d); }
+html body dialog.asheet .asgo { background: var(--bw-danger); color: light-dark(#fff, #3b0906); box-shadow: 0 5px 0 var(--bw-danger-d); }
 html body dialog.asheet .ascancel { background: var(--bw-tile); color: var(--bw-cink); box-shadow: 0 5px 0 var(--bw-sand); }
 html body dialog.asheet button:active { transform: translateY(3px); }
 html body dialog.asheet .asgo:active { box-shadow: 0 2px 0 var(--bw-danger-d); }
@@ -657,3 +658,14 @@ html body .add select:focus-visible { outline: none; box-shadow: inset 0 0 0 3px
 
 /* ---------- touch targets ---------- */
 html body #pkd input.pkn { min-height: var(--bw-ctl-h); }
+
+/* Type scale stragglers found by the rendered-size scan (15/17px legacy sizes) */
+html body #app .list .full p { font-size: var(--v-t16); }
+html body :is(.hamb p span, #leave .hamsay, #leave .lvnone) { font-size: var(--v-t14); }
+html body #leave .lvgo button.pass2 .pl { font-size: var(--v-t18); }
+
+/* Cheeks-full celebration: page teal (light value unchanged; dark was the pale accent teal under white text) */
+html body #cheers { background: var(--bw-teal); }
+html body #dlg #f-cancel { font-size: var(--v-t16); }
+html body .ctitle { font-size: var(--v-t18); }
+html body #f-clash.clash { font-size: var(--v-t14); }

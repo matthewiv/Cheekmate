@@ -1,0 +1,214 @@
+/* Pipsqueak · Burrow skin (approved Variation 2, "Character first").
+   Visual layer only. It loads after the app's own <style>, changes no markup or behaviour, and maps the
+   Burrow palette, type and tactile controls onto the app's existing tokens and components.
+   Remove the <link> to burrow.css in index.html and the app looks exactly as before.
+
+   Two text contexts. Text that sits straight on the teal page uses --ink/--mute (light).
+   Anything on a card (lists, sheets, menus, the add bar…) switches to the card ink below. */
+
+:root, html:root[data-type] {
+  /* Burrow palette. Dark mode is a deeper teal built from the same hues. */
+  --bw-wall: #a7d8dd;
+  --bw-teal: light-dark(#13656d, #0b3236);
+  --bw-teal-d: light-dark(#0c4a50, #072428);
+  --bw-teal-l: light-dark(#d9efef, #1d4d52);
+  --bw-edge: light-dark(#0b3f44, #021214);
+  --bw-gold: #ffb84e; --bw-gold-d: #d98a1c; --bw-brown: #3b2412;
+  --bw-cream: light-dark(#fff8ea, #123a3e);
+  --bw-on: #e2f3f3;                                     /* secondary text on teal, 5.9:1 */
+  --bw-card: light-dark(#ffffff, #15403f);
+  --bw-cink: light-dark(#123a3f, #e9f5f5);
+  --bw-cmute: light-dark(#4f6b6e, #a9c8ca);
+  --bw-rule: light-dark(#e3ecec, #24524f);
+  --bw-box: light-dark(#5b8a8f, #8fb6ba);               /* unchecked box, 3.8:1 on the card */
+  --bw-seed: light-dark(#fff1d6, #4a3a1c); --bw-seed-ink: light-dark(#a8620f, #ffcf7a);
+  --bw-head: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --bw-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+
+  /* the app's own tokens, re-pointed */
+  --bg: var(--bw-teal);
+  --surface: var(--bw-card);
+  --card2: light-dark(#f2f7f6, #1b4a48);
+  --ink: #ffffff;
+  --mute: var(--bw-on);
+  --line: var(--bw-rule);
+  --field: var(--bw-box);
+  --btn: var(--bw-gold); --btnInk: var(--bw-brown);
+  --tc: light-dark(#13656d, #7cc8cd);
+  --hi: var(--bw-on);
+  --acc: var(--bw-gold); --accInk: var(--bw-brown);
+  --pass: var(--bw-teal-d);
+  --focus: #ffd28a;
+  --shadow: 0 4px 0 var(--bw-edge);
+  --shadow-float: 0 4px 0 var(--bw-edge), 0 10px 24px -8px #0006;
+}
+
+/* card context: dark ink on white (light) or light ink on deep teal (dark) */
+.list, .add, .pkt:not(.new), dialog, #ctx .menu, .turn, .heads, .banner, .coach, .install, .hcard, .wxp, .empty,
+.hamb, .tpick, .top .round, .tlist, #toast, .kidgo button, .sk, .asbox, .wform input, .sfail, #ctx .ghost, #leave, body.onbo {
+  --ink: var(--bw-cink); --mute: var(--bw-cmute); --hi: light-dark(#13656d, #9ad7db); --focus: light-dark(#0c4a50, #ffd28a);
+  color: var(--ink);
+}
+
+/* ---------- type: Nunito headlines, Nunito Sans body ---------- */
+body { font-family: var(--bw-body); background: var(--bg); color: var(--ink); }
+h1, h2, h3, .plank, .onb h1, .brand, .hero .tname, details.sec > summary .st, .thead h1, .welcome h1, .leave h2, .stubrow p b,
+.tabs button, .pri, .go, .fcall, .tpick, .pkt b, .kh .khn, .empty h2, .hcard h3, dialog h2 {
+  font-family: var(--bw-head); letter-spacing: -.01em;
+}
+h1, .thead h1, .onb h1, .welcome h1 { font-weight: 900; }
+h2, h3, details.sec > summary .st { font-weight: 900; }
+.hero .tname { font-weight: 900; letter-spacing: -.01em; }
+
+/* ---------- tactile controls: flat fill + solid edge; pressing moves it down ---------- */
+.pri, .go, #app .hero .fcall, #app .hero .stubrow .fcall, .btns .pri, .leave .lvgo button.go2, .asgo {
+  background: var(--bw-gold); color: var(--bw-brown); border: 0; box-shadow: 0 4px 0 var(--bw-gold-d); font-weight: 900;
+  transition: transform .1s ease-out, box-shadow .1s ease-out;
+}
+.pri:active, .go:active, #app .hero .stubrow .fcall:active, .asgo:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bw-gold-d); }
+.pri:disabled, .go:disabled { background: #dfe8e8; color: #5d7476; box-shadow: 0 4px 0 #c1d0d1; }
+.go i, .strip button i { background: var(--bw-brown); color: var(--bw-gold); }
+.top .round, .tpick { border-radius: 14px; box-shadow: 0 3px 0 #00000026; background: light-dark(#fffffff0, #15403f); }
+.top .round:active, .tpick:active { transform: translateY(2px); box-shadow: 0 1px 0 #00000026; }
+.tpick .tp-dot { background: var(--bw-gold); }
+.btns button:not(.pri), .heads button, .banner button:not(.pri), .like, .coach button, .tl-new, .sgrp button, .ibtns button {
+  border: 0; border-radius: 14px; background: var(--card2); color: var(--ink); box-shadow: 0 3px 0 var(--bw-rule);
+}
+.btns button:not(.pri):active, .heads button:active, .sgrp button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-rule); }
+.sgrp button.danger, .txt.danger, #f-del, .opts .danger, .opts [data-act=rm], .opts [data-act=rmc] { color: light-dark(#b42318, #ff8a80); }
+
+/* chips, segmented controls and type pickers: selected = teal with a teal edge */
+.seg { background: var(--card2); border-radius: 14px; }
+.seg button { border-radius: 12px; }
+.seg button[aria-pressed=true], dialog .seg button[aria-pressed=true], #s-modes button[aria-pressed=true], .chips label:has(input:checked), .pvd button[aria-pressed=true],
+.opts button[aria-pressed=true], .pages button[aria-pressed=true] {
+  background: light-dark(#13656d, #7cc8cd); color: light-dark(#fff, #072428); border-color: transparent; box-shadow: 0 3px 0 light-dark(#0c4a50, #3f8f94);
+}
+.chips label { border-radius: 14px; box-shadow: 0 3px 0 var(--bw-rule); border-color: transparent; background: var(--card2); }
+.types button { border-radius: 16px; }
+.types button[aria-checked=true] { border-color: light-dark(#13656d, #7cc8cd); background: var(--bw-teal-l); box-shadow: 0 3px 0 light-dark(#b9dcdc, #0b3236); }
+
+/* ---------- the room: cage + Pip, with a teal sheet rising over his lower body ---------- */
+.scenebar { background: var(--bw-wall); }
+.scenebar::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 46px; z-index: 3; pointer-events: none;
+  background: var(--bg); border-radius: 28px 28px 0 0; }
+/* cheeks grow as he's fed (set by the character layer; 1 = empty) */
+.scenebar .pt[data-p=cheekL] img, .scenebar .pt[data-p=cheekR] img { transform: scale(var(--ch, 1)); transition: transform .26s cubic-bezier(.34, 1.8, .5, 1); }
+.pseed { position: fixed; z-index: 7; width: 22px; height: 22px; margin: 0; pointer-events: none;
+  border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--bw-gold); box-shadow: inset 0 -3px 0 var(--bw-gold-d), 0 2px 0 #0003; }
+
+/* trip card: deep teal, on-teal text, cream meter with a gold fill */
+#app .hero { background: var(--bw-teal-d); color: #fff; --ink: #fff; --mute: var(--bw-on); border-radius: 22px; box-shadow: 0 5px 0 var(--bw-edge); }
+#app .hero .tlab, #app .hero .lab, #app .hero .fields .lab, #app .hero .from2, #app .hero .wxl, #app .hero .fline { color: var(--bw-on); }
+#app .hero .edit { color: #fff; }
+#app .hero .edit::before { background: #ffffff24; box-shadow: none; }
+#app .hero .prog, #app .hero .prog.asphalt, #app .hero .prog.rails, #app .hero .prog.route, #app .hero .prog.wake {
+  height: 16px; background: light-dark(#fff8ea, #e7efe9); border-radius: 99px; overflow: hidden; margin-top: 16px; }
+#app .hero .prog::before { display: none; }
+#app .hero .prog i, #app .hero .prog:not(.asphalt) i, #app .hero .prog.asphalt i { top: 3px; bottom: 3px; left: 3px; height: auto; margin: 0; width: calc(100% - 6px);
+  background: var(--bw-gold); border-radius: 99px; box-shadow: inset 0 -2px 0 #0000001a; }
+#app .hero .stubrow p, #app .hero .stubrow p span { color: #fff; }
+#app .hero .stubrow .fcall .ic { color: currentColor; }
+#app .hero .stubrow .fcall.soft, #app .hero .stubrow .fcall.otw { background: #ffffff1f; color: #fff; box-shadow: 0 3px 0 #0003; }
+#app .hero .phase { background: #0003; border-radius: 14px; }
+#app .hero .phase button { border-radius: 12px; color: var(--bw-on); }
+#app .hero .phase button[aria-pressed=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 #0003; }
+#app .hero .remind, #app .hero .strip { background: #ffffff14; }
+#app .hero :focus-visible { outline-color: #ffd28a; }
+
+/* ---------- lists: one white card per group, tactile box per item ---------- */
+.list { border-radius: 20px; box-shadow: 0 4px 0 var(--bw-edge); background: var(--bw-card); }
+.badge, #app .badge { border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--bw-seed); color: var(--bw-seed-ink); }
+.ring { width: 30px; height: 30px; border-radius: 10px; border: 2px solid var(--bw-box); background: var(--bw-card); box-shadow: 0 3px 0 var(--bw-box); }
+.done .ring, .it.packing .ring { background: var(--bw-gold); border-color: var(--bw-gold-d); box-shadow: 0 3px 0 var(--bw-gold-d); }
+.done .ring .ic { stroke: var(--bw-brown); }
+.it.packing .ring::after { border-color: var(--bw-brown); }
+.ringb:active .ring { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-box); }
+.kh { color: var(--bw-on); }
+.kh .khn { color: #fff; font-weight: 900; font-size: 1.125rem; }
+details.sec > summary .st { color: #fff; }
+details.sec > summary .cnt { background: #ffffff26; color: #fff; }
+details.sec > summary::after { background-color: #ffffff26; filter: brightness(2.4); }
+.foldall, #app .foldall, .copy, .txt { color: var(--bw-on); }
+.list .foldall, .list .copy, .list .txt, dialog .txt, dialog .copy { color: var(--hi); }
+.add { border-radius: 18px; box-shadow: 0 4px 0 var(--bw-edge); }
+.add input { border-radius: 12px; }
+.add .addgo { border-radius: 12px; }
+.add:has(input:valid) .addgo { background: var(--bw-gold); color: var(--bw-brown); }
+.opts button, .opts select { border-radius: 12px; }
+
+/* people filter: translucent on teal; selected = white */
+.pf button { background: #ffffff1f; color: #fff; border: 0; box-shadow: none; border-radius: 14px; font-weight: 800; }
+.pf button[aria-pressed=true] { background: #fff; color: #0c4a50; box-shadow: 0 3px 0 #0003; }
+.who { background: var(--bw-teal-l); color: light-dark(#0c4a50, #e2f3f3); }
+
+/* ---------- Closet: day packs first, as a featured shelf ---------- */
+details.sec.feat { background: var(--bw-teal-d); border-radius: 22px; padding: 4px 14px 14px; margin: 0 0 18px; box-shadow: 0 5px 0 var(--bw-edge); }
+details.sec.feat > summary .st::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%;
+  background: var(--bw-gold); box-shadow: inset 0 -2px 0 var(--bw-gold-d); vertical-align: 2px; }
+.pknote { color: var(--bw-on); margin: -2px 0 12px; font-size: .9375rem; }
+.feat .pkrow { margin: 0 -14px; padding: 2px 14px 8px; gap: 10px; scroll-padding-left: 14px; }
+.pkt { width: 124px; min-height: 124px; border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 var(--bw-edge); background: var(--bw-card); }
+.pkt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bw-edge); }
+.pkt .pki { width: 42px; height: 42px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; }
+.pkt .pki > .mi { width: 22px; height: 22px; }
+.pkt b { font-size: 1rem; font-weight: 900; }
+.pkt small { font-size: .8125rem; }
+.pkt.new { border: 2px dashed #ffffff66; color: var(--bw-on); box-shadow: none; font-size: .875rem; }
+
+/* ---------- tab bar: cream, full width, tactile current tab ---------- */
+.tabs { left: 0; right: 0; transform: none; width: auto; bottom: 0; border-radius: 22px 22px 0 0; border: 0;
+  background: var(--bw-cream); -webkit-backdrop-filter: none; backdrop-filter: none; justify-content: space-around;
+  padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px #0003; }
+#tabs.tabs button { flex: 1; max-width: 116px; min-height: 58px; border-radius: 16px; flex-direction: column; gap: 2px;
+  font-weight: 800; font-size: .8125rem; color: var(--bw-cmute); }
+#tabs.tabs button[aria-current=page] { background: var(--bw-teal-l); color: light-dark(#0c4a50, #e9f5f5); box-shadow: inset 0 -3px 0 light-dark(#b9dcdc, #0b3236); }
+.tabs .ic { width: 26px; height: 26px; }
+
+/* ---------- toast: Pip speaks (white bubble with his face); Undo stays ---------- */
+#toast, .toast { background: var(--bw-card); color: var(--bw-cink); border-radius: 22px; box-shadow: 0 5px 0 var(--bw-edge), 0 12px 24px -10px #0006; padding-left: 12px; }
+#toast::before { content: ""; flex: none; width: 40px; height: 21px; background: url(media/face.webp) center / contain no-repeat; }
+#toast button { border-radius: 12px; color: light-dark(#0c4a50, #9ad7db); border-color: currentColor; font-family: var(--bw-head); font-weight: 900; }
+
+/* ---------- sheets and menus ---------- */
+dialog { background: var(--bw-card); border-radius: 28px 28px 0 0; }
+dialog::backdrop, dialog[open]::backdrop { background: #06262acc; }
+dialog input, dialog select, .add input { border-radius: 12px; }
+#ctx .menu { border-radius: 18px; box-shadow: 0 4px 0 var(--bw-edge), 0 16px 32px -12px #0008; }
+.coach { background: var(--bw-card); border-radius: 18px; }
+.empty { background: var(--bw-cream); color: var(--bw-cink); border-radius: 28px; box-shadow: 0 5px 0 var(--bw-edge); }
+.turn, .heads, .banner, .wxp, .hamb, .install, .hcard { border-radius: 20px; box-shadow: 0 4px 0 var(--bw-edge); }
+.thead p, .note { color: var(--mute); }
+.list .note, dialog .note, .turn .note, .banner .note, .hcard .note { color: var(--bw-cmute); }
+
+/* ---------- heading out: teal sky over a card sheet; checklist on teal ---------- */
+#leave .lvsky { background: var(--bw-teal); }
+.leave :focus-visible, .ckl :focus-visible { outline-color: #ffd28a; }
+
+/* ---------- onboarding: cream page with the seed pattern, card ink ---------- */
+body.onbo { background-color: var(--bw-cream); }
+html[data-theme=dark] body.onbo { background-color: var(--bg); }
+@media (prefers-color-scheme: dark) { html:not([data-theme=light]) body.onbo { background-color: var(--bg); } }
+
+/* focus on the page: warm ring that reads on teal */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- room framing (home screen) ----------
+   The whole cage stays in view down to the bedding floor (V2 layout), and the trip card no longer covers it.
+   Only Pip moves down: his feet sit below the room's bottom edge, so his lower body tucks behind the teal sheet
+   and card while his face and cheeks stay clear. Walk, wave, idle and feed all run on the same rig, so they share
+   this framing. Tilt walking is horizontal, so its boundaries (--pl) are unchanged. */
+.scenebar, .scenebar.slim { margin-bottom: -6px; }
+.scenebar::after { height: 26px; }
+.piprig { bottom: -14px; }
+/* same cage framing as onboarding: the whole 4:3 cage fits the room's height (no top/bottom crop), so the grid
+   ceiling, wheel, bottle and bedding floor all show. Parallax keeps working: it slides by (100vw - art width). */
+.scenebar .art { top: 0; height: 100%; }
+
+/* onboarding footer buttons: gold tactile, like every primary action */
+.onb .ofoot .go, .onb[data-step] .ofoot .go, .wgo { background: var(--bw-gold); color: var(--bw-brown); border: 0; border-radius: 16px;
+  box-shadow: 0 4px 0 var(--bw-gold-d); font-family: var(--bw-head); font-weight: 900; }
+.onb .ofoot .go:disabled { background: #dfe8e8; color: #5d7476; box-shadow: 0 4px 0 #c1d0d1; opacity: 1; }
+.list .nm, .kh .khn, .hero .fields b, .empty b, .fline b { font-family: var(--bw-body); }
+.pri, .hero .fcall, details.sec > summary .st { font-family: var(--bw-head); font-weight: 900; }
+:is(body, #setd, #appr) .seg button[aria-pressed=true] { background: light-dark(#13656d, #7cc8cd); color: light-dark(#fff, #072428); box-shadow: 0 3px 0 light-dark(#0c4a50, #3f8f94); }

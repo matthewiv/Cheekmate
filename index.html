@@ -1674,6 +1674,10 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 @keyframes splashbar{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}
 @media (prefers-reduced-motion:reduce){#splash .sbar i{animation:none;width:100%;opacity:.5}}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<link rel="stylesheet" href="burrow.css">
 </head>
 <body>
 <div id="splash" aria-hidden="true"><div class="sbar"><i></i></div></div>
@@ -2097,7 +2101,9 @@ const pipPL=p=>p<.5?40+20*p:50+26*(p-.5);
 function pipSetP(sb,p){p=Math.max(0,Math.min(1,p));PIP.p=p;sb.style.setProperty('--p',p.toFixed(4));sb.style.setProperty('--pl',pipPL(p).toFixed(3));const a=p<.25?'water':p>.75?'wheel':'mid';if(a!==PIP.at){PIP.at=a;sb.dataset.at=a}}
 const PW=172,PH=PW*1910/1650,PHC=[.432*PW,.378*PH];
 const PPART=[['tuft',1,42.42,9.53,.3],['earL',1,19.7,19.11,.3],['earR',1,64.55,15.97,.3],['arm',2,69.58,58.9],['base',3],['cheekL',4,18.18,42.93],['cheekR',4,73.33,36.13],['paw',5,35.3,71.3],['nose',6,46.97,33.09,1.1],['mouth',7,46.67,37.7,1.15],['browL',8,30.3,19.63,1],['browR',8,56.48,17.02,1],['eyeL',9,31.21,29.32,1],['eyeR',9,57.76,26.44,1]];
-const pipMarkup=()=>`<div class="piprig" role="img" aria-label="Pip"><div class="spr pwv"><img src="media/pip-s-wave.webp" alt=""></div><div class="spr pwk"><img src="media/pip-s-walk.webp" alt=""></div><div class="spr pslp"><img src="media/pip-s-sleep.webp" alt=""><img class="zi" src="media/pip-s-zz.webp" alt=""></div><div class="pipbob"><div class="piplean"><div class="pipsq"><div class="pipbr">${PPART.map(p=>`<div class="pt" data-p="${p[0]}" style="z-index:${p[1]}${p[2]!=null?`;--o:${p[2]}% ${p[3]}%`:''}"><img src="media/pip-${p[0]}.webp" alt=""></div>`).join('')}<span class="zz" aria-hidden="true">z</span></div></div></div></div></div>`;
+/* asset slots: every piece of Pip and his cage art is looked up here, so final art can replace a temporary file in one place */
+const PIPA={wave:'media/pip-s-wave.webp',walk:'media/pip-s-walk.webp',sleep:'media/pip-s-sleep.webp',zz:'media/pip-s-zz.webp',part:n=>`media/pip-${n}.webp`,cageBack:'media/cage-back.webp',cageFront:'media/cage-wheel.webp'};
+const pipMarkup=()=>`<div class="piprig" role="img" aria-label="Pip"><div class="spr pwv"><img src="${PIPA.wave}" alt=""></div><div class="spr pwk"><img src="${PIPA.walk}" alt=""></div><div class="spr pslp"><img src="${PIPA.sleep}" alt=""><img class="zi" src="${PIPA.zz}" alt=""></div><div class="pipbob"><div class="piplean"><div class="pipsq"><div class="pipbr">${PPART.map(p=>`<div class="pt" data-p="${p[0]}" style="z-index:${p[1]}${p[2]!=null?`;--o:${p[2]}% ${p[3]}%`:''}"><img src="${PIPA.part(p[0])}" alt=""></div>`).join('')}<span class="zz" aria-hidden="true">z</span></div></div></div></div></div>`;
 const PFK={lidL:1,lidR:1,esL:1,esR:1,bLy:0,bLr:0,bRy:0,bRr:0,mx:1,my:1,mty:0,mr:0,chL:1,chR:1,earL:0,earR:0,tuft:0};
 const PLK={hx:0,hy:0,hr:0,ex:0,ey:0,lean:0,lx:0};
 const PAK={armr:100,armx:-10,army:-22,pawr:-10,pawx:-2,pawy:4,paws:1,fx:1};
@@ -2297,7 +2303,25 @@ function pipTiltFrame(now){PTILT.raf=requestAnimationFrame(pipTiltFrame);
       R.bg.anim(R.el.querySelector('.spr.pwk'),[{transform:'translateY(0)',easing:'ease-out'},{transform:`translateY(${-amp}px)`,easing:'ease-in'},{transform:'translateY(0)'}],{duration:300-Math.min(80,sp*90)}).then(()=>{R.hopBusy=0});if(R.hk%2)R.bg.wob(R.hk%4===1?'earL':'earR',4,380,2)}
     R.still=0}
   else{R.still=(R.still||0)+dt;if(R.still>.35){R.tl=null;pipTiltEnd(R,Math.sign(diff)||1)}}}
-PIP.api={tilt:PTILT,setP:pipSetP,set:pipSet,face:pipFace,neutral:pipNeutral,run:pipRun,idle:PIDLE,taps:PTAP,rig:pipRig,tap:pipTap,faces:PFACE};
+/* character layer: packing feeds Pip. A seed flies from the row into his mouth (340ms), he gulps (360ms), his cheeks pop (260ms).
+   It only reads trip state; gameplay calls it next to packSq(). Cheek size follows the pack fraction and lives on the scenebar,
+   which render() keeps between renders, so it animates. Off-screen cage: the seed goes to the header's mini Pip instead. */
+const pfFrac=t=>{const a=t.items.filter(x=>x.stage!=='get');return a.length?a.filter(x=>x.stage==='packed').length/a.length:0};
+const pfCheeks=(sb,t)=>{if(sb&&t)sb.style.setProperty('--ch',(1+.42*pfFrac(t)).toFixed(3))};
+function pipFeed(src,t){const sb=document.querySelector('#app .scenebar');if(!t)return;
+  const R=sb&&pipRig(sb),vis=r=>r.width&&r.bottom>0&&r.top<innerHeight,s=src&&src.getBoundingClientRect();
+  let tgt=R&&R.parts.mouth.getBoundingClientRect(),toRig=!!(tgt&&vis(tgt));if(!toRig){const th=document.querySelector('#tpick:not([hidden]) .tp-ham');tgt=th&&th.getBoundingClientRect()}
+  if(pipRM()||!s||!vis(s)||!tgt||!vis(tgt)){pfCheeks(sb,t);return}
+  if(sb)sb._feed=performance.now()+1000;
+  const d=document.createElement('i');d.className='pseed';d.setAttribute('aria-hidden','true');document.body.appendChild(d);
+  const x0=s.left+s.width/2,y0=s.top+s.height/2,dx=tgt.left+tgt.width/2-x0,dy=tgt.top+tgt.height/2-y0,up=Math.min(-56,dy*.5-70);
+  d.style.left=x0+'px';d.style.top=y0+'px';
+  d.animate([{transform:'translate(-50%,-50%) scale(1) rotate(0)'},{transform:`translate(calc(-50% + ${dx*.5}px),calc(-50% + ${up}px)) scale(.9) rotate(160deg)`,offset:.5},{transform:`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px)) scale(.45) rotate(320deg)`}],{duration:340,easing:'cubic-bezier(.33,.66,.55,1)'}).finished.catch(()=>{}).then(()=>{d.remove();
+    if(!toRig||!R.el.isConnected){if(sb)sb._feed=0;pfCheeks(sb,t);return}
+    const calm=!R.cur&&!R.tapCh&&!R.tilting&&!R.napping;if(calm)pipFace(R,'content',.12);
+    R.bg.squash(1.08,.9,360);
+    setTimeout(()=>{sb._feed=0;pfCheeks(sb,t);if(calm&&!R.cur&&!R.tapCh)pipFace(R,'happy',.3,PCALM)},360)})}
+PIP.api={feed:pipFeed,tilt:PTILT,setP:pipSetP,set:pipSet,face:pipFace,neutral:pipNeutral,run:pipRun,idle:PIDLE,taps:PTAP,rig:pipRig,tap:pipTap,faces:PFACE};
 async function pipArrive(sb){if(pipRM()||PIP.greeted)return;PIP.greeted=1;await new Promise(r=>setTimeout(r,600));const R=pipRig(sb);if(R&&R.el.isConnected&&!R.cur&&!R.tapCh)await pipRun(R,'wave',(R,c)=>PIDLE.wave(R,c,1600),'idle')}
 (function pipLoop(){setTimeout(async()=>{const sb=pipLive();if(sb){const R=pipRig(sb);if(R&&!R.cur&&!R.tapCh&&!R.tilting)await pipIdle(R)}pipLoop()},2200+Math.random()*4300)})();
 (function pipBlinks(){setTimeout(async()=>{const sb=pipLive(),R=sb&&pipRig(sb);if(R&&R.S.lidL>.7&&!R.el.classList.contains('doze')){try{await R.bg.blink(170);if(Math.random()<.2){await R.bg.wait(120);await R.bg.blink(170)}}catch(x){}}pipBlinks()},2200+Math.random()*3600)})();
@@ -2325,7 +2349,7 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   const oldSB=app.querySelector('.scenebar');
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
   {const nSB=app.querySelector('.scenebar');if(oldSB&&nSB&&oldSB.dataset.trip===nSB.dataset.trip){oldSB.classList.toggle('slim',nSB.classList.contains('slim'));nSB.replaceWith(oldSB)}else if(nSB)pipArrive(nSB)}
-  {const sc=app.querySelector('.scenebar');if(sc)pipWatch(sc)}
+  {const sc=app.querySelector('.scenebar');if(sc){pipWatch(sc);if(!(sc._feed>performance.now()))pfCheeks(sc,cur())}}
   for(const k in keep){if(k.startsWith('kit:')){const x=app.querySelector(`#st-kits input[value="${CSS.escape(k.slice(4))}"]`);if(x)x.checked=keep[k]}else{const x=document.getElementById(k);if(x&&app.contains(x)&&x.tagName==='INPUT'){if(x.type==='checkbox')x.checked=keep[k];else if(keep[k])x.value=keep[k]}}}
   if(aeId){const x=document.getElementById(aeId);if(x){x.focus({preventScroll:true});if(sel)try{x.setSelectionRange(sel[0],sel[1])}catch(e){}}}
   {const hr=app.querySelector('.hero');if(sameView&&hr&&h0&&y0>hr.offsetTop+h0-40){const d=hr.offsetHeight-h0;if(d)scrollTo(0,y0+d)}}
@@ -2519,7 +2543,7 @@ function tripHTML(){
   const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}" data-trip="${esc(t.id)}" data-at="${PIP.at}" style="--p:${PIP.p};--pl:${pipPL(PIP.p)}"><div class="cage"><img class="art" src="media/cage-back.webp" alt="" aria-hidden="true"><img class="art wp" src="media/cage-wheel.webp" alt="" aria-hidden="true"></div>${pipMarkup()}</div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="transform:scaleX(${(pct/100).toFixed(4)})"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}" data-trip="${esc(t.id)}" data-at="${PIP.at}" style="--p:${PIP.p};--pl:${pipPL(PIP.p)}"><div class="cage"><img class="art" src="${PIPA.cageBack}" alt="" aria-hidden="true"><img class="art wp" src="${PIPA.cageFront}" alt="" aria-hidden="true"></div>${pipMarkup()}</div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="transform:scaleX(${(pct/100).toFixed(4)})"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
   const head=hero()+`
   `;
   if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
@@ -2607,9 +2631,9 @@ function reviewHTML(t){
 function closetHTML(){
   const by={};S.closet.items.forEach(i=>(by[i.kit]=by[i.kit]||[]).push(i));
   return `<div class="thead"><div><h1>Closet</h1></div></div>
+  ${sec('packs',true,'Day packs',packs().length,`<p class="note pknote">Ready-made sets for day trips and day bags. Tap one to change what’s in it.</p><div class="pkrow" role="list">${packs().map(pk=>`<button class="pkt" role="listitem" data-act="pkopen" data-v="${esc(pk.id)}" style="--pc:${pk.c}" aria-label="${esc(pk.name)} pack, ${pk.items.length} thing${pk.items.length===1?'':'s'}">${pkIcon(pk,' pki')}<b>${esc(pk.name)}</b><small>${pk.items.length} thing${pk.items.length===1?'':'s'}</small></button>`).join('')}<button class="pkt new" role="listitem" data-act="pknew"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New pack</button></div>`,'feat')}
   ${(()=>{const tb=S.closet.items.filter(i=>i.buy);return tb.length?sec('tobuy',true,'To buy','',`<p class="note"><button class="copy" data-act="shopall">Copy list</button></p><ul class="list">${tb.map(i=>`<li class="it" data-cid="${esc(i.id)}"><span class="main" style="cursor:default">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}</span></span><button class="like" data-act="bought">Bought</button></li>`).join('')}</ul>`):''})()}
   <form class="add" data-act="addcloset"><input type="text" id="c-name" pattern=".*[^ ].*" placeholder="Add an item" maxlength="40" required aria-label="Item name">${kitSelect('c-kit','Clothes')}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>
-  ${sec('packs',true,'Day packs',packs().length,`<div class="pkrow" role="list">${packs().map(pk=>`<button class="pkt" role="listitem" data-act="pkopen" data-v="${esc(pk.id)}" style="--pc:${pk.c}" aria-label="${esc(pk.name)} pack, ${pk.items.length} thing${pk.items.length===1?'':'s'}">${pkIcon(pk,' pki')}<b>${esc(pk.name)}</b><small>${pk.items.length} thing${pk.items.length===1?'':'s'}</small></button>`).join('')}<button class="pkt new" role="listitem" data-act="pknew"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New pack</button></div>`)}
   <p style="text-align:right;margin:-8px 0 4px"><button class="foldall" data-act="foldall">${Object.keys(by).some(k=>isOpen('kit-'+k,false))?'Collapse all':'Expand all'}</button></p>
   ${Object.keys(KITS).filter(k=>by[k]).map(k=>sec('kit-'+k,false,`${ic(k,'')}${k}`,by[k].length,`<ul class="list">${by[k].map(i=>{const o=openId===i.id;
     const rn=renId===i.id;
@@ -2957,7 +2981,7 @@ document.addEventListener('click',e=>{
     put(tk);render();return}
   if(a==='pf1'&&t){const it0=li&&t.items.find(x=>x.id===li.dataset.id);pf=it0&&it0.who?it0.who:'all';openId=it0?it0.id:null;render();if(pf!=='all')toast('Showing '+pName(t,pf)+'’s items',null,{label:'Show everyone',fn:()=>{pf='all';render()}});return}
   if(a==='packall'&&t&&!b.dataset.sure){b.dataset.sure='1';b.textContent='Tap again to pack all '+b.dataset.n;b.classList.add('sure');setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.classList.remove('sure');b.textContent=b.dataset.lbl}},3500);return}
-  if(a==='packall'&&t){const prev=new Map(t.items.map(i=>[i,i.stage]));t.items.forEach(i=>{if(i.stage==='pack'&&!i.last&&forWho(t,i))i.stage='packed'});put(tk);render();toast(t.items.filter(i=>i.stage==='packed'&&prev.has(i)&&prev.get(i)!=='packed').length+' packed',()=>{t.items.forEach(i=>{if(prev.has(i))i.stage=prev.get(i)});put(tk)});return}
+  if(a==='packall'&&t){const prev=new Map(t.items.map(i=>[i,i.stage]));t.items.forEach(i=>{if(i.stage==='pack'&&!i.last&&forWho(t,i))i.stage='packed'});put(tk);pipFeed(b,t);render();toast(t.items.filter(i=>i.stage==='packed'&&prev.has(i)&&prev.get(i)!=='packed').length+' packed',()=>{t.items.forEach(i=>{if(prev.has(i))i.stage=prev.get(i)});put(tk)});return}
   if(a==='hf'){hf=b.dataset.v;render();fadeList();return}
   if(a==='like'){const src=S.trips[b.dataset.tid];if(src)openNew(src);return}
   if(a==='lvwho'){lvWho=b.dataset.v;renderLeave();const nb=lv.querySelector(`[data-act=lvwho][data-v="${CSS.escape(lvWho)}"]`);if(nb)nb.focus();return}
@@ -2966,8 +2990,8 @@ document.addEventListener('click',e=>{
     (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Copied'),()=>toast('Couldn’t copy'));return}
   if(a==='phase'&&t){hideToast();t.phase=b.dataset.v;if(t.phase==='review')t.wasRv=true;openId=null;put(tk);render()}
   else if(a==='opt'&&li){ctxMenu(li)}
-  else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){tap();const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);if(was==='pack')packSq(t,it);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
-  else if(a==='adv'&&it&&!li.matches('.packing,.leaving')){tap();if(it.stage==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}const was=it.stage;it.stage=NEXT[it.stage]||'pack';openId=null;put(tk);if(was==='pack')packSq(t,it);const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked()};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
+  else if(a==='adv'&&it&&li.dataset.ids&&!li.matches('.packing,.leaving')){tap();const grp=li.dataset.ids.split(',').map(id=>t.items.find(x=>x.id===id)).filter(Boolean),was=it.stage,nx=NEXT[was]||'pack';const prevSt=grp.map(x=>x.stage);if(was==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}grp.forEach(x=>{x.stage=nx});openId=null;put(tk);if(was==='pack'){packSq(t,it);pipFeed(li.querySelector('.ring')||li,t)}const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked();else if(was==='pack'&&grp.length>1)toast('Packed '+grp[0].name+' for '+listNames(grp.map(x=>pName(t,x.who)).filter(Boolean)),()=>{grp.forEach((x,k)=>{x.stage=prevSt[k]});put(tk)})};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
+  else if(a==='adv'&&it&&!li.matches('.packing,.leaving')){tap();if(it.stage==='get'){const c0=S.closet.items.find(x=>x.id===it.ref);if(c0&&c0.buy){c0.buy=false;put('closet')}}const was=it.stage;it.stage=NEXT[it.stage]||'pack';openId=null;put(tk);if(was==='pack'){packSq(t,it);pipFeed(li.querySelector('.ring')||li,t)}const done=()=>{render();if(was==='pack'&&t.items.every(i=>i.stage==='packed'))allPacked()};if(was==='pack'){const sw=li.classList.contains('sw');if(!sw)li.classList.add('packing');leaveRow(li,done,sw?0:260)}else done()}
   else if(a==='more'){const id=it?it.id:c?c.id:null;openId=openId===id?null:id;render()}
   else if(a==='qty'&&it){it.qty=Math.max(1,(it.qty||1)+(+b.dataset.v));const c0=S.closet.items.find(x=>x.id===it.ref);if(c0){if(c0.perNight)c0.qd=it.qty-((+t.nights||0)+1);else if(!/formal/i.test(c0.name))c0.qn=it.qty;put('closet')}put(tk);render()}
   else if(a==='set'&&it){it.stage=b.dataset.v;openId=null;put(tk);render()}

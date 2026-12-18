@@ -759,3 +759,16 @@ html body button { transition: transform var(--bw-t-press) ease-out, box-shadow 
 html body :is(.chips label, .pkt, #f-type .tc-n i, .types button i) { transition: transform var(--bw-t-press) ease-out, box-shadow var(--bw-t-press) ease-out, background-color var(--bw-t-ui) var(--bw-ease), color var(--bw-t-ui) var(--bw-ease); }
 html body #f-type .tc-ok { transition: opacity var(--bw-t-ui) var(--bw-ease), transform var(--bw-t-ui) var(--bw-spring); }
 @media (prefers-reduced-motion: reduce) { html body :is(button, dialog, .chips label, .pkt) { transition-duration: .01ms; } }
+
+/* ---------- review fixes ---------- */
+/* Day bag / Checkout sweep / kid list: tiles sat white-on-white because --ink is white on the teal page */
+html body .ckg button { background: var(--bw-tile); color: var(--bw-cink); box-shadow: 0 4px 0 var(--bw-sand); }
+html body .ckg .ckic .ic { color: var(--bw-teal); }
+html body .ckg .ckn small { color: var(--bw-cmute, #5d7476); }
+/* weather card: its links inherited the teal page's pale ink */
+html body .wxp { color: var(--bw-cink); }
+html body .wxb button { background: var(--bw-tile); color: var(--bw-cink); }
+html body .wxb button.txt { background: none; color: var(--bw-teal-d); opacity: 1; font-weight: 800; }
+/* past trips: one teal accent instead of the per-trip-type colours */
+html body[data-view=history] .hcard { --tc: var(--bw-teal) !important; }
+html body .ckx { background: var(--bw-tile); color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-sand); }

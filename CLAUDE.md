@@ -1,0 +1,71 @@
+# Pipsqueak: project guide for Claude Code
+
+Read this first in a new session. Then read the files it points to before changing anything.
+
+## What this is
+Pipsqueak is a family trip-packing app with a hamster mascot, Pip. It is a **single-file vanilla HTML/CSS/JS PWA**: no framework, no build step for the app itself. Data lives on the device (localStorage). It will later be wrapped with Capacitor.
+
+- Live site (GitHub Pages, deployed from `main`): https://matthewiv.github.io/Cheekmate/
+- Repo: `matthewiv/cheekmate`. GitHub access is scoped to this repo; use `gh api` REST only.
+
+## Status (as of this checkpoint)
+- **Creative direction and core UI are approved. The project is in the refinement and production phase.**
+- The approved design is "Burrow" (V2 prototype), integrated into production. It went through a UI consistency pass (24 items: one button/field/chip/sheet system, 8 type sizes, tokens), then bug fixes (onboarding scroll space, trip-screen stripe) and a visual-review fix pass (Day bag tiles, weather card, past-trip card colours, empty-trip heading).
+- Tests: `python3 tests/test_app.py`. 98 pass in CI; 77 run where axe-core isn't installed (accessibility checks are skipped).
+- Branch `main` is deployed. The working branch `claude/sleepy-hamilton-btrb9d` is ahead of `main` by the review package and the four-issue fix (`2046345`). Do not push to `main` unless the user asks.
+- Final art will be produced separately in Higgsfield. **Do not generate replacement artwork.**
+- Known, unfixed items (ask before touching): the empty-trip meter still reads "0 / 0 in Pip's cheeks"; filter-chip icons on Past trips keep per-type colours; the review-package screenshots predate the latest fixes.
+
+## Rules for every change (from the user, binding)
+- Only modify elements explicitly requested.
+- Preserve the approved visual identity, layouts, typography, colours and component styling.
+- Preserve existing functionality and character interactions.
+- No unsolicited design improvements; no refactors of unrelated code.
+- Keep character artwork and environmental backgrounds independently positioned.
+- If a request needs changes outside its scope, ask for approval first.
+- Keep changes minimal, targeted and reversible. Summarise what changed after each task.
+- No broad redesign or design exploration unless explicitly requested.
+- Do not create a PR unless asked. Never put the user's email or personal details in requests to outside services. No model identifiers in commits or artifacts.
+
+### Preservation list (Pip and the cage)
+- Do not change Pip's artwork, scale, positioning, animations or interactions.
+- Keep Pip's waving animation and tilt-controlled walking.
+- Keep Pip's lower body partly hidden behind the foreground card.
+- Do not move, resize, crop or modify the cage background or environmental artwork.
+- Keep the Closet day-pack customisation and its prominence. Do not restructure onboarding.
+- Stay in vanilla HTML/CSS/JS. No React Native/Expo, no framework migration.
+- Flag anything that changes layout, character interaction or functionality.
+
+## Design language
+- Fonts: **Nunito** (headlines, 700/800/900) and **Nunito Sans** (body, 400/600/700), from Google Fonts. Fraunces and Figtree files are still bundled but unused.
+- Palette: teal page (`--bw-teal`, `--bw-teal-d`), cream sheets/tab bar (`--bw-cream`, `--bw-sheet`), white/tile cards (`--bw-card`, `--bw-tile`), gold primary buttons (`--bw-gold`, brown text), danger `--bw-danger`.
+- Tokens added in the consistency pass: `--bw-sand`, `--bw-tile`, `--bw-sheet`, `--bw-danger`, `--bw-scrim`; chosen state `--bw-pick`, `--bw-pick-ink`, `--bw-pick-edge`; spacing `--bw-s1/2/3/4/6`; motion `--bw-t-press/ui/sheet`, `--bw-ease`, `--bw-spring`. Light and dark both supported via `light-dark()`.
+- Type sizes in use: 13/14/16/18/22/27.3/28/32.
+
+## Project structure
+- `index.html`: the whole app (markup, JS, base CSS, about 3330 lines).
+- `burrow.css`: **generated, never hand-edit.** Edit `design-iterations/integration/skin.css`, then run `bash design-iterations/integration/tools/build-burrow.sh` (uses `tools/build-v2css.py`).
+- `sw.js`: service worker (network-first, cache `pipsqueak-v29`). `manifest.webmanifest`, `icons/`, `media/` (Pip layers, cage art, sprites, fonts, SVG icons).
+- `art/`: source artwork and welcome video. `supabase/`: backend notes/config.
+- `tests/test_app.py`: Python Playwright + axe walk-through, light and dark.
+- `.github/workflows/pages.yml`: on push to `main`, runs the tests, then copies `index.html burrow.css manifest.webmanifest sw.js` into the site. A new runtime file must be added to that copy step.
+- `design-iterations/`: exploration history. `AUDIT.md`, `design-baseline.json`, five early prototypes, `burrow-refined/`, and `integration/` (`skin.css`, `REBUILD-FROM-V2.md`, `PRESERVATION-AUDIT.md`, `ASSETS-PRODUCTION.md`, `tools/`). Read the integration docs before design work.
+- `review-package/`: 123 light-mode screenshots (390x844 at 3x), gallery `index.html`, `manifest.json`, README, and `tools/capture.js` to regenerate them (`node capture.js light <port> <outdir> [stepRegex]`; needs Playwright).
+- `.claude/skills/`: installed design skills (below).
+
+## Key selectors and app internals
+- Screens: Trip, Closet, Past trips tabs (`#tab-history`). `#tpick` trip switcher, `#tripsd` trips sheet, `#dlg` new/edit trip, `#setd` Settings, `#pkd` day-pack editor, `#leave` Heading out, `dialog.asheet` confirms, `#ctx` item menu, `#toast`, `#cheers`, `.ckl` / `#ckl` Day bag, Checkout sweep and kid list.
+- Item stages: `pack`, `packed`, `get` (buy/prep); `last:true` is pack-last; `verdict:'no'` is unused. Trip phases: `pack`, `review`, `done`. Heading out appears only when the trip starts within about a day.
+- Pip control: `window.__pip.api` (`rig`, `setP`, `face`, `run`, `idle`). His idle moves are random; use reduced-motion contexts for stable screenshots. An iPhone user-agent adds the `.ios` class.
+- Android back closes the top sheet first (the app keeps its own history).
+
+## Installed design skills (`.claude/skills/`)
+`mobile-taste`, `mobile-design-review`, `mobile-design-system`, `mobile-nav-plan`, `mobile-redesign-app`, `mobile-redesign-screen`, plus `_shared/` references. They target React Native/Expo; on this project **adapt them to vanilla web and never generate RN/Expo code**. Their redesign skills are off-limits unless the user asks for a redesign. Plugin skills `apple-hig-skills:*` are also available for HIG evaluation (report only).
+
+## Git checkpoints
+Local tags (GitHub refuses tag pushes from cloud sessions, HTTP 403): `checkpoint/pre-burrow-integration`, `checkpoint/burrow-integration-attempt-1`, `checkpoint/pre-consistency-pass` (= `76dd0c5`), and `checkpoint/approved-burrow-production` (latest approved build). Key commits: `964d4b1` approved Burrow baseline, `1c18f8c` consistency pass, `2046345` review fixes. If tags are missing in a new clone, recreate from these commit ids.
+
+## Workflow notes
+- Serve locally with `python3 -m http.server`, test at 390x844 (iPhone profile, DPR 3). Fonts need network access to `fonts.googleapis.com`.
+- Commit trailers: `Co-Authored-By: Claude <noreply@anthropic.com>` and the session URL when the harness provides one.
+- The preview artifact for sharing is a copy of the app files; refresh it only when asked.

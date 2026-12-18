@@ -1746,7 +1746,7 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
     <button type="button" id="s-reset" class="danger"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-restart_alt"/></svg></span>Start over</button></div>
   <div class="sgrp sabout"><b>About</b><p class="note">Pipsqueak 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-older" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Get back an older copy</span></button><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
 </div></dialog>
-<dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
+<dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="edit"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-edit"/></svg></span>Edit trip</button><button class="tl-new" data-act="share"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Share packing list</button><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
   <div><b>Mode</b><div class="seg" id="modes" role="group" aria-label="Mode" style="margin-top:8px"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div></div>
     <div class="btns"><button class="pri" id="appr-done">Done</button></div></div></dialog>
@@ -2097,7 +2097,7 @@ function heroWatch(){if(!heroIO)return;heroIO.disconnect();const h=$('#app .hero
 const PIP={at:'mid',p:.5,user:performance.now(),greeted:0,walked:performance.now(),last:[]};window.__pip=PIP;
 /* where he is in the cage: 0 water, .5 middle, 1 wheel. The far wall, the wheel and Pip all slide at different rates, which is the parallax */
 const PSTOP={water:0,mid:.5,wheel:1};
-const pipPL=p=>p<.5?40+20*p:50+26*(p-.5);
+const pipPL=p=>p<.5?34+58*p:63+18*(p-.5);
 function pipSetP(sb,p){p=Math.max(0,Math.min(1,p));PIP.p=p;sb.style.setProperty('--p',p.toFixed(4));sb.style.setProperty('--pl',pipPL(p).toFixed(3));const a=p<.25?'water':p>.75?'wheel':'mid';if(a!==PIP.at){PIP.at=a;sb.dataset.at=a}}
 const PW=172,PH=PW*1910/1650,PHC=[.432*PW,.378*PH];
 const PPART=[['tuft',1,42.42,9.53,.3],['earL',1,19.7,19.11,.3],['earR',1,64.55,15.97,.3],['arm',2,69.58,58.9],['base',3],['cheekL',4,18.18,42.93],['cheekR',4,73.33,36.13],['paw',5,35.3,71.3],['nose',6,46.97,33.09,1.1],['mouth',7,46.67,37.7,1.15],['browL',8,30.3,19.63,1],['browR',8,56.48,17.02,1],['eyeL',9,31.21,29.32,1],['eyeR',9,57.76,26.44,1]];
@@ -2245,7 +2245,7 @@ PIDLE.nap=async function(R,c){const sb=R.sb,el=R.el;R.napping=1;c.fin.push(()=>{
   el.classList.remove('sh-sleep');await c.wait(220);
   el.classList.remove('nap');
   el.style.transition='left .9s cubic-bezier(.3,.6,.3,1), top .9s cubic-bezier(.3,.6,.3,1)';
-  el.style.left=(sb.clientWidth*pipPL(.5)/100)+'px';el.style.top=(sb.clientHeight-48-el.offsetHeight)+'px';
+  el.style.left=(sb.clientWidth*pipPL(.5)/100)+'px';el.style.top=(sb.clientHeight+14-el.offsetHeight)+'px';
   el.classList.remove('doze');
   await c.wait(120);pipFace(R,'surprised',.15,PPOP);c.wob('earL',8,420);c.wob('earR',8,420);
   await c.wait(350);pipFace(R,'happy',.2);
@@ -2306,7 +2306,7 @@ function pipTiltFrame(now){PTILT.raf=requestAnimationFrame(pipTiltFrame);
 /* character layer: packing feeds Pip. A seed flies from the row into his mouth (340ms), he gulps (360ms), his cheeks pop (260ms).
    It only reads trip state; gameplay calls it next to packSq(). Cheek size follows the pack fraction and lives on the scenebar,
    which render() keeps between renders, so it animates. Off-screen cage: the seed goes to the header's mini Pip instead. */
-const pfFrac=t=>{const a=t.items.filter(x=>x.stage!=='get');return a.length?a.filter(x=>x.stage==='packed').length/a.length:0};
+const pfFrac=t=>{const a=t.items.filter(x=>!x.last&&x.stage!=='get');return a.length?a.filter(x=>x.stage==='packed').length/a.length:0};
 const pfCheeks=(sb,t)=>{if(sb&&t)sb.style.setProperty('--ch',(1+.42*pfFrac(t)).toFixed(3))};
 function pipFeed(src,t){const sb=document.querySelector('#app .scenebar');if(!t)return;
   const R=sb&&pipRig(sb),vis=r=>r.width&&r.bottom>0&&r.top<innerHeight,s=src&&src.getBoundingClientRect();
@@ -2348,7 +2348,7 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   app.querySelectorAll('#st-kits input').forEach(x=>{keep['kit:'+x.value]=x.checked});
   const oldSB=app.querySelector('.scenebar');
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
-  {const nSB=app.querySelector('.scenebar');if(oldSB&&nSB&&oldSB.dataset.trip===nSB.dataset.trip){oldSB.classList.toggle('slim',nSB.classList.contains('slim'));nSB.replaceWith(oldSB)}else if(nSB)pipArrive(nSB)}
+  {const nSB=app.querySelector('.scenebar');if(oldSB&&nSB&&oldSB.dataset.trip===nSB.dataset.trip){oldSB.classList.toggle('slim',nSB.classList.contains('slim'));oldSB.querySelectorAll('.v-bubble,.v-mini,.v-prop').forEach(e=>e.remove());const nb=nSB.querySelector('.v-bubble'),nc=nSB.querySelector('.cage');if(nb)oldSB.appendChild(nb);nSB.querySelectorAll('.v-mini').forEach(e=>oldSB.appendChild(e));nSB.querySelectorAll('.v-prop').forEach(e=>oldSB.querySelector('.cage').appendChild(e));nSB.replaceWith(oldSB)}else if(nSB)pipArrive(nSB)}
   {const sc=app.querySelector('.scenebar');if(sc){pipWatch(sc);if(!(sc._feed>performance.now()))pfCheeks(sc,cur())}}
   for(const k in keep){if(k.startsWith('kit:')){const x=app.querySelector(`#st-kits input[value="${CSS.escape(k.slice(4))}"]`);if(x)x.checked=keep[k]}else{const x=document.getElementById(k);if(x&&app.contains(x)&&x.tagName==='INPUT'){if(x.type==='checkbox')x.checked=keep[k];else if(keep[k])x.value=keep[k]}}}
   if(aeId){const x=document.getElementById(aeId);if(x){x.focus({preventScroll:true});if(sel)try{x.setSelectionRange(sel[0],sel[1])}catch(e){}}}
@@ -2362,9 +2362,11 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
     if(from!=null&&from!==to&&!matchMedia('(prefers-reduced-motion: reduce)').matches){mv.style.transition=fill.style.transition='none';mv.style.left=from+'%';fill.style.width=from+'%';mv.offsetWidth;mv.style.transition=fill.style.transition='';requestAnimationFrame(()=>{mv.style.left=to+'%';fill.style.width=to+'%'})}}
   growCheeks(app);fitPlank();pfFade();heroWatch();
   if(fk)refocus(fk);
-  syncFold();
+  syncFold();if(window.__vsync)__vsync();
   if(window.syncTitle)syncTitle();
 }
+/* collapsing room (V2): --v-k runs 0 (full cage) to 1 (compact) with scroll; purely visual */
+{let rg=0,raf=0;const sync=()=>{const r=document.documentElement,cs=getComputedStyle(r);rg=(parseFloat(cs.getPropertyValue('--v-rmax'))||0)-(parseFloat(cs.getPropertyValue('--v-rmin'))||0);const k=rg?Math.min(1,Math.max(0,scrollY/rg)):0;r.style.setProperty('--v-k',k.toFixed(3));r.classList.toggle('v-is-compact',k>.5)};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;sync()})},{passive:true});addEventListener('resize',sync);window.__vsync=sync}
 function refocus(k){
   let el=null;
   if(k.fid)el=document.getElementById(k.fid);
@@ -2450,11 +2452,11 @@ const guessType=d=>{for(const [re,k] of TGUESS)if(re.test(d))return k;return nul
 function onbTypeBox(){const o=ONB;return `<div id="o-tbox"><div class="ofield"><span>Kind of trip</span><div class="otype2" role="radiogroup" aria-label="Kind of trip">${Object.entries(TYPES).filter(([k,v])=>!v.hide&&k!=='day').map(([k,v])=>`<button type="button" role="radio" data-onb="type" data-v="${k}" aria-checked="${o.type===k}" tabindex="${(o.type||'flight')===k?0:-1}" style="--tc:${v.c}"><i>${tIcon(k)}</i>${v.n}</button>`).join('')}</div></div>
   ${o.type&&hasVia(o.type)?`<div class="ofield"><span>Getting there</span><div class="vias" role="radiogroup" aria-label="Getting there">${Object.entries(VIAS).map(([k,[n,icn]])=>`<button type="button" role="radio" data-onb="via" data-v="${k}" aria-checked="${o.via===k}"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${icn}"/></svg></span>${n}</button>`).join('')}</div></div>`:''}</div>`}
 function onbTBox(){const x=$('#o-tbox');if(x)x.outerHTML=onbTypeBox();const b=$('.onb [data-onb=next]');if(b&&ONB.step===3)b.disabled=!ONB.type}
-const onbPip=n=>`<img class="opip" src="media/pip-sprite-${n}.webp" alt="" width="132" height="150">`;
+let ONBPOSE='idle-1';const onbPip=n=>{ONBPOSE=n;return ''};
 function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
   const dots=`<div class="odots" aria-hidden="true">${[1,2,3,4,5,6].map(n=>`<i${n<=st?' class="on"':''}></i>`).join('')}</div>`;
   const top=`<div class="otop"><button class="round" data-onb="back" aria-label="Back"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_back"/></svg></span></button>${dots}<span class="ostep" aria-hidden="true"></span></div>`;
-  const next=(lbl,ok)=>`<div class="ofoot"><button class="pri go wide" data-onb="next"${ok?'':' disabled'}>${lbl}</button></div>`;
+  let NEXTB='';const next=(lbl,ok)=>{NEXTB=`<button type="button" class="v-btn v-press vx" data-onb="next"${ok?'':' disabled'}>${lbl}</button>`;return ''};
   let body='';
   if(st===1)body=`${onbPip('idle-1')}<h1 tabindex="-1">Where are you headed?</h1>
     <label class="ofield">Going to<input type="text" id="o-dest" maxlength="40" placeholder="e.g. Chicago" value="${esc(o.dest)}" autocomplete="off"></label>
@@ -2483,7 +2485,11 @@ function onbHTML(){const o=ONB,st=o.step;if(st===0)return welcomeHTML();
     <div class="olist">${Object.entries(it).map(([k,L])=>`<div><b>${ic(k,'')}${k}</b><p>${L.map(esc).join(', ')}</p></div>`).join('')||'<p class="note">Pick a group below.</p>'}</div>
     <div class="ofield"><span>Groups</span><div class="chips okits">${shown.map(k=>`<label><input type="checkbox" data-onb="kit" value="${k}"${on.has(k)?' checked':''}>${k}</label>`).join('')}${shown.length<Object.keys(STARTER).length?'<button type="button" class="okmore" data-onb="morekits">More</button>':''}</div></div>
 `+next('Start packing',n>0)}
-  return `<div class="onb" data-step="${st}">${top}<div class="osheet">${body}</div></div>`}
+  const key=['','where','when','type','who','review','list'][st],pose={1:'thinking',2:'sitting',3:'surprised',4:'wave',5:'jump',6:'thumbs-up'}[st],up=st===6?4:st-1;
+  const oty=o.type||'flight',oic=tIcon(oty),fresh=n=>n===up&&st<6?' v-is-new':'';
+  const oprops=(up>=1?`<div class="v-prop${fresh(1)} v-postcard" data-asset="prop.postcard"><span class="v-pin"></span>${oic}<b class="v-pc-dest">${esc(o.dest.trim()||'Somewhere')}</b></div>`:'')+(up>=2?`<div class="v-prop${fresh(2)} v-cal" data-asset="prop.calendar"><i></i><b>${o.nights}</b><small>${o.nights===1?'night':'nights'}</small></div>`:'')+(up>=3?`<div class="v-prop${fresh(3)} v-tag" data-asset="prop.luggage-tag"><span class="v-pin"></span>${oic}<b>${esc((TYPES[oty]||{}).n||'')}</b></div>`:'')+(up>=4?`<div class="v-prop${fresh(4)} v-bunting" data-asset="prop.bunting">${[o.name.trim()||'Me',...o.ppl.map(x=>x.name)].map(x=>`<i>${esc((x||'?')[0])}</i>`).join('')}</div>`:'');
+  return `<div class="onb v-onb vx v-s-${key}" data-step="${st}"><div class="v-room vx" aria-hidden="true"><div class="v-scene" style="background-image:url(media/cage-back.webp)"><div class="v-scene-front" style="background-image:url(media/cage-wheel.webp)"></div>${oprops}</div><div class="v-pip"><div class="v-ps-slot"><img class="v-sprite v-bob" src="media/pip-sprite-${pose}.webp" alt="" draggable="false"></div></div></div>
+  <section class="v-panel"><div class="v-steps" role="img" aria-label="Step ${st} of 6">${[1,2,3,4,5,6].map(n=>`<i class="${n<=st?'v-on':''}"></i>`).join('')}</div><div class="osheet">${body}</div><div class="v-acts"><button type="button" class="v-iconbtn v-back v-press vx" data-onb="back" aria-label="Back"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_back"/></svg></span></button>${NEXTB}</div></section></div>`}
 function onbGo(st){const prev=ONB.step;ONB.step=st;const app=$('#app');document.body.classList.toggle('onbo',st>0);app.innerHTML=onbHTML();app.dataset.onb=st;document.body.classList.toggle('wel',st===0);document.documentElement.classList.toggle('wel',st===0);window.scrollTo(0,0);setTimeout(()=>{const h=app.querySelector('h1');if(h&&st>0)h.focus({preventScroll:true})},30);if(st===0)render();
   if(st===6&&prev===5&&!RM()){const el=app.querySelector('.ohn'),N=+(el&&el.dataset.n)||0,t0=performance.now();if(el&&N>1){const f=now=>{const p=Math.min(1,(now-t0)/600),e=1-Math.pow(1-p,3);el.textContent=Math.round(N*e);if(p<1&&el.isConnected)requestAnimationFrame(f);else{el.textContent=N;tap()}};el.textContent='0';requestAnimationFrame(f)}}}
 function onbFinish(){const o=ONB;setName(o.name);syncMe();S.prefs.welcomed=1;
@@ -2511,8 +2517,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-onb]');if(
   if(a==='morekits'){o.showAll=1;const y=scrollY;onbGo(6);window.scrollTo(0,y);return}});
 document.addEventListener('change',e=>{const x=e.target;if(!ONB||!x.matches('.onb [data-onb=kit]'))return;const on=new Set(ONB.kits||onbKits());if(x.checked)on.add(x.value);else on.delete(x.value);ONB.kits=[...on];const y=scrollY;onbGo(6);window.scrollTo(0,y)});
 document.addEventListener('keydown',e=>{if(!ONB||ONB.step!==3||!e.target.matches('.otype2 [role=radio]'))return;const keys={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1};if(!(e.key in keys))return;e.preventDefault();const ks=Object.keys(TYPES).filter(k=>!TYPES[k].hide&&k!=='day'),i=ks.indexOf(ONB.type||'flight');ONB.type=ks[(i+keys[e.key]+ks.length)%ks.length];ONB.typeSet=1;ONB.kits=null;onbTBox();const nb=$(`.otype2 [data-v="${ONB.type}"]`);nb&&nb.focus()});
-function welcomeHTML(){return `<div class="welcome w2"><div class="wscene vid"><video src="${isDark()?WVID_D:WVID}" poster="${isDark()?WPOST_D:WPOST}" ${matchMedia('(prefers-reduced-motion: reduce)').matches?'':'autoplay'} muted playsinline preload="auto" aria-hidden="true"></video></div><div class="wsheet w3"><h1>Pipsqueak</h1><p class="wl">A little help for your next adventure.</p>
-  <div class="wlinks"></div><form class="wform" data-onb-form="go"><button class="pri wgo" type="submit">Get packing</button></form></div></div>`}
+function welcomeHTML(){return `<div class="welcome onb0 v-onb vx v-s-hello"><div class="v-room vx" aria-hidden="true"><div class="v-scene" style="background-image:url(media/cage-back.webp)"><div class="v-scene-front" style="background-image:url(media/cage-wheel.webp)"></div></div><div class="v-pip"><div class="v-ps-slot"><img class="v-sprite v-bob" src="media/pip-sprite-wave.webp" alt="" draggable="false"></div></div></div>
+  <section class="v-panel"><h1>Hi, I’m Pip!<span>Your packing pal.</span></h1><p class="v-lede">I keep your packing list in my cheeks. Everything you pack goes in, and they get rounder.</p><form class="wform" data-onb-form="go"><div class="v-acts"><button class="v-btn v-press vx wgo" type="submit">Let’s pack</button></div></form></section></div>`}
 function startHTML(){
   if(!S.prefs.welcomed)return welcomeHTML();
   const pre=['Clothes','Toiletries','Tech','Documents','Health'];
@@ -2522,6 +2528,7 @@ function startHTML(){
 `;
 }
 
+let VLEAVE='';
 function tripHTML(){
   const t=cur();
   if(!t)return '<div class="empty"><svg class="emham" viewBox="0 0 120 110" aria-hidden="true"><g style="--c:.15">'+HAM({shadow:1})+'</g></svg><h2>Where to next?</h2><p><button class="pri go" data-act="new">Plan a trip <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></p></div>';
@@ -2543,14 +2550,20 @@ function tripHTML(){
   const WXL=t.wx&&t.phase!=='review'&&!over?`<p class="wxl"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-${t.wx.rain?'umbrella':t.wx.snow?'ac_unit':t.wx.hi>=(WXF?82:28)?'wb_sunny':'partly_cloudy_day'}"/></svg></span>${esc(wxLine(t.wx))}</p>`:'';
   const FLINE=ty==='flight'?((t.from||S.prefs.home)?`<p class="from2">${(()=>{const fr=t.from||S.prefs.home,cf=code(fr),ct=code(t.name);return cf&&ct?(cf===fr.trim()?'':esc(fr)+' · ')+esc(cf)+' → '+esc(ct):esc(fr)+' → '+esc(t.name)})()}</p>`:''):FROMLINE;
   const END=`<span class="ic ms end" aria-hidden="true"><svg class="mi"><use href="#m-flag"/></svg></span>`;
-  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar${k>0&&t.phase!=='review'?' slim':''}" data-trip="${esc(t.id)}" data-at="${PIP.at}" style="--p:${PIP.p};--pl:${pipPL(PIP.p)}"><div class="cage"><img class="art" src="${PIPA.cageBack}" alt="" aria-hidden="true"><img class="art wp" src="${PIPA.cageFront}" alt="" aria-hidden="true"></div>${pipMarkup()}</div><section class="hero ${ty}${k>0&&t.phase!=='review'?' slim':''}" aria-label="${tOf(t).n} to ${esc(t.name)}">${EDIT}<span class="lab tlab">${ty==='day'?'Day trip to':'Trip to'}</span><h2 class="tname${t.name.length>22?' lg':''}">${esc(t.name)}</h2>${FLINE}${WXL}${FIELDS}<div class="prog ${PROG}" ${AL}><i style="transform:scaleX(${(pct/100).toFixed(4)})"></i>${PROG==='asphalt'||PROG==='rails'?'':END}${MOVER}</div>${STUB}</section>`;
+  const MI=t.items.filter(i=>!i.last&&i.stage!=='get'),md=MI.filter(i=>i.stage==='packed').length,mt=MI.length,ml=mt-md,LI=t.items.filter(i=>i.last&&i.stage!=='get'),ld=LI.filter(i=>i.stage==='packed').length,lt=LI.length,vall=mt+lt>0&&md+ld===mt+lt,vp=t.phase==='review'?100:mt?Math.round(md/mt*100):0;
+  const vstat=vall?'Cheeks full. Let’s go.':mt&&!ml?'Full to the whiskers. Just the last-minute things now.':!md?'My cheeks are empty. Tap something in.':ml<=3?'Just a few more nibbles.':vp>=50?'Halfway. Cheeks getting round.':'Nom. Keep them coming.';
+  const vmeter=c=>`<div class="v-meter ${c}" role="progressbar" aria-label="Packed" aria-valuenow="${vp}" aria-valuemin="0" aria-valuemax="100" style="--v-w:${vp}%"><i></i><span>${md} / ${mt} in Pip’s cheeks</span></div>`;
+  let LV='';const STUB2=STUB.replace(/^<div class="stubrow"><p>[\s\S]*?<\/p>/,'<div class="stubrow">').replace(/<button class="fcall(?: soft)?" data-act="leave">[\s\S]*?<\/button>/,m=>{LV=m;return ''}).replace('<div class="stubrow"></div>','');
+  VLEAVE=LV?`<button type="button" class="v-btn v-press v-outcta vx" data-act="leave"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-luggage"/></svg></span>Heading out</button>`:'';
+  const vprops=`<div class="v-prop v-postcard" data-asset="prop.postcard"><span class="v-pin"></span>${tIcon(ty)}<b class="v-pc-dest">${esc(t.name)}</b></div>${ty==='day'?'':`<div class="v-prop v-cal" data-asset="prop.calendar"><i></i><b>${+t.nights||0}</b><small>${t.nights==1?'night':'nights'}</small></div>`}`;
+  const hero=()=>`<h1 class="vh" tabindex="-1">${esc(t.name)} trip</h1><div class="scenebar v-room v-collapsible vx" data-trip="${esc(t.id)}" data-at="${PIP.at}" style="--p:${PIP.p};--pl:${pipPL(PIP.p)}"><div class="cage v-scene"><img class="art" src="${PIPA.cageBack}" alt="" aria-hidden="true"><img class="art wp" src="${PIPA.cageFront}" alt="" aria-hidden="true">${vprops}</div><p class="v-bubble" id="pip-say">${esc(vstat)}</p><div class="v-mini" aria-hidden="true">${vmeter('v-m-mini')}</div>${pipMarkup()}</div><div class="v-board"><section class="hero v-quest" aria-label="${tOf(t).n} to ${esc(t.name)}"><div class="v-quest-top"><span class="v-seed">${tIcon(ty)}</span><span><b>${esc(t.name)} · ${over?'Back home':when}</b><small>${ty==='day'?'Day trip':`${+t.nights||0} night${t.nights==1?'':'s'}`} · ${tOf(t).n}</small></span></div>${vmeter('')}${WXL}${STUB2}</section><div class="v-lefthd"><h2>${ml?`${ml} ${ml===1?'thing':'things'} left to pack`:'Main list done'}</h2>${lt?`<small>+ ${lt-ld} on the way out</small>`:''}</div>`;
   const head=hero()+`
   `;
-  if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t);
+  if(t.phase==='review')return head.replace('<!--strip-->','')+reviewHTML(t)+'</div>';
   let strip='';
   /* the Packing/Review toggle on the card covers getting to Review; on a start day that shows the toggle, keep a way into Heading out */
   if(t.phase!=='review'&&daysTo(t.start)===0&&t.wasRv)strip=`<div class="strip"><span><b>Leaving today</b></span><button data-act="leave">Heading out <i aria-hidden="true"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_forward"/></svg></span></i></button></div>`;
-  return head.replace('<!--strip-->',strip)+packHTML(t);
+  return head.replace('<!--strip-->',strip)+packHTML(t)+'</div>';
 }
 
 function itemRow(i,hint,cls=''){
@@ -2609,6 +2622,7 @@ function packHTML(t){
   const COACH=!S.prefs.coach&&to.length?`<div class="coach hello"><img class="coachpip" src="media/pip-wave.webp" alt="" width="48" height="48"><p>Tap the circle when it’s in. I’ll squeak.</p><button data-act="coachok">OK</button></div>`:'';
   const gone=away||!!T.outAt;h+=sec('pack',!gone,gone?'Left behind':'To pack',to.length,COACH+ADD+`${to.length?kGroups(T,to):`<ul class="list">${(last.length?`<li class="note">Only pack-last things left.</li>`:`<li class="full"><svg viewBox="0 0 120 110" aria-hidden="true"><g style="--c:1">${HAM()}</g></svg><p><b>All in.</b> My cheeks are full.</p>${daysTo(T.start)>=0&&daysTo(T.start)<=1&&!T.outAt?'<button class="pri" data-act="leave">Heading out</button>':''}</li>`)}</ul>`}${!gone&&to.length>1&&to.length<=8?(()=>{const who=people(T).length<2?'':pf==='all'?' for everyone':pf==='shared'?' shared':' for '+pName(T,pf),l=`Pack all ${to.length} items${who}`;return `<p class="sa"><button class="txt" data-act="packall" data-n="${to.length}" data-lbl="${esc(l)}">${esc(l)}</button></p>`})():''}`);
   if(last.length)h+=sec('last',true,'Pack last',last.length,`<ul class="list">${rows(T,last,'Pack')||'<li class="note">All packed</li>'}</ul>`);
+  h+=VLEAVE;
   if(pk.length)h+=sec('packed',false,'Packed',pk.length,`<ul class="list">${rows(T,pk,'',' done')}</ul>`);
   h+=buyHTML(T,away||(T.wish||[]).length>0);
   h+=installHTML();
@@ -2630,8 +2644,8 @@ function reviewHTML(t){
 
 function closetHTML(){
   const by={};S.closet.items.forEach(i=>(by[i.kit]=by[i.kit]||[]).push(i));
-  return `<div class="thead"><div><h1>Closet</h1></div></div>
-  ${sec('packs',true,'Day packs',packs().length,`<p class="note pknote">Ready-made sets for day trips and day bags. Tap one to change what’s in it.</p><div class="pkrow" role="list">${packs().map(pk=>`<button class="pkt" role="listitem" data-act="pkopen" data-v="${esc(pk.id)}" style="--pc:${pk.c}" aria-label="${esc(pk.name)} pack, ${pk.items.length} thing${pk.items.length===1?'':'s'}">${pkIcon(pk,' pki')}<b>${esc(pk.name)}</b><small>${pk.items.length} thing${pk.items.length===1?'':'s'}</small></button>`).join('')}<button class="pkt new" role="listitem" data-act="pknew"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New pack</button></div>`,'feat')}
+  return `<div class="thead"><div><h1>Closet</h1><p>Everything I know how to pack.</p></div></div>
+  ${sec('packs',true,'Day packs',packs().length,`<div class="pkrow" role="list">${packs().map(pk=>`<button class="pkt" role="listitem" data-act="pkopen" data-v="${esc(pk.id)}" style="--pc:${pk.c}" aria-label="${esc(pk.name)} pack, ${pk.items.length} thing${pk.items.length===1?'':'s'}">${pkIcon(pk,' pki')}<b>${esc(pk.name)}</b><small>${pk.items.length} thing${pk.items.length===1?'':'s'}</small></button>`).join('')}<button class="pkt new" role="listitem" data-act="pknew"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New pack</button></div>`,'feat')}
   ${(()=>{const tb=S.closet.items.filter(i=>i.buy);return tb.length?sec('tobuy',true,'To buy','',`<p class="note"><button class="copy" data-act="shopall">Copy list</button></p><ul class="list">${tb.map(i=>`<li class="it" data-cid="${esc(i.id)}"><span class="main" style="cursor:default">${ic(i.kit,i.name)}<span class="nm">${esc(i.name)}</span></span><button class="like" data-act="bought">Bought</button></li>`).join('')}</ul>`):''})()}
   <form class="add" data-act="addcloset"><input type="text" id="c-name" pattern=".*[^ ].*" placeholder="Add an item" maxlength="40" required aria-label="Item name">${kitSelect('c-kit','Clothes')}<button class="addgo" type="submit" aria-label="Add"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button></form>
   <p style="text-align:right;margin:-8px 0 4px"><button class="foldall" data-act="foldall">${Object.keys(by).some(k=>isOpen('kit-'+k,false))?'Collapse all':'Expand all'}</button></p>
@@ -2959,8 +2973,8 @@ document.addEventListener('click',e=>{
   if(a==='outdoor'){const lt=S.trips[lvTrip];if(lt){lt.outAt=Date.now();put('trip_'+lt.id)}closeLeave();toast('Off you go. Bring me a snack.');return}
   if(a==='lvbuyinfo'){const lt=S.trips[lvTrip];if(lt){const sel=lvWho,fw=i=>sel==='all'||(sel==='shared'?!i.who:i.who===sel);toast('To buy: '+andList([...new Set(lt.items.filter(i=>i.stage==='get'&&fw(i)).map(i=>i.name))]))}return}
   if(a==='lvbuy'){const lt=S.trips[lvTrip],x=lt&&lt.items.find(i=>i.id===b.dataset.id);if(x){x.stage='packed';put('trip_'+lt.id);renderLeave();render()}return}
-  if(a==='edit'&&t)return openEdit(t);
-  if(a==='share'&&t)return shareTrip(t);
+  if(a==='edit'&&t){const d=$('#tripsd');if(d&&d.open)d.close();return openEdit(t)}
+  if(a==='share'&&t){const d=$('#tripsd');if(d&&d.open)d.close();return shareTrip(t)}
   if(a==='lefthome'&&t){t.leftHome=true;put(tk);render();toast('Marked as left at home',()=>{t.leftHome=false;put(tk);render()});return}
   if(a==='verdict1'&&t){const x=t.items.find(i=>i.id===b.dataset.v);if(x){x.verdict=x.verdict==='no'?'used':'no';put(tk);render()}return}
   if(a==='markall'&&t){const was=t.items.filter(i=>i.stage==='pack').map(i=>[i,i.stage]);was.forEach(([i])=>i.stage='packed');put(tk);render();toast('Marked '+was.length+' as packed',()=>{was.forEach(([i,st])=>i.stage=st);put(tk);render()});return}

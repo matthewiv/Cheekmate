@@ -1,3 +1,5 @@
+> **Superseded in part.** This file was written for the first integration attempt (tag `checkpoint/burrow-integration-attempt-1`). The layout work was redone from the approved V2 prototype; see REBUILD-FROM-V2.md. The functional inventory below still holds.
+
 # Functional preservation audit: production vs. Variation 2 (Character first)
 
 Production (`index.html` at `main` 338a54c) is the functional source of truth.

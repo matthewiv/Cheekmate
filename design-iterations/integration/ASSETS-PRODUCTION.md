@@ -1,3 +1,5 @@
+> **Superseded in part.** This file was written for the first integration attempt (tag `checkpoint/burrow-integration-attempt-1`). The layout work was redone from the approved V2 prototype; see REBUILD-FROM-V2.md. The functional inventory below still holds.
+
 # Higgsfield asset checklist: production integration (update)
 
 This updates `design-iterations/burrow-refined/ASSETS.md` for the **integrated app**. The global rules in that file still apply:

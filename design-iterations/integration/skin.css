@@ -1,0 +1,233 @@
+/* Pipsqueak · Burrow (approved Variation 2, "Character first").
+   Part 2 of burrow.css (part 1 is the V2 prototype's own stylesheet, generated unchanged in value).
+   This part carries V2's look onto the app's own surfaces (rows, forms, sheets) and the three requested behaviours:
+   Pip's walk/wave rig inside the V2 cage, Pip lowered behind the teal sheet, and the featured Day packs shelf.
+   Text on the teal page is light; anything on a card switches to dark ink. */
+
+:root, html:root[data-type] {
+  --bw-teal: light-dark(#13656d, #0b3236); --bw-teal-d: light-dark(#0c4a50, #072428); --bw-teal-l: light-dark(#d9efef, #1d4d52);
+  --bw-edge: light-dark(#0b3f44, #021214); --bw-gold: #ffb84e; --bw-gold-d: #d98a1c; --bw-brown: #3b2412;
+  --bw-cream: light-dark(#fff8ea, #123a3e); --bw-on: #e2f3f3; --bw-card: light-dark(#ffffff, #15403f);
+  --bw-cink: light-dark(#123a3f, #e9f5f5); --bw-cmute: light-dark(#4f6b6e, #a9c8ca); --bw-rule: light-dark(#e3ecec, #24524f);
+  --bw-box: light-dark(#5b8a8f, #8fb6ba); --bw-seed: light-dark(#fff1d6, #4a3a1c); --bw-seed-ink: light-dark(#a8620f, #ffcf7a);
+  --bw-head: 'Nunito', ui-rounded, system-ui, sans-serif; --bw-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+  --bg: var(--bw-teal); --surface: var(--bw-card); --card2: light-dark(#f2f7f6, #1b4a48); --ink: #ffffff; --mute: var(--bw-on);
+  --line: var(--bw-rule); --field: var(--bw-box); --btn: var(--bw-gold); --btnInk: var(--bw-brown); --tc: light-dark(#13656d, #7cc8cd);
+  --hi: var(--bw-on); --acc: var(--bw-gold); --accInk: var(--bw-brown); --pass: var(--bw-teal-d); --focus: #ffd28a;
+  --shadow: 0 4px 0 var(--bw-edge); --shadow-float: 0 4px 0 var(--bw-edge), 0 10px 24px -8px #0006;
+}
+.list, .add, .pkt:not(.new), dialog, #ctx .menu, .turn, .heads, .banner, .coach, .install, .hcard, .wxp, .empty, .hamb, .tlist, #toast,
+.kidgo button, .sk, .asbox, .wform input, .sfail, #ctx .ghost, #leave, details.sec.kit {
+  --ink: var(--bw-cink); --mute: var(--bw-cmute); --hi: light-dark(#13656d, #9ad7db); --focus: light-dark(#0c4a50, #ffd28a); color: var(--ink);
+}
+body { font-family: var(--bw-body); background: var(--bg); color: var(--ink); }
+h1, h2, h3, .brand, details.sec > summary .st, .thead h1, .tabs button, .pri, .go, .fcall, .pkt b, .kh .khn, .empty h2, .hcard h3, dialog h2 {
+  font-family: var(--bw-head); letter-spacing: -.01em; }
+h1, h2, h3, details.sec > summary .st { font-weight: 900; }
+.thead h1 { font-weight: 900; font-size: var(--v-t32); }
+
+/* tactile controls */
+.pri, .go, .leave .lvgo button.go2, .asgo { background: var(--bw-gold); color: var(--bw-brown); border: 0; box-shadow: 0 4px 0 var(--bw-gold-d); font-weight: 900;
+  transition: transform .1s ease-out, box-shadow .1s ease-out; }
+.pri:active, .go:active, .asgo:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bw-gold-d); }
+.pri:disabled, .go:disabled { background: #dfe8e8; color: #5d7476; box-shadow: 0 4px 0 #c1d0d1; }
+.go i { background: var(--bw-brown); color: var(--bw-gold); }
+.btns button:not(.pri), .heads button, .banner button:not(.pri), .like, .coach button, .tl-new, .sgrp button, .ibtns button {
+  border: 0; border-radius: 14px; background: var(--card2); color: var(--ink); box-shadow: 0 3px 0 var(--bw-rule); }
+.sgrp button.danger, .txt.danger, #f-del, .opts .danger, .opts [data-act=rm], .opts [data-act=rmc] { color: light-dark(#b42318, #ff8a80); }
+.seg { background: var(--card2); border-radius: 14px; }
+.seg button { border-radius: 12px; }
+.seg button[aria-pressed=true], dialog .seg button[aria-pressed=true], #s-modes button[aria-pressed=true], .chips label:has(input:checked), .pvd button[aria-pressed=true],
+.opts button[aria-pressed=true], .pages button[aria-pressed=true] { background: light-dark(#13656d, #7cc8cd); color: light-dark(#fff, #072428); border-color: transparent;
+  box-shadow: 0 3px 0 light-dark(#0c4a50, #3f8f94); }
+.chips label { border-radius: 14px; box-shadow: 0 3px 0 var(--bw-rule); border-color: transparent; background: var(--card2); }
+:is(body, #setd, #appr) .seg button[aria-pressed=true] { background: light-dark(#13656d, #7cc8cd); color: light-dark(#fff, #072428); box-shadow: 0 3px 0 light-dark(#0c4a50, #3f8f94); }
+
+/* ---------- Trip: header = V2's room-top (trip switcher left, settings right) ---------- */
+body[data-view=trip] main.band { padding: 0; }
+body[data-view=trip] #app, body.onbo #app, body.wel #app { max-width: none; }
+body[data-view=trip] header.top { position: fixed; top: calc(8px + env(safe-area-inset-top)); left: 0; right: 0; padding: 0 14px 0 0; z-index: 35; background: none; box-shadow: none; pointer-events: none; }
+body[data-view=trip] header.top .wrap { max-width: none; margin: 0; padding: 0; display: flex; align-items: center; justify-content: space-between; gap: 0; }
+body[data-view=trip] header.top .wrap > * { pointer-events: auto; }
+body[data-view=trip] header.top .brand, body[data-view=trip] #new-btn, body[data-view=trip] header.top .ctitle { display: none; }
+body[data-view=trip] #tpick { order: 1; margin-left: calc(var(--v-mx0) + (var(--v-mx) - var(--v-mx0)) * var(--v-k)); display: flex; align-items: center; gap: 2px; min-height: 44px; max-width: 60vw; padding: 0 10px 0 14px;
+  border-radius: var(--v-r-s); background: #fffffff0; color: var(--bw-teal-d); font: 900 var(--v-t18) var(--bw-head); box-shadow: 0 3px 0 #00000026; border: 0; }
+body[data-view=trip] #tpick[hidden] { display: none; }
+body[data-view=trip] #tpick :is(.tp-dot, .tp-ham, .tp-c) { display: none; }
+body[data-view=trip] #tpick .tp-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+body[data-view=trip] #tpick .ic { width: 22px; height: 22px; }
+body[data-view=trip] #appr-btn { order: 2; margin-left: auto; }
+.top .round, #tpick { border-radius: var(--v-r-s); box-shadow: 0 3px 0 #00000026; background: #fffffff0; color: var(--bw-teal-d); border: 0; }
+.top .round:active, #tpick:active { transform: translateY(2px); box-shadow: 0 1px 0 #00000026; }
+.top .brand { color: #fff; }
+
+/* ---------- Trip: V2's room. Production's cage + Pip rig inside V2's exact cage geometry ---------- */
+#app .scenebar.v-room { margin: 0; width: auto; height: calc(var(--v-rmax) - (var(--v-rmax) - var(--v-rmin)) * var(--v-k) + var(--v-safe-t)); z-index: 30; }
+#app .scenebar .cage.v-scene { position: absolute; left: 0; right: 0; bottom: 0; top: auto; inset: auto 0 0 0; height: calc(var(--v-rmax) + var(--v-safe-t)); overflow: hidden; background: none; }
+/* the 4:3 cage art is laid out exactly as V2's "center 38% / cover" background: same size, same offset, no parallax */
+#app .scenebar .art, #app .scenebar .art.wp { --aw: max(100vw, calc((var(--v-rmax) + var(--v-safe-t)) * 1.3333)); position: absolute; width: var(--aw); height: auto; min-width: 0; max-width: none;
+  left: 50%; margin-left: calc(var(--aw) / -2); top: calc((var(--v-rmax) + var(--v-safe-t) - var(--aw) * .75) * .38); transform: none; object-fit: fill; }
+/* Pip: production's rig at V2's size and walking spot; --pl (tilt/walk) moves him left and right, --v-k shrinks him into the compact bar.
+   --v-pip-low sinks him so his legs and lower body tuck behind the teal sheet (the sheet is drawn above him, as the card is in onboarding). */
+#app .scenebar .piprig { --v-pip-low: -14px; bottom: calc(var(--v-pip-low) + (var(--v-pbm) - var(--v-pip-low)) * var(--v-k)); left: calc(var(--pl) * 1% + (var(--v-pxm) - var(--pl) * 1%) * var(--v-k));
+  scale: calc((200 - (200 - 74) * var(--v-k)) / 172); transform: none; translate: -50% 0; transform-origin: 50% 100%; z-index: 3; }
+#app .scenebar.v-room::after { content: ""; position: absolute; z-index: 3; left: 0; right: 0; bottom: -1px; height: 22px; background: var(--bg); border-radius: 22px 22px 0 0; pointer-events: none; }
+#app .scenebar .v-bubble { top: calc(64px + var(--v-safe-t)); }
+#app .scenebar .v-prop.v-postcard { left: auto; right: 16px; top: calc(66px + var(--v-safe-t)); width: 84px; }
+#app .scenebar .v-prop.v-cal { right: 108px; top: calc(70px + var(--v-safe-t)); width: 54px; }
+.scenebar .pt[data-p=cheekL] img, .scenebar .pt[data-p=cheekR] img { transform: scale(var(--ch, 1)); transition: transform .26s cubic-bezier(.34, 1.8, .5, 1); }
+.pseed { position: fixed; z-index: 7; width: 22px; height: 22px; margin: 0; pointer-events: none; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--bw-gold); box-shadow: inset 0 -3px 0 var(--bw-gold-d), 0 2px 0 #0003; }
+
+/* ---------- Trip: board + quest card ---------- */
+#app .v-board { margin-top: calc(var(--v-rmax) + var(--v-safe-t) - 1px); background: var(--bw-teal); min-height: 100dvh; padding: 2px 16px calc(var(--v-tabbar-h) + 28px + var(--v-safe-b)); color: #fff; position: relative; z-index: 1; }
+#app .hero.v-quest { margin: 0; padding: 12px 14px 14px; position: relative; z-index: auto; background: var(--bw-teal-d); color: #fff; --ink: #fff; --mute: var(--bw-on); border-radius: var(--v-r-l); box-shadow: none; display: grid; gap: 10px; }
+#app .hero.v-quest > * { z-index: auto; }
+.v-quest-top .ic { width: 24px; height: 24px; }
+.v-meter span { font-family: var(--bw-head); }
+#app .hero .stubrow { margin: 0; }
+#app .hero .wxl, #app .hero .ppl { color: var(--bw-on); margin: 0; font-size: var(--v-t14); }
+#app .hero .stubrow .fcall.otw { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); font-weight: 900; }
+#app .hero .phase { background: #0003; border-radius: 14px; }
+#app .hero .phase button { border-radius: 12px; color: var(--bw-on); }
+#app .hero .phase button[aria-pressed=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 #0003; }
+#app .hero .remind, #app .hero .strip { background: #ffffff14; color: #fff; }
+#app .hero :focus-visible { outline-color: #ffd28a; }
+#app .v-board .v-lefthd { margin: 16px 2px 10px; }
+#app .v-btn { width: 100%; }
+
+/* people filter = V2 filter chips */
+.pf { display: flex; gap: 8px; margin: 0 -16px 4px; padding: 2px 16px 8px; }
+.pf button { min-height: 44px; padding: 0 16px; border-radius: var(--v-r-s); background: #ffffff1f; color: #fff; border: 0; box-shadow: none; font: 800 var(--v-t14) var(--bw-head); white-space: nowrap; }
+.pf button[aria-pressed=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 #0003; }
+
+/* ---------- rows: one white card per group, tactile box per item (V2 rows) ---------- */
+.list { border-radius: var(--v-r-l); box-shadow: 0 4px 0 var(--bw-edge); background: var(--bw-card); overflow: hidden; }
+.list .it { min-height: 64px; margin: 0; gap: 0; }
+.list .it .main { gap: 12px; }
+.list .nm { font: 700 var(--v-t16)/1.25 var(--bw-body); }
+.list .nm .sub, .list .sub { font-size: var(--v-t13); color: var(--bw-cmute); }
+.list .qty { font: 700 var(--v-t13) var(--bw-body); color: var(--bw-teal); }
+.badge, #app .badge { width: 40px; height: 40px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--bw-seed); color: var(--bw-seed-ink); }
+.ring { width: 34px; height: 34px; border-radius: 11px; border: 2px solid var(--bw-box); background: var(--bw-card); box-shadow: 0 3px 0 var(--bw-box); }
+.done .ring, .it.packing .ring { background: var(--bw-gold); border-color: var(--bw-gold-d); box-shadow: 0 3px 0 var(--bw-gold-d); }
+.done .ring .ic { stroke: var(--bw-brown); color: var(--bw-brown); }
+.it.packing .ring::after { border-color: var(--bw-brown); }
+.ringb:active .ring { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-box); }
+.kh { color: var(--bw-on); }
+.kh .khn { color: #fff; font-weight: 900; font-size: var(--v-t18); }
+details.sec > summary .st { color: #fff; font-size: var(--v-t18); }
+details.sec > summary .cnt { background: #ffffff26; color: #fff; }
+details.sec > summary::after { background-color: #ffffff26; filter: brightness(2.4); }
+.foldall, #app .foldall, .copy, .txt { color: var(--bw-on); }
+.list .foldall, .list .copy, .list .txt, dialog .txt, dialog .copy { color: var(--hi); }
+.add { border-radius: 18px; box-shadow: 0 4px 0 var(--bw-edge); }
+.add input, .opts button, .opts select, dialog input, dialog select { border-radius: 12px; }
+.add .addgo { border-radius: 12px; }
+.add:has(input:valid) .addgo { background: var(--bw-gold); color: var(--bw-brown); }
+.who { background: var(--bw-teal-l); color: light-dark(#0c4a50, #e2f3f3); }
+
+/* ---------- Closet / Past trips: V2's plain page ---------- */
+body[data-view=closet] header.top, body[data-view=history] header.top { background: none; box-shadow: none; }
+body[data-view=closet] .top .brand, body[data-view=history] .top .brand { display: none; }
+body[data-view=closet] .top .wrap, body[data-view=history] .top .wrap { justify-content: flex-end; }
+.thead p, .note { color: var(--mute); }
+.list .note, dialog .note, .turn .note, .banner .note, .hcard .note { color: var(--bw-cmute); }
+/* kit shelves read as V2's Closet cards */
+body[data-view=closet] details.sec:not(.feat) { background: var(--bw-card); color: var(--bw-cink); border-radius: var(--v-r-l); box-shadow: 0 4px 0 var(--bw-edge); padding: 2px 16px; margin: 0 0 10px; --ink: var(--bw-cink); --mute: var(--bw-cmute); }
+body[data-view=closet] details.sec:not(.feat) > summary .st { color: var(--bw-cink); }
+body[data-view=closet] details.sec:not(.feat) > summary .cnt { background: var(--bw-teal-l); color: var(--bw-teal-d); }
+body[data-view=closet] details.sec:not(.feat) > summary::after { filter: none; background-color: transparent; }
+body[data-view=closet] details.sec:not(.feat) .list { box-shadow: none; border-radius: 0; background: none; }
+
+/* Day packs: the featured shelf (approved style), original tiles and actions unchanged */
+details.sec.feat { background: var(--bw-teal-d); border-radius: var(--v-r-l); padding: 4px 14px 14px; margin: 0 0 18px; box-shadow: 0 5px 0 var(--bw-edge); }
+details.sec.feat > summary .st::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 10px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; background: var(--bw-gold); box-shadow: inset 0 -2px 0 var(--bw-gold-d); vertical-align: 2px; }
+.feat .pkrow { margin: 0 -14px; padding: 2px 14px 8px; gap: 10px; scroll-padding-left: 14px; }
+.pkt { width: 124px; min-height: 124px; border-radius: 18px; padding: 12px; box-shadow: 0 4px 0 var(--bw-edge); background: var(--bw-card); }
+.pkt:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bw-edge); }
+.pkt .pki { width: 42px; height: 42px; border-radius: 50% 50% 46% 46% / 58% 58% 42% 42%; }
+.pkt .pki > .mi { width: 22px; height: 22px; }
+.pkt b { font-size: 1rem; font-weight: 900; }
+.pkt small { font-size: .8125rem; }
+.pkt.new { border: 2px dashed #ffffff66; color: var(--bw-on); box-shadow: none; font-size: .875rem; background: none; }
+
+/* ---------- tab bar (V2): cream, full width, tactile current tab; the peeking mini Pip is not part of V2 ---------- */
+.tabs { left: 0; right: 0; transform: none; width: auto; bottom: 0; border-radius: 22px 22px 0 0; border: 0; background: var(--bw-cream); -webkit-backdrop-filter: none; backdrop-filter: none;
+  justify-content: space-around; padding: 6px 10px calc(6px + env(safe-area-inset-bottom)); box-shadow: 0 -4px 16px #0003; z-index: 40; }
+#tabs.tabs button { flex: 1; max-width: 116px; min-height: 58px; border-radius: 16px; flex-direction: column; gap: 2px; font-weight: 800; font-size: .8125rem; color: var(--bw-cmute); }
+#tabs.tabs button[aria-current=page] { background: var(--bw-teal-l); color: light-dark(#0c4a50, #e9f5f5); box-shadow: inset 0 -3px 0 light-dark(#b9dcdc, #0b3236); }
+.tabs .ic { width: 26px; height: 26px; }
+.tabs .tpip { display: none; }
+#toast, .toast { background: var(--bw-card); color: var(--bw-cink); border-radius: 22px; box-shadow: 0 5px 0 var(--bw-edge), 0 12px 24px -10px #0006; padding-left: 12px; }
+#toast::before { content: ""; flex: none; width: 40px; height: 21px; background: url(media/face.webp) center / contain no-repeat; }
+#toast button { border-radius: 12px; color: light-dark(#0c4a50, #9ad7db); border-color: currentColor; font-family: var(--bw-head); font-weight: 900; }
+dialog { background: var(--bw-card); border-radius: 28px 28px 0 0; }
+dialog::backdrop, dialog[open]::backdrop { background: #06262acc; }
+#ctx .menu { border-radius: 18px; box-shadow: 0 4px 0 var(--bw-edge), 0 16px 32px -12px #0008; }
+.coach { background: var(--bw-card); border-radius: 18px; }
+.empty { background: var(--bw-cream); color: var(--bw-cink); border-radius: var(--v-r-xl); box-shadow: none; }
+.turn, .heads, .banner, .wxp, .hamb, .install, .hcard { border-radius: var(--v-r-l); box-shadow: 0 4px 0 var(--bw-edge); }
+#leave .lvsky { background: var(--bw-teal); }
+.leave :focus-visible, .ckl :focus-visible { outline-color: #ffd28a; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+/* ---------- onboarding: V2's room + cream panel; the app's own fields restyled with V2's values ---------- */
+html.wel, body.wel, body.onbo { background: var(--bw-teal); background-image: none; }
+body.wel main.band, body.onbo main.band { padding: 0; }
+body.onbo header.top, body.wel header.top { display: none; }
+#app .onb.v-onb, #app .welcome.v-onb { padding: 0; min-height: 100dvh; margin: 0; }
+.v-onb .v-room { height: var(--v-onb-room); flex: none; }
+.v-s-hello .v-room { height: var(--v-hello-room); }
+.v-onb .osheet { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.v-onb h1 { margin: 0; color: var(--bw-ink, #123a3f); }
+.v-onb h1 span.ohn { color: var(--v-teal); }
+.v-panel { --ink: #123a3f; --mute: #4f6b6e; --hi: #13656d; --field: #5b8a8f; --surface: #fff; --card2: #fff; --line: #e3ddcf; color: #123a3f; }
+.v-onb .ofield { margin: 0; gap: 8px; font: 900 var(--v-t14) var(--bw-head); color: var(--v-teal); }
+.v-onb .ofield input[type=text], .v-onb .ofield input[type=date], .v-onb .osheet .ofield input[type=text] { min-height: 56px; border-radius: var(--v-r-m); border: 0; background: #fff;
+  box-shadow: inset 0 0 0 2px var(--v-sand), 0 4px 0 var(--v-sand); padding: 0 16px; font: 600 1.0625rem var(--bw-body); color: #123a3f; }
+.v-onb .ofield input:focus { box-shadow: inset 0 0 0 3px var(--v-teal), 0 4px 0 var(--v-sand); outline: none; }
+.v-onb .note, .v-onb .oback { color: #4f6b6e; font-size: var(--v-t14); margin: 0; }
+.v-onb .odays > button, .v-onb .odpick, .v-onb .pages button, .v-onb .okits label { min-height: 52px; border-radius: var(--v-r-m); background: #fff; color: #123a3f; border: 0; box-shadow: 0 4px 0 #e3ddcf; font: 800 var(--v-t16)/1.15 var(--bw-head); }
+.v-onb .odays > [aria-pressed=true], .v-onb .odpick.on, .v-onb .okits label:has(input:checked) { background: var(--v-teal); color: #fff; box-shadow: 0 4px 0 var(--v-teal-d); }
+.v-onb .ostep2, .v-onb .osheet .ostep2 { background: none; border: 0; padding: 0; gap: 8px; height: auto; min-height: 0; }
+.v-onb .ostep2 button, .v-onb .osheet .ostep2 button { width: 52px; height: 52px; border-radius: var(--v-r-m); background: var(--v-gold); color: var(--v-brown); font: 900 var(--v-t28) var(--bw-head); box-shadow: 0 4px 0 var(--v-gold-d); border: 0; }
+.v-onb .ostep2 b { min-width: 56px; font: 900 var(--v-t28) var(--bw-head); }
+.v-onb .otype2 { grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
+.v-onb .otype2 button, .v-onb .otype2 button[aria-checked] { min-height: 84px; border-radius: var(--v-r-m); background: #fff; color: #123a3f; border: 0; box-shadow: 0 4px 0 #e3ddcf; font: 800 var(--v-t14) var(--bw-head); }
+.v-onb .otype2 button[aria-checked=true] { background: var(--v-teal); color: #fff; box-shadow: 0 4px 0 var(--v-teal-d); }
+.v-onb .otype2 button i { width: 40px; height: 40px; border-radius: var(--v-r-s); background: var(--v-teal-l); color: var(--v-teal); }
+.v-onb .otype2 button[aria-checked=true] i { background: #ffffff26; color: #fff; }
+.v-onb .oppl li, .v-onb .osheet .oppl li { background: #fff; border-radius: var(--v-r-m); box-shadow: 0 3px 0 #e3ddcf; padding: 0 0 0 14px; font-weight: 700; }
+.v-onb .oppl button { width: 44px; height: 44px; border-radius: 0; background: none; }
+.v-onb .osum, .v-onb .olist > div, .v-onb .osheet .olist > div { background: #fff; border: 0; border-radius: var(--v-r-l); box-shadow: 0 4px 0 var(--v-sand); }
+.v-onb .osum { overflow: hidden; }
+.v-onb .ohi { margin: 0; }
+.v-onb .v-acts button.v-btn { flex: 1; }
+.v-s-hello .v-acts { margin-top: 4px; }
+.v-s-hello .wform { display: block; }
+
+/* fixes after first comparison against V2 */
+.v-onb h1, .v-quest h1, .thead h1 { font-family: var(--bw-head); font-weight: 900; font-variation-settings: normal; letter-spacing: -.01em; }
+body::after { display: none; }
+body[data-view=trip] #tpick .ic { color: inherit; opacity: 1; }
+#appr-btn { margin-left: auto; }
+/* V2 rows keep their "more" button visible (the app hid it on the trip view) */
+body[data-view=trip] #app .list .it .more[data-act=more] { position: static; width: 44px; height: 44px; min-height: 44px; overflow: visible; clip-path: none; display: grid; place-items: center; margin-right: 4px; }
+.it .more { opacity: 1; color: var(--bw-cmute); }
+.empty .emham, #app .empty img { width: 140px; height: auto; }
+
+/* trips sheet = V2's bottom sheet ("Your trips"); Edit and Share live here now that the quest card is V2's */
+#tripsd { width: 100%; max-width: 520px; margin: auto auto 0; border-radius: var(--v-r-xl) var(--v-r-xl) 0 0; background: var(--bw-cream); box-shadow: none; transform: translateY(100%); transform-origin: bottom center; }
+#tripsd[open] { transform: none; }
+@starting-style { #tripsd[open] { opacity: 1; transform: translateY(100%); } }
+#tripsd::backdrop, #tripsd[open]::backdrop { background: rgba(20, 14, 8, .38); }
+#tripsd .sheet { padding: 18px 16px calc(16px + var(--v-safe-b)); gap: 6px; display: grid; }
+#tripsd .sheet::before { content: "Your trips"; font: 900 var(--v-t22) var(--bw-head); padding: 4px 6px 8px; color: var(--bw-cink); }
+.tlist button, #tripsd .tl-new { min-height: 56px; border-radius: var(--v-r-m); background: #fff; color: #123a3f; box-shadow: 0 3px 0 var(--v-sand); border: 0; font: 700 var(--v-t16) var(--bw-body); width: 100%; display: flex; align-items: center; gap: 12px; padding: 0 16px; text-align: left; justify-content: flex-start; }
+.tlist button[aria-current=true] { box-shadow: 0 3px 0 var(--v-sand); background: #fff; }
+.tlist .tbadge, #tripsd .tl-new .ic { color: var(--v-teal); }
+.tlist .tbadge { width: 44px; height: 44px; border-radius: 14px; background: var(--v-teal-l); }
+
+/* the "changes aren't saving" banner must stay above the fixed room */
+.sfail { z-index: 60; }
+#app .hero .remind .ic { color: var(--bw-gold); }

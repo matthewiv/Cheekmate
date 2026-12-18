@@ -1,4 +1,7 @@
 {
+  "enabledPlugins": {
+    "apple-hig-skills@apple-hig-skills": true
+  },
   "extraKnownMarketplaces": {
     "apple-hig-skills": {
       "source": {
@@ -6,8 +9,5 @@
         "repo": "raintree-technology/hig-doctor"
       }
     }
-  },
-  "enabledPlugins": {
-    "apple-hig-skills@apple-hig-skills": true
   }
 }

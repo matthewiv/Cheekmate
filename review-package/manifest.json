@@ -1,0 +1,1232 @@
+[
+ {
+  "id": "A01a-welcome-wave",
+  "group": "A \u00b7 Onboarding",
+  "title": "Welcome (Pip waving)",
+  "note": "First moment after launch",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A01b-welcome",
+  "group": "A \u00b7 Onboarding",
+  "title": "Welcome (settled)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A02-where",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 1 \u00b7 Where to (empty)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A03-where-filled",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 1 \u00b7 Where to (filled)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A04-when",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 2 \u00b7 Dates (default)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A05-when-chosen",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 2 \u00b7 Dates (day chosen, nights adjusted)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A06-type",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 3 \u00b7 Trip type (default selection)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A07a-type-road",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 3 \u00b7 Trip type (road trip chosen)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A07b-type-flight",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 3 \u00b7 Trip type (flight chosen)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A08-who",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 4 \u00b7 Travelers (you)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A09-who-added",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 4 \u00b7 Travelers (added)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A10-review",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 5 \u00b7 Review",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A11-list",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 6 \u00b7 Initial packing list",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A12-list-end",
+  "group": "A \u00b7 Onboarding",
+  "title": "Step 6 \u00b7 Packing list (scrolled to end, groups)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A13a-complete-arrival",
+  "group": "A \u00b7 Onboarding",
+  "title": "Completion \u00b7 first trip screen (arrival)",
+  "note": "Pip greets the new trip",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "A13b-complete",
+  "group": "A \u00b7 Onboarding",
+  "title": "Completion \u00b7 first trip screen (settled)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B20-heading-out",
+  "group": "B \u00b7 Heading out",
+  "title": "Heading out \u00b7 items still to grab",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B21-heading-out-person",
+  "group": "B \u00b7 Heading out",
+  "title": "Heading out \u00b7 filtered to one person",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B22-heading-out-toggled",
+  "group": "B \u00b7 Heading out",
+  "title": "Heading out \u00b7 item grabbed",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B23-heading-out-scrolled",
+  "group": "B \u00b7 Heading out",
+  "title": "Heading out \u00b7 scrolled (travel bag, buy items)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B24-heading-out-all-set",
+  "group": "B \u00b7 Heading out",
+  "title": "Heading out \u00b7 all set (celebration)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B25-out-the-door",
+  "group": "B \u00b7 Heading out",
+  "title": "After \"I\u2019m out the door\"",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B01-home-no-trip",
+  "group": "B \u00b7 Home",
+  "title": "Home, no active trip (empty state)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B02a-home-0-arrival",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 0% packed \u00b7 arrival wave",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B02b-home-0-coach",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 0% packed \u00b7 first-run coach tip",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B03-home-0",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 0% packed (settled)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B03b-home-0-scrolled",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 0% packed \u00b7 scrolled (compact room)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B04-home-100",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 100% packed",
+  "note": "Main list done, Heading out highlighted",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B04-home-25",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 25% packed",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B04-home-50",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 50% packed",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B04-home-75",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 75% packed",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B05-home-50-scrolled",
+  "group": "B \u00b7 Home",
+  "title": "Home \u00b7 50% \u00b7 scrolled, compact room with meter",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B06-state-buy",
+  "group": "B \u00b7 Home",
+  "title": "Item states \u00b7 Buy or prep section",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B07-state-topack",
+  "group": "B \u00b7 Home",
+  "title": "Item states \u00b7 To pack (unpacked) section",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B08-state-last",
+  "group": "B \u00b7 Home",
+  "title": "Item states \u00b7 Pack last section",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B09-state-packed",
+  "group": "B \u00b7 Home",
+  "title": "Item states \u00b7 Packed section (expanded)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B10-sections-collapsed",
+  "group": "B \u00b7 Home",
+  "title": "All sections collapsed",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B11-item-options",
+  "group": "B \u00b7 Home",
+  "title": "Item options \u00b7 menu on an unpacked item",
+  "note": "Pack last, amount, remove, per-person",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B12-item-options-person",
+  "group": "B \u00b7 Home",
+  "title": "Item options \u00b7 per-person actions (shared item)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B13-item-options-last",
+  "group": "B \u00b7 Home",
+  "title": "Item options \u00b7 pack-last item",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B13b-item-options-buy",
+  "group": "B \u00b7 Home",
+  "title": "Item options \u00b7 buy/prep item",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B14-add-item",
+  "group": "B \u00b7 Home",
+  "title": "Add item (typed)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B15-toast-packed",
+  "group": "B \u00b7 Home",
+  "title": "Feedback \u00b7 item packed toast with Undo",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B16-weather-suggestions",
+  "group": "B \u00b7 Home",
+  "title": "Weather suggestions card + people filter",
+  "note": "Known issue in this build: \"Add all\" and \"Not now\" are pale grey on white and hard to read",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B17-filter-person",
+  "group": "B \u00b7 Home",
+  "title": "People filter \u00b7 Matt selected",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B18-cheeks-full",
+  "group": "B \u00b7 Home",
+  "title": "Celebration \u00b7 cheeks full",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B19-empty-list",
+  "group": "B \u00b7 Home",
+  "title": "Empty state \u00b7 trip with no items",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B26-away",
+  "group": "B \u00b7 Trip completion",
+  "title": "Away from home (trip in progress)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B27-away-daybag",
+  "group": "B \u00b7 Trip completion",
+  "title": "Day bag",
+  "note": "Known issue in this build: item labels are white on white tiles, so only the icons show",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B28-away-sweep",
+  "group": "B \u00b7 Trip completion",
+  "title": "Checkout sweep",
+  "note": "Known issue in this build: item labels are white on white tiles, so only the icons show",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B29-review",
+  "group": "B \u00b7 Trip completion",
+  "title": "Home from the trip \u00b7 what didn\u2019t you use?",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B30-review-list",
+  "group": "B \u00b7 Trip completion",
+  "title": "Review list (used vs unused)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B31-review-finish",
+  "group": "B \u00b7 Trip completion",
+  "title": "Review \u00b7 Finish trip",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "B32-after-finish",
+  "group": "B \u00b7 Trip completion",
+  "title": "After finishing a trip",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C01-closet",
+  "group": "C \u00b7 Closet",
+  "title": "Closet (top: day packs)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C02-daypacks-scrolled",
+  "group": "C \u00b7 Closet",
+  "title": "Day packs shelf (scrolled sideways)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C03-pack-editor",
+  "group": "C \u00b7 Closet",
+  "title": "Day pack customisation \u00b7 editor (default selection)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C04-pack-editor-changed",
+  "group": "C \u00b7 Closet",
+  "title": "Day pack customisation \u00b7 icon and colour changed (selected vs unselected)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C05-pack-editor-end",
+  "group": "C \u00b7 Closet",
+  "title": "Day pack editor \u00b7 item list, add field, actions",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C06-pack-delete-confirm",
+  "group": "C \u00b7 Closet",
+  "title": "Confirmation \u00b7 delete day pack",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C07-pack-new",
+  "group": "C \u00b7 Closet",
+  "title": "New day pack (blank editor)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C08-categories-expanded",
+  "group": "C \u00b7 Closet",
+  "title": "Item categories expanded",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C09-categories-more",
+  "group": "C \u00b7 Closet",
+  "title": "Item categories (further down)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C10-item-options",
+  "group": "C \u00b7 Closet",
+  "title": "Closet item \u00b7 options (selected/unselected toggles)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C11-item-rename",
+  "group": "C \u00b7 Closet",
+  "title": "Closet item \u00b7 renaming",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C12-add-item",
+  "group": "C \u00b7 Closet",
+  "title": "Adding an item (typed, category chosen)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "C13-to-buy",
+  "group": "C \u00b7 Closet",
+  "title": "Closet \u00b7 To buy list",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D01-trips-sheet",
+  "group": "D \u00b7 Trip management",
+  "title": "Trip switcher sheet",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D02-new-trip",
+  "group": "D \u00b7 Trip management",
+  "title": "New trip \u00b7 empty form (iPhone layout)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D03-new-trip-filled",
+  "group": "D \u00b7 Trip management",
+  "title": "New trip \u00b7 filled, road trip type",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D04-new-trip-people",
+  "group": "D \u00b7 Trip management",
+  "title": "New trip \u00b7 who\u2019s going / people editing",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D05-new-trip-person-added",
+  "group": "D \u00b7 Trip management",
+  "title": "Family members \u00b7 person added",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D06-new-trip-bottom",
+  "group": "D \u00b7 Trip management",
+  "title": "New trip \u00b7 kits to bring and items",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D07-new-trip-items",
+  "group": "D \u00b7 Trip management",
+  "title": "New trip \u00b7 item preview expanded",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D08-new-trip-day",
+  "group": "D \u00b7 Trip management",
+  "title": "New trip \u00b7 day trip (day pack selection)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D09-day-packs-selected",
+  "group": "D \u00b7 Trip management",
+  "title": "Day pack selection \u00b7 one selected",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D10-discard-confirm",
+  "group": "D \u00b7 Trip management",
+  "title": "Confirmation \u00b7 discard unsaved trip",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D11-edit-trip",
+  "group": "D \u00b7 Trip management",
+  "title": "Edit trip",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D12-edit-trip-end",
+  "group": "D \u00b7 Trip management",
+  "title": "Edit trip \u00b7 bottom (delete trip)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D13-delete-confirm",
+  "group": "D \u00b7 Trip management",
+  "title": "Confirmation \u00b7 delete trip",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D14-switched-trip",
+  "group": "D \u00b7 Trip management",
+  "title": "Trip switched (Lake house, road trip)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D15-past-trips",
+  "group": "D \u00b7 Trip management",
+  "title": "Past trips",
+  "note": "Cards still use the older per-trip-type colours (blue, green); not yet moved to the Burrow palette",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D16-past-trips-scrolled",
+  "group": "D \u00b7 Trip management",
+  "title": "Past trips \u00b7 scrolled (completed trip details)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D17-past-filter",
+  "group": "D \u00b7 Trip management",
+  "title": "Past trips \u00b7 filtered by trip type",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D18-past-remove-confirm",
+  "group": "D \u00b7 Trip management",
+  "title": "Feedback \u00b7 past trip removed (with Undo)",
+  "note": "Removing a past trip happens immediately; there is no confirm dialog",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D19-past-empty",
+  "group": "D \u00b7 Trip management",
+  "title": "Past trips \u00b7 empty state",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "D20-pack-like-this",
+  "group": "D \u00b7 Trip management",
+  "title": "\"Pack like this\" from a past trip",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "E01-settings",
+  "group": "E \u00b7 Settings",
+  "title": "Settings (household, appearance)",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "E02-settings-appearance",
+  "group": "E \u00b7 Settings",
+  "title": "Settings \u00b7 appearance, squeaks, tilt",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "E03-settings-toggles",
+  "group": "E \u00b7 Settings",
+  "title": "Settings \u00b7 toggles switched",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "E04-settings-data",
+  "group": "E \u00b7 Settings",
+  "title": "Settings \u00b7 your data and about",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "E05-reset-confirm",
+  "group": "E \u00b7 Settings",
+  "title": "Confirmation \u00b7 start over",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "E06-household-changed",
+  "group": "E \u00b7 Settings",
+  "title": "Family members \u00b7 \"just me\" chosen",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "E07-save-failed",
+  "group": "E \u00b7 Settings",
+  "title": "Feedback \u00b7 \u201cchanges aren\u2019t saving\u201d banner",
+  "note": "",
+  "size": [
+   1170,
+   2532
+  ]
+ },
+ {
+  "id": "P-cheeks-00",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Room crop \u00b7 cheeks empty (0%)",
+  "note": "",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-cheeks-10",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Room crop \u00b7 cheek progression (10%)",
+  "note": "",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-cheeks-100",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Room crop \u00b7 cheek progression (100%)",
+  "note": "",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-cheeks-25",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Room crop \u00b7 cheek progression (25%)",
+  "note": "",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-cheeks-50",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Room crop \u00b7 cheek progression (50%)",
+  "note": "",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-cheeks-75",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Room crop \u00b7 cheek progression (75%)",
+  "note": "",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-cheeks-90",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Room crop \u00b7 cheek progression (90%)",
+  "note": "",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-compact-room",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Collapsed room (compact header with meter) over the card",
+  "note": "Cropped to the top 260 px",
+  "size": [
+   1170,
+   780
+  ]
+ },
+ {
+  "id": "P-face-content",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 content",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-curious",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 curious",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-embarrassed",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 embarrassed",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-excited",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 excited",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-happy",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 happy",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-huff",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 huff",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-neutral",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 neutral",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-playful",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 playful",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-sleepy",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 sleepy",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-face-surprised",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip expression \u00b7 surprised",
+  "note": "Close-up",
+  "size": [
+   810,
+   645
+  ]
+ },
+ {
+  "id": "P-nap",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip napping (idle)",
+  "note": "Sleeping sprite with zz",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-pos-mid",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip in the middle",
+  "note": "Position driven by phone tilt in the real app",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-pos-water",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip at the water bottle",
+  "note": "Position driven by phone tilt in the real app",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-pos-wheel",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Pip at the wheel",
+  "note": "Position driven by phone tilt in the real app",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-room-camp",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Cage with camp trip props",
+  "note": "Postcard and calendar props per trip type",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-room-cruise",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Cage with cruise trip props",
+  "note": "Postcard and calendar props per trip type",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-room-day",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Cage with day trip props",
+  "note": "Postcard and calendar props per trip type",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-room-flight",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Cage with flight trip props",
+  "note": "Postcard and calendar props per trip type",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-room-park",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Cage with park trip props",
+  "note": "Postcard and calendar props per trip type",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-room-road",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Cage with road trip props",
+  "note": "Postcard and calendar props per trip type",
+  "size": [
+   1170,
+   1140
+  ]
+ },
+ {
+  "id": "P-room-train",
+  "group": "F \u00b7 Pip and environment",
+  "title": "Cage with train trip props",
+  "note": "Postcard and calendar props per trip type",
+  "size": [
+   1170,
+   1140
+  ]
+ }
+]

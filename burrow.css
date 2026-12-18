@@ -395,6 +395,8 @@ body[data-view=trip] #tpick :is(.tp-dot, .tp-ham, .tp-c) { display: none; }
 body[data-view=trip] #tpick .tp-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body[data-view=trip] #tpick .ic { width: 22px; height: 22px; }
 body[data-view=trip] #appr-btn { order: 2; margin-left: auto; }
+/* the old header draws a teal fade strip under itself once the page scrolls; over the cage it showed as a stripe */
+body[data-view=trip] header.top::after { display: none; }
 .top .round, #tpick { border-radius: var(--v-r-s); box-shadow: 0 3px 0 #00000026; background: #fffffff0; color: var(--bw-teal-d); border: 0; }
 .top .round:active, #tpick:active { transform: translateY(2px); box-shadow: 0 1px 0 #00000026; }
 .top .brand { color: #fff; }

@@ -786,20 +786,22 @@ html body .ckx { background: var(--bw-tile); color: var(--bw-teal-d); box-shadow
 :root, html:root[data-type] {
   --bw-danger-d: light-dark(#86190f, #c4554b);      /* the press edge under a filled danger button */
   --bw-on-teal-edge: #00000033;                     /* raised edge for white tiles that sit on teal */
+  --bw-float: #fff;                                 /* a white tile on the teal page (same in both themes, like the trip switcher) */
+  --bw-on-teal-fill: #ffffff1f;                     /* an unchosen chip on teal */
   --bw-ctl-h: 44px; --bw-btn-h: 52px;
   --bw-link: light-dark(#0c4a50, #9ad7db);         /* text actions and teal ink on cream / white / dark-card surfaces */
 }
 
 /* ---------- known issue · Away: Day bag / Checkout sweep were white text on a pale fill ---------- */
 html body #app .hero .awayb { gap: var(--bw-s2); margin-top: 0; }
-html body #app .hero .awayb button { min-height: var(--bw-ctl-h); padding: 0 14px; border: 0; border-radius: var(--v-r-s); background: #fff; color: var(--bw-teal-d);
+html body #app .hero .awayb button { min-height: var(--bw-ctl-h); padding: 0 14px; border: 0; border-radius: var(--v-r-s); background: var(--bw-float); color: var(--bw-teal-d);
   box-shadow: 0 3px 0 var(--bw-on-teal-edge); font: 800 var(--v-t14) var(--bw-head); }
 html body #app .hero .awayb .ic { width: 22px; height: 22px; color: var(--bw-teal); }
 html body #app .hero .awayb button:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-on-teal-edge); }
 /* the Packing / Review switch on the quest card: the filter-chip pair, 44px */
-html body #app .hero .phase { gap: var(--bw-s1); padding: 4px; border-radius: 16px; background: #00000033; }
-html body #app .hero .phase button { min-height: 36px; padding: 0 14px; border-radius: var(--v-r-s); color: #fff; font: 800 var(--v-t14) var(--bw-head); background: none; box-shadow: none; }
-html body #app .hero .phase button[aria-pressed=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
+html body #app .hero .phase { gap: var(--bw-s1); padding: 0; border-radius: var(--v-r-s); background: #00000033; }
+html body #app .hero .phase button { min-height: var(--bw-ctl-h); padding: 0 14px; border-radius: var(--v-r-s); color: #fff; font: 800 var(--v-t14) var(--bw-head); background: none; box-shadow: none; }
+html body #app .hero .phase button[aria-pressed=true] { background: var(--bw-float); color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
 
 /* ---------- known issue · weather suggestions: real buttons, clear hierarchy ---------- */
 html body .wxp { padding: 14px 16px 16px; }
@@ -827,16 +829,16 @@ html body[data-view=closet] #app details.sec:not(.feat) > .note .copy { color: v
 
 /* ---------- known issue · Day bag / Checkout sweep / kid list ---------- */
 html body .ckhd { align-items: center; min-height: 52px; }
-html body .ckl .cked { min-height: var(--bw-ctl-h); padding: 0 16px; border-radius: var(--v-r-s); background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); font: 800 var(--v-t14) var(--bw-head); }
+html body .ckl .cked { min-height: var(--bw-ctl-h); padding: 0 16px; border-radius: var(--v-r-s); background: var(--bw-float); color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); font: 800 var(--v-t14) var(--bw-head); }
 html body .ckl .cked[aria-pressed=true] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
-html body .ckl .ckx { background: #fff; box-shadow: 0 3px 0 var(--bw-on-teal-edge); border-radius: var(--v-r-s); }
+html body .ckl .ckx { background: var(--bw-float); box-shadow: 0 3px 0 var(--bw-on-teal-edge); border-radius: var(--v-r-s); }
 html body .ckl :is(.cked, .ckx):active { transform: translateY(2px); box-shadow: 0 1px 0 var(--bw-on-teal-edge); }
 html body .ckl h2 { font: 900 var(--v-t28)/1.15 var(--bw-head); color: #fff; }
 html body .ckl .cks { color: var(--bw-on); font: 700 var(--v-t14) var(--bw-body); }
 html body .ckpk { gap: var(--bw-s2); padding: 2px 20px 6px; }
-html body .ckpk button { min-height: var(--bw-ctl-h); padding: 0 14px 0 10px; border-radius: var(--v-r-s); background: #ffffff1f; color: #fff; box-shadow: none; font: 800 var(--v-t14) var(--bw-head); }
+html body .ckpk button { min-height: var(--bw-ctl-h); padding: 0 14px 0 10px; border-radius: var(--v-r-s); background: var(--bw-on-teal-fill); color: #fff; box-shadow: none; font: 800 var(--v-t14) var(--bw-head); }
 html body .ckpk button .ic { width: 20px; height: 20px; color: #fff; }
-html body .ckpk button[aria-pressed=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
+html body .ckpk button[aria-pressed=true] { background: var(--bw-float); color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
 html body .ckpk button[aria-pressed=true] .ic { color: var(--pc, var(--bw-teal)); }
 html body .ckgh { margin: 18px 4px 8px; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .02em; text-transform: none; color: var(--bw-on); }
 html body .ckg button { border-radius: var(--v-r-m); border: 0; font: 800 var(--v-t16)/1.2 var(--bw-head); }
@@ -860,7 +862,7 @@ html body .sfail button:active { transform: translateY(2px); }
 body:is(.onbo, .wel) .sfail { top: calc(12px + env(safe-area-inset-top)); }
 
 /* ---------- celebration card: Share is a real secondary button (was pale text on a translucent fill) ---------- */
-html body #cheers .chbtn button:not(.pri) { min-height: var(--bw-btn-h); border-radius: var(--v-r-m); background: #fff; color: var(--bw-teal-d); box-shadow: 0 5px 0 var(--bw-on-teal-edge); font: 900 var(--v-t18) var(--bw-head); }
+html body #cheers .chbtn button:not(.pri) { min-height: var(--bw-btn-h); border-radius: var(--v-r-m); background: var(--bw-float); color: var(--bw-teal-d); box-shadow: 0 5px 0 var(--bw-on-teal-edge); font: 900 var(--v-t18) var(--bw-head); }
 html body #cheers .chbtn button:not(.pri):active { transform: translateY(3px); box-shadow: 0 2px 0 var(--bw-on-teal-edge); }
 html body #cheers h2 { font: 900 var(--v-t32)/1.1 var(--bw-head); letter-spacing: -.01em; font-variation-settings: normal; }
 html body #cheers p { color: var(--bw-on); font-size: var(--v-t16); }
@@ -912,7 +914,7 @@ html body #pkd .pkl button { width: 44px; height: 44px; color: var(--bw-cmute); 
 /* ---------- Heading out: the top bar belongs to the teal sky, not a grey band ---------- */
 html body #leave .gate { background: var(--bw-teal); -webkit-backdrop-filter: none; backdrop-filter: none; }
 html body #leave .gate span { color: #fff; font: 800 var(--v-t14) var(--bw-head); }
-html body #leave .close { background: #fff; box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
+html body #leave .close { background: var(--bw-float); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
 html body #leave .syn :is(span, .tile::after) { color: var(--bw-cmute); }
 html body #leave .syn span { font: 700 var(--v-t13)/1.3 var(--bw-body); }
 html body #leave .syn b { font-family: var(--bw-head); font-weight: 900; color: var(--bw-cink); }
@@ -980,7 +982,7 @@ html body .v-onb .osum > div > span { font: 700 var(--v-t16)/1.35 var(--bw-body)
 html body .v-onb .osum small { margin-bottom: 2px; font: 900 var(--v-t13) var(--bw-head); color: var(--v-teal); letter-spacing: 0; }
 html body .v-onb .osum button { flex: none; min-height: 40px; padding: 0 14px; border-radius: var(--v-r-s); background: var(--v-teal-l); color: var(--v-teal-d); font: 800 var(--v-t14) var(--bw-head); position: relative; }
 html body .v-onb .osum button::after { content: ""; position: absolute; inset: -2px -2px; }
-html body .v-onb .osum button:active { transform: translateY(1px); background: #c6e5e5; }
+html body .v-onb .osum button:active { transform: translateY(1px); filter: brightness(.96); }
 
 /* ---------- Closet / Past trips: the sticky header is solid teal, so the settings button no longer floats over the list ---------- */
 html body:is([data-view=closet], [data-view=history]) header.top { background: var(--bw-teal); }
@@ -990,3 +992,6 @@ html body .add input[type=text]:focus-visible { outline: none; box-shadow: inset
 html body .add select { min-height: var(--bw-ctl-h); padding: 0 34px 0 12px; border: 0; border-radius: var(--v-r-s); background-color: var(--bw-tile); color: var(--bw-cink);
   box-shadow: inset 0 0 0 2px var(--bw-sand); font: 700 var(--v-t14) var(--bw-body); background-position: right 10px center; }
 html body .add select:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--bw-teal); }
+
+/* ---------- touch targets ---------- */
+html body #pkd input.pkn { min-height: var(--bw-ctl-h); }

@@ -47,7 +47,7 @@ jobs:
       - name: Stamp the offline cache with this build
         run: sed -i "s/cheekmate-v3/cheekmate-${GITHUB_SHA::8}/" sw.js
       - name: Collect only the files the site needs
-        run: mkdir -p _site/icons _site/media && cp index.html manifest.webmanifest sw.js _site/ && cp icons/*.png _site/icons/ && cp media/* _site/media/
+        run: mkdir -p _site/icons _site/media && cp index.html burrow.css manifest.webmanifest sw.js _site/ && cp icons/*.png _site/icons/ && cp media/* _site/media/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

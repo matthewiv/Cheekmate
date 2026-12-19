@@ -222,3 +222,6 @@ Targeted exploration after the stopped Arena III tournament (no agents, no new c
 - Checkpoints: Pinboard is `benchmark-pinboard/` (frozen); The Dresser is `final-the-dresser/` (FROZEN.md, local tag `checkpoint/dresser-completed`).
 - Gallery: `hybrid-options.html`; images `shots/hybrid-*.webp` (`tools/compose_hybrid.py`).
 - Verified in light and dark across 7 scenarios: action parity, 0 axe violations, no overflow, cage room pixel-identical to the approved screen, packing works with toast and Undo, closing and opening drawers independently.
+
+## Decision
+Direction chosen by the user: **Dresser x Pinboard** (`hybrid-dresser-pinboard/`). Pinboard and The Dresser stay frozen as checkpoints; The Run is retired. Not yet integrated into the app: integration, if any, needs explicit approval and a plan that respects the preservation list in `CLAUDE.md`.

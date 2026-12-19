@@ -1680,6 +1680,7 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
 <link rel="stylesheet" href="burrow.css">
+<link rel="stylesheet" href="design-iterations/menu-craft/menu-craft.css">
 <link rel="stylesheet" href="design-iterations/arena-closet/shared/closet-base.css">
 <link rel="stylesheet" href="design-iterations/arena-closet/nook/concept.css">
 </head>
@@ -1758,6 +1759,7 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 
 <script src="design-iterations/arena-closet/shared/closet-base.js"></script>
 <script src="design-iterations/arena-closet/nook/concept.js"></script>
+<script src="design-iterations/menu-craft/menu-craft.js"></script>
 <script>
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
 if(document.documentElement.classList.contains('ios')){const fd=document.getElementById('f-del'),fm=document.getElementById('tripform');if(fd&&fm){fd.classList.add('fdel');fm.appendChild(fd)}}
@@ -3513,6 +3515,7 @@ const DRM = {
     a.oncancel = done; }
 };
 tripHTML=dresserTrip(tripHTML);
+window.__FOLEY=FOLEY;
 if(window.CLOSET_CONCEPT){closetHTML=CLOSET_CONCEPT(closetHTML,{esc,packs,isOpen,put,getS:()=>S});}if(location.hash!=='#trip')view='closet';
 render();boot();
 /* opening splash: hide after the first render, minimum display time */

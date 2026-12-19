@@ -1,0 +1,166 @@
+/* Menu craft layer (source). Build: python3 design-iterations/menu-craft/tools/build.py
+   Everything is scoped by html.mc (menu-craft.js sets it). `html.mc body` = `html.mc body`. Remove the class and the approved menus return.
+   One construction for every menu, borrowed from the dresser's own pinboard compartment: a painted case band, a paper well,
+   a painted tray for actions. Light from the upper left, teal-tinted shadows, the same case paint as the dresser. */
+
+html.mc {
+  --mc-case: light-dark(#0f535a, #0e444d);
+  --mc-case-l: light-dark(#1f707a, #16646d);
+  --mc-case-d: light-dark(#083237, #072e34);
+  --mc-on: light-dark(#fff8ea, #eaf4f2);
+  --mc-paper: var(--bw-sheet);
+  --mc-slot: light-dark(#f3e8d3, #1d3537);
+  --mc-tag: light-dark(#efdcb8, #2b4a4a);
+  --mc-tag-ink: light-dark(#5b3f1c, #f1dcb6);
+  --mc-shade: 11 58 64;
+  --mc-fib: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27240%27%20height=%27240%27%3E%3Cfilter%20id=%27f%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.75%27%20numOctaves=%272%27%20seed=%278%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%200.35%20%200%200%200%200%200.24%20%200%200%200%200%200.1%20%20-0.4%200%200%200%200.21%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23f%29%27/%3E%3C/svg%3E");
+  --mc-motif: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27132%27%20height=%27132%27%20fill=%27%23fff%27%20fill-opacity=%27.075%27%3E%3Cg%20transform=%27translate%2822%2024%29%20rotate%28-24%29%27%3E%3Cpath%20d=%27M0-9C5-9%207-3%207%202S4%209%200%209-7%207-7%202-5-9%200-9Z%27/%3E%3C/g%3E%3Cg%20transform=%27translate%2886%2030%29%20rotate%2814%29%27%3E%3Cellipse%20cx=%270%27%20cy=%273%27%20rx=%275.5%27%20ry=%274.5%27/%3E%3Ccircle%20cx=%27-6%27%20cy=%27-3%27%20r=%272.2%27/%3E%3Ccircle%20cx=%27-2.2%27%20cy=%27-6.5%27%20r=%272.2%27/%3E%3Ccircle%20cx=%272.2%27%20cy=%27-6.5%27%20r=%272.2%27/%3E%3Ccircle%20cx=%276%27%20cy=%27-3%27%20r=%272.2%27/%3E%3C/g%3E%3Cg%20transform=%27translate%2854%2078%29%20rotate%28-12%29%27%3E%3Cpath%20fill-rule=%27evenodd%27%20d=%27M-8-5H4L9%200%204%205H-8Z%20M3-1.6a1.6%201.6%200%201%200%200%203.2%201.6%201.6%200%201%200%200-3.2Z%27/%3E%3C/g%3E%3Cg%20transform=%27translate%28112%2092%29%20rotate%2832%29%27%3E%3Cpath%20d=%27M0-9C5-9%207-3%207%202S4%209%200%209-7%207-7%202-5-9%200-9Z%27/%3E%3C/g%3E%3Cg%20transform=%27translate%2818%20110%29%20rotate%28-18%29%27%3E%3Cellipse%20cx=%270%27%20cy=%273%27%20rx=%275.5%27%20ry=%274.5%27/%3E%3Ccircle%20cx=%27-6%27%20cy=%27-3%27%20r=%272.2%27/%3E%3Ccircle%20cx=%27-2.2%27%20cy=%27-6.5%27%20r=%272.2%27/%3E%3Ccircle%20cx=%272.2%27%20cy=%27-6.5%27%20r=%272.2%27/%3E%3Ccircle%20cx=%276%27%20cy=%27-3%27%20r=%272.2%27/%3E%3C/g%3E%3Cg%20transform=%27translate%2870%20124%29%20rotate%2870%29%27%3E%3Cpath%20d=%27M0-9C5-9%207-3%207%202S4%209%200%209-7%207-7%202-5-9%200-9Z%27/%3E%3C/g%3E%3C/svg%3E");
+  --mc-band-shadow: 0 1px 0 var(--mc-case-d), 0 9px 10px -9px rgb(var(--mc-shade) / .55);
+}
+html.mc bodyedia (prefers-color-scheme: dark) { html.mc:not([data-theme=light]) { --mc-fib: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27240%27%20height=%27240%27%3E%3Cfilter%20id=%27f%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.75%27%20numOctaves=%272%27%20seed=%278%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%201.0%20%200%200%200%200%201.0%20%200%200%200%200%201.0%20%20-0.42%200%200%200%200.2%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23f%29%27/%3E%3C/svg%3E"); } }
+html.mc[data-theme=dark] { --mc-fib: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27240%27%20height=%27240%27%3E%3Cfilter%20id=%27f%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.75%27%20numOctaves=%272%27%20seed=%278%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%201.0%20%200%200%200%200%201.0%20%200%200%200%200%201.0%20%20-0.42%200%200%200%200.2%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23f%29%27/%3E%3C/svg%3E"); }
+
+/* ---------- 1. the sheet: paper well, painted band on top ---------- */
+html.mc body :is(#dlg, #setd, #tripsd, #pkd) { background-color: var(--mc-paper); background-image: var(--mc-fib); background-size: 240px 240px; }
+html.mc body :is(#setd .sheet, #tripsd .sheet) { background: none; }
+
+/* the band is made of the sheet's first parts, so nothing moves: the grab handle plus the sheet's own header */
+html.mc body :is(#setd .sheet > .grab, #tripsd .sheet > .grab, #dlg #tripform > .grab, #pkd .mc-head > .grab) {
+  background: var(--mc-case); width: auto; padding: 12px 0 2px; }
+html.mc body dialog .grab::before { background: rgb(255 255 255 / .38); box-shadow: 0 1px 0 rgb(0 0 0 / .2); }
+html.mc body #setd .sheet > .grab { margin: -10px -16px -16px; }
+html.mc body #setd .shead { margin: 0 -16px; padding: 4px 16px 12px 76px; background: var(--mc-case); box-shadow: var(--mc-band-shadow); position: relative; z-index: 1; }
+html.mc body #setd .shead h2 { flex: 1; text-align: center; color: var(--mc-on); font: 900 var(--v-t22)/1.2 var(--bw-head); }
+html.mc body #setd .sclose { background: var(--mc-on); color: var(--mc-case); box-shadow: 0 3px 0 var(--mc-case-d); }
+
+html.mc body #tripsd .sheet { padding-top: 0; }
+html.mc body #tripsd .sheet > .grab { order: -2; margin: 0 -16px -6px; }
+html.mc body #tripsd .sheet::before { order: -1; margin: 0 -16px 10px; padding: 4px 16px 14px; background: var(--mc-case); color: var(--mc-on); text-align: center;
+  font: 900 var(--v-t22)/1.2 var(--bw-head); box-shadow: var(--mc-band-shadow); }
+
+/* trip sheet: the iOS action bar is the band (Cancel and Start packing stay where they are) */
+html.mc body #dlg #tripform > .grab { margin: -10px -16px 0; }
+/* where the actions sit at the bottom, the title takes the band */
+html.mc:not(.ios) body #dlg #tripform > .grab { margin-bottom: -16px; }
+html.mc:not(.ios) body #dlg #tripform > h2 { margin: 0 -16px 4px; padding: 4px 16px 14px; background: var(--mc-case); color: var(--mc-on); text-align: center;
+  font: 900 var(--v-t22)/1.2 var(--bw-head); box-shadow: var(--mc-band-shadow); }
+html.ios.mc body #tripform .btns { margin: 0 -16px 4px; padding: 4px 12px 12px; background: var(--mc-case); box-shadow: var(--mc-band-shadow); }
+html.ios.mc body #tripform .btns #f-cancel { color: var(--mc-on); font-weight: 700; background: rgb(0 0 0 / .18); min-height: 40px; padding: 0 16px; border-radius: 999px; }
+html.ios.mc body #tripform .btns #f-cancel:active { background: rgb(0 0 0 / .28); }
+/* elsewhere the actions sit in a painted tray at the bottom */
+html.mc:not(.ios) body #tripform .btns, html.mc body #pkd .pkf { background: var(--mc-case); box-shadow: 0 -1px 0 var(--mc-case-d), inset 0 1px 0 rgb(255 255 255 / .08); }
+html.mc:not(.ios) body #tripform .btns { margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; }
+html.mc:not(.ios) body #tripform .btns #f-cancel { background: var(--mc-case-d); color: var(--mc-on); box-shadow: 0 3px 0 rgb(0 0 0 / .3); }
+html.mc body :is(#tripform .btns #f-del, #pkd .pkf .txt.danger) { color: light-dark(#ffd0c6, #ffb2a4); }
+
+/* ---------- 2. section labels are luggage tags; field labels stay plain ---------- */
+html.mc body :is(#dlg form > div > b:first-child, #f-more > div > b:first-child, .sapp > b, .sgrp > b, #s-house > b, .fitems summary b, #pkd .lab, #pkd .mc-lab) {
+  position: relative; display: block; width: fit-content; margin: 0 0 10px; padding: 3px 12px 4px 24px; border-radius: 6px 999px 999px 6px;
+  background: var(--mc-tag); color: var(--mc-tag-ink); font: 800 var(--v-t14)/1.3 var(--bw-head);
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .07), 0 1px 0 rgb(255 255 255 / .5); }
+html.mc body :is(#dlg form > div > b:first-child, #f-more > div > b:first-child, .sapp > b, .sgrp > b, #s-house > b, .fitems summary b, #pkd .lab, #pkd .mc-lab)::before {
+  content: ""; position: absolute; left: 9px; top: 50%; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%;
+  background: var(--mc-paper); box-shadow: inset 0 1px 1px rgb(0 0 0 / .3); }
+html.mc body .fitems summary b { margin: 0; }
+
+/* ---------- 3. fields are slots cut into the paper ---------- */
+html.mc body dialog :is(input[type=text], input[type=date], input[type=number], select, .dwrap), html.mc body #pkd .add input {
+  background-color: var(--mc-slot);
+  box-shadow: inset 0 2px 2px -1px rgb(var(--mc-shade) / .22), inset 0 0 0 1px rgb(var(--mc-shade) / .12), 0 1px 0 light-dark(rgb(255 255 255 / .8), rgb(255 255 255 / .06)); }
+html.mc body dialog .dwrap input[type=date] { background: transparent; box-shadow: none; }
+html.mc body #pkd .add { background: none; box-shadow: none; }
+
+/* ---------- 4. lists in a sheet: one paper card, ruled; trips are ticket stubs ---------- */
+html.mc body #tripsd .tlist { gap: 8px; }
+html.mc body #tripsd .tlist button { position: relative; min-height: 64px; background-color: var(--bw-card);
+  background-image: linear-gradient(180deg, var(--bw-rule) 55%, #0000 0); background-size: 1.5px 7px; background-position: 69px 4px; background-repeat: repeat-y;
+  box-shadow: inset 0 -3px 0 var(--bw-sand);
+  -webkit-mask: radial-gradient(circle 6px at 70px 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 70px 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle 6px at 70px 0, #0000 97%, #000) top / 100% 51% no-repeat, radial-gradient(circle 6px at 70px 100%, #0000 97%, #000) bottom / 100% 51% no-repeat; }
+html.mc body #tripsd .tlist button:focus-visible { outline: none; box-shadow: inset 0 0 0 3px var(--focus, #ffb84e), inset 0 -3px 0 var(--bw-sand); }
+html.mc body #tripsd .tlist button .tbadge { margin-right: 10px; }
+html.mc body #tripsd .tlist button[aria-current=true] { background-color: color-mix(in srgb, var(--bw-gold) 16%, var(--bw-card)); }
+html.mc body :is(#tripsd .tl-new, #setd .sgrp > button) { border-radius: 0; box-shadow: none; margin: 0; background: var(--bw-card); }
+html.mc body :is(#tripsd .tl-new, #setd .sgrp > button):not(:last-child) { border-bottom: 1px solid var(--bw-rule); }
+html.mc body :is(#tripsd .tlist + .tl-new, #setd .sgrp > .note + button) { border-radius: 16px 16px 0 0; margin-top: 10px; }
+html.mc body :is(#tripsd .tl-new:last-child, #setd .sgrp > button:last-of-type) { border-radius: 0 0 16px 16px; box-shadow: 0 3px 0 var(--bw-sand); border-bottom: 0; }
+html.mc body #setd .sgrp { gap: 0; }
+html.mc body #setd .sgrp > .note { margin-bottom: 0; }
+html.mc body #tripsd .sheet { gap: 0; }
+
+/* ---------- 5. confirmations: one card, title band, paper, a tray with both choices ---------- */
+html.mc body dialog.asheet { display: grid; grid-template-columns: 1fr 1fr; gap: 0; padding: 0; margin: auto 8px max(8px, env(safe-area-inset-bottom)); width: auto; overflow: hidden;
+  border-radius: 24px; background: var(--mc-paper) var(--mc-fib); background-size: 240px 240px; box-shadow: 0 20px 44px -16px #000a;
+  animation: mc-card 300ms cubic-bezier(.22, .8, .3, 1); }
+html.mc bodyedia (min-width: 480px) { html.mc body dialog.asheet { margin: auto; width: 440px; } }
+html.mc body dialog.asheet .asbox { display: contents; }
+html.mc body dialog.asheet .asmsg { grid-column: 1 / -1; display: grid; gap: 0; padding: 0 0 20px; text-align: center; }
+html.mc body dialog.asheet .asmsg b { display: block; padding: 16px 20px 15px; background: var(--mc-case); color: var(--mc-on); font: 900 var(--v-t18)/1.25 var(--bw-head); box-shadow: var(--mc-band-shadow); }
+html.mc body dialog.asheet .asmsg p { padding: 18px 22px 0; margin: 0; }
+/* a confirmation with no explanation is just its question: it sits on the paper, not in a band over nothing */
+html.mc body dialog.asheet .asmsg:not(:has(p)) { padding-bottom: 4px; }
+html.mc body dialog.asheet .asmsg:not(:has(p)) b { background: none; box-shadow: none; color: var(--bw-cink); padding: 24px 20px 6px; font-size: var(--v-t22); }
+html.mc body dialog.asheet :is(.asgo, .ascancel) { grid-row: 2; width: auto; min-height: 52px; margin: 14px 7px 16px; border-radius: 999px; font: 900 var(--v-t16) var(--bw-head); }
+html.mc body dialog.asheet .ascancel { grid-column: 1; margin-left: 14px; background: var(--mc-case-d); color: var(--mc-on); box-shadow: 0 4px 0 rgb(0 0 0 / .35); }
+html.mc body dialog.asheet .asgo { grid-column: 2; margin-right: 14px; }
+html.mc body dialog.asheet::after { content: ""; grid-column: 1 / -1; grid-row: 2; z-index: -1; background: var(--mc-case); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08); }
+html.mc body dialog.asheet > * { position: relative; }
+html.mc body dialog.asheet .ascancel:active { transform: translateY(3px); box-shadow: 0 1px 0 rgb(0 0 0 / .35); }
+@keyframes mc-card { from { transform: translateY(28px); opacity: 0; } 70% { transform: translateY(-2px); opacity: 1; } to { transform: none; } }
+
+/* ---------- 6. the day-pack editor: the bag itself sits above its controls ---------- */
+html.mc body #pkd { overflow-x: hidden; }
+html.mc body #pkd .mc-head { position: sticky; top: 0; z-index: 3; display: grid; background-color: var(--mc-case); box-shadow: var(--mc-band-shadow); }
+html.mc body #pkd .mc-head > .grab { margin: 0; padding: 12px 0 0; background: none; }
+html.mc body #pkd .mc-stage { position: relative; height: 172px; display: grid; place-items: start center; padding-top: 30px;
+  background: radial-gradient(60% 70% at 50% 62%, rgb(255 236 200 / .16), #0000 70%), var(--mc-motif); background-size: auto, 132px 132px; }
+/* a pale-wood peg rail across the stage; the bag hangs from its brass hook, so it swings from where it hangs */
+html.mc body #pkd .mc-stage::before { content: ""; position: absolute; left: 0; right: 0; top: 4px; height: 11px;
+  background: linear-gradient(180deg, light-dark(#e6c99a, #b99764) 0 2px, light-dark(#d4b07a, #a07f50) 2px 8px, light-dark(#a9814d, #6f5733) 8px);
+  box-shadow: 0 3px 4px -1px rgb(0 0 0 / .35); }
+html.mc body #pkd .mc-stage::after { content: ""; position: absolute; left: 50%; top: 10px; width: 10px; height: 12px; margin-left: -5px; border-radius: 3px 3px 5px 5px;
+  background: radial-gradient(circle at 35% 30%, #ffe7a8, #c9932f 55%, #8a5f18); box-shadow: 1px 2px 2px rgb(0 0 0 / .35); }
+html.mc body #pkd .mc-stage .mc-bag { filter: drop-shadow(5px 9px 7px rgb(0 0 0 / .32)); }
+html.mc body #pkd .mc-head input.pkn { margin: 2px 16px 14px; width: auto; min-height: 48px; text-align: center; border-radius: 14px; background: rgb(0 0 0 / .2); color: var(--mc-on);
+  font: 900 var(--v-t22)/1.2 var(--bw-head); box-shadow: inset 0 2px 3px rgb(0 0 0 / .25), 0 1px 0 rgb(255 255 255 / .1); border: 0; }
+html.mc body #pkd .mc-head input.pkn:focus { outline: 0; box-shadow: inset 0 2px 3px rgb(0 0 0 / .25), 0 0 0 2px rgb(255 248 234 / .55); }
+html.mc body #pkd .pkw { padding-top: 18px; }
+html.mc body #pkd .pkf { position: sticky; bottom: 0; z-index: 2; margin: 4px -16px -16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); }
+
+/* the bag: canvas body, flap with stitching, carry loop, the chosen icon as a sewn patch, a paper name tag */
+html.mc body .mc-bag { --body: light-dark(color-mix(in srgb, var(--pc) 58%, #f4e6cf), color-mix(in srgb, var(--pc) 52%, #1d3a3c));
+  --flap: light-dark(color-mix(in srgb, var(--pc) 82%, #3b2412), color-mix(in srgb, var(--pc) 72%, #0b2224)); --strap: color-mix(in srgb, var(--pc) 60%, #3b2412);
+  position: relative; z-index: 1; width: 112px; height: 128px; display: flex; flex-direction: column; align-items: center;
+  border-radius: 34px 34px 14px 14px / 40px 40px 14px 14px; background-color: var(--body);
+  background-image: linear-gradient(90deg, #0000 13px, var(--strap) 13px 20px, #0000 20px calc(100% - 20px), var(--strap) calc(100% - 20px) calc(100% - 13px), #0000 calc(100% - 13px)), url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27f%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.55%200.9%27%20numOctaves=%272%27%20seed=%275%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%200.25%20%200%200%200%200%200.18%20%200%200%200%200%200.08%20%20-0.55%200%200%200%200.3%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23f%29%27/%3E%3C/svg%3E"),
+    radial-gradient(120% 80% at 30% 20%, rgb(255 255 255 / .22), #0000 60%);
+  background-size: 100% calc(100% - 12px), 160px 160px, auto; background-repeat: no-repeat, repeat, no-repeat;
+  box-shadow: inset 0 -10px 0 color-mix(in srgb, var(--flap) 80%, transparent), inset 2px 0 0 rgb(255 255 255 / .18), inset -3px 0 0 rgb(0 0 0 / .1);
+  transform-origin: 50% -16px; transition: background-color 260ms ease; }
+html.mc body .mc-bag::before { content: ""; position: absolute; inset: 0 0 auto; height: 50px; border-radius: 34px 34px 50% 50% / 40px 40px 18px 18px;
+  background-color: var(--flap); background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27160%27%20height=%27160%27%3E%3Cfilter%20id=%27f%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.55%200.9%27%20numOctaves=%272%27%20seed=%275%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%200.25%20%200%200%200%200%200.18%20%200%200%200%200%200.08%20%20-0.55%200%200%200%200.3%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23f%29%27/%3E%3C/svg%3E"), linear-gradient(180deg, rgb(255 255 255 / .16), #0000 50%); background-size: 160px 160px, auto;
+  border-bottom: 2px dashed rgb(255 244 220 / .45); box-shadow: 0 3px 2px -1px rgb(0 0 0 / .2); transition: background-color 260ms ease; }
+html.mc body .mc-bag::after { content: ""; position: absolute; top: -17px; left: 50%; width: 24px; height: 20px; margin-left: -12px; border: 4px solid var(--strap); border-bottom: 0; border-radius: 13px 13px 0 0; }
+html.mc body .mc-bag .mc-patch { position: relative; z-index: 1; display: grid; place-items: center; margin-top: 18px; width: 42px; height: 42px; border-radius: 50%;
+  background: light-dark(#fff8ea, #123a3e); color: var(--pc); outline: 1.5px dashed color-mix(in srgb, var(--pc) 55%, transparent); outline-offset: -5px; box-shadow: 0 2px 0 rgb(0 0 0 / .14); }
+html.mc body .mc-bag .mc-patch svg { width: 24px; height: 24px; fill: currentColor; }
+html.mc body .mc-bag .mc-tag { position: relative; z-index: 1; margin-top: auto; margin-bottom: 12px; max-width: 76px; padding: 3px 6px 4px; border-radius: 3px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  background: light-dark(#fffdf6, #1d3436); color: var(--bw-cink); font: 800 var(--v-t13)/1.2 var(--bw-head); box-shadow: 0 1px 0 rgb(0 0 0 / .14); }
+@keyframes mc-swing { 0% { rotate: 0deg; } 22% { rotate: -5deg; } 48% { rotate: 3deg; } 72% { rotate: -1.2deg; } 88% { rotate: .4deg; } 100% { rotate: 0deg; } }
+@keyframes mc-stitch { 0% { scale: .82; } 60% { scale: 1.06; } 100% { scale: 1; } }
+html.mc body .mc-bag.mc-swing { animation: mc-swing 820ms cubic-bezier(.3, .6, .4, 1); }
+html.mc body .mc-bag.mc-swap .mc-patch { animation: mc-stitch 260ms cubic-bezier(.3, .7, .4, 1); }
+
+/* ---------- 7. full-screen moments get Pipsqueak's own pattern on their painted ground ---------- */
+html.mc body #leave .lvsky { background-image: var(--mc-motif); background-size: 132px 132px; }
+
+/* ---------- 8. motion: paper slides up out of the furniture, no fade, no bounce; it goes back faster ---------- */
+html.mc bodyedia (max-width: 640px) {
+  html.mc body dialog:not(.asheet) { opacity: 1; transform: translateY(calc(100% + 24px));
+    transition: transform 240ms cubic-bezier(.5, 0, .85, .4), overlay 240ms allow-discrete, display 240ms allow-discrete; }
+  html.mc body dialog:not(.asheet)[open] { transform: none; transition: transform 380ms cubic-bezier(.2, .8, .25, 1), overlay 380ms allow-discrete, display 380ms allow-discrete; }
+  @starting-style { html.mc body dialog:not(.asheet)[open] { opacity: 1; transform: translateY(calc(100% + 24px)); } }
+}
+html.mc bodyedia (prefers-reduced-motion: reduce) {
+  html.mc body dialog, html.mc body dialog.asheet, html.mc body .mc-bag, html.mc body .mc-bag .mc-patch { transition: none !important; animation: none !important; }
+}

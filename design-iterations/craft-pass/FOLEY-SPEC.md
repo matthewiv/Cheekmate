@@ -27,6 +27,15 @@ The engine respects the app's sound setting (`pw:sound`), uses the ambient audio
 | `closet-door` | Closet concept door or curtain opens | Wardrobe hinge, soft, no creak |
 | `nav-step` | Tab switch, at Pip's hop landing | Leave silent unless a test shows it adds something; Pip already moves |
 
+## Menu cues (menu craft preview; silent until recorded)
+| Cue | Sync point | Material and action | Length | Peak target |
+|---|---|---|---|---|
+| `sheet-open` | A sheet starts to rise (380 ms travel) | A sheet of heavy card sliding out over a wooden lip | 200 to 320 ms | −34 dBFS |
+| `sheet-close` | A sheet starts to go back (240 ms) | The same card pushed back, shorter, a soft stop at the end | 150 to 220 ms | −36 dBFS |
+| `confirm-open` | A confirmation card appears | A single card set down on paper | 60 to 120 ms | −36 dBFS |
+| `swatch-pick` | A new pack colour is chosen; the bag starts to swing | Canvas bag creak on a wooden peg, faint buckle tick | 300 to 600 ms | −34 dBFS |
+| `pack-pick` | A new pack icon is chosen; the patch re-stitches | Two quick soft stitches or a fabric tap | 80 to 160 ms | −38 dBFS |
+
 ## Closet concept families (only if a concept is approved)
 The drawer controller picks its cue family from `data-foley` on the drawer (`drawer` by default), so each Closet concept reuses the same four sync points with its own material. These are silent until samples exist; no synth placeholders were made for them.
 

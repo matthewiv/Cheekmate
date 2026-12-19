@@ -14,6 +14,11 @@ import pathlib, re, sys, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 AC = ROOT / 'design-iterations' / 'arena-closet'
 SRC = (ROOT / 'index.html').read_text()
+try:
+    import importlib.util as _u
+    _s = _u.spec_from_file_location('mcbuild', ROOT / 'design-iterations/menu-craft/tools/build.py'); MC = _u.module_from_spec(_s); _s.loader.exec_module(MC)
+except FileNotFoundError:
+    MC = None
 
 def tex(w, h, freq, octv, seed, rgb, k, c):
     r, g, b = rgb
@@ -59,6 +64,8 @@ def build(cid):
     sub('<script>\nif(/iPhone|iPad|iPod/', '<script src="design-iterations/arena-closet/shared/closet-base.js"></script>\n'
         f'<script src="{rel}/concept.js"></script>\n<script>\nif(/iPhone|iPad|iPod/')
     sub("if('serviceWorker' in navigator&&", "if(false&&")
+    if MC is not None:   # the menu craft layer, when present, so the concepts' sheets match
+        h = MC.inject(h, MC.one)
     sub('\nrender();boot();\n', '\n' + HOOK + 'render();boot();\n')
     title = (d / 'TITLE').read_text().strip() if (d / 'TITLE').exists() else cid
     h = h.replace('<title>', f'<title>Closet concept {cid} · ', 1)

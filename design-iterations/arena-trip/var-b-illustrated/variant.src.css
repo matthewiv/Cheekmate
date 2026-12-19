@@ -1,0 +1,55 @@
+/* ===== Variation B: Premium Illustrated =====
+   Painted wood in the same hand as Pip's cage art: soft mottled colour, no hard grain, puffy rounded bevels with a painted highlight band,
+   teal-tinted contact shadows, stitched felt in the pin compartment, glossy round pins, thick stacked paper, round gold knobs. */
+@@ .dr-v-b { --dr-case: light-dark(#157784, #11555f); --dr-case-d: light-dark(#0d5460, #0a3a42); --dr-case-l: light-dark(#2a97a2, #1c6f78);
+  --dr-front: light-dark(#fff3d6, #1f5a5f); --dr-sand: light-dark(#f6e2b4, #123a3e); --paper: light-dark(#fffaf0, #2b4a47); --paper-ink: var(--bw-cink); --paper-mute: light-dark(#4a5f60, var(--bw-cmute));
+  --glow: light-dark(rgb(255 255 255 / .38), rgb(255 255 255 / .14)); --soft: rgb(8 50 58 / .35);
+  background-color: var(--dr-case);
+  background-image: tex(paint), tex(paintD), linear-gradient(90deg, var(--glow) 0 3px, #0000 3px 12px, #0000 calc(100% - 12px), rgb(0 40 48 / .28) calc(100% - 12px) calc(100% - 3px), var(--glow) calc(100% - 3px));
+  background-size: 260px 260px, 300px 300px, auto; background-position: 0 0, 80px 50px, 0 0; }
+@@ .dr-v-b .dr-top { background-color: var(--dr-case-l); background-image: tex(paint), linear-gradient(180deg, #0000 0 20px, var(--glow) 20px 24px, rgb(0 40 48 / .22) 24px); background-size: 260px 260px, auto;
+  border-radius: 14px 14px 0 0; box-shadow: 0 4px 0 var(--dr-case-d), 0 12px 14px -6px rgb(var(--shade) / .5); z-index: 1; }
+@@ .dr-v-b .dr-top i { height: 28px; background: radial-gradient(60% 100% at 50% 0, rgb(var(--shade) / .38), #0000 80%); filter: blur(2px); }
+@@ .dr-v-b .dh-frame { margin: 12px -2px 0; padding: 14px; border-radius: 22px; background-color: var(--dr-case-l); background-image: tex(paint), tex(paintD); background-size: 260px 260px, 300px 300px; background-position: 60px 20px, 0 0;
+  box-shadow: inset 0 3px 0 var(--glow), inset 0 -4px 0 rgb(0 40 48 / .25), 0 4px 0 var(--dr-case-d), 0 14px 18px -8px rgb(var(--shade) / .6); }
+@@ .dr-v-b .dh-back { border-radius: 14px; background-color: light-dark(#0f5963, #0a3d45); background-image: tex(felt), tex(feltD), radial-gradient(110% 80% at 50% 0, rgb(255 255 255 / .1), #0000 70%);
+  background-size: 180px 180px, 180px 180px, auto;
+  box-shadow: inset 0 6px 10px -2px rgb(0 25 30 / .6), inset 0 -3px 6px -2px rgb(255 255 255 / .14), inset 0 0 0 2px rgb(0 25 30 / .2), 0 2px 0 var(--glow); }
+@@ .dr-v-b .dh-back::before { content: ""; position: absolute; inset: 7px; border: 2px dashed light-dark(rgb(255 246 214 / .75), rgb(255 246 214 / .3)); border-radius: 10px; pointer-events: none; }
+@@ .dr-v-b .pb-hero, @@ .dr-v-b .wxp.pb-wxnote { background-color: var(--paper); background-image: tex(paperSoft); background-size: 300px 300px; border-radius: 12px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .9), inset 0 -3px 0 rgb(150 110 50 / .15), 0 3px 0 light-dark(#f1e3c3, #223d3b), 0 4px 0 rgb(0 0 0 / .07), 0 9px 12px -3px rgb(var(--shade) / .45); }
+@@ .dr-v-b .pb-hero { rotate: -.4deg; }
+@@ .dr-v-b .wxp.pb-wxnote { rotate: .6deg; background-color: light-dark(#fff1a8, #4a4a2a); border-radius: 10px 10px 12px 12px; box-shadow: inset 0 2px 0 rgb(255 255 255 / .6), 0 3px 0 light-dark(#e8cf6c, #353820), 0 10px 12px -3px rgb(var(--shade) / .45); --paper-mute: light-dark(#5a5320, var(--bw-cmute)); }
+@@ .dr-v-b .pb-route { background: light-dark(#e5f3f1, #1b4b4c); border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgb(21 119 132 / .35); color: var(--paper-ink); }
+@@ .dr-v-b .pb-holes { background: light-dark(#f2e6c8, #1b3a38); border-radius: 999px; box-shadow: inset 0 3px 4px rgb(90 60 20 / .25), 0 1px 0 #fff; }
+@@ .dr-v-b .pb-holes i.on { background: radial-gradient(circle at 36% 30%, #fff5c4 0 12%, #f9c94d 40%, #d89a1b); box-shadow: 0 1.5px 1px rgb(120 70 0 / .45); }
+@@ .dr-v-b .pb-hero .remind.pb-stamp { border-radius: 999px; border: 2px solid color-mix(in srgb, var(--dr-link) 55%, transparent); background: rgb(21 119 132 / .08); }
+@@ .dr-v-b .pb-pin i { width: 22px; height: 22px; background: radial-gradient(circle at 34% 28%, #fff 0 9%, #ff9b8a 12%, #e5513f 55%, #a52a22); box-shadow: 0 0 0 1.5px rgb(255 255 255 / .55), 0 5px 4px rgb(var(--shade) / .5); }
+@@ .dr-v-b .pf.pb-tabs button { border-radius: 999px; background: light-dark(#fffaf0, #2a5a5c); box-shadow: inset 0 2px 0 rgb(255 255 255 / .8), 0 3px 0 light-dark(#e5d5ae, #123a3e), 0 6px 6px -2px rgb(var(--shade) / .4); }
+@@ .dr-v-b .pf.pb-tabs button[aria-pressed=true] { background: radial-gradient(120% 140% at 30% 0, #ffe08a, var(--bw-gold)); color: var(--bw-brown); box-shadow: inset 0 2px 0 rgb(255 255 255 / .7), 0 3px 0 var(--bw-gold-d), 0 6px 6px -2px rgb(var(--shade) / .45); }
+@@ .dr-v-b .dr-rail { margin-top: 10px; height: 20px; border-radius: 10px; background-color: var(--dr-case-l); background-image: tex(paint), linear-gradient(180deg, var(--glow) 0 3px, #0000 3px 12px, rgb(0 40 48 / .28)); background-size: 260px 260px, auto; box-shadow: 0 4px 0 var(--dr-case-d), 0 12px 12px -4px rgb(var(--shade) / .55); }
+@@ .dr-v-b details.sec.dr-drawer > summary { border-radius: 18px; background-color: var(--front); background-image: tex(paintD), radial-gradient(120% 90% at 30% 0, rgb(255 255 255 / .55), #0000 60%); background-size: 300px 300px, auto; min-height: 68px;
+  box-shadow: inset 0 3px 0 rgb(255 255 255 / .9), inset 0 -4px 0 rgb(150 110 50 / .16), 0 4px 0 var(--dr-case-d), 0 5px 0 rgb(0 0 0 / .15), 0 12px 12px -4px rgb(var(--shade) / .55); }
+@@ .dr-v-b details.sec.dr-drawer > summary::before { inset: 7px 78px 7px 7px; border-radius: 13px; border: 0; background: none; box-shadow: inset 0 0 0 2px rgb(21 119 132 / .14), inset 0 3px 4px rgb(255 255 255 / .6); }
+@@ .dr-v-b details.sec.dr-drawer > summary .cnt { background: rgb(21 119 132 / .14); }
+@@ .dr-v-b .dr-pull { width: 40px; height: 40px; margin-top: -20px; right: 14px; }
+@@ .dr-v-b .dr-pull i { display: none; }
+@@ .dr-v-b .dr-pull b { inset: 3px; border-radius: 50%; background: radial-gradient(circle at 34% 28%, #fff7c9 0 10%, #f9d160 30%, #e0a21e 70%, #a9700c); box-shadow: inset 0 -2px 3px rgb(120 70 0 / .45), 0 0 0 2px rgb(255 255 255 / .55), 0 5px 4px rgb(var(--shade) / .5); }
+@@ .dr-v-b .dr-pull b::after { content: ""; position: absolute; left: 24%; top: 16%; width: 30%; height: 20%; border-radius: 50%; background: rgb(255 255 255 / .85); filter: blur(.8px); rotate: -30deg; }
+@@ .dr-v-b details.sec.dr-drawer[open] > summary { translate: 0 3px; box-shadow: inset 0 3px 0 rgb(255 255 255 / .9), inset 0 -4px 0 rgb(150 110 50 / .16), 0 6px 0 var(--dr-case-d), 0 20px 16px -8px rgb(var(--shade) / .7); }
+@@ .dr-v-b details.sec.dr-drawer > .list, @@ .dr-v-b details.sec.dr-drawer > ul, @@ .dr-v-b details.sec.dr-drawer > .note { margin-left: 10px; margin-right: 10px; background-color: var(--tray); background-image: tex(felt), radial-gradient(120% 70% at 50% 0, rgb(80 45 0 / .16), #0000 70%); background-size: 180px 180px, auto; border-radius: 0 0 16px 16px;
+  box-shadow: inset 0 10px 12px -6px rgb(60 35 0 / .4), inset 0 0 0 2px rgb(255 255 255 / .35), 0 4px 0 var(--dr-case-d), 0 10px 10px -4px rgb(var(--shade) / .45); }
+@@ .dr-v-b details.sec.dr-drawer > .note { border-radius: 0; box-shadow: inset 0 10px 12px -6px rgb(60 35 0 / .4), inset 2px 0 0 rgb(255 255 255 / .35), inset -2px 0 0 rgb(255 255 255 / .35); }
+@@ .dr-v-b details.sec.dr-drawer > .note + .list { margin-top: 0; box-shadow: inset 2px 0 0 rgb(255 255 255 / .35), inset -2px 0 0 rgb(255 255 255 / .35), inset 0 -2px 0 rgb(255 255 255 / .35), 0 4px 0 var(--dr-case-d), 0 10px 10px -4px rgb(var(--shade) / .45); }
+@@ .dr-v-b details.sec.dr-drawer > .list, @@ .dr-v-b details.sec.dr-drawer > ul { padding-left: 12px; padding-right: 10px; }
+@@ .dr-v-b .dr-drawer .list .it + .it { border-top: 2px dotted rgb(150 110 50 / .28); }
+@@ .dr-v-b details.sec.dr-buy { --front: light-dark(#ffe9ad, #54421f); --tray: light-dark(#f7d98d, #33291a); }
+@@ .dr-v-b details.sec.dr-last > summary::before { box-shadow: inset 0 0 0 2px #d89a1b; background: repeating-linear-gradient(135deg, #0000 0 8px, rgb(216 154 27 / .1) 8px 16px); }
+@@ .dr-v-b details.sec.dr-packed { --front: light-dark(#e6f1d9, #2b5448); --tray: light-dark(#d8e8c6, #1a3a32); }
+@@ .dr-v-b details.sec.dr-packed > summary .badge { background: radial-gradient(circle at 34% 28%, #fff7c9, #f9d160 50%, #d89a1b); color: var(--bw-brown); }
+@@ .dr-v-b details.sec.dr-next, @@ .dr-v-b details.sec.dr-review { --front: light-dark(#f7ead0, #27494c); --tray: light-dark(#eed8aa, #14302f); }
+@@ .dr-v-b .dr-cab > form.add { border-radius: 16px; }
+@@ .dr-v-b .dr-plinth { height: 66px; margin-top: 24px; }
+@@ .dr-v-b .dr-plinth b { height: 20px; border-radius: 0 0 14px 14px; background-color: var(--dr-case); background-image: tex(paint), linear-gradient(180deg, var(--glow) 0 3px, #0000 3px 10px, rgb(0 40 48 / .28)); background-size: 260px 260px, auto; box-shadow: 0 -8px 10px -6px rgb(var(--shade) / .5); }
+@@ .dr-v-b .dr-plinth i { top: 16px; width: 46px; height: 42px; border-radius: 0 0 24px 24px / 0 0 22px 22px; background: radial-gradient(circle at 32% 24%, var(--dr-case-l), var(--dr-case) 55%, var(--dr-case-d)); }
+@@ .dr-v-b .dr-floor { height: 130px; background-image: radial-gradient(46px 12px at 52px 7px, rgb(var(--shade) / .7), #0000), radial-gradient(46px 12px at calc(100% - 52px) 7px, rgb(var(--shade) / .7), #0000), linear-gradient(180deg, rgb(var(--shade) / .38), rgb(var(--shade) / .12) 44px, #0000 120px); }

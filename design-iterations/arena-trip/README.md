@@ -225,3 +225,23 @@ Targeted exploration after the stopped Arena III tournament (no agents, no new c
 
 ## Decision
 Direction chosen by the user: **Dresser x Pinboard** (`hybrid-dresser-pinboard/`). Pinboard and The Dresser stay frozen as checkpoints; The Run is retired. Not yet integrated into the app: integration, if any, needs explicit approval and a plan that respects the preservation list in `CLAUDE.md`.
+
+## Art-direction exploration (three material variations of the hybrid)
+
+Checkpoint: `hybrid-dresser-pinboard/` is frozen as the benchmark (`FROZEN.md`, local tag `checkpoint/hybrid-dresser-pinboard`, commit `acf5403`).
+
+Variations, each a full isolated interactive prototype built from one shared base (`hybrid-base/concept.base.js`, `hybrid-base/base.src.css`) plus a per-variant material layer (`var-*/variant.src.css`). Regenerate with `python3 tools/make_variations.py && python3 tools/build.py var-a-handcrafted var-b-illustrated var-c-modern`.
+
+| id | Material language |
+|---|---|
+| `var-a-handcrafted` | Painted teal wood with visible grain, mitred moulding, beadboard pin back, cast-brass bar pulls on posts, layered cream paper, tapered square feet |
+| `var-b-illustrated` | Mottled painted wood, puffy rounded bevels, stitched felt pin back, glossy pins, thick stacked paper, round gold knobs, bun feet |
+| `var-c-modern` | Matte teal, hairline edges, flat slab fronts, slim brass bars, dot-grid linen back, aligned card stock, slim angled legs |
+
+Shared changes over the benchmark: de-duplicated metadata (destination and nights are no longer repeated, since the cage props show them), one compact pinned weather note with Add all first and a single scrolling idea row, an integrated top surface and rail, a floor that fades into the page, and one drawer component with a brief open (324 ms) and close (224 ms) motion, skipped under reduced motion.
+
+- Gallery: `art-options.html`. Boards, close-ups and animated drawer previews: `shots/art/`. Boards are regenerated with `tools/compose_art.py`.
+- Recommendation: B as the base, borrowing A's layered paper and file tabs and C's colour-coded fronts and hierarchy (see the gallery).
+- Custom artwork brief: `MATERIALS-FOR-ART.md`.
+- Verified: room pixel-identical to the approved screen, action parity in 7 scenarios × light/dark, 0 axe violations, no overflow, packing and feeding intact, multi-open drawers, reduced-motion path.
+- Not integrated, not merged, not deployed.

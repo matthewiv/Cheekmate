@@ -1,0 +1,79 @@
+/* ===== Variation A: Handcrafted Furniture =====
+   Painted teal wood with visible grain, layered trim, cast-brass bar pulls on posts, warm cream paper with fibre, a beadboard back panel.
+   Light comes from the upper left: highlights on top and left edges, shadows fall down and slightly right, tinted teal-black. */
+@@ .dr-v-a { --dr-case: color-mix(in srgb, var(--bw-teal) 82%, #052a30); --dr-case-d: color-mix(in srgb, var(--bw-teal-d) 80%, #021a1e); --dr-case-l: color-mix(in srgb, var(--bw-teal) 76%, #ffe9c4);
+  --dr-front: light-dark(#fbf1dc, #1f4f54); --dr-sand: light-dark(#eedcb6, #0e2f33); --paper: light-dark(#fdf5e2, #25423f); --paper-ink: var(--bw-cink); --paper-mute: light-dark(#4a5f60, var(--bw-cmute));
+  --hi: light-dark(rgb(255 238 205 / .42), rgb(255 238 205 / .16)); --hi2: light-dark(rgb(255 238 205 / .22), rgb(255 238 205 / .08)); --lo: rgb(2 22 26 / .5);
+  --brass-hi: #fff0bd; --brass: #e6b04a; --brass-mid: #c58b24; --brass-lo: #84560f;
+  background-color: var(--dr-case);
+  background-image: tex(grainH), tex(grainHi), linear-gradient(90deg, var(--hi) 0 2px, rgb(0 0 0 / .18) 2px 7px, #0000 7px calc(100% - 7px), rgb(0 0 0 / .26) calc(100% - 7px) calc(100% - 2px), rgb(0 0 0 / .4) calc(100% - 2px));
+  background-size: 360px 200px, 430px 240px, auto; background-position: 0 0, 90px 60px, 0 0; }
+/* the dresser's top: the cage stands on it; it catches light on its front lip and takes the cage's soft contact shadow */
+@@ .dr-v-a .dr-top { background-color: var(--dr-case-l); background-image: tex(grainH), linear-gradient(180deg, #0000 0 23px, var(--hi) 23px 25px, rgb(0 0 0 / .2) 25px 100%); background-size: 360px 200px, auto; background-position: 40px 0, 0 0;
+  box-shadow: 0 3px 0 var(--dr-case-d), 0 9px 12px -4px rgb(var(--shade) / .55); border-radius: 3px 3px 0 0; z-index: 1; }
+@@ .dr-v-a .dr-top i { height: 24px; background: radial-gradient(55% 100% at 50% 0, rgb(var(--shade) / .5), #0000 78%), linear-gradient(180deg, rgb(var(--shade) / .32), #0000); }
+/* the pin compartment: a mitred moulding frame around a recessed beadboard back */
+@@ .dr-v-a .dh-frame { margin: 14px -4px 0; border-radius: 5px; padding: 15px;
+  background-color: var(--dr-case-l); background-image: tex(grainH), tex(grainHi); background-size: 360px 200px, 430px 240px; background-position: 100px 30px, 10px 90px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / .35), inset 0 2px 0 var(--hi), inset 2px 0 0 var(--hi2), inset 0 -2px 0 rgb(0 0 0 / .35), inset -2px 0 0 rgb(0 0 0 / .25), 0 5px 0 var(--dr-case-d), 0 12px 14px -6px rgb(var(--shade) / .6); }
+@@ .dr-v-a .dh-frame::before { content: ""; position: absolute; inset: 6px; border-radius: 3px; pointer-events: none; box-shadow: 0 0 0 1px rgb(0 0 0 / .28), inset 0 0 0 1px var(--hi2); }
+@@ .dr-v-a .dh-back { background-color: color-mix(in srgb, var(--dr-case) 62%, #021c20);
+  background-image: repeating-linear-gradient(90deg, #0000 0 21px, rgb(0 0 0 / .32) 21px 22px, rgb(255 238 205 / .07) 22px 23px), tex(grainV), linear-gradient(180deg, rgb(0 0 0 / .38), #0000 46px);
+  background-size: auto, 200px 360px, auto;
+  box-shadow: inset 0 9px 12px -4px rgb(0 0 0 / .65), inset 0 0 0 2px rgb(0 0 0 / .28), inset 8px 0 10px -8px rgb(0 0 0 / .5), inset -8px 0 10px -8px rgb(0 0 0 / .5), 0 1px 0 var(--hi); border-radius: 3px; }
+/* paper: warm cream, visible fibre, a second sheet peeking out beneath, thickness at the edges */
+@@ .dr-v-a .pb-hero, @@ .dr-v-a .wxp.pb-wxnote { background-color: var(--paper); background-image: tex(paper), tex(paperSoft); background-size: 240px 240px, 300px 300px; border-radius: 3px 3px 4px 3px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 1px 0 rgb(0 0 0 / .1), 0 2px 0 rgb(255 248 230 / .5), 0 3px 4px rgb(var(--shade) / .45), 0 12px 16px -8px rgb(var(--shade) / .6); }
+@@ .dr-v-a .pb-hero { rotate: -.7deg; padding-bottom: 20px; }
+@@ .dr-v-a .pb-hero::before { content: ""; position: absolute; inset: 3px -4px -4px 5px; z-index: -1; background: color-mix(in srgb, var(--paper) 88%, #b9925a); border-radius: 2px 3px 5px 3px; rotate: 1.6deg; box-shadow: 0 3px 5px rgb(var(--shade) / .4); }
+@@ .dr-v-a .pb-route { border: 1.5px solid color-mix(in srgb, var(--paper-ink) 40%, transparent); border-radius: 3px; color: var(--paper-ink); }
+@@ .dr-v-a .pb-kicker { text-transform: uppercase; letter-spacing: .07em; }
+@@ .dr-v-a .pb-holes { background: color-mix(in srgb, var(--paper) 70%, #7c5a2a); border-radius: 5px; box-shadow: inset 0 2px 3px rgb(60 35 10 / .45), 0 1px 0 rgb(255 255 255 / .6); }
+@@ .dr-v-a .pb-holes i { background: radial-gradient(circle at 50% 60%, rgb(40 22 6 / .3), rgb(40 22 6 / .5)); box-shadow: inset 0 1.5px 2px rgb(30 15 0 / .55), 0 .5px 0 rgb(255 255 255 / .5); }
+@@ .dr-v-a .pb-holes i.on { background: radial-gradient(circle at 38% 30%, #fff1b8 0 14%, #f6c049 45%, #c78d17 100%); box-shadow: 0 1px 1.5px rgb(60 35 5 / .55), inset 0 -1px 1px rgb(120 70 0 / .5); }
+@@ .dr-v-a .pb-hero .remind.pb-stamp { border: 2px dashed color-mix(in srgb, var(--dr-link) 80%, transparent); border-radius: 6px; rotate: 1.5deg; }
+/* brass pushpins with domed heads */
+@@ .dr-v-a .pb-pin i { background: radial-gradient(circle at 36% 28%, var(--brass-hi) 0 13%, var(--brass) 40%, var(--brass-mid) 72%, var(--brass-lo)); box-shadow: 0 0 0 1.5px rgb(90 55 8 / .7), 0 4px 3px rgb(var(--shade) / .6), 0 7px 8px -2px rgb(var(--shade) / .4); }
+@@ .dr-v-a .pb-pin i::after { content: ""; position: absolute; left: 25%; top: 18%; width: 28%; height: 20%; border-radius: 50%; background: rgb(255 255 255 / .7); filter: blur(.6px); }
+/* tabs: manila file tabs that rise from behind the note */
+@@ .dr-v-a .pf.pb-tabs button { border-radius: 6px 6px 2px 2px; background-color: color-mix(in srgb, var(--paper) 82%, #8e7a4e); background-image: tex(paper); background-size: 240px 240px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .55), 0 3px 3px -1px rgb(var(--shade) / .5); }
+@@ .dr-v-a .pf.pb-tabs button[aria-pressed=true] { background-color: var(--brass); background-image: linear-gradient(180deg, var(--brass-hi), var(--brass) 40%, var(--brass-mid)); color: var(--bw-brown); box-shadow: inset 0 1px 0 rgb(255 255 255 / .7), 0 3px 3px -1px rgb(var(--shade) / .55); }
+@@ .dr-v-a .wxp.pb-wxnote { rotate: .5deg; border-radius: 3px; }
+@@ .dr-v-a .wxp.pb-wxnote::after { content: ""; position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; background: linear-gradient(135deg, #0000 50%, rgb(120 90 40 / .25) 50%, #f3e4c2 52%); border-top-left-radius: 3px; box-shadow: -1px -1px 2px rgb(var(--shade) / .25); }
+/* divider rail: a bead-and-cove moulding with a soft shadow falling on the first drawer */
+@@ .dr-v-a .dr-rail { margin-top: 12px; height: 18px; background-color: var(--dr-case-l); background-image: tex(grainH), linear-gradient(180deg, var(--hi) 0 2px, #0000 2px 6px, rgb(0 0 0 / .22) 6px 8px, #0000 8px 12px, rgb(0 0 0 / .32) 12px 100%); background-size: 360px 200px, auto; background-position: 160px 70px, 0 0;
+  box-shadow: 0 4px 0 var(--dr-case-d), 0 10px 12px -4px rgb(var(--shade) / .6); }
+/* ---------- drawers: painted fronts, raised shaker panel, brass bar pull on two posts ---------- */
+@@ .dr-v-a details.sec.dr-drawer > summary { border-radius: 5px; background-color: var(--front); background-image: tex(grainHi); background-size: 430px 240px; min-height: 68px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .55), inset 2px 0 0 rgb(255 255 255 / .3), inset 0 -2px 0 rgb(0 0 0 / .1), inset 0 0 0 1px rgb(0 0 0 / .2), 0 0 0 2px var(--dr-case-d), 0 4px 0 2px var(--dr-case-d), 0 8px 8px -3px rgb(var(--shade) / .6); }
+@@ .dr-v-a details.sec.dr-drawer > summary::before { inset: 8px 78px 8px 8px; border-radius: 3px; border: 1px solid rgb(0 0 0 / .22); background: linear-gradient(180deg, rgb(0 0 0 / .06), #0000 30%, rgb(255 255 255 / .14) 100%);
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / .14), inset 0 0 0 3px color-mix(in srgb, var(--front) 90%, #fff), 0 1px 0 rgb(255 255 255 / .5); }
+@@ .dr-v-a details.sec.dr-drawer > summary .cnt { background: rgb(0 0 0 / .08); box-shadow: inset 0 1px 2px rgb(0 0 0 / .18); }
+@@ .dr-v-a .dr-pull { width: 60px; height: 26px; margin-top: -13px; right: 12px; }
+@@ .dr-v-a .dr-pull i { top: 7px; width: 12px; height: 12px; border-radius: 50%; background: radial-gradient(circle at 36% 30%, var(--brass-hi), var(--brass) 45%, var(--brass-lo)); box-shadow: 0 0 0 2px rgb(90 55 8 / .35), 0 3px 3px rgb(var(--shade) / .55); }
+@@ .dr-v-a .dr-pull i:nth-of-type(1) { left: 0; } @@ .dr-v-a .dr-pull i:nth-of-type(2) { right: 0; }
+@@ .dr-v-a .dr-pull b { left: 5px; right: 5px; top: 3px; height: 11px; border-radius: 6px; background: linear-gradient(180deg, var(--brass-hi) 0, var(--brass) 28%, var(--brass-mid) 62%, var(--brass-lo)); box-shadow: 0 6px 5px -2px rgb(var(--shade) / .6), inset 0 1px 0 rgb(255 255 255 / .6); }
+@@ .dr-v-a details.sec.dr-drawer[open] > summary { translate: 0 3px; box-shadow: inset 0 2px 0 rgb(255 255 255 / .55), inset 2px 0 0 rgb(255 255 255 / .3), inset 0 -2px 0 rgb(0 0 0 / .1), inset 0 0 0 1px rgb(0 0 0 / .2), 0 0 0 2px var(--dr-case-d), 0 6px 0 2px var(--dr-case-d), 0 16px 14px -8px rgb(var(--shade) / .75); }
+@@ .dr-v-a details.sec.dr-drawer[open] .dr-pull { translate: 0 1px; }
+/* tray: a deep recess; the cabinet's own wood shows as the side walls, the liner is warm felt-lined sand */
+@@ .dr-v-a details.sec.dr-drawer > .list, @@ .dr-v-a details.sec.dr-drawer > ul, @@ .dr-v-a details.sec.dr-drawer > .note { margin-left: 11px; margin-right: 11px; background-color: var(--tray); background-image: tex(paperSoft), linear-gradient(90deg, rgb(0 0 0 / .16), #0000 14px calc(100% - 14px), rgb(0 0 0 / .2)); background-size: 300px 300px, auto; border-radius: 0 0 6px 6px;
+  box-shadow: inset 0 14px 14px -6px rgb(0 0 0 / .45), inset 7px 0 0 var(--dr-case-l), inset -7px 0 0 var(--dr-case-l), inset 0 -4px 0 rgb(0 0 0 / .18), 0 0 0 1px rgb(0 0 0 / .3), 0 5px 0 var(--dr-case-d); }
+@@ .dr-v-a details.sec.dr-drawer > .list, @@ .dr-v-a details.sec.dr-drawer > ul { padding-left: 14px; padding-right: 12px; }
+@@ .dr-v-a details.sec.dr-drawer > .note { padding-left: 20px; }
+@@ .dr-v-a details.sec.dr-drawer > .note + .list { box-shadow: inset 7px 0 0 var(--dr-case-l), inset -7px 0 0 var(--dr-case-l), inset 0 -4px 0 rgb(0 0 0 / .18), 0 0 0 1px rgb(0 0 0 / .3), 0 5px 0 var(--dr-case-d); }
+@@ .dr-v-a .dr-drawer .list .it + .it { border-top: 1.5px dotted rgb(90 60 20 / .3); }
+@@ .dr-v-a .dr-drawer .ring { box-shadow: inset 0 2px 2px rgb(0 0 0 / .18); }
+@@ .dr-v-a details.sec.dr-buy { --front: light-dark(#fbe7bd, #4a3b20); --tray: light-dark(#ecd2a0, #2b2415); }
+@@ .dr-v-a details.sec.dr-last > summary::before { border-style: dashed; border-color: var(--brass-mid); }
+@@ .dr-v-a details.sec.dr-packed { --front: light-dark(#e3e9d6, #2a4d47); --tray: light-dark(#d4dcc3, #17332f); }
+@@ .dr-v-a details.sec.dr-packed > summary .badge { background: radial-gradient(circle at 36% 28%, var(--brass-hi), var(--brass) 50%, var(--brass-mid)); color: var(--bw-brown); }
+@@ .dr-v-a details.sec.dr-next, @@ .dr-v-a details.sec.dr-review { --front: light-dark(#f2e6cf, #25484c); --tray: light-dark(#e4d3b0, #12302f); }
+@@ .dr-v-a .dr-cab > form.add { border-radius: 6px; box-shadow: inset 0 2px 3px rgb(0 0 0 / .15), 0 0 0 2px var(--dr-case-d), 0 4px 0 2px var(--dr-case-d); }
+/* skirt and tapered feet */
+@@ .dr-v-a .dr-plinth { margin-top: 26px; }
+@@ .dr-v-a .dr-plinth b { height: 22px; background-color: var(--dr-case); background-image: tex(grainH), linear-gradient(180deg, var(--hi) 0 2px, rgb(0 0 0 / .18) 2px 5px, #0000 5px 13px, rgb(0 0 0 / .4) 13px 100%); background-size: 360px 200px, auto; background-position: 70px 20px, 0 0; box-shadow: 0 -10px 12px -6px rgb(var(--shade) / .55), 0 5px 6px -2px rgb(var(--shade) / .5); }
+@@ .dr-v-a .dr-plinth i { top: 22px; width: 36px; height: 40px; clip-path: polygon(0 0, 100% 0, 86% 100%, 14% 100%); background: linear-gradient(90deg, var(--dr-case-l) 0 4px, var(--dr-case) 4px 70%, var(--dr-case-d) 70%); }
+@@ .dr-v-a .dr-plinth { height: 62px; }
+@@ .dr-v-a .dr-floor { height: 130px; background-image: radial-gradient(34px 9px at 44px 5px, rgb(var(--shade) / .75), #0000), radial-gradient(34px 9px at calc(100% - 44px) 5px, rgb(var(--shade) / .75), #0000), linear-gradient(180deg, rgb(var(--shade) / .5), rgb(var(--shade) / .18) 40px, #0000 120px); }
+@@ .dr-v-a details.sec.dr-drawer > .note { border-radius: 0; margin-bottom: 0; box-shadow: inset 7px 0 0 var(--dr-case-l), inset -7px 0 0 var(--dr-case-l), inset 0 14px 14px -6px rgb(0 0 0 / .45), 1px 0 0 rgb(0 0 0 / .3), -1px 0 0 rgb(0 0 0 / .3); }
+@@ .dr-v-a details.sec.dr-drawer > .note + .list { margin-top: 0; background-image: tex(paperSoft), linear-gradient(90deg, rgb(0 0 0 / .16), #0000 14px calc(100% - 14px), rgb(0 0 0 / .2)); }

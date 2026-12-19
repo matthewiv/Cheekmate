@@ -6,7 +6,7 @@ Brief: hold the Trip screen dresser and the Closet to the standard of profession
 
 ## 1. Critique of the build as it was (before this pass)
 
-Screenshots: `shots/before-*.png` (light and dark, 390x844 at 2x). Judged on the rendered app, not the CSS.
+Screenshots: `shots/before-*.webp` (light and dark, 390x844 at 2x). Judged on the rendered app, not the CSS.
 
 ### The dresser does not read as furniture
 1. **No silhouette.** The case paint (`#14626c`) and the page teal (`#13656d`) are the same value. The dresser has no edge against the wall; it *is* the page. Remove the text and the drawers and nothing says "a piece of furniture stands here". This is the root problem; decoration cannot fix it.
@@ -38,3 +38,35 @@ Screenshots: `shots/before-*.png` (light and dark, 390x844 at 2x). Judged on the
 - Pulls: brass bar on two flat rosettes, bar 7px thick, its shadow offset down-right to show standoff.
 - Drawer boxes: natural pale wood sides 7px and a back panel, unpainted as on real painted furniture, with dovetails where the side meets the front.
 - Base: moulding, an apron with a shallow arch, square legs under the case corners tapering on the inside faces only, contact shadows under each foot.
+
+## 3. What this pass changed
+All styling is in one reversible layer: the `.dr-craft` class on the board (`index.html`, `B.classList.add(..., 'dr-craft')`) scopes it, and `tools/build-craft.py` writes it from `dresser-craft.src.css` between the `craft-pass dresser layer` markers at the end of `design-iterations/integration/skin.css`. Remove the class and the approved Dresser & Pinboard returns unchanged.
+- **Case and silhouette:** case paint one step deeper than the wall (light `#0f535a`, dark `#0e444d`) with 6px of wall showing at both sides, a lit edge on the left, a shadow on the right. Stiles and rails with their own grain direction and joint lines.
+- **Fronts:** flush in their openings, 3px corners, dark reveal and lit rail lip, a recessed shaker panel, a brass bar pull on rosettes with a standoff shadow. Front sizes and content positions did not change.
+- **Open drawers:** a natural-wood box (sides, back panel, dovetails, fibre liner) so an open drawer has depth. Tray bottom padding is 5px larger, to show the box bottom.
+- **Base:** moulding, an arched apron, square legs under the case corners tapered on the inside faces, contact shadows on the floor.
+- **Motion (`DRM` in `index.html`):** drawers animate their real height with the Web Animations API. Opening eases out, overshoots 3px and settles (240 to 420 ms by depth); closing accelerates and lands (about 70% of that), and the front dips 1px on landing with a 6 ms haptic on Android. Content below follows the drawer the whole way, so nothing jumps. Reduced motion toggles instantly. The app's own `::details-content` height transition is switched off for drawers only.
+- **Sound (`FOLEY` in `index.html`):** sample-first cue engine (round robin, small pitch and level variation, scheduled on the audio clock at the drawer's contact frames, respects the app's sound setting). Only the four drawer cues have synthesized placeholders; every other cue is silent until recorded. See `FOLEY-SPEC.md`.
+
+Screenshots after: `shots/after-*.webp`.
+
+## 4. Review of the result (rendered app, light and dark)
+What now works: remove the text and it is still a painted chest of drawers standing against a wall, with a case, openings, hardware and legs. Open drawers read as boxes pulled toward you. The drawer travel has weight, and closing no longer jumps.
+
+What still falls short, without softening it:
+1. **The textures are procedural.** The grain is noise, not wood: at full size it reads as "painted surface", but it has none of the hand-painted variation of a real illustrated prop. This is the biggest remaining gap and it is an art job, not a CSS job.
+2. **The top of the dresser is the cage room's foreground card.** It supports the cage visually, but its rounded corners read as a card, not a top board. Changing it touches the cage composition and Pip's foreground (preservation list), so it is left alone and flagged.
+3. **The pinboard compartment is a cabinet door that never opens.** It is consistent with the case, but nothing physical explains why the note and tabs are behind a frame. Acceptable; a painted cork back would help.
+4. **The base apron barely separated from the wall** (the under-dresser shadow had the same value as the case paint). Fixed in the second pass.
+5. **Placeholder Foley is recognisably synthetic** at close listening: the shut is a convincing low knock, the slides are filtered noise. They sit below Pip's squeak in level, but they are not the final voice; judge them only as timing guides.
+6. **The writing slide ("Add an item")** is a cream slide in the case, better than the white field, but still the most UI-like object.
+
+## 5. Second refinement pass
+- Base: the apron is now 22px of case board with a shallower arch (it was 4px at its centre, so it read as a line), and the gap under the case is darker at the top and fades to the floor, so the board, the gap and the legs separate. Light and dark checked at 3x.
+- Everything else from the review needs art or recordings, not more CSS, so it is listed below instead of layered on.
+- Tests: `python3 tests/test_app.py`, 98 passed, 0 failed. No page errors in light or dark captures.
+
+## 6. Needs professional art or recorded Foley
+- **Painted dresser kit** (Higgsfield), to replace the `tex()` placeholders one for one: case/stile/rail paint with brush texture, a drawer front with shaker panel (stretchable middle), the brass pull, the natural-wood box sides with dovetails, the base with apron and legs. Same independence rules as `../arena-trip/MATERIALS-FOR-ART.md`: furniture is background art, never baked together with Pip, text or controls.
+- **A top board** for the dresser, if you approve changing the cage room's foreground card shape (flagged, not done).
+- **Recorded Foley** for every cue in `FOLEY-SPEC.md`; the four drawer placeholders are stand-ins only.

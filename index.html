@@ -3481,25 +3481,26 @@ const FOLEY = {
   }
 };
 /* ---- Drawer travel: a drawer has weight. Opening eases out to its stop and settles 3px; shutting accelerates and lands with a knock.
-   The drawer's real height animates, so the furniture below moves with it instead of jumping. Reduced motion: instant, sound only. ---- */
+   The drawer's real height animates, so the furniture below moves with it instead of jumping. Reduced motion: instant, sound only.
+   data-foley on the <details> picks the sound family (default 'drawer'; e.g. 'bin', 'box'): cues <family>-open/-stop/-slide-in/-shut. ---- */
 const DRM = {
   busy: new WeakSet(),
   span: (a, b) => Math.round(Math.min(420, Math.max(240, 200 + Math.abs(b - a) * .13))),
   size: h => Math.min(1, h / 900),
-  toggle(d){ if (this.busy.has(d)) return; const s = d.querySelector(':scope > summary'), opening = !d.open, H0 = d.offsetHeight;
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ d.open = opening; FOLEY.play(opening ? 'drawer-stop' : 'drawer-shut', {size: this.size(d.offsetHeight)}); return; }
+  toggle(d){ if (this.busy.has(d)) return; const s = d.querySelector(':scope > summary'), opening = !d.open, H0 = d.offsetHeight, K = d.dataset.foley || 'drawer';
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ d.open = opening; FOLEY.play(K + (opening ? '-stop' : '-shut'), {size: this.size(d.offsetHeight)}); return; }
     this.busy.add(d); const done = () => { d.classList.remove('dr-moving', 'dr-shutting'); this.busy.delete(d); };
     if (opening){ d.open = true; const H1 = d.offsetHeight, T = this.span(H0, H1), z = this.size(H1 - H0), parts = [...d.children].filter(c => c !== s);
       d.classList.add('dr-moving');
       const a = d.animate([{height: H0 + 'px', easing: 'cubic-bezier(.22,.7,.3,1)'}, {height: H1 + 3 + 'px', offset: .8, easing: 'ease-in-out'}, {height: H1 + 'px'}], {duration: T});
       parts.forEach(p => p.animate([{transform: 'translateY(-16px)', easing: 'cubic-bezier(.22,.7,.3,1)'}, {transform: 'translateY(1px)', offset: .8, easing: 'ease-in-out'}, {transform: 'none'}], {duration: T}));
-      FOLEY.play('drawer-open', {size: z}); FOLEY.play('drawer-stop', {size: z, delay: T * .8});
+      FOLEY.play(K + '-open', {size: z}); FOLEY.play(K + '-stop', {size: z, delay: T * .8});
       a.onfinish = a.oncancel = done; return; }
     const H1 = s.offsetHeight, T = Math.round(this.span(H0, H1) * .7), z = this.size(H0 - H1), parts = [...d.children].filter(c => c !== s), ez = 'cubic-bezier(.5,0,.85,.4)';
     d.classList.add('dr-moving', 'dr-shutting');
     const a = d.animate([{height: H0 + 'px'}, {height: H1 + 'px'}], {duration: T, easing: ez, fill: 'forwards'});
     parts.forEach(p => p.animate([{transform: 'none'}, {transform: 'translateY(-16px)'}], {duration: T, easing: ez, fill: 'forwards'}));
-    FOLEY.play('drawer-slide-in', {size: z}); FOLEY.play('drawer-shut', {size: z, delay: T});
+    FOLEY.play(K + '-slide-in', {size: z}); FOLEY.play(K + '-shut', {size: z, delay: T});
     a.onfinish = () => { d.open = false; d.getAnimations({subtree: true}).forEach(x => x.cancel()); done();
       s.animate([{transform: 'none'}, {transform: 'translateY(1px)'}, {transform: 'none'}], {duration: 140, easing: 'ease-out'});
       try { if (navigator.vibrate) navigator.vibrate(6); } catch(x){} };

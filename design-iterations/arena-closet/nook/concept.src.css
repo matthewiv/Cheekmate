@@ -1,0 +1,55 @@
+/* The Packing Nook. One window, one light: it falls from the upper left across the bench and fades down the shelves.
+   Materials: painted teal bench, a cream cushion with piping, kraft board boxes with cream label cards, natural pale-wood shelves. */
+@@.cl-nook details.nk-list { margin: 8px 6px 18px; padding-top: 14px; rotate: -.7deg; }
+@@.cl-nook .nk { position: relative; margin: 0 -16px; }
+/* window: a cream sash with four panes and the sky in it; the light it lets in is the only light in the scene */
+@@.cl-nook .nk-window { position: relative; z-index: 2; height: 128px; margin: 0 auto 14px; width: 236px; border-radius: 6px 6px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px;
+  background: light-dark(#f4ead6, #2d4a46); box-shadow: inset 0 0 0 1px rgb(0 0 0 / .1), 0 0 0 1.5px var(--reveal), 2px 10px 12px -4px rgb(var(--shade) / .6); }
+@@.cl-nook .nk-window i { display: block; border-radius: 2px; background: linear-gradient(160deg, light-dark(#e6f6f4, #5b8f93) 0%, light-dark(#bfe4e2, #33666a) 60%, light-dark(#a9d8d6, #2a5659));
+  box-shadow: inset 2px 2px 4px rgb(0 0 0 / .14), inset -1px -1px 0 rgb(255 255 255 / .5); }
+@@.cl-nook .nk-window::before { content: ""; position: absolute; left: -14px; right: -14px; bottom: -12px; height: 12px; border-radius: 2px; background: light-dark(#f4ead6, #2d4a46); box-shadow: inset 0 1px 0 #fff8, 0 5px 6px -2px rgb(var(--shade) / .6); }
+@@.cl-nook .nk-window::after { content: ""; position: absolute; left: -10px; top: calc(100% + 12px); width: 330px; height: 300px; pointer-events: none; z-index: 3;
+  background: linear-gradient(190deg, rgb(255 246 222 / .16), rgb(255 246 222 / .06) 50%, #0000 85%); clip-path: polygon(8% 0, 82% 0, 100% 100%, 26% 100%); mix-blend-mode: screen; }
+/* bench: a cushion with piping, bags sitting on it */
+@@.cl-nook .nk-bench { position: relative; z-index: 1; margin: 0 6px; padding: 0 10px; }
+@@.cl-nook .nk-bench::before, @@.cl-nook .nk-bench::after { content: ""; position: absolute; bottom: 0; width: 12px; height: 92px; z-index: 2; border-radius: 3px 3px 0 0; background-color: var(--paint-l); background-image: var(--gv); box-shadow: inset 2px 0 0 var(--hi), 0 0 0 1px rgb(3 30 34 / .5); }
+@@.cl-nook .nk-bench::before { left: -6px; } @@.cl-nook .nk-bench::after { right: -6px; }
+@@.cl-nook details.nk-seat { margin: 0; padding: 0; background: none; box-shadow: none; }
+@@.cl-nook details.nk-seat > summary { min-height: 44px; padding: 0 6px; background: none; box-shadow: none; width: max-content; }
+@@.cl-nook details.nk-seat > summary .st { color: #fff; font-size: var(--v-t18); } @@.cl-nook details.nk-seat > summary .cnt { background: rgb(255 255 255 / .14); color: #fff; }
+@@.cl-nook .pkrow.cl-sit { margin: 0 -10px; padding: 26px 18px 30px; gap: 10px; --bag-shadow: 0 7px 5px -4px rgb(var(--shade) / .55);
+  background-image: radial-gradient(160% 60% at 30% 100%, rgb(255 255 255 / .3), #0000 60%), linear-gradient(180deg, #0000 calc(100% - 46px), light-dark(#f6ead2, #3b4f4a) calc(100% - 46px) calc(100% - 10px), light-dark(#d9c7a3, #2b3c37) calc(100% - 10px) calc(100% - 7px), light-dark(#c9b48e, #24332e) calc(100% - 7px));
+  background-repeat: no-repeat; }
+@@.cl-nook .pkrow.cl-sit .pkt.cl-bag { margin-bottom: -6px; rotate: var(--slump, -1.5deg); transform-origin: 50% 100%; }
+@@.cl-nook .pkrow.cl-sit .pkt.cl-bag:nth-child(even) { --slump: 1.8deg; }
+@@.cl-nook .pkrow.cl-sit .pkt.cl-bag::after { top: -12px; height: 14px; width: 30px; margin-left: -15px; border-width: 4px; }
+@@.cl-nook .pkrow.cl-sit .pkt.cl-bag-new { margin-bottom: -6px; border-color: rgb(255 255 255 / .5); background: rgb(0 0 0 / .1); }
+/* bench front: a shaker panel */
+@@.cl-nook .nk-front { height: 38px; margin: 0 6px; background-color: var(--paint); background-image: var(--gh); position: relative; box-shadow: 0 0 0 1px rgb(3 30 34 / .5); }
+@@.cl-nook .nk-front::before { content: ""; position: absolute; inset: 7px 10px; border-radius: 2px; box-shadow: inset 1.5px 1.5px 0 rgb(0 0 0 / .2), inset -1px -1px 0 var(--hi); }
+/* shelves under the bench: natural pale wood, boxes on them */
+@@.cl-nook .nk-shelves { position: relative; display: grid; gap: 0; margin: 0 6px; padding: 12px 12px 0; background-color: light-dark(#0a3f45, #072a2e); background-image: linear-gradient(180deg, rgb(0 8 10 / .5), #0000 60px);
+  box-shadow: inset 10px 0 0 var(--paint), inset -10px 0 0 var(--paint), inset 0 8px 12px -4px rgb(0 8 10 / .6), 0 0 0 1px rgb(3 30 34 / .5); }
+@@.cl-nook .nk-desk { display: grid; gap: 6px; padding: 0 6px 16px; }
+@@.cl-nook details.cl-box { margin: 0 6px; padding: 0 0 14px; background: none; box-shadow: none; color: var(--ink); position: relative; }
+@@.cl-nook details.cl-box::after { content: ""; position: absolute; left: -8px; right: -8px; bottom: 0; height: 12px; pointer-events: none; border-radius: 1px;
+  background-color: var(--box); background-image: var(--gp), linear-gradient(180deg, rgb(255 244 220 / .55) 0 1px, #0000 1px 8px, rgb(0 0 0 / .2) 8px); background-size: 360px 200px, auto; box-shadow: 0 6px 8px -3px rgb(0 8 10 / .6); }
+/* a kraft box: board texture, a lid with a deeper edge, a hand-lettered card, a thumb hole */
+@@.cl-nook details.cl-box > summary { position: relative; z-index: 2; display: flex; align-items: center; gap: 10px; min-height: 62px; padding: 16px 58px 8px 14px; rotate: var(--tilt, 0deg);
+  border-radius: 2px; background-color: light-dark(#cfa874, #6d5434); background-image: tex(kraft), linear-gradient(180deg, rgb(255 255 255 / .12), #0000 50%, rgb(0 0 0 / .08)); background-size: 240px 240px, auto;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .12), inset 1px 0 0 rgb(255 255 255 / .2), 1px 3px 4px -1px rgb(0 8 10 / .5); transition: rotate 240ms cubic-bezier(.2, .8, .3, 1); }
+@@.cl-nook details.cl-box > summary::before { content: ""; position: absolute; left: -3px; right: -3px; top: -2px; height: 14px; border-radius: 2px; pointer-events: none;
+  background-color: light-dark(#d8b37f, #775c39); background-image: tex(kraft), linear-gradient(180deg, rgb(255 255 255 / .2), #0000 50%, rgb(0 0 0 / .18)); background-size: 240px 240px, auto;
+  box-shadow: 0 2px 0 rgb(0 0 0 / .14), 0 3px 3px -1px rgb(0 0 0 / .2); transition: translate 260ms cubic-bezier(.2, .8, .3, 1), rotate 260ms cubic-bezier(.2, .8, .3, 1); }
+@@.cl-nook details.cl-box > summary::after { content: ""; display: block; position: absolute; right: 16px; top: 50%; width: 28px; height: 12px; margin-top: -2px; border-radius: 50%; background: rgb(40 22 6 / .78); box-shadow: inset 0 3px 3px rgb(0 0 0 / .6), 0 1px 0 rgb(255 240 210 / .35); }
+@@.cl-nook details.cl-box > summary .st { margin: 0; padding: 3px 10px 4px 4px; display: flex; align-items: center; gap: 8px; border-radius: 2px; rotate: -1deg; font-size: var(--v-t16); color: var(--ink);
+  background: var(--paper); box-shadow: 0 1px 0 rgb(0 0 0 / .14), 0 2px 3px -1px rgb(0 0 0 / .2); }
+@@.cl-nook details.cl-box > summary .st > .ic:first-child { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; background: light-dark(#f3e6c8, #1f3c3e); }
+@@.cl-nook details.cl-box > summary .cnt { position: relative; margin-left: auto; background: rgb(40 22 6 / .14); color: light-dark(#3b2412, var(--bw-cink)); }
+/* open: the lid lifts off and tips back */
+@@.cl-nook details.cl-box[open]:not(.dr-shutting) > summary { rotate: 0deg; }
+@@.cl-nook details.cl-box[open]:not(.dr-shutting) > summary::before { translate: 0 -7px; rotate: -1.4deg; }
+@@.cl-nook details.cl-box > .list { position: relative; z-index: 1; margin: -4px 4px 6px; padding: 10px 12px 10px; color: var(--ink);
+  background-color: light-dark(#fbf3e2, #2b3a34); background-image: var(--fib), linear-gradient(180deg, rgb(0 0 0 / .08), #0000 18px); background-size: 240px 240px, auto;
+  box-shadow: inset 0 0 0 6px light-dark(#c39a63, #5f492d), inset 0 14px 12px -6px rgb(var(--shade) / .4), 1px 5px 6px -2px rgb(0 8 10 / .5); border-radius: 0 0 2px 2px; }
+@@.cl-nook .nk-floor { height: 56px; margin: 0 -10px; background: linear-gradient(180deg, var(--paint) 0 12px, #0000 12px), radial-gradient(60% 16px at 50% 12px, rgb(var(--shade) / .55), #0000); }

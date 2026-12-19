@@ -27,6 +27,15 @@ The engine respects the app's sound setting (`pw:sound`), uses the ambient audio
 | `closet-door` | Closet concept door or curtain opens | Wardrobe hinge, soft, no creak |
 | `nav-step` | Tab switch, at Pip's hop landing | Leave silent unless a test shows it adds something; Pip already moves |
 
+## Closet concept families (only if a concept is approved)
+The drawer controller picks its cue family from `data-foley` on the drawer (`drawer` by default), so each Closet concept reuses the same four sync points with its own material. These are silent until samples exist; no synth placeholders were made for them.
+
+| Family | Concept | `-open` / `-stop` / `-slide-in` / `-shut` |
+|---|---|---|
+| `bin-*` | The Cubby | Canvas bin pulled from a painted cubby: cloth drag, soft cuff flop / a muffled pat / a shorter drag / a soft canvas thump |
+| `box-*` | The Packing Nook | Kraft box lid lifted: card scuff, lid rising / light card tap / lid lowering / a papery, hollow pat as the lid seats |
+| `bag-swing` | Wardrobe, Cubby | One cue on a day-pack tap: canvas creak and a faint buckle tick from the hanging point |
+
 ## Recording and delivery
 - Record a real painted softwood dresser (pine or poplar) with wooden runners. Close mic plus a small room; no reverb added.
 - 3 to 5 takes per cue. 48 kHz / 24-bit masters; deliver AAC `.m4a`, mono, 44.1 kHz, about 96 kbps, true peak at or below −1 dBTP, levels matched to the targets above.

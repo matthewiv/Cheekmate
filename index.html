@@ -3424,21 +3424,87 @@ const dresserTrip = orig => function(){ const h = orig(); return DZ.dom(h, R => 
       else if (f === 'buynext') { d.classList.add('dr-next'); badge(d, 'history'); }
       else if (f === 'rv-items') { d.classList.add('dr-review'); badge(d, 'luggage'); }
       const s = d.querySelector(':scope > summary'); if (s && !s.querySelector('.dr-pull')) s.insertAdjacentHTML('beforeend', '<span class="dr-pull" aria-hidden="true"><i></i><i></i><b></b></span>'); });
-    B.classList.add('dr-board', 'dr-v-' + 'd');
+    B.classList.add('dr-board', 'dr-v-' + 'd', 'dr-craft');
     const feet = DZ.el('<div class="dr-plinth" aria-hidden="true"><b></b><i></i><i></i></div>');
     const floor = DZ.el('<div class="dr-floor" aria-hidden="true"></div>');
     const rest = DZ.rest(P);
     B.append(top, frame, rail, rest, feet, floor);
-    /* ---- drawer motion: opening is the browser's own (the tray drops in via CSS); closing plays a short tray-in animation first ---- */
+    /* ---- drawer motion and Foley: DRM below drives every drawer the user opens or shuts ---- */
     if (!window.__drMotion){ window.__drMotion = 1;
       document.addEventListener('click', e => {
-        const s = e.target.closest && e.target.closest('details.sec.dr-drawer > summary'); if (!s) return;
-        const d = s.parentElement; if (!d.open || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-        e.preventDefault(); if (d.classList.contains('dr-closing')) return;
-        d.classList.add('dr-closing');
-        setTimeout(() => { d.classList.remove('dr-closing'); d.open = false; }, 170);
+        const t = e.target.closest ? e.target : null; if (!t) return;
+        const s = t.closest('.dr-craft details.sec.dr-drawer > summary');
+        if (s){ e.preventDefault(); DRM.toggle(s.parentElement); return; }
+        if (t.closest('.dr-craft .pb-tabs button')) FOLEY.play('tab-paper');
+        else if (t.closest('.dr-craft [data-act=adv]')) FOLEY.play(t.closest('.it.done, .it.packing') ? 'item-out' : 'item-in');
       }, true); }
   }); };
+/* ---- Foley: material sounds for Pip's furniture ----
+   Recorded samples go flat in media/ as sfx-<cue>-<take>.m4a (the Pages deploy copies media/* without subfolders) and are listed in FOLEY.files (several takes per cue, played round-robin with a little pitch and level variation).
+   Until they exist, only the drawer cues play a quiet synthesized placeholder that marks timing; every other cue is wired but silent.
+   Cue list, sync points and recording notes: design-iterations/craft-pass/FOLEY-SPEC.md. Respects the app's sound setting and the ambient audio session. */
+const FOLEY = {
+  files: {},                               /* e.g. 'drawer-shut': ['media/sfx-drawer-shut-1.m4a', 'media/sfx-drawer-shut-2.m4a', 'media/sfx-drawer-shut-3.m4a'] */
+  buf: {}, rr: {}, noise: null,
+  ctx(){ if (!sndOn) return null; try {
+      if (!actx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null; try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch(x){} actx = new AC(); }
+      if (actx.state === 'suspended') actx.resume(); return actx; } catch(x){ return null; } },
+  load(c, name){ const L = this.files[name]; if (!L || this.buf[name]) return; this.buf[name] = [];
+    L.forEach((u, i) => fetch(u).then(r => r.ok ? r.arrayBuffer() : null).then(a => a && c.decodeAudioData(a)).then(b => { if (b) this.buf[name][i] = b; }).catch(() => {})); },
+  /* o.delay (ms, scheduled on the audio clock so it lands on the animation's contact frame), o.size (0 small drawer .. 1 deep drawer) */
+  play(name, o = {}){ const c = this.ctx(); if (!c) return; const t = c.currentTime + .005 + (o.delay || 0) / 1000;
+    this.load(c, name); const B = (this.buf[name] || []).filter(Boolean);
+    if (B.length){ const i = (this.rr[name] = (this.rr[name] || 0) + 1) % B.length, s = c.createBufferSource(), g = c.createGain();
+      s.buffer = B[i]; s.playbackRate.value = (1.04 - .1 * (o.size || 0)) * Math.pow(2, (Math.random() * 2 - 1) * .5 / 12); g.gain.value = .85 + Math.random() * .15;
+      s.connect(g).connect(c.destination); s.start(t); return; }
+    const f = this.synth[name]; if (f) try { f.call(this, c, t, o.size || 0); } catch(x){} },
+  /* placeholders only: band-passed noise through two body resonances reads as wood, quietly; replace with recordings */
+  src(c){ if (!this.noise){ const n = c.createBuffer(1, c.sampleRate, c.sampleRate), d = n.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; this.noise = n; }
+    const s = c.createBufferSource(); s.buffer = this.noise; s.loop = true; return s; },
+  /* a knock: a few milliseconds of contact noise exciting two body resonances of the wood, plus the dry click of contact */
+  knock(c, t, f, peak, dur){ const s = this.src(c), ex = c.createGain(), out = c.createGain(), lp = c.createBiquadFilter(), ck = c.createBiquadFilter(), cg = c.createGain();
+    ex.gain.setValueAtTime(0, t); ex.gain.linearRampToValueAtTime(1, t + .001); ex.gain.exponentialRampToValueAtTime(.001, t + .009);
+    lp.type = 'lowpass'; lp.frequency.value = 2400; out.gain.setValueAtTime(peak, t); out.gain.setTargetAtTime(0, t + dur * .35, dur / 4); out.connect(lp).connect(c.destination);
+    s.connect(ex); f.forEach((hz, k) => { const bp = c.createBiquadFilter(), g = c.createGain(); bp.type = 'bandpass'; bp.frequency.value = hz * (.97 + Math.random() * .06); bp.Q.value = k ? 9 : 16; g.gain.value = k ? 9 : 22; ex.connect(bp).connect(g).connect(out); });
+    ck.type = 'bandpass'; ck.frequency.value = 1800; ck.Q.value = .7; cg.gain.value = .35; ex.connect(ck).connect(cg).connect(out);
+    s.start(t, Math.random() * .5); s.stop(t + dur + .05); },
+  slide(c, t, dur, peak){ const s = this.src(c), bp = c.createBiquadFilter(), lp = c.createBiquadFilter(), g = c.createGain(), am = c.createOscillator(), ag = c.createGain();
+    bp.type = 'bandpass'; bp.frequency.setValueAtTime(700, t); bp.frequency.linearRampToValueAtTime(520, t + dur); bp.Q.value = .8; lp.type = 'lowpass'; lp.frequency.value = 1500;
+    g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + dur * .25); g.gain.linearRampToValueAtTime(peak * .7, t + dur * .8); g.gain.linearRampToValueAtTime(0, t + dur);
+    am.frequency.value = 31 + Math.random() * 8; ag.gain.value = peak * .35; am.connect(ag).connect(g.gain);
+    s.connect(bp).connect(lp).connect(g).connect(c.destination); s.start(t, Math.random() * .5); s.stop(t + dur + .02); am.start(t); am.stop(t + dur + .02); },
+  synth: {
+    'drawer-open'(c, t, z){ this.slide(c, t, .2 + .1 * z, .05); },
+    'drawer-stop'(c, t, z){ this.knock(c, t, [230 - 40 * z, 560], .05, .07); },
+    'drawer-slide-in'(c, t, z){ this.slide(c, t, .13 + .06 * z, .045); },
+    'drawer-shut'(c, t, z){ this.knock(c, t, [165 - 25 * z, 420], .16, .12); }
+  }
+};
+/* ---- Drawer travel: a drawer has weight. Opening eases out to its stop and settles 3px; shutting accelerates and lands with a knock.
+   The drawer's real height animates, so the furniture below moves with it instead of jumping. Reduced motion: instant, sound only. ---- */
+const DRM = {
+  busy: new WeakSet(),
+  span: (a, b) => Math.round(Math.min(420, Math.max(240, 200 + Math.abs(b - a) * .13))),
+  size: h => Math.min(1, h / 900),
+  toggle(d){ if (this.busy.has(d)) return; const s = d.querySelector(':scope > summary'), opening = !d.open, H0 = d.offsetHeight;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches){ d.open = opening; FOLEY.play(opening ? 'drawer-stop' : 'drawer-shut', {size: this.size(d.offsetHeight)}); return; }
+    this.busy.add(d); const done = () => { d.classList.remove('dr-moving', 'dr-shutting'); this.busy.delete(d); };
+    if (opening){ d.open = true; const H1 = d.offsetHeight, T = this.span(H0, H1), z = this.size(H1 - H0), parts = [...d.children].filter(c => c !== s);
+      d.classList.add('dr-moving');
+      const a = d.animate([{height: H0 + 'px', easing: 'cubic-bezier(.22,.7,.3,1)'}, {height: H1 + 3 + 'px', offset: .8, easing: 'ease-in-out'}, {height: H1 + 'px'}], {duration: T});
+      parts.forEach(p => p.animate([{transform: 'translateY(-16px)', easing: 'cubic-bezier(.22,.7,.3,1)'}, {transform: 'translateY(1px)', offset: .8, easing: 'ease-in-out'}, {transform: 'none'}], {duration: T}));
+      FOLEY.play('drawer-open', {size: z}); FOLEY.play('drawer-stop', {size: z, delay: T * .8});
+      a.onfinish = a.oncancel = done; return; }
+    const H1 = s.offsetHeight, T = Math.round(this.span(H0, H1) * .7), z = this.size(H0 - H1), parts = [...d.children].filter(c => c !== s), ez = 'cubic-bezier(.5,0,.85,.4)';
+    d.classList.add('dr-moving', 'dr-shutting');
+    const a = d.animate([{height: H0 + 'px'}, {height: H1 + 'px'}], {duration: T, easing: ez, fill: 'forwards'});
+    parts.forEach(p => p.animate([{transform: 'none'}, {transform: 'translateY(-16px)'}], {duration: T, easing: ez, fill: 'forwards'}));
+    FOLEY.play('drawer-slide-in', {size: z}); FOLEY.play('drawer-shut', {size: z, delay: T});
+    a.onfinish = () => { d.open = false; d.getAnimations({subtree: true}).forEach(x => x.cancel()); done();
+      s.animate([{transform: 'none'}, {transform: 'translateY(1px)'}, {transform: 'none'}], {duration: 140, easing: 'ease-out'});
+      try { if (navigator.vibrate) navigator.vibrate(6); } catch(x){} };
+    a.oncancel = done; }
+};
 tripHTML=dresserTrip(tripHTML);
 render();boot();
 /* opening splash: hide after the first render, minimum display time */

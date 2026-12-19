@@ -1,0 +1,36 @@
+# Foley spec: Pip's furniture
+
+The sound engine (`FOLEY` in `index.html`, just after the `dresserTrip` block) is sample-first. Each cue plays one of several recorded takes, round-robin, with ±0.5 semitone and ±15% level variation so repeats never sound identical. Deep drawers play a little lower (`size` 0 to 1 lowers playback rate by up to 10%).
+
+**Until recordings exist,** only the four drawer cues play a quiet synthesized placeholder: a few milliseconds of contact noise exciting two wood body resonances, and band-passed noise for the slide. They exist to prove timing and level, not to be the sound. Every other cue is wired and silent. Nothing else in the app was given an artificial sound.
+
+The engine respects the app's sound setting (`pw:sound`), uses the ambient audio session where the browser offers it (so the silent switch wins), and schedules each sound on the audio clock at the exact contact frame of the animation.
+
+## Cues
+
+| Cue | Wired | Trigger and sync point | Material and action | Length | Peak target |
+|---|---|---|---|---|---|
+| `drawer-open` | Yes, placeholder | Tap a closed drawer. Starts on the first frame of travel. | Painted wooden drawer sliding out on wood runners; a faint shuffle of soft contents. No squeal. | 200 to 300 ms (travel is 240 to 420 ms, longer for deeper drawers) | −30 dBFS |
+| `drawer-stop` | Yes, placeholder | 80% through the opening travel, the frame where the drawer reaches its stop and settles 3px. | A soft wood bump against the stop; the contents settle. | 40 to 80 ms | −34 dBFS |
+| `drawer-slide-in` | Yes, placeholder | Tap an open drawer. First frame of the shut travel (accelerating, 170 to 300 ms). | The same runners, pushed: shorter and slightly brighter than the open slide. | 130 to 200 ms | −31 dBFS |
+| `drawer-shut` | Yes, placeholder | The last frame of the shut travel, when the front seats in the case (the front dips 1px; Android also gets a 6 ms haptic). | A firm, low, satisfying thock of a front landing in a face frame. One contact, no rattle, no slam. | 60 to 120 ms | −24 dBFS (the loudest cue; Pip's squeak peaks near −21) |
+| `tab-paper` | Yes, silent | Tap a traveller tab on the pinboard. | A card-stock tab being flicked; the faintest pin tick. | 40 to 80 ms | −36 dBFS |
+| `item-in` | Yes, silent | Tap the circle to pack an item (it plays together with Pip's existing squeak). | The item dropping onto the drawer's felt liner: a soft, cloth-muffled pat. Vary by nothing; keep it neutral so it never fights the squeak. | 50 to 100 ms | −34 dBFS |
+| `item-out` | Yes, silent | Tap a packed item's circle to unpack it. | The same item lifted off felt: a light brush. | 50 to 100 ms | −36 dBFS |
+
+## Recommended next cues (not wired; sync points named)
+| Cue | Sync point | Material |
+|---|---|---|
+| `sheet-open` / `sheet-close` | Sheet starts to rise / reaches the bottom | Heavy paper or card sliding on wood |
+| `cage-fold` / `cage-unfold` | Scroll crosses the collapse threshold | Bedding rustle only; never a metal sound for the cage |
+| `pack-pick` | Day pack tile press | Canvas bag lifted, buckle tick |
+| `closet-door` | Closet concept door or curtain opens | Wardrobe hinge, soft, no creak |
+| `nav-step` | Tab switch, at Pip's hop landing | Leave silent unless a test shows it adds something; Pip already moves |
+
+## Recording and delivery
+- Record a real painted softwood dresser (pine or poplar) with wooden runners. Close mic plus a small room; no reverb added.
+- 3 to 5 takes per cue. 48 kHz / 24-bit masters; deliver AAC `.m4a`, mono, 44.1 kHz, about 96 kbps, true peak at or below −1 dBTP, levels matched to the targets above.
+- **Contact cues (`drawer-stop`, `drawer-shut`, `item-in`) must start with the transient within the first 5 ms of the file.** The engine schedules the file start on the contact frame, so any pre-roll makes the sound late.
+- Slides start at the first audible friction and fade out naturally; trim tails below −60 dBFS.
+- File names: `media/sfx-<cue>-<take>.m4a`, flat in `media/` (the Pages deploy copies `media/*` without subfolders). Then list them in `FOLEY.files`, for example `'drawer-shut': ['media/sfx-drawer-shut-1.m4a', 'media/sfx-drawer-shut-2.m4a', 'media/sfx-drawer-shut-3.m4a']`.
+- Keep each file under about 30 KB. Files load lazily on first use, so they are not in the service worker's precache list; add them there if they must work offline on the very first open.

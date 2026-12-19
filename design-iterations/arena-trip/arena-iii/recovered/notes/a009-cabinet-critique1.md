@@ -1,0 +1,19 @@
+CRITIQUE of draft 1 (line by line vs task)
+- Rows as index cards w/ red rule + postcard weather = paper again -> reads as Pinboard variant. Drop paper; cabinet materials only (lacquer, brass, liner, recessed glass).
+- Add at end of list repeats Pinboard's known weakness. Put Add on a pull-out slide directly under the plaque (visible on load).
+- Card catalogue never empties; packing empties. Fix: drawers hold what is still at home; packed items leave the drawer (app already re-renders without them); "Packed" becomes the bottom deep drawer "in Pip's cheeks".
+- Unwrapping pack always breaks the away state ("Left behind", closed by default). Unwrap only when the app would show it open as "To pack" (mirror packHTML's `gone`).
+- kGroups returns a flat ul.list when <2 categories or <8 items (lastleft, near-done). Draft had no drawer for that. Wrap flat list in a static front.
+- P.q.remove() (Pinboard) can drop .strip (Heading out on start day after review) and .ppl. Never remove q until every button inside is re-homed.
+- Grain texture on carcass would break at the room's flat teal lip (room ::after, out of scope). Carcass must stay flat --bw-teal; texture only on fronts.
+- Tally counting up vs heading "19 left": define both; counter = packed (Pip's cheeks), heading = left.
+- Per-person counts: .ppl counts include get/last; Everyone must be sum of same counts, not md/mt.
+- Sticky fronts: check against collapsing room (fixed, z30) - fine; need scroll-padding-top for focus.
+- Type scale: keep digits at 32 -> no exceptions (beat Pinboard's 44).
+- Dark mode: brass glare; label faces need dark variant; text never on brass except brown on gold.
+- Rail duplicate of counter? Keep decorative, aria-hidden, inset with end caps so it can't read as the old stripe bug.
+- Focus ring clipped by clip-path on tag shapes -> draw shapes on ::before.
+- Review: counter should count "came home unused" (the review task), from .it.off rows.
+- Missing: kidgo, turn, install, packall placement; remind p.remind.on variant; fcall.otw.
+- Built-to-last: needs explicit maintenance rules, token list, fallback for unknown sections, test checklist.
+- Repetition risk: vary drawer types (requisition, pack-last key plate, deep drawer, slot drawer, slide).

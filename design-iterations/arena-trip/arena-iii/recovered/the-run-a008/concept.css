@@ -1,0 +1,136 @@
+/* "The Run". CSS only: the cage's own palette and tokens, no new artwork. All rules are scoped to .pr-board. */
+@property --f { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+html body[data-view=trip] #app .v-board.pr-board {
+  --pr-collar: light-dark(#0a4b51, #04191c);              /* tube connector rings */
+  --pr-groove: light-dark(#f0e4cb, #0b2c30);              /* recessed tracks inside cream */
+  --pr-glass: light-dark(#d9eeec, #0c3236);               /* clear tube seen against cream */
+  --pr-glass-edge: light-dark(#b5d6d3, #2a5f63);
+  --pr-port: light-dark(#eef5f4, #0a2a2e);                /* the empty seed port (checkbox) */
+  --pr-link: light-dark(#13656d, #8fd6d2);                /* teal that passes AA on cream in both modes */
+  --pr-seeds: radial-gradient(2.6px 4.2px at 50% 50%, var(--bw-gold-d) 0 80%, #0000 100%) 0 0 / 9px 12px,
+              radial-gradient(2.6px 4.2px at 50% 50%, var(--bw-gold-d) 0 80%, #0000 100%) 4.5px 6px / 9px 12px, var(--bw-gold);
+  background-color: var(--bw-teal);
+  background-image: radial-gradient(circle at 1px 1px, #ffffff12 1px, #0000 1.6px), linear-gradient(180deg, #ffffff0d, #0000 320px);
+  background-size: 7px 7px, auto;
+  padding-top: 16px;
+}
+.pr-board [data-g] { transition: --f 700ms var(--bw-spring, cubic-bezier(.34, 1.4, .5, 1)); }
+@media (prefers-reduced-motion: reduce) { .pr-board [data-g] { transition: none; } }
+
+/* ---------- 1. the station ---------- */
+html body[data-view=trip] #app .pr-st { position: relative; margin: 0; padding: 14px 16px 0; background: var(--bw-cream); color: var(--bw-cink); --ink: var(--bw-cink); --mute: var(--bw-cmute);
+  border-radius: 18px; box-shadow: 0 4px 0 var(--bw-edge), inset 0 1px 0 light-dark(#fff, #ffffff14); }
+/* the tube coming out from under the cage floor, with its flange, before it passes behind the station */
+.pr-st::before { content: ""; position: absolute; left: 7px; top: -16px; width: 18px; height: 16px; background: linear-gradient(90deg, #ffffff40 0 3px, #ffffff1c 3px 10px, #ffffff4d 10px 12px, #ffffff1c 12px); }
+.pr-st::after { content: ""; position: absolute; left: 2px; top: -6px; width: 28px; height: 7px; border-radius: 3px; background: var(--pr-collar); box-shadow: inset 0 1px 0 #ffffff33; }
+.pr-kick { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 800 var(--v-t16) var(--bw-head); color: var(--bw-cink); }
+.pr-tic { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--bw-teal); color: #fff; box-shadow: 0 0 0 3px var(--pr-glass-edge); }
+.pr-tic .ic, .pr-tic svg { width: 16px; height: 16px; }
+.pr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 12px; }
+html body[data-view=trip] #app .pr-count { margin: 0; font: 900 var(--v-t22) / 1.1 var(--bw-head); color: var(--bw-cink); letter-spacing: -.01em; }
+html body[data-view=trip] #app .pr-count b { font-size: var(--v-t32); line-height: 1; color: var(--pr-link); margin-right: 4px; }
+html body[data-view=trip] #app .pr-st .remind { flex: none; width: auto; margin: 0; min-height: 44px; padding: 0 14px 0 10px; gap: 6px; border: 2px solid color-mix(in srgb, var(--pr-link) 45%, transparent);
+  border-radius: 22px; background: none; color: var(--pr-link); font: 800 var(--v-t14) var(--bw-head); box-shadow: 0 3px 0 color-mix(in srgb, var(--pr-link) 25%, transparent); }
+html body[data-view=trip] #app .pr-st .remind .ic { color: var(--pr-link); width: 20px; height: 20px; }
+html body[data-view=trip] #app .pr-st p.remind.on { min-height: 0; border: 0; box-shadow: none; padding: 0; border-radius: 0; font: 600 var(--v-t13) var(--bw-body); color: var(--bw-cmute); }
+/* the feeder tube: main list, a joint, then the pack-last stub */
+.pr-tube { display: flex; align-items: center; height: 30px; }
+.pr-seg { position: relative; height: 30px; min-width: 30px; flex: 1 1 0; border-radius: 15px; overflow: hidden; background: var(--pr-glass); box-shadow: inset 0 0 0 2px var(--pr-glass-edge), inset 0 -5px 0 #0000000d; }
+.pr-seg i { position: absolute; left: 0; top: 0; bottom: 0; width: calc(var(--f) * 100%); background: var(--pr-seeds); box-shadow: inset 0 0 0 2px #0000, inset -3px 0 0 #ffffff55; }
+.pr-seg::after { content: ""; position: absolute; left: 10px; right: 10px; top: 5px; height: 4px; border-radius: 2px; background: #ffffff8c; }
+.pr-joint { flex: none; width: 10px; height: 38px; margin: 0 2px; border-radius: 4px; background: var(--pr-collar); box-shadow: inset 0 1px 0 #ffffff33; }
+.pr-tube-empty { border-radius: 15px; border: 2px dashed var(--pr-glass-edge); }
+.pr-cap { display: flex; justify-content: space-between; gap: 8px; margin: 8px 2px 0; font: 600 var(--v-t13) var(--bw-body); color: var(--bw-cmute); }
+.pr-cap b { font: 800 var(--v-t14) var(--bw-head); color: var(--bw-cink); }
+.pr-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 10px; margin: 6px 2px 0; font: 600 var(--v-t14) var(--bw-body); color: var(--bw-cmute); }
+html body[data-view=trip] #app .pr-meta .pr-wx { display: inline-flex; align-items: center; gap: 4px; margin: 0; padding: 0; font: inherit; color: inherit; }
+.pr-meta .pr-wx .ic { width: 16px; height: 16px; color: var(--pr-link); }
+.pr-acts { display: grid; gap: 10px; margin-top: 14px; }
+html body[data-view=trip] #app .pr-acts > * { margin: 0; }
+html body[data-view=trip] #app .pr-acts .v-outcta { width: 100%; }
+html body[data-view=trip] #app .pr-acts :is(.phase, .seg) { background: var(--pr-groove); border-radius: 16px; padding: 4px; display: flex; box-shadow: inset 0 3px 0 light-dark(#0000000f, #0005); }
+html body[data-view=trip] #app .pr-acts .phase button { flex: 1; min-height: 44px; border-radius: 12px; background: none; color: var(--bw-cink); font: 800 var(--v-t14) var(--bw-head); box-shadow: none; border: 0; }
+html body[data-view=trip] #app .pr-acts .phase button[aria-pressed=true] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
+html body[data-view=trip] #app .pr-acts .awayb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body[data-view=trip] #app .pr-acts .awayb button, html body[data-view=trip] #app .pr-acts .fcall { min-height: 48px; border-radius: 14px; background: var(--bw-card); color: var(--bw-cink); border: 2px solid var(--pr-glass-edge); box-shadow: 0 3px 0 var(--pr-glass-edge); font: 800 var(--v-t14) var(--bw-head); }
+html body[data-view=trip] #app .pr-acts .awayb .ic { color: var(--pr-link); }
+/* people: a recessed track along the station's base; the chosen person is a gold pellet */
+html body[data-view=trip] #app .pf.pr-track { margin: 14px -16px 0; padding: 7px 8px 8px; gap: 2px; background: var(--pr-groove); border-radius: 0 0 18px 18px; box-shadow: inset 0 3px 0 light-dark(#0000000d, #0005); -webkit-mask-image: none; mask-image: none; }
+html body[data-view=trip] #app .pf.pr-track button { flex: 1 0 auto; min-height: 50px; padding: 3px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; border-radius: 13px; background: none; color: var(--bw-cink); box-shadow: none; font: 800 var(--v-t14) / 1.15 var(--bw-head); }
+html body[data-view=trip] #app .pf.pr-track button small { font: 700 var(--v-t13) / 1.15 var(--bw-body); color: var(--bw-cmute); }
+html body[data-view=trip] #app .pf.pr-track button[aria-pressed=true] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
+html body[data-view=trip] #app .pf.pr-track button[aria-pressed=true] small { color: #6b4a26; }
+
+/* ---------- 2. the run ---------- */
+html body[data-view=trip] #app .pr-run { position: relative; padding: 16px 0 0 40px; display: grid; gap: 14px; }
+html body[data-view=trip] #app .pr-mod { position: relative; margin: 0; }
+/* the tube beside every module: glass on top (::before), seeds below it (::after), filled to --f from the bottom */
+html body[data-view=trip] #app .pr-mod::before, html body[data-view=trip] #app .pr-mod::after { content: ""; display: block; position: absolute; left: -33px; width: 18px; top: -16px; bottom: 0; pointer-events: none; }
+html body[data-view=trip] #app .pr-mod::before { z-index: 1; background: linear-gradient(90deg, #ffffff40 0 3px, #ffffff1c 3px 10px, #ffffff4d 10px 12px, #ffffff14 12px 15px, #00000014 15px); }
+html body[data-view=trip] #app .pr-mod::after { z-index: 0; top: auto; height: calc((100% + 16px) * var(--f, 0)); background: var(--pr-seeds); }
+html body[data-view=trip] #app .pr-run > .pr-mod:first-child::before, html body[data-view=trip] #app .pr-run > .pr-mod:first-child::after { top: -16px; }
+html body[data-view=trip] #app .pr-run > .pr-mod:last-child::before { bottom: 12px; border-radius: 0 0 9px 9px; }
+html body[data-view=trip] #app .pr-run > .pr-mod:last-child::after { bottom: 12px; border-radius: 0 0 9px 9px; height: calc((100% + 4px) * var(--f, 0)); }
+/* suggestions are not in the run yet: their stretch of tube is an empty dashed sleeve */
+html body[data-view=trip] #app .pr-mod:is(.pr-inlet, .pr-wish, .pr-buy)::before { background: none; border: 2px dashed #ffffff59; border-width: 0 2px; }
+html body[data-view=trip] #app .pr-mod.pr-buy::before { border-color: color-mix(in srgb, var(--bw-gold) 75%, transparent); }
+/* sockets: the junction where a module plugs into the tube; it holds the module's icon */
+html body[data-view=trip] #app .pr-sock { position: absolute; z-index: 2; left: -46px; top: 4px; width: 44px; height: 44px; margin: 0; display: grid; place-items: center; border-radius: 50%;
+  background: var(--bw-cream); color: var(--pr-link); box-shadow: 0 0 0 4px var(--pr-collar), 0 5px 0 4px var(--bw-edge); --k: var(--pr-link); }
+html body[data-view=trip] #app .pr-sock :is(svg, .ic) { width: 22px; height: 22px; color: var(--k); background: none; }
+html body[data-view=trip] #app .pr-sock.pr-sock-kit .ic { display: grid; place-items: center; }
+html body[data-view=trip] #app .pr-sock-add { top: 4px; background: var(--bw-gold); color: var(--bw-brown); --k: var(--bw-brown); }
+html body[data-view=trip] #app .pr-lastmod .pr-sock { background: var(--bw-gold); --k: var(--bw-brown); }
+html body[data-view=trip] #app .pr-dot { position: absolute; z-index: 2; left: -34px; top: 16px; width: 20px; height: 20px; border-radius: 50%; background: var(--bw-cream); box-shadow: 0 0 0 4px var(--pr-collar); }
+/* trays: molded cream, square-ish where they dock, round where they face out */
+html body[data-view=trip] #app :is(.pr-tray, .pr-intake) { background: var(--bw-cream); color: var(--bw-cink); --ink: var(--bw-cink); --mute: var(--bw-cmute); border-radius: 8px 18px 18px 8px; box-shadow: 0 4px 0 var(--bw-edge), inset 0 1px 0 light-dark(#fff, #ffffff14); padding: 0 4px 4px 12px; }
+html body[data-view=trip] #app .pr-tray.pr-buy { background: var(--bw-seed); }
+html body[data-view=trip] #app .pr-tray > summary { min-height: 52px; padding: 0 4px 0 0; gap: 8px; }
+html body[data-view=trip] #app .pr-tray > summary .st { color: var(--bw-cink); font-size: var(--v-t18); display: flex; align-items: center; gap: 8px; }
+html body[data-view=trip] #app .pr-tray > summary .cnt { background: color-mix(in srgb, var(--bw-cink) 9%, transparent); color: var(--bw-cink); }
+html body[data-view=trip] #app .pr-tray > summary::after { filter: none; background-color: color-mix(in srgb, var(--bw-cink) 8%, transparent); }
+html body[data-view=trip] #app .pr-of { margin-left: auto; font: 700 var(--v-t13) var(--bw-body); color: var(--bw-cmute); white-space: nowrap; }
+html body[data-view=trip] #app .pr-h { display: flex; align-items: center; min-height: 52px; gap: 8px; } .pr-h h2 { margin: 0; font: 900 var(--v-t18) var(--bw-head); color: var(--bw-cink); } .pr-h span { margin-left: auto; padding-right: 12px; font: 700 var(--v-t13) var(--bw-body); color: var(--bw-cmute); }
+html body[data-view=trip] #app .pr-tray > .note { color: var(--bw-cmute); margin: -6px 0 6px; } html body[data-view=trip] #app .pr-tray > .note .copy { color: var(--pr-link); text-decoration-color: color-mix(in srgb, var(--pr-link) 40%, transparent); }
+html body[data-view=trip] #app .pr-buy > .note .copy { color: light-dark(#7a4a0e, #ffcf7a); text-decoration-color: currentColor; }
+html body[data-view=trip] #app .pr-tray details.sec > summary .st { color: var(--bw-cink); }
+/* rows: no cards inside the tray, just molded ribs */
+html body[data-view=trip] #app .pr-mod .list { background: none; box-shadow: none; border-radius: 0; margin: 0; }
+html body[data-view=trip] #app .pr-mod .list .it { background: none; min-height: 60px; }
+html body[data-view=trip] #app .pr-mod .list .it::before, html body[data-view=trip] #app .pr-mod .list .it::after { display: none; }
+html body[data-view=trip] #app .pr-mod .list .it + .it { border-top: 1px solid var(--bw-rule); box-shadow: inset 0 1px 0 light-dark(#ffffffcc, #ffffff08); }
+html body[data-view=trip] #app .pr-mod .list .it:has(> .ringb) > .main { min-width: 0; overflow: hidden; } html body[data-view=trip] #app .pr-mod .list .it:has(> .ringb) .nm { min-width: 0; flex: 1 1 auto; overflow: hidden; }
+html body[data-view=trip] #app .pr-mod .list .it .nm .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* the checkbox is a seed port: an open hole into the tube; packing fills it with seeds */
+html body[data-view=trip] #app .pr-mod .ring { width: 32px; height: 32px; border-radius: 50%; border: 0; background: var(--pr-port); box-shadow: inset 0 3px 0 light-dark(#0b3f4426, #0008), 0 0 0 2.5px var(--pr-link); }
+html body[data-view=trip] #app .pr-mod :is(.it.done, .it.packing) .ring { background: var(--pr-seeds); box-shadow: inset 0 -3px 0 var(--bw-gold-d), 0 0 0 2.5px var(--bw-gold-d); }
+html body[data-view=trip] #app .pr-mod .it.packing .ring { animation: pr-pop 260ms var(--bw-spring, ease-out); }
+@keyframes pr-pop { 0% { scale: .82; } 60% { scale: 1.12; } 100% { scale: 1; } }
+@media (prefers-reduced-motion: reduce) { html body[data-view=trip] #app .pr-mod .it.packing .ring { animation: none; } }
+/* intake: the add field docked at the top of the run */
+html body[data-view=trip] #app form.add.pr-intake { padding: 4px 4px 4px 12px; margin: 0; }
+html body[data-view=trip] #app form.add.pr-intake input { background: none; }
+/* weather inlet: a frosted, dashed slot; ideas are gold-rimmed pellets */
+html body[data-view=trip] #app .wxp.pr-inlet { background: #ffffff0f; border: 2px dashed #ffffff59; box-shadow: none; color: #fff; padding: 10px 12px 12px 14px; border-radius: 8px 18px 18px 8px; }
+html body[data-view=trip] #app .wxp.pr-inlet > p { color: #fff; margin: 4px 0 10px; min-height: 26px; }
+html body[data-view=trip] #app .wxp.pr-inlet .pr-sock { left: -48px; top: 2px; }
+html body[data-view=trip] #app .wxp.pr-inlet .wxb button:not(.txt) { background: #ffffff14; color: #fff; border: 2px solid var(--bw-gold); box-shadow: 0 3px 0 #0003; }
+html body[data-view=trip] #app .wxp.pr-inlet .wxb button:not(.txt) .ic { color: var(--bw-gold); }
+html body[data-view=trip] #app .wxp.pr-inlet .wxb .txt { color: var(--bw-on); text-decoration: underline; text-underline-offset: 4px; }
+/* packed: a translucent tray that recedes; its tube is full */
+html body[data-view=trip] #app details.sec.pr-done { background: #ffffff12; color: #fff; --ink: #fff; --mute: var(--bw-on); border-radius: 8px 18px 18px 8px; box-shadow: inset 0 0 0 2px #ffffff1f; padding: 0 4px 4px 12px; }
+html body[data-view=trip] #app details.sec.pr-done > summary { min-height: 52px; }
+html body[data-view=trip] #app details.sec.pr-wish { background: #ffffff0a; border: 2px dashed #ffffff40; border-radius: 8px 18px 18px 8px; padding: 0 4px 4px 12px; }
+html body[data-view=trip] #app .pr-exit { width: 100%; }
+
+html body[data-view=trip] #app .pr-mod .list .it:has(> .ringb) { flex-wrap: nowrap; }
+html body[data-view=trip] #app .pr-tray > summary { justify-content: flex-start; }
+html body[data-view=trip] #app .pr-tray > summary .st { flex: 1 1 auto; min-width: 0; }
+html body[data-view=trip] #app form.add.pr-intake .addgo { position: absolute; z-index: 2; left: -46px; top: 50%; margin: -22px 0 0; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%;
+  background: var(--bw-cream); color: var(--pr-link); box-shadow: 0 0 0 4px var(--pr-collar), 0 5px 0 4px var(--bw-edge); }
+html body[data-view=trip] #app form.add.pr-intake:has(input:valid) .addgo { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 0 0 4px var(--pr-collar), 0 5px 0 4px var(--bw-edge); }
+html body[data-view=trip] #app form.add.pr-intake .addgo:active { translate: 0 2px; }
+html body[data-view=trip] #app .pr-st .remind { gap: 6px; }
+html body[data-view=trip] #app .wxp.pr-inlet .wxb .txt[data-v="*"] { text-decoration: none; }
+html body[data-view=trip] #app .pr-acts .awayb button { padding: 0 8px; gap: 6px; white-space: nowrap; }

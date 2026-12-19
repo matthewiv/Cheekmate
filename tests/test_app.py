@@ -298,7 +298,7 @@ async def features(b):
     ls = seeded()
     t = json.loads(ls['pw:trip_t1']); t['wx'] = {'q': 'Chicago', 'on': '2099-01-01', 'src': 'forecast', 'hi': 38, 'lo': 22, 'rain': True, 'snow': True}; t['people'][2]['age'] = 'kid'; ls['pw:trip_t1'] = json.dumps(t)
     pg = await page(b, ls)
-    check('22–38' in await pg.inner_text('.hero'), 'the trip card shows the weather')
+    check('22–38' in await pg.inner_text('.pb'), 'the pinned trip notes show the weather')
     await pg.click('[data-act=wxadd][data-v="Warm coat"]')
     await pg.wait_for_timeout(400)
     check('Warm coat' in await pg.inner_text('#app'), 'a weather pick goes on the list')

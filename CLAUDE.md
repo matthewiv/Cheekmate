@@ -15,6 +15,7 @@ Pipsqueak is a family trip-packing app with a hamster mascot, Pip. It is a **sin
 - Branch `main` is deployed. The working branch `claude/sleepy-hamilton-btrb9d` is ahead of `main` by the review package and the four-issue fix (`2046345`). Do not push to `main` unless the user asks.
 - Final art will be produced separately in Higgsfield. **Do not generate replacement artwork.**
 - Premium polish pass done on this branch (see `design-iterations/integration/POLISH-PROGRESS.md`): one button/control standard, type scale enforced on every rendered state, dark-mode contrast fixes, empty-trip meter and copy fixed, Past trips chip icons unified to teal. Local tag `checkpoint/premium-polish`.
+- **Trip screen: Dresser & Pinboard (approved final hybrid) is integrated** on this branch. The cage room is unchanged; below it the trip note, traveller tabs and weather note are pinned in a framed compartment and every packing section is a drawer. JS: the `dresserTrip` block (object `DZ`) just before `render();boot();` in `index.html`, a presentation layer over `tripHTML()` that only re-arranges the app's own nodes. CSS: the "Dresser & Pinboard" section at the end of `skin.css` (generated sources and history in `design-iterations/arena-trip/`; textures are procedural placeholders until Higgsfield art exists, see `MATERIALS-FOR-ART.md`). Local tag `checkpoint/pre-dresser-integration` is the build before it. The test that read the weather from `.hero` now reads `.pb`.
 - Open, needs approval: the Trip list starts below the fold (protected 380px room); Settings is one long sheet; row tap opens options; pack colour swatches are 34x44. The committed review-package screenshots predate the polish pass. Final art: `design-iterations/integration/HIGGSFIELD-ASSET-SPEC.md`.
 
 ## Rules for every change (from the user, binding)
@@ -46,7 +47,7 @@ Pipsqueak is a family trip-packing app with a hamster mascot, Pip. It is a **sin
 ## Project structure
 - `index.html`: the whole app (markup, JS, base CSS, about 3330 lines).
 - `burrow.css`: **generated, never hand-edit.** Edit `design-iterations/integration/skin.css`, then run `bash design-iterations/integration/tools/build-burrow.sh` (uses `tools/build-v2css.py`).
-- `sw.js`: service worker (network-first, cache `pipsqueak-v29`). `manifest.webmanifest`, `icons/`, `media/` (Pip layers, cage art, sprites, fonts, SVG icons).
+- `sw.js`: service worker (network-first, cache `pipsqueak-v30`). `manifest.webmanifest`, `icons/`, `media/` (Pip layers, cage art, sprites, fonts, SVG icons).
 - `art/`: source artwork and welcome video. `supabase/`: backend notes/config.
 - `tests/test_app.py`: Python Playwright + axe walk-through, light and dark.
 - `.github/workflows/pages.yml`: on push to `main`, runs the tests, then copies `index.html burrow.css manifest.webmanifest sw.js` into the site. A new runtime file must be added to that copy step.

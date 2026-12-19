@@ -1,0 +1,90 @@
+/* The Dresser. Pip's cage stands on a painted dresser: teal-painted case, cream drawer fronts with brass pulls,
+   a recessed cubby for ideas, and two feet. CSS only (gradients, shadows, masks); palette and type tokens unchanged. */
+html body[data-view=trip] #app .dr-board { --dr-case: var(--bw-teal); --dr-case-d: var(--bw-teal-d); --dr-front: light-dark(var(--bw-cream), #1d4d52); --dr-front-ink: var(--bw-cink); --dr-line: light-dark(#12373d1f, #ffffff1f);
+  --dr-sand: light-dark(#f3e6c8, #0f3236); --dr-brass: var(--bw-gold); --dr-brass-d: var(--bw-gold-d); --dr-link: light-dark(#13656d, #8fd6d2);
+  background-color: var(--dr-case);
+  background-image: repeating-linear-gradient(0deg, #ffffff07 0 1px, #0000 1px 6px), linear-gradient(90deg, #0000002e 0 5px, #ffffff12 5px 7px, #0000 7px calc(100% - 7px), #ffffff12 calc(100% - 7px) calc(100% - 5px), #0000002e calc(100% - 5px));
+  padding: 0 16px 8px; }
+/* the top slab the cage stands on */
+html body[data-view=trip] #app .dr-slab { height: 16px; margin: 0 -16px 18px; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--dr-case) 55%, #fff) 0 3px, color-mix(in srgb, var(--dr-case) 82%, #fff) 3px); box-shadow: 0 5px 0 var(--dr-case-d), 0 9px 10px -4px #0005; }
+/* the trip, painted straight onto the case */
+html body[data-view=trip] #app .dr-rail { margin: 0 0 16px; padding: 0; background: none; box-shadow: none; color: var(--bw-on); --ink: var(--bw-on); --mute: var(--bw-on); }
+.dr-kick { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 800 var(--v-t14) var(--bw-head); letter-spacing: .02em; color: var(--bw-on); }
+.dr-kick .v-seed, .dr-kick .v-seed * { all: unset; } .dr-kick .v-seed { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--dr-brass); color: var(--bw-brown); flex: none; }
+.dr-kick .v-seed svg { width: 15px; height: 15px; } .dr-kick .v-seed .ic { display: grid; place-items: center; }
+.dr-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin: 0 0 12px; }
+html body[data-view=trip] #app .dr-count { margin: 0; font: 900 var(--v-t22) / 1.1 var(--bw-head); color: #fff; }
+html body[data-view=trip] #app .dr-count b { font-size: var(--v-t32); line-height: 1; color: var(--dr-brass); margin-right: 2px; }
+.dr-later { font: 700 var(--v-t14) var(--bw-body); color: var(--bw-on); }
+/* progress: a row of little drawers, one per category, each filling with seeds as it is emptied into Pip */
+.dr-gauge { display: grid; gap: 5px; align-items: end; }
+.dr-gauge > i { position: relative; height: 34px; border-radius: 5px; overflow: hidden; background: #0000002e; box-shadow: inset 0 3px 0 #0004, 0 1px 0 #ffffff1f; }
+.dr-gauge > i::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--f) * 100%); background: var(--dr-brass); box-shadow: inset 0 2px 0 #ffffff55; transition: height 700ms var(--bw-spring, ease-out); }
+.dr-gauge > i::after { content: ""; position: absolute; left: 50%; top: 50%; width: 10px; height: 4px; margin: -2px 0 0 -5px; border-radius: 2px; background: #ffffff59; }
+.dr-gauge > i.full::after { background: var(--bw-brown); } .dr-gauge > i.last { background: none; box-shadow: inset 0 0 0 2px #ffffff40; }
+.dr-gauge.none { display: block; } .dr-gauge.none > span { display: block; padding: 8px 12px; border-radius: 10px; background: #0000002e; font: 600 var(--v-t14) var(--bw-body); }
+.dr-cap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; margin: 8px 0 0; font: 600 var(--v-t14) var(--bw-body); color: var(--bw-on); } .dr-cap b { color: #fff; font-weight: 800; }
+.dr-wx { display: inline-flex; align-items: center; gap: 4px; } .dr-wx .ic { width: 16px; height: 16px; color: var(--dr-brass); }
+.dr-acts { display: grid; gap: 10px; margin-top: 14px; } html body[data-view=trip] #app .dr-acts > * { margin: 0; }
+html body[data-view=trip] #app .dr-acts .remind { width: 100%; min-height: 48px; border-radius: 14px; background: #0000002e; color: var(--bw-on); border: 0; box-shadow: inset 0 3px 0 #0004, 0 1px 0 #ffffff1f; }
+html body[data-view=trip] #app .dr-acts .remind .ic { color: var(--dr-brass); }
+html body[data-view=trip] #app .dr-acts .awayb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+html body[data-view=trip] #app .dr-acts .awayb button { min-height: 48px; border-radius: 12px; background: var(--dr-front); color: var(--dr-front-ink); box-shadow: 0 3px 0 var(--dr-case-d); font: 800 var(--v-t14) var(--bw-head); white-space: nowrap; }
+html body[data-view=trip] #app .dr-acts .phase { background: #0000002e; border-radius: 14px; padding: 4px; display: flex; box-shadow: inset 0 3px 0 #0004; }
+html body[data-view=trip] #app .dr-acts .phase button { flex: 1; min-height: 44px; border-radius: 10px; background: none; color: var(--bw-on); font: 800 var(--v-t14) var(--bw-head); box-shadow: none; border: 0; }
+html body[data-view=trip] #app .dr-acts .phase button[aria-pressed=true] { background: var(--dr-brass); color: var(--bw-brown); box-shadow: 0 3px 0 var(--dr-brass-d); }
+html body[data-view=trip] #app .dr-acts .v-outcta { width: 100%; }
+/* name tapes: brass-edged label holders */
+html body[data-view=trip] #app .pf.dr-tapes { margin: 0 -16px 16px; padding: 4px 16px 6px; gap: 8px; }
+html body[data-view=trip] #app .pf.dr-tapes button { min-height: 44px; padding: 0 12px; border-radius: 6px; background: var(--dr-front); color: var(--dr-front-ink); box-shadow: 0 3px 0 var(--dr-case-d), inset 0 0 0 2px color-mix(in srgb, var(--dr-brass) 70%, transparent); font: 800 var(--v-t14) var(--bw-head); gap: 6px; }
+html body[data-view=trip] #app .pf.dr-tapes button[aria-pressed=true] { background: var(--dr-brass); color: var(--bw-brown); box-shadow: 0 3px 0 var(--dr-brass-d); }
+.dr-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: color-mix(in srgb, var(--bw-cink) 12%, transparent); font: 800 var(--v-t13) var(--bw-head); }
+.dr-n .ic { width: 14px; height: 14px; } .dr-n.ok { background: none; color: var(--dr-link); } .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* cubby: a recess in the case holding the weather ideas */
+html body[data-view=trip] #app .wxp.dr-cubby { margin: 0 0 18px; padding: 12px 14px 14px; border-radius: 14px; background: #0000002e; box-shadow: inset 0 5px 10px #0006, 0 1px 0 #ffffff24; color: var(--bw-on); border: 0; }
+html body[data-view=trip] #app .wxp.dr-cubby > p { color: #fff; } html body[data-view=trip] #app .wxp.dr-cubby .wxb button:not(.txt) { background: var(--dr-front); color: var(--dr-front-ink); border: 0; box-shadow: 0 3px 0 var(--dr-case-d); }
+html body[data-view=trip] #app .wxp.dr-cubby .wxb .txt { color: var(--bw-on); text-decoration: underline; text-underline-offset: 4px; } html body[data-view=trip] #app .wxp.dr-cubby .wxb .txt[data-v="*"] { text-decoration: none; }
+/* the cabinet and its drawers */
+html body[data-view=trip] #app .dr-cab { display: grid; gap: 14px; margin: 0 0 14px; }
+html body[data-view=trip] #app .dr-cab > form.add { margin: 0 0 4px; }
+html body[data-view=trip] #app details.sec.dr-drawer { position: relative; margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; color: var(--dr-front-ink); --ink: var(--dr-front-ink); --mute: var(--bw-cmute); }
+/* the drawer front: cream paint, a shaker panel, a label plate, a brass bar pull */
+html body[data-view=trip] #app details.sec.dr-drawer > summary { position: relative; min-height: 64px; padding: 0 72px 0 14px; gap: 10px; border-radius: 12px; background: var(--dr-front); color: var(--dr-front-ink); cursor: pointer;
+  box-shadow: 0 4px 0 var(--dr-case-d), inset 0 2px 0 light-dark(#ffffff, #ffffff1a), inset 0 0 0 1px var(--dr-line); z-index: 2; }
+html body[data-view=trip] #app details.sec.dr-drawer > summary::before { content: ""; position: absolute; inset: 7px 60px 7px 7px; border-radius: 7px; border: 2px solid var(--dr-line); pointer-events: none; }
+html body[data-view=trip] #app details.sec.dr-drawer > summary .st { position: relative; color: var(--dr-front-ink); font-size: var(--v-t18); gap: 10px; }
+html body[data-view=trip] #app details.sec.dr-drawer > summary .cnt { position: relative; margin-left: auto; background: color-mix(in srgb, var(--bw-cink) 10%, transparent); color: var(--dr-front-ink); }
+html body[data-view=trip] #app details.sec.dr-drawer > summary::after { content: ""; position: absolute; right: 14px; top: 50%; width: 44px; height: 14px; margin: -7px 0 0; border-radius: 7px; border: 0; background: linear-gradient(180deg, color-mix(in srgb, var(--dr-brass) 70%, #fff) 0 4px, var(--dr-brass) 4px); box-shadow: 0 4px 0 var(--dr-brass-d), 0 8px 6px -2px #0004;
+  -webkit-mask: none; mask: none; filter: none; transform: none; transition: translate var(--bw-t-ui, .2s) var(--bw-ease, ease); }
+html body[data-view=trip] #app details.sec.dr-drawer:not([open]) > summary::after { translate: 0 0; } html body[data-view=trip] #app details.sec.dr-drawer[open] > summary::after { translate: 0 2px; }
+html body[data-view=trip] #app details.sec.dr-drawer[open] > summary { box-shadow: 0 6px 0 var(--dr-case-d), 0 14px 16px -8px #0007, inset 0 2px 0 light-dark(#ffffff, #ffffff1a), inset 0 0 0 1px var(--dr-line); }
+/* the open drawer: a sand-lined tray hanging below the front, narrower, with walls */
+html body[data-view=trip] #app details.sec.dr-drawer > .list, html body[data-view=trip] #app details.sec.dr-drawer > ul { position: relative; z-index: 1; margin: -10px 8px 0; padding: 18px 6px 6px 8px; background: var(--dr-sand); border-radius: 0 0 14px 14px; color: var(--dr-front-ink);
+  box-shadow: inset 0 10px 12px -6px #0005, inset 5px 0 0 #0000001a, inset -5px 0 0 #0000001a, 0 4px 0 var(--dr-case-d); }
+html body[data-view=trip] #app .dr-drawer .list .it { background: none; min-height: 60px; }
+html body[data-view=trip] #app .dr-drawer .list .it::before, html body[data-view=trip] #app .dr-drawer .list .it::after { display: none; }
+html body[data-view=trip] #app .dr-drawer .list .it + .it { border-top: 2px dotted var(--dr-line); }
+html body[data-view=trip] #app .dr-drawer .list .it:has(> .ringb) { flex-wrap: nowrap; } html body[data-view=trip] #app .dr-drawer .list .it:has(> .ringb) > .main { min-width: 0; overflow: hidden; }
+html body[data-view=trip] #app .dr-drawer .list .it .nm { min-width: 0; flex: 1 1 auto; overflow: hidden; color: var(--dr-front-ink); } html body[data-view=trip] #app .dr-drawer .list .it .nm .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bw-cmute); }
+html body[data-view=trip] #app .dr-drawer .list .it.done .nm { text-decoration: line-through; text-decoration-color: var(--dr-brass-d); text-decoration-thickness: 3px; }
+html body[data-view=trip] #app .dr-drawer .ring { border-color: var(--dr-link); border-width: 2.5px; background: light-dark(#fffaf0, #0a2a2e); box-shadow: inset 0 3px 0 #0000001a; }
+html body[data-view=trip] #app .dr-drawer :is(.it.done, .it.packing) .ring { background: var(--dr-brass); border-color: var(--dr-brass-d); }
+html body[data-view=trip] #app details.sec.dr-drawer > .note { position: relative; z-index: 1; margin: -10px 8px 0; padding: 20px 14px 0; background: var(--dr-sand); color: var(--bw-cmute); }
+html body[data-view=trip] #app details.sec.dr-drawer > .note + .list { margin-top: 0; padding-top: 4px; }
+html body[data-view=trip] #app details.sec.dr-drawer .copy, html body[data-view=trip] #app details.sec.dr-drawer .note .copy { color: var(--dr-link); }
+/* special drawers */
+html body[data-view=trip] #app details.sec.dr-buy > summary { background: light-dark(#ffe9bd, #4a3a1c); } html body[data-view=trip] #app details.sec.dr-buy { --dr-front-ink: light-dark(var(--bw-brown), #ffe9bd); }
+html body[data-view=trip] #app details.sec.dr-last > summary { background: var(--dr-front); } html body[data-view=trip] #app details.sec.dr-last > summary::before { border-style: dashed; border-color: color-mix(in srgb, var(--dr-brass-d) 70%, transparent); }
+html body[data-view=trip] #app details.sec.dr-packed > summary, html body[data-view=trip] #app details.sec.dr-drawer:is([data-fold=buynext], [data-fold=packed]) > summary { background: #ffffff1c; color: var(--bw-on); box-shadow: inset 0 0 0 2px #ffffff26; }
+html body[data-view=trip] #app details.sec.dr-packed > summary .st, html body[data-view=trip] #app details.sec.dr-drawer:is([data-fold=buynext], [data-fold=packed]) > summary .st { color: var(--bw-on); } html body[data-view=trip] #app details.sec.dr-packed > summary::before { border-color: #ffffff1f; }
+html body[data-view=trip] #app .dr-plinth { display: flex; justify-content: space-between; padding: 0 22px; margin: 26px -16px -8px; height: 26px; background: linear-gradient(180deg, var(--dr-case-d), var(--dr-case-d)) top / 100% 10px no-repeat; }
+.dr-plinth i { width: 60px; height: 26px; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, var(--dr-case-d), color-mix(in srgb, var(--dr-case-d) 70%, #000)); }
+html body[data-view=trip] #app .dr-board .v-lefthd { margin: 0; } html body[data-view=trip] #app .dr-drawer .list .it .more .ic { color: var(--bw-cmute); }
+html body[data-view=trip] #app .dr-cab .list .it .badge { flex: none; }
+
+/* keep the visually-hidden counts inside the scrolling name-tape strip so they never widen the page */
+html body[data-view=trip] #app .pf.dr-tapes { position: relative; overflow-x: auto; }
+html body[data-view=trip] #app .pf.dr-tapes button { position: relative; }
+
+/* "Add all" stays a gold button with brown text whatever the surrounding surface */
+html body[data-view=trip] #app .wxp.wxp.wxp .wxb button[data-v="*"] { background: var(--bw-gold); color: var(--bw-brown); text-decoration: none; }

@@ -207,3 +207,11 @@ Then open `http://localhost:8000/design-iterations/arena-trip/` (gallery) or a m
 - **Interaction:** packing the first visible item works in each (19 → 21 or 22 packed), with the seed flight and the Undo toast. The deck's "Not yet" deals the next card.
 - **Tools:** `tools/compose_ii.py` builds the `shots/ii-*.webp` images from captures. `tools/shoot.js` now counts any element carrying `data-id` with an `adv` action as an actionable item (for the deck card). `shared/arena.js` gained `split`, `rest` and `icon` helpers, used by every Arena II concept.
 - **Not done:** `tests/test_app.py` was not re-run, because production files are unchanged.
+
+## Arena III follow-up: Pinboard / The Run / The Dresser
+Targeted exploration after the stopped Arena III tournament (no agents, no new concepts).
+- `benchmark-pinboard/`: frozen, unchanged.
+- `final-the-run/`: recovered a008 with one refinement pass (per-category tube chambers fed from the hub, category pods with mini tubes, collared spine and sockets).
+- `final-the-dresser/`: recovered a005 `concept.js` plus a new `concept.css` (painted dresser case, drawer fronts with brass pulls, sand-lined open trays, drawer-bin progress gauge, name tapes).
+- Gallery: `final-options.html`; images `shots/final-*.webp` (from `tools/compose_final.py`).
+- Verified (light and dark, 7 scenarios): action parity, 0 axe violations (wcag2a/aa/21aa), no overflow, cage room pixel-identical to the approved screen, packing interaction works with toast and Undo.

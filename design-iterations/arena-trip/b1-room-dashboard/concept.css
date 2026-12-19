@@ -1,0 +1,20 @@
+/* B1 · Room dashboard (round 2). The bubble is always white, in both themes, so its meter uses fixed light colours. */
+#app .scenebar .v-bubble { display: grid; gap: 6px; }
+.b1-meter { position: relative; display: block; height: 24px; border-radius: 999px; background: #e3f1f1; box-shadow: inset 0 0 0 2px #cfe4e4; overflow: hidden; }
+.b1-meter i { position: absolute; inset: 3px auto 3px 3px; width: calc(var(--v-w) - 6px); min-width: 20px; border-radius: 999px; background: var(--bw-gold); box-shadow: inset 0 -3px 0 var(--bw-gold-d); }
+.b1-meter span { position: relative; display: block; text-align: center; font: 800 var(--v-t13, 13px)/24px var(--bw-head); color: #3b2412; white-space: nowrap; }
+.b1-meter b { font-weight: 900; font-size: var(--v-t14); }
+#app .scenebar .v-postcard .b1-when { display: block; font: 800 var(--v-t13, 13px) var(--bw-head); color: #4f6b6e; }
+#app .v-board > .v-lefthd { margin: 18px 2px 4px; }
+#app .v-board > .wxl.b1-fc { display: flex; align-items: center; gap: 6px; margin: 0 2px 10px; color: var(--bw-on); font-size: var(--v-t14); }
+#app .v-board > .wxl.b1-fc .ic { width: 16px; height: 16px; }
+#app .v-board > .pf { margin-top: 0; }
+#app .sec.b1-pack { margin-top: 4px; }
+#app .b1-after { margin-top: 16px; }
+#app .b1-stub { background: var(--bw-teal-d); border-radius: var(--v-r-l); padding: 10px 12px; }
+#app .b1-stub .remind { color: #fff; }
+#app .sec.b1-pack > form.add { margin: 0 0 12px; }
+#app .sec.b1-pack > details.sec:first-of-type { margin-top: 0; }
+#app .v-board > .v-lefthd { margin-top: 14px; }
+#app .v-board > .wxl.b1-fc { margin-bottom: 8px; }
+#app .hero.v-quest.b1-tripbox { margin: 4px 0 12px; padding: 10px 12px 12px; }

@@ -1,0 +1,22 @@
+/* B2 · Next nibble (round 2) */
+#app .b2-next { margin-top: 14px; padding: 12px 12px 4px; border-radius: var(--v-r-l); background: var(--bw-teal-d); display: grid; gap: 10px; }
+#app .b2-ask { margin: 4px 4px 0; font: 900 var(--v-t18) var(--bw-head); color: #fff; }
+#app .b2-list { margin: 0; }
+#app .b2-list li.it.b2-row { flex-wrap: wrap; padding: 6px 8px 12px; }
+#app .b2-row > .main { flex: 1 1 100%; }
+#app .b2-list li.it.b2-row > .more { display: none; }
+#app .b2-list li.it.b2-row > .ringb.b2-go { flex: 1 1 100%; width: auto; height: auto; min-height: 52px; margin: 6px 4px 0; padding: 0 16px; display: flex; align-items: center; justify-content: center; gap: 10px;
+  border-radius: var(--v-r-s); background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 4px 0 var(--bw-gold-d); font: 900 var(--v-t18) var(--bw-head); }
+#app .b2-list li.it.b2-row > .ringb.b2-go:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--bw-gold-d); }
+#app .b2-list li.it.b2-row > .ringb.b2-go .ring { border-color: var(--bw-brown); background: #fff9; }
+#app .b2-acts { display: flex; justify-content: space-between; }
+#app .b2-acts button { min-height: 44px; padding: 0 8px; background: none; border: 0; color: var(--bw-on); font: 800 var(--v-t14) var(--bw-head); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#app .b2-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 12px 2px 0; color: var(--bw-on); font-size: var(--v-t14); font-weight: 600; }
+#app .b2-line b { color: #fff; font-weight: 800; }
+#app .b2-line .v-seed { width: 24px; height: 24px; border-radius: 8px; display: inline-grid; place-items: center; }
+#app .b2-line .v-seed svg, #app .b2-line .ic { width: 16px; height: 16px; }
+#app .b2-line .b2-wx { display: inline-flex; align-items: center; gap: 4px; }
+#app .v-board > .v-lefthd { margin-top: 20px; }
+#app .b2-after { margin-top: 16px; }
+#app .stubrow.b2-after { background: var(--bw-teal-d); border-radius: var(--v-r-l); padding: 10px 12px; }
+#app .stubrow.b2-after .remind { color: #fff; }

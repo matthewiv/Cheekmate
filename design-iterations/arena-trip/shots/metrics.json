@@ -1,0 +1,786 @@
+{
+ "00-current-half-light": {
+  "fold": 774,
+  "firstPack": 1343,
+  "firstPackRing": {
+   "x": 272,
+   "y": 1349,
+   "w": 48,
+   "h": 52,
+   "b": 1401
+  },
+  "firstAnyRing": 963,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3297,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 1083,
+   "firstPackRing": {
+    "x": 272,
+    "y": 1089,
+    "w": 48,
+    "h": 52,
+    "b": 1141
+   },
+   "firstAnyRing": 703,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3297,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "00-current-half-dark": {
+  "fold": 774,
+  "firstPack": 1343,
+  "firstPackRing": {
+   "x": 272,
+   "y": 1349,
+   "w": 48,
+   "h": 52,
+   "b": 1401
+  },
+  "firstAnyRing": 963,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3297,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 1083,
+   "firstPackRing": {
+    "x": 272,
+    "y": 1089,
+    "w": 48,
+    "h": 52,
+    "b": 1141
+   },
+   "firstAnyRing": 703,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3297,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "a1-tight-quest-half-light": {
+  "fold": 774,
+  "firstPack": 678,
+  "firstPackRing": {
+   "x": 272,
+   "y": 684,
+   "w": 48,
+   "h": 52,
+   "b": 736
+  },
+  "firstAnyRing": 678,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3200,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 418,
+   "firstPackRing": {
+    "x": 272,
+    "y": 424,
+    "w": 48,
+    "h": 52,
+    "b": 476
+   },
+   "firstAnyRing": 418,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 4,
+   "ringsAboveFold": 4,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3200,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "a1-tight-quest-half-dark": {
+  "fold": 774,
+  "firstPack": 678,
+  "firstPackRing": {
+   "x": 272,
+   "y": 684,
+   "w": 48,
+   "h": 52,
+   "b": 736
+  },
+  "firstAnyRing": 678,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3200,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 418,
+   "firstPackRing": {
+    "x": 272,
+    "y": 424,
+    "w": 48,
+    "h": 52,
+    "b": 476
+   },
+   "firstAnyRing": 418,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 4,
+   "ringsAboveFold": 4,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3200,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "b1-room-dashboard-half-light": {
+  "fold": 774,
+  "firstPack": 630,
+  "firstPackRing": {
+   "x": 272,
+   "y": 636,
+   "w": 48,
+   "h": 52,
+   "b": 688
+  },
+  "firstAnyRing": 630,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 2,
+  "ringsAboveFold": 2,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3183,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 370,
+   "firstPackRing": {
+    "x": 272,
+    "y": 376,
+    "w": 48,
+    "h": 52,
+    "b": 428
+   },
+   "firstAnyRing": 370,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 5,
+   "ringsAboveFold": 5,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3183,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "b1-room-dashboard-half-dark": {
+  "fold": 774,
+  "firstPack": 630,
+  "firstPackRing": {
+   "x": 272,
+   "y": 636,
+   "w": 48,
+   "h": 52,
+   "b": 688
+  },
+  "firstAnyRing": 630,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 2,
+  "ringsAboveFold": 2,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3183,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 370,
+   "firstPackRing": {
+    "x": 272,
+    "y": 376,
+    "w": 48,
+    "h": 52,
+    "b": 428
+   },
+   "firstAnyRing": 370,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 5,
+   "ringsAboveFold": 5,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3183,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "c3-pull-up-half-light": {
+  "fold": 774,
+  "firstPack": 635,
+  "firstPackRing": {
+   "x": 272,
+   "y": 641,
+   "w": 48,
+   "h": 52,
+   "b": 693
+  },
+  "firstAnyRing": 635,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 2,
+  "ringsAboveFold": 2,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 2957,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 375,
+   "firstPackRing": {
+    "x": 272,
+    "y": 381,
+    "w": 48,
+    "h": 52,
+    "b": 433
+   },
+   "firstAnyRing": 375,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 5,
+   "ringsAboveFold": 5,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 2957,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "c3-pull-up-half-dark": {
+  "fold": 774,
+  "firstPack": 635,
+  "firstPackRing": {
+   "x": 272,
+   "y": 641,
+   "w": 48,
+   "h": 52,
+   "b": 693
+  },
+  "firstAnyRing": 635,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 2,
+  "ringsAboveFold": 2,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 2957,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 375,
+   "firstPackRing": {
+    "x": 272,
+    "y": 381,
+    "w": 48,
+    "h": 52,
+    "b": 433
+   },
+   "firstAnyRing": 375,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 5,
+   "ringsAboveFold": 5,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 2957,
+   "smallTargets": [],
+   "errs": []
+  }
+ }
+}

@@ -1,0 +1,24 @@
+/* C1 · Segments */
+#app .c1-strip { display: grid; gap: 8px; padding: 14px 0 6px; }
+#app .c1-r1 { display: flex; align-items: center; gap: 10px; }
+#app .c1-r1 .v-meter { flex: 1; }
+#app .hero .c1-remind, #app .c1-remind { flex: none; width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; display: grid; place-items: center; border: 0; border-radius: var(--v-r-s); background: #ffffff1f; }
+#app .c1-remind .ic { width: 22px; height: 22px; color: var(--bw-gold); }
+#app .c1-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: var(--bw-on); font-size: var(--v-t14); font-weight: 600; }
+#app .c1-line b { color: #fff; font-weight: 800; }
+#app .c1-line .v-seed { width: 24px; height: 24px; border-radius: 8px; display: inline-grid; place-items: center; }
+#app .c1-line .v-seed svg, #app .c1-line .ic { width: 16px; height: 16px; }
+#app .c1-line .c1-wx { display: inline-flex; align-items: center; gap: 4px; }
+#app .c1-seg { position: sticky; top: calc(var(--v-rmin) + var(--v-safe-t)); z-index: 6; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 8px -16px 10px; padding: 6px 16px; background: var(--bw-teal); }
+#app .c1-seg button { min-height: 44px; border: 0; border-radius: var(--v-r-s); background: #ffffff1f; color: #fff; font: 800 var(--v-t14) var(--bw-head); display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 4px; }
+#app .c1-seg button span { min-width: 22px; padding: 0 6px; border-radius: 999px; background: #ffffff26; font-size: 13px; line-height: 20px; }
+#app .c1-seg button[aria-selected=true] { background: #fff; color: var(--bw-teal-d); box-shadow: 0 3px 0 #0003; }
+#app .c1-seg button[aria-selected=true] span { background: var(--bw-gold); color: var(--bw-brown); }
+#app .v-board details.c1-s:not(.c1-on) { display: none; }
+#app .v-board details.c1-s > summary { display: none; }
+#app .v-board[data-seg] .v-outcta { margin-top: 12px; }
+#app .v-board details.sec.kit > summary, #app details.c1-s details.sec > summary { min-height: 44px; padding-block: 0; }
+#app details.c1-s details.sec > summary .st { font-size: var(--v-t16); }
+#app details.c1-s .list .it .main { min-height: 52px; padding-block: 2px; }
+#app .c1-note { margin-top: 14px; }
+#app .stubrow.c1-note { background: var(--bw-teal-d); border-radius: var(--v-r-l); padding: 10px 12px; }

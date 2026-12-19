@@ -1,0 +1,21 @@
+/* B3 · Snack tray */
+#app .b3-tray { margin: 12px -16px 12px; }
+#app .b3-hd { display: flex; align-items: center; justify-content: space-between; padding: 0 18px; }
+#app .b3-hd h2 { margin: 0; font-size: var(--v-t18); }
+#app .b3-hd button { min-height: 44px; background: none; border: 0; color: var(--bw-on); font: 800 var(--v-t14) var(--bw-head); text-decoration: underline; text-underline-offset: 4px; }
+#app .b3-row { display: flex; gap: 10px; overflow-x: auto; padding: 4px 16px 10px; margin: 0; list-style: none; scroll-snap-type: x mandatory; scrollbar-width: none; }
+#app .b3-row::-webkit-scrollbar { display: none; }
+#app li.b3-tile { flex: none; width: 112px; scroll-snap-align: start; position: relative; display: grid; grid-template-columns: 1fr; justify-items: center; padding: 10px 8px 8px;
+  background: var(--bw-card); border-radius: var(--v-r-m, 16px); box-shadow: 0 4px 0 var(--bw-edge); --ink: var(--bw-cink); --mute: var(--bw-cmute); color: var(--ink); }
+#app li.b3-tile .main { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 0; min-height: 0; width: 100%; background: none; border: 0; color: inherit; }
+#app li.b3-tile .nm { font: 800 var(--v-t14) var(--bw-head); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 96px; display: grid; }
+#app li.b3-tile .sub { font: 600 var(--v-t13, 13px) var(--bw-body); color: var(--bw-cmute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#app li.b3-tile .qty, #app li.b3-tile .more { display: none; }
+#app li.b3-tile .ringb { margin-top: 6px; }
+#app .hero.v-quest.b3-quest { gap: 10px; }
+#app .v-quest-top { display: flex; align-items: center; gap: 12px; }
+#app .v-quest-top > span:nth-child(2) { flex: 1; min-width: 0; display: grid; }
+#app .v-quest-top .a-wx { display: flex; align-items: center; gap: 4px; color: var(--bw-on); font-size: var(--v-t14); }
+#app .v-quest-top .a-wx .ic { width: 16px; height: 16px; }
+#app .hero .a-remind { flex: none; width: 44px; height: 44px; min-height: 44px; margin: 0; padding: 0; justify-content: center; }
+#app .hero .a-remind .ic { width: 22px; height: 22px; color: var(--bw-gold); }

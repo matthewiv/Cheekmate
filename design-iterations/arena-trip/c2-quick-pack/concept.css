@@ -1,0 +1,27 @@
+/* C2 · Quick pack */
+#app .c2-head { display: grid; gap: 8px; padding: 14px 2px 0; }
+#app .c2-head .v-lefthd { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+#app .c2-head .v-lefthd h2 { font-size: var(--v-t22); }
+#app .c2-head .v-lefthd small { color: var(--bw-on); font-size: var(--v-t14); white-space: nowrap; }
+#app details.c2-trip { margin: 8px 0 10px; border-radius: var(--v-r-l); background: var(--bw-teal-d); }
+#app details.c2-trip > summary { min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 0 14px; list-style: none; cursor: pointer; font: 800 var(--v-t16) var(--bw-head); color: #fff; }
+#app details.c2-trip > summary::-webkit-details-marker { display: none; }
+#app details.c2-trip > summary::after { content: "Details"; margin-left: auto; font: 800 var(--v-t14) var(--bw-head); color: var(--bw-on); }
+#app details.c2-trip[open] > summary::after { content: "Hide"; }
+#app .c2-sum { display: flex; align-items: center; gap: 10px; }
+#app .c2-sum .v-seed { width: 28px; height: 28px; border-radius: 9px; display: inline-grid; place-items: center; }
+#app .c2-sum .v-seed svg { width: 18px; height: 18px; }
+#app .c2-body { display: grid; gap: 10px; padding: 0 14px 14px; --ink: #fff; --mute: var(--bw-on); }
+#app .c2-meta { margin: 0; color: var(--bw-on); font-size: var(--v-t14); }
+#app .c2-body .wxl { color: var(--bw-on); margin: 0; display: flex; gap: 6px; align-items: center; font-size: var(--v-t14); }
+#app .c2-body .wxl .ic { width: 18px; height: 18px; }
+#app .c2-body .remind { color: #fff; background: #ffffff14; }
+#app details.c2-pack > summary { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#app details.c2-kit > summary { min-height: 0; padding: 12px 2px 6px; pointer-events: none; }
+#app details.c2-kit > summary::after { display: none; }
+#app details.c2-kit > summary .st { font-size: var(--v-t14); text-transform: none; color: var(--bw-on); gap: 6px; }
+#app details.c2-kit > summary .st .ic, #app details.c2-kit > summary .st svg { width: 18px; height: 18px; }
+#app details.c2-kit > summary .cnt { display: none; }
+#app details.c2-kit > summary :is(.kico, .ki, span[class*=ic]) { transform: scale(.7); }
+#app details.c2-pack .list .it .main { min-height: 52px; }
+#app form.c2-add { margin-top: 12px; }

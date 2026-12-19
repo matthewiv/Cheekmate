@@ -1,0 +1,16 @@
+/* A2 · Flat board */
+#app .a2-head { display: grid; gap: 10px; padding: 14px 2px 4px; }
+#app .a2-head .v-lefthd { margin: 0; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+#app .a2-head .v-lefthd h2 { font-size: var(--v-t22); }
+#app .a2-head .v-lefthd small { color: var(--bw-on); font-size: var(--v-t14); white-space: nowrap; }
+#app .a2-line { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--bw-on); font-size: var(--v-t14); font-weight: 600; flex-wrap: wrap; }
+#app .a2-line .v-seed { width: 24px; height: 24px; border-radius: 8px; display: inline-grid; place-items: center; }
+#app .a2-line .v-seed .ic, #app .a2-line .v-seed svg { width: 16px; height: 16px; }
+#app .a2-line .a2-wx { display: inline-flex; align-items: center; gap: 4px; }
+#app .a2-line .a2-wx .ic { width: 16px; height: 16px; }
+#app .a2-line b { font-weight: 800; color: #fff; }
+#app .v-board > .pf { margin-top: 10px; }
+#app details.sec.a2-pack > summary { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#app .a2-notes { display: grid; gap: 12px; margin: 16px 0; }
+#app .a2-notes .stubrow { background: var(--bw-teal-d); border-radius: var(--v-r-l); padding: 12px 14px; }
+#app .a2-notes .remind { color: #fff; }

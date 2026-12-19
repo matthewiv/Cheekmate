@@ -117,3 +117,93 @@ Then open `http://localhost:8000/design-iterations/arena-trip/` (gallery) or a m
 - `shared/arena.js` namespaces localStorage per mockup (`arena-<id>:`), so no mockup can read or change the real app's data.
 - After changing a concept or the production app, rebuild with `python3 design-iterations/arena-trip/tools/build.py`.
 - Re-measure with `node design-iterations/arena-trip/tools/shoot.js <outdir> <dpr> <ids> [modes] [scenarios]` (needs Playwright).
+
+---
+
+## Arena II: a bolder second exploration
+
+**Brief:** the first Arena's finalists were too close to the current screen and to each other. Arena II reopened composition, component shapes, layering, card treatments, progress indicators and how the board relates to Pip's cage. It kept the Burrow palette, Nunito and Nunito Sans, Pip, the cage art, the scroll collapse and every app function. Gallery: `arena-ii.html`.
+
+### Exploration and elimination
+- **12 concepts in all.** Round 1: 10 independent concepts (`ii-01` … `ii-10`) built as working mockups and captured. Round 2: 3 kept plus 2 hybrids (`ii-03` absorbed `ii-06`'s ring filter; `ii-04` and `ii-07` merged into `ii-11`), so 4 survivors refined and cut to 3. Round 3: the finalists polished through an edge-state sweep, contrast fixes and verification.
+- **Scoring:** your weights (packing 25, character 20, hierarchy 15, brand 15, craft 10, accessibility 10, risk 5). Creative ambition and distinctness was a gate: concepts that read as a restyle of today's cards did not advance.
+
+| Concept | R1 | R2 | Final | Outcome |
+|---|---|---|---|---|
+| 03 Feed Pip deck (+06 rings) | 8.20 | 8.60 | **8.95** | Finalist, recommended |
+| 01 Pinboard | 7.60 | 8.20 | 8.30 | Finalist |
+| 11 Itinerary (04 Boarding pass + 07 Journey line) | 7.50 / 7.60 | 8.10 | 8.10 | Finalist |
+| 05 Bento | 7.60 | 7.70 | | Cut in R2: least ambitious, a dashboard template; its "Up next" tile overlaps the deck |
+| 06 Family rings | 7.70 | | | Merged into the deck |
+| 10 Pip talks you through it | 7.30 | | | Cut: chat rows broke the row layout and doubled Pip's bubble |
+| 02 Underground | 7.20 | | | Cut: chambers still read as dark cards; contrast; edge needs real art |
+| 08 Editorial | 7.20 | | | Cut: loses Burrow's warmth; numeral off the type scale |
+| 09 Open suitcase | 7.00 | | | Cut: cubes ended up as today's cards with tinted headers |
+| Current (approved) | 7.15 | | | Control |
+
+### Finalists
+**Feed Pip deck (`ii-03-feed-deck`), recommended, 8.95.**
+- **Design:**
+  - A fanned deck of item cards under the cage; the top card is the next thing to pack, with a gold "Into Pip's cheeks" button and "Not yet".
+  - A cheek-pouch ring shows progress, and avatar medallions with per-person rings act as the filter.
+  - The full list stays below as an index.
+- **On load:** actionable at 481px.
+- **Strengths:**
+  - The main interaction is feeding Pip.
+  - One decision at a time, with 56px targets.
+  - Deals pack-last items once the main list is done.
+- **Weaknesses:**
+  - One item above the fold.
+  - "Not yet" order is session-only.
+  - The most new component work.
+- **Flags:**
+  - The new skip control.
+  - The people filter shows per-person progress (numbers the current quest card already prints).
+  - Remind moves below the list.
+
+**Pinboard (`ii-01-pinboard`), 8.30.**
+- **Design:**
+  - The cage mesh continues behind the board, and everything is paper pinned to it.
+  - The trip is a cream note with a punched-seed strip (one hole per thing).
+  - People are paper slips, categories are taped notes, and Buy or prep is a yellow sticky.
+- **On load:** 1 full row (701px); 3 rows collapsed.
+- **Strengths:**
+  - The strongest tie between the cage art and the UI.
+  - A pure restyle, so the lowest risk.
+- **Weaknesses:**
+  - About 1° rotations make scanning busier.
+  - The Remind label is shortened.
+  - Add an item moves to the end of the list.
+- **Flags:**
+  - Rotated paper and a mesh texture (CSS only).
+  - The 44px count numeral is outside the type scale.
+
+**Itinerary (`ii-11-itinerary`), 8.10.**
+- **Design:**
+  - A die-cut boarding pass whose barcode is the progress bar.
+  - A route line runs through time stations (Now, Buy by, Night before, destination), with categories as luggage tags.
+- **On load:** 1 full row (686px); 4 rows collapsed.
+- **Strengths:**
+  - The clearest structure: the list is ordered by when you act.
+  - A distinctive signature.
+- **Weaknesses:**
+  - Less about Pip.
+  - Route codes depend on the airport lookup (fallbacks: first three letters, HOME).
+  - The masks need care in production.
+- **Flags:**
+  - Buy or prep moves below To pack.
+  - The 38px route codes are outside the type scale.
+
+### Borrowable
+- Itinerary's time labels in the deck's index.
+- Pinboard's punched-seed strip as a progress indicator.
+- Underground's scalloped bedding edge, if Higgsfield produces a bedding strip.
+
+### Verification (all three finalists)
+- **Parity:** every `data-act` in the control is present in 7 states (half, zero, soon, empty, away, review, lastleft), light and dark.
+- **axe** (wcag2a, wcag2aa, wcag21aa) on `#app`: 0 violations, light and dark (half, away and review states checked).
+- **Layout:** no targets under 44px above the fold; no horizontal overflow; no page errors.
+- **Room:** pixel-identical to the control at rest (y < 372), so Pip, the cage crop and the bedding are unchanged. The board top stays at 380px, so Pip's lower body is still hidden behind it.
+- **Interaction:** packing the first visible item works in each (19 → 21 or 22 packed), with the seed flight and the Undo toast. The deck's "Not yet" deals the next card.
+- **Tools:** `tools/compose_ii.py` builds the `shots/ii-*.webp` images from captures. `tools/shoot.js` now counts any element carrying `data-id` with an `adv` action as an actionable item (for the deck card). `shared/arena.js` gained `split`, `rest` and `icon` helpers, used by every Arena II concept.
+- **Not done:** `tests/test_app.py` was not re-run, because production files are unchanged.

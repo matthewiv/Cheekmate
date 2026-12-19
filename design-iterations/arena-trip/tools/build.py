@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 ARENA = ROOT / 'design-iterations' / 'arena-trip'
 SRC = (ROOT / 'index.html').read_text()
 
-HOOK = ("if(window.ARENA){const H=ARENA.hook({cur,people,esc,fmt,daysTo,addDays,put,getS:()=>S,tIcon,tOf,getPf:()=>pf,render,kGroups,sec,ic});"
+HOOK = ("if(window.ARENA){const H=ARENA.hook({cur,people,esc,fmt,daysTo,addDays,put,getS:()=>S,tIcon,tOf,getPf:()=>pf,render,kGroups,sec,ic,code,pName});"
         "if(H.tripHTML)tripHTML=H.tripHTML(tripHTML);if(H.packHTML)packHTML=H.packHTML(packHTML);"
         "if(H.wxHTML)wxHTML=H.wxHTML(wxHTML);if(H.itemRow)itemRow=H.itemRow(itemRow)}\n")
 

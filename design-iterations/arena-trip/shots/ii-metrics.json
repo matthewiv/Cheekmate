@@ -1,0 +1,1988 @@
+{
+ "ii-01-pinboard-half-light": {
+  "fold": 774,
+  "firstPack": 701,
+  "firstPackRing": {
+   "x": 259,
+   "y": 708,
+   "w": 49,
+   "h": 52,
+   "b": 760
+  },
+  "firstAnyRing": 701,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3369,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 441,
+   "firstPackRing": {
+    "x": 259,
+    "y": 448,
+    "w": 49,
+    "h": 52,
+    "b": 500
+   },
+   "firstAnyRing": 441,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 3,
+   "ringsAboveFold": 3,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3369,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-01-pinboard-half-dark": {
+  "fold": 774,
+  "firstPack": 701,
+  "firstPackRing": {
+   "x": 259,
+   "y": 708,
+   "w": 49,
+   "h": 52,
+   "b": 760
+  },
+  "firstAnyRing": 701,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3369,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 441,
+   "firstPackRing": {
+    "x": 259,
+    "y": 448,
+    "w": 49,
+    "h": 52,
+    "b": 500
+   },
+   "firstAnyRing": 441,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 3,
+   "ringsAboveFold": 3,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3369,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-03-feed-deck-half-light": {
+  "fold": 774,
+  "firstPack": 481,
+  "firstPackRing": {
+   "x": 136,
+   "y": 659,
+   "w": 220,
+   "h": 56,
+   "b": 715
+  },
+  "firstAnyRing": 481,
+  "firstPackName": null,
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3645,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 221,
+   "firstPackRing": {
+    "x": 136,
+    "y": 399,
+    "w": 220,
+    "h": 56,
+    "b": 455
+   },
+   "firstAnyRing": 221,
+   "firstPackName": null,
+   "rowsAboveFold": 1,
+   "ringsAboveFold": 1,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3645,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-03-feed-deck-half-dark": {
+  "fold": 774,
+  "firstPack": 481,
+  "firstPackRing": {
+   "x": 136,
+   "y": 659,
+   "w": 220,
+   "h": 56,
+   "b": 715
+  },
+  "firstAnyRing": 481,
+  "firstPackName": null,
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3645,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 221,
+   "firstPackRing": {
+    "x": 136,
+    "y": 399,
+    "w": 220,
+    "h": 56,
+    "b": 455
+   },
+   "firstAnyRing": 221,
+   "firstPackName": null,
+   "rowsAboveFold": 1,
+   "ringsAboveFold": 1,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3645,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-11-itinerary-half-light": {
+  "fold": 774,
+  "firstPack": 686,
+  "firstPackRing": {
+   "x": 268,
+   "y": 692,
+   "w": 48,
+   "h": 52,
+   "b": 744
+  },
+  "firstAnyRing": 686,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3534,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 426,
+   "firstPackRing": {
+    "x": 268,
+    "y": 432,
+    "w": 48,
+    "h": 52,
+    "b": 484
+   },
+   "firstAnyRing": 426,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 4,
+   "ringsAboveFold": 4,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3534,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-11-itinerary-half-dark": {
+  "fold": 774,
+  "firstPack": 686,
+  "firstPackRing": {
+   "x": 268,
+   "y": 692,
+   "w": 48,
+   "h": 52,
+   "b": 744
+  },
+  "firstAnyRing": 686,
+  "firstPackName": "Pack Toothbrush for Danielle, Ava",
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3534,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 426,
+   "firstPackRing": {
+    "x": 268,
+    "y": 432,
+    "w": 48,
+    "h": 52,
+    "b": 484
+   },
+   "firstAnyRing": 426,
+   "firstPackName": "Pack Toothbrush for Danielle, Ava",
+   "rowsAboveFold": 4,
+   "ringsAboveFold": 4,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3534,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-01-pinboard-soon-light": {
+  "fold": 774,
+  "firstPack": 793,
+  "firstPackRing": {
+   "x": 260,
+   "y": 800,
+   "w": 49,
+   "h": 52,
+   "b": 852
+  },
+  "firstAnyRing": 793,
+  "firstPackName": "Pack Headphones",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3177,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 533,
+   "firstPackRing": {
+    "x": 260,
+    "y": 540,
+    "w": 49,
+    "h": 52,
+    "b": 592
+   },
+   "firstAnyRing": 533,
+   "firstPackName": "Pack Headphones",
+   "rowsAboveFold": 2,
+   "ringsAboveFold": 2,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3177,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-01-pinboard-away-light": {
+  "fold": 774,
+  "firstPack": 859,
+  "firstPackRing": {
+   "x": 260,
+   "y": 866,
+   "w": 49,
+   "h": 52,
+   "b": 918
+  },
+  "firstAnyRing": 859,
+  "firstPackName": "Pack First-aid kit",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 2761,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 599,
+   "firstPackRing": {
+    "x": 260,
+    "y": 606,
+    "w": 49,
+    "h": 52,
+    "b": 658
+   },
+   "firstAnyRing": 599,
+   "firstPackName": "Pack First-aid kit",
+   "rowsAboveFold": 1,
+   "ringsAboveFold": 1,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 2761,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-01-pinboard-empty-light": {
+  "fold": 774,
+  "firstPack": null,
+  "firstPackRing": null,
+  "firstAnyRing": null,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 1385,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": null,
+   "firstPackRing": null,
+   "firstAnyRing": null,
+   "firstPackName": null,
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 1385,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-01-pinboard-lastleft-light": {
+  "fold": 774,
+  "firstPack": 890,
+  "firstPackRing": {
+   "x": 260,
+   "y": 896,
+   "w": 48,
+   "h": 52,
+   "b": 948
+  },
+  "firstAnyRing": 890,
+  "firstPackName": "Pack Phone charger",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 1710,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 630,
+   "firstPackRing": {
+    "x": 260,
+    "y": 636,
+    "w": 48,
+    "h": 52,
+    "b": 688
+   },
+   "firstAnyRing": 630,
+   "firstPackName": "Pack Phone charger",
+   "rowsAboveFold": 2,
+   "ringsAboveFold": 2,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 1710,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-01-pinboard-review-light": {
+  "fold": 774,
+  "firstPack": null,
+  "firstPackRing": null,
+  "firstAnyRing": null,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 4371,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": null,
+   "firstPackRing": null,
+   "firstAnyRing": null,
+   "firstPackName": null,
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 4371,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-03-feed-deck-soon-light": {
+  "fold": 774,
+  "firstPack": 567,
+  "firstPackRing": {
+   "x": 136,
+   "y": 745,
+   "w": 220,
+   "h": 56,
+   "b": 801
+  },
+  "firstAnyRing": 567,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3461,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 307,
+   "firstPackRing": {
+    "x": 136,
+    "y": 485,
+    "w": 220,
+    "h": 56,
+    "b": 541
+   },
+   "firstAnyRing": 307,
+   "firstPackName": null,
+   "rowsAboveFold": 1,
+   "ringsAboveFold": 1,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3461,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-03-feed-deck-away-light": {
+  "fold": 774,
+  "firstPack": 619,
+  "firstPackRing": {
+   "x": 136,
+   "y": 797,
+   "w": 220,
+   "h": 56,
+   "b": 853
+  },
+  "firstAnyRing": 619,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 2975,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 359,
+   "firstPackRing": {
+    "x": 136,
+    "y": 537,
+    "w": 220,
+    "h": 56,
+    "b": 593
+   },
+   "firstAnyRing": 359,
+   "firstPackName": null,
+   "rowsAboveFold": 1,
+   "ringsAboveFold": 1,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 2975,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-03-feed-deck-empty-light": {
+  "fold": 774,
+  "firstPack": null,
+  "firstPackRing": null,
+  "firstAnyRing": null,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 1467,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": null,
+   "firstPackRing": null,
+   "firstAnyRing": null,
+   "firstPackName": null,
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 1467,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-03-feed-deck-lastleft-light": {
+  "fold": 774,
+  "firstPack": 481,
+  "firstPackRing": {
+   "x": 136,
+   "y": 659,
+   "w": 220,
+   "h": 56,
+   "b": 715
+  },
+  "firstAnyRing": 481,
+  "firstPackName": null,
+  "rowsAboveFold": 1,
+  "ringsAboveFold": 1,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 2013,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 221,
+   "firstPackRing": {
+    "x": 136,
+    "y": 399,
+    "w": 220,
+    "h": 56,
+    "b": 455
+   },
+   "firstAnyRing": 221,
+   "firstPackName": null,
+   "rowsAboveFold": 1,
+   "ringsAboveFold": 1,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 2013,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-03-feed-deck-review-light": {
+  "fold": 774,
+  "firstPack": null,
+  "firstPackRing": null,
+  "firstAnyRing": null,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 4258,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": null,
+   "firstPackRing": null,
+   "firstAnyRing": null,
+   "firstPackName": null,
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 4258,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-11-itinerary-soon-light": {
+  "fold": 774,
+  "firstPack": 770,
+  "firstPackRing": {
+   "x": 268,
+   "y": 776,
+   "w": 48,
+   "h": 52,
+   "b": 828
+  },
+  "firstAnyRing": 770,
+  "firstPackName": "Pack Headphones",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 3338,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 510,
+   "firstPackRing": {
+    "x": 268,
+    "y": 516,
+    "w": 48,
+    "h": 52,
+    "b": 568
+   },
+   "firstAnyRing": 510,
+   "firstPackName": "Pack Headphones",
+   "rowsAboveFold": 2,
+   "ringsAboveFold": 2,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 3338,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-11-itinerary-away-light": {
+  "fold": 774,
+  "firstPack": 822,
+  "firstPackRing": {
+   "x": 268,
+   "y": 828,
+   "w": 48,
+   "h": 52,
+   "b": 880
+  },
+  "firstAnyRing": 822,
+  "firstPackName": "Pack First-aid kit",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 2864,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 562,
+   "firstPackRing": {
+    "x": 268,
+    "y": 568,
+    "w": 48,
+    "h": 52,
+    "b": 620
+   },
+   "firstAnyRing": 562,
+   "firstPackName": "Pack First-aid kit",
+   "rowsAboveFold": 2,
+   "ringsAboveFold": 2,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 2864,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-11-itinerary-empty-light": {
+  "fold": 774,
+  "firstPack": null,
+  "firstPackRing": null,
+  "firstAnyRing": null,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 1501,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": null,
+   "firstPackRing": null,
+   "firstAnyRing": null,
+   "firstPackName": null,
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 1501,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-11-itinerary-lastleft-light": {
+  "fold": 774,
+  "firstPack": 889,
+  "firstPackRing": {
+   "x": 268,
+   "y": 895,
+   "w": 48,
+   "h": 52,
+   "b": 947
+  },
+  "firstAnyRing": 889,
+  "firstPackName": "Pack Phone charger",
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 1807,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": 629,
+   "firstPackRing": {
+    "x": 268,
+    "y": 635,
+    "w": 48,
+    "h": 52,
+    "b": 687
+   },
+   "firstAnyRing": 629,
+   "firstPackName": "Pack Phone charger",
+   "rowsAboveFold": 2,
+   "ringsAboveFold": 2,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 1807,
+   "smallTargets": [],
+   "errs": []
+  }
+ },
+ "ii-11-itinerary-review-light": {
+  "fold": 774,
+  "firstPack": null,
+  "firstPackRing": null,
+  "firstAnyRing": null,
+  "firstPackName": null,
+  "rowsAboveFold": 0,
+  "ringsAboveFold": 0,
+  "room": {
+   "x": 0,
+   "y": 0,
+   "w": 390,
+   "h": 380,
+   "b": 380
+  },
+  "arts": [
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   },
+   {
+    "x": -58,
+    "y": 0,
+    "w": 507,
+    "h": 380,
+    "b": 380
+   }
+  ],
+  "pip": {
+   "x": 146,
+   "y": 162,
+   "w": 200,
+   "h": 232,
+   "b": 394
+  },
+  "pipScale": "1.16279",
+  "docH": 4342,
+  "smallTargets": [],
+  "errs": [],
+  "compact": {
+   "fold": 774,
+   "firstPack": null,
+   "firstPackRing": null,
+   "firstAnyRing": null,
+   "firstPackName": null,
+   "rowsAboveFold": 0,
+   "ringsAboveFold": 0,
+   "room": {
+    "x": 0,
+    "y": 0,
+    "w": 390,
+    "h": 120,
+    "b": 120
+   },
+   "arts": [
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    },
+    {
+     "x": -58,
+     "y": -260,
+     "w": 507,
+     "h": 380,
+     "b": 120
+    }
+   ],
+   "pip": {
+    "x": 15,
+    "y": 18,
+    "w": 74,
+    "h": 86,
+    "b": 104
+   },
+   "pipScale": "0.430233",
+   "docH": 4342,
+   "smallTargets": [],
+   "errs": []
+  }
+ }
+}

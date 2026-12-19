@@ -1,0 +1,47 @@
+/* II-02 · Underground. Only palette teals, cream and gold. The scallop is CSS radial gradients (no new artwork). */
+body[data-view=trip] #app .v-board.ug-board { --s1: var(--bw-teal); --s2: color-mix(in srgb, var(--bw-teal) 82%, #000); --s3: color-mix(in srgb, var(--bw-teal) 66%, #000);
+  background: linear-gradient(180deg, var(--s1) 0 420px, var(--s2) 420px 1100px, var(--s3) 1100px); border-radius: 0; padding-top: 18px; position: relative; }
+body[data-view=trip] #app .v-board.ug-board::before { content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 28px; pointer-events: none;
+  background: radial-gradient(circle at 14px 0, transparent 13px, var(--s1) 14px) 0 14px / 28px 14px repeat-x; }
+body[data-view=trip] #app .v-board.ug-board::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background-image: radial-gradient(circle, #ffffff14 1.5px, transparent 2px), radial-gradient(circle, #00000018 2px, transparent 2.5px); background-size: 37px 41px, 53px 47px; background-position: 0 0, 19px 23px; }
+.ug { position: relative; z-index: 1; display: grid; gap: 18px; color: var(--bw-on); }
+.ug-kick { margin: 0; display: flex; gap: 8px; align-items: center; font: 800 var(--v-t14) var(--bw-head); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--bw-on) 78%, transparent); }
+.ug-kick .ic { width: 18px; height: 18px; }
+.ug-big { margin: 4px 0 12px; font: 900 var(--v-t32) var(--bw-head); line-height: 1.05; color: #fff8ea; }
+.ug-trail { display: flex; flex-wrap: wrap; gap: 6px; padding: 12px 14px; border-radius: 999px; background: #0000002e; box-shadow: inset 0 3px 6px #0004; }
+.ug-trail i { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: #ffffff26; rotate: 20deg; }
+.ug-trail i:nth-child(even) { rotate: -20deg; }
+.ug-trail i.on { background: var(--bw-gold); box-shadow: 0 1px 0 var(--bw-gold-d); }
+.ug-cap { margin: 8px 0 0; font: 700 var(--v-t14) var(--bw-body); color: color-mix(in srgb, var(--bw-on) 82%, transparent); }
+.ug-cap b { color: var(--bw-gold); }
+.ug-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 10px; font: 700 var(--v-t14) var(--bw-body); color: var(--bw-on); }
+.ug-meta > span { display: inline-flex; gap: 6px; align-items: center; } .ug-meta .ic { width: 18px; height: 18px; }
+body[data-view=trip] #app .ug-meta .remind { width: auto; margin: 0; min-height: 44px; padding: 0 14px; border-radius: 999px; background: #0000002e; color: var(--bw-on); box-shadow: none; }
+body[data-view=trip] #app .ug-trip { margin: 0; }
+body[data-view=trip] #app .pf.ug-pf button { background: #0000002e; color: var(--bw-on); box-shadow: none; }
+body[data-view=trip] #app .pf.ug-pf button[aria-pressed=true] { background: var(--bw-gold); color: var(--bw-brown); }
+/* the tunnel: one winding dashed path down the left, chambers hang off it */
+.ug-tunnel { position: relative; display: grid; gap: 22px; padding-left: 22px; }
+.ug-tunnel::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 14px; border-radius: 10px; background: #00000030; box-shadow: inset 0 2px 4px #0005; }
+body[data-view=trip] #app .ug-pack { display: grid; gap: 22px; }
+body[data-view=trip] #app .ug-pack > form.add { margin: 0; }
+body[data-view=trip] #app details.sec.ug-ch { position: relative; margin: 0; padding: 14px 10px 8px; background: #0000002a; box-shadow: inset 0 6px 14px #0006, inset 0 -2px 0 #ffffff12; color: var(--bw-on);
+  border-radius: 46px 30px 40px 26px / 30px 40px 28px 44px; --ink: var(--bw-on); --mute: color-mix(in srgb, var(--bw-on) 75%, transparent); }
+body[data-view=trip] #app details.sec.ug-ch[data-shape="1"] { border-radius: 30px 48px 26px 42px / 42px 26px 44px 30px; }
+body[data-view=trip] #app details.sec.ug-ch[data-shape="2"] { border-radius: 40px 34px 50px 28px / 28px 46px 30px 40px; }
+body[data-view=trip] #app details.sec.ug-ch::before { content: ""; position: absolute; left: -22px; top: 26px; width: 22px; height: 12px; background: #00000030; }
+body[data-view=trip] #app details.sec.ug-ch > summary .st { color: #fff8ea; }
+body[data-view=trip] #app details.sec.ug-ch > summary .cnt { background: #ffffff22; color: var(--bw-on); }
+body[data-view=trip] #app details.sec.ug-ch > summary::after { filter: invert(1); }
+body[data-view=trip] #app .ug .list { background: none; box-shadow: none; }
+body[data-view=trip] #app .ug .list .it { background: none; }
+body[data-view=trip] #app .ug .list .it .nm, body[data-view=trip] #app .ug .list .it .nm .sub { color: var(--bw-on); }
+body[data-view=trip] #app .ug .list .it .nm .sub { opacity: .78; }
+body[data-view=trip] #app .ug .list .it::before, body[data-view=trip] #app .ug .list .it::after { border-color: #ffffff1a; background: #ffffff1a; }
+body[data-view=trip] #app .ug .ring { border-color: var(--bw-gold); background: #00000022; }
+body[data-view=trip] #app .ug .more .ic { color: var(--bw-on); }
+body[data-view=trip] #app details.sec.ug-pantry { background: color-mix(in srgb, var(--bw-gold) 22%, #0000002a); }
+body[data-view=trip] #app details.sec.ug-pantry .note, body[data-view=trip] #app details.sec.ug-pantry .copy { color: var(--bw-on); }
+body[data-view=trip] #app .wxp.ug-wxp { margin: 0; }
+body[data-view=trip] #app .v-board .list .it { flex-wrap: nowrap; } body[data-view=trip] #app .v-board .list .it > .main { min-width: 0; }

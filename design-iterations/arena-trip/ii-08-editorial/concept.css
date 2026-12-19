@@ -1,0 +1,27 @@
+body[data-view=trip] #app .v-board.ed-board { background: var(--bw-cream); color: var(--bw-cink); --ink: var(--bw-cink); --mute: var(--bw-cmute); border-radius: 0; }
+.ed { display: grid; gap: 18px; padding-left: 26px; position: relative; }
+.ed::before { content: "Pip’s packing list"; position: absolute; left: -4px; top: 0; writing-mode: vertical-rl; rotate: 180deg; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .2em; text-transform: uppercase; color: light-dark(var(--bw-teal), #8fd6d2); }
+.ed-kick { margin: 0; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .14em; text-transform: uppercase; color: var(--bw-cmute); }
+.ed-h { margin: 4px 0 0; display: flex; align-items: flex-start; gap: 12px; }
+.ed-h b { font: 900 104px/0.8 var(--bw-head); color: light-dark(var(--bw-teal), #8fd6d2); letter-spacing: -.05em; }
+.ed-h span { font: 800 var(--v-t22) var(--bw-head); color: var(--bw-cink); line-height: 1.15; padding-top: 6px; }
+.ed-rule { height: 4px; background: color-mix(in srgb, var(--bw-cink) 12%, transparent); margin-top: 16px; } .ed-rule i { display: block; height: 100%; background: var(--bw-gold-d); }
+.ed-dek { margin: 10px 0 0; font: 600 var(--v-t16) var(--bw-body); color: var(--bw-cmute); line-height: 1.45; }
+body[data-view=trip] #app .ed .pf button { background: none; box-shadow: none; border: 1.5px solid color-mix(in srgb, var(--bw-cink) 22%, transparent); color: var(--bw-cink); }
+body[data-view=trip] #app .ed .pf button[aria-pressed=true] { background: var(--bw-cink); color: #fff8ea; border-color: var(--bw-cink); }
+body[data-view=trip] #app .ed-trip { margin: 0; }
+body[data-view=trip] #app .ed-pack { display: grid; gap: 22px; }
+body[data-view=trip] #app .ed details.sec { margin: 0; background: none; box-shadow: none; padding: 0; }
+body[data-view=trip] #app .ed details.sec > summary { border-top: 3px solid var(--bw-cink); padding-top: 8px; min-height: 44px; }
+body[data-view=trip] #app .ed details.sec > summary .badge { display: none; }
+body[data-view=trip] #app .ed details.sec > summary .st { font: 900 var(--v-t14) var(--bw-head); letter-spacing: .16em; text-transform: uppercase; color: var(--bw-cink); }
+body[data-view=trip] #app .ed details.sec > summary .cnt { background: none; color: var(--bw-cmute); font-weight: 800; }
+body[data-view=trip] #app .ed .list { background: none; box-shadow: none; border-radius: 0; }
+body[data-view=trip] #app .ed .list .it { background: none; border-bottom: 1px solid color-mix(in srgb, var(--bw-cink) 14%, transparent); }
+body[data-view=trip] #app .ed .list .it::before, body[data-view=trip] #app .ed .list .it::after { display: none; }
+body[data-view=trip] #app .ed .list .it .main .badge { display: none; }
+body[data-view=trip] #app .ed-pack .list .it .main::before { content: var(--n, ""); font: 800 var(--v-t13) var(--bw-head); color: light-dark(var(--bw-teal), #8fd6d2); width: 26px; flex: none; }
+body[data-view=trip] #app .ed .list .it .nm { font-size: var(--v-t18); color: var(--bw-cink); }
+body[data-view=trip] #app .ed .ring { border: 2px solid var(--bw-cink); background: none; box-shadow: none; }
+body[data-view=trip] #app .ed-rem .remind { width: 100%; }
+body[data-view=trip] #app .v-board .list .it { flex-wrap: nowrap; } body[data-view=trip] #app .v-board .list .it > .main { min-width: 0; }

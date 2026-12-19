@@ -75,6 +75,41 @@
     },
     /* parse an HTML string, let fn rearrange it, serialise it back */
     dom(html, fn){ const tp = document.createElement('template'); tp.innerHTML = html; fn(tp.content); const d = document.createElement('div'); d.appendChild(tp.content); return d.innerHTML; },
+
+    /* Arena II: split the real Trip markup into named parts so a concept can recompose the screen.
+       Every part is the app's own node (real data-act buttons). ARENA.rest() returns whatever a concept did not place,
+       so nothing the app renders can go missing. */
+    split(R){
+      const B = R.querySelector('.v-board'), q = B && B.querySelector('.v-quest');
+      const P = { R, B, sb: R.querySelector('.scenebar'), q, t: ARENA.api.cur() };
+      if (!B) return P;
+      P.people = ARENA.api.people(P.t);
+      P.top = q && q.querySelector('.v-quest-top'); P.seed = P.top && P.top.querySelector('.v-seed');
+      P.title = P.top ? P.top.querySelector('b').textContent : ''; P.sub = P.top ? P.top.querySelector('small').textContent : '';
+      [P.dest, P.when] = P.title.split(' · ');
+      P.wx = q && q.querySelector('.wxl'); P.meter = q && q.querySelector('.v-meter');
+      P.stubs = q ? [...q.querySelectorAll('.stubrow')].filter(s => s.textContent.trim() || s.querySelector('button')) : [];
+      P.tripActs = P.stubs.filter(s => s.querySelector('.awayb, .phase, .fcall'));
+      P.remind = q && q.querySelector('.remind');
+      P.hd = B.querySelector(':scope > .v-lefthd'); P.left = P.hd ? P.hd.querySelector('h2').textContent : ''; P.later = P.hd && P.hd.querySelector('small') ? P.hd.querySelector('small').textContent : '';
+      P.pf = B.querySelector(':scope > .pf'); P.wxp = B.querySelector(':scope > .wxp'); P.vleave = B.querySelector('.v-outcta');
+      P.sec = {}; for (const k of ['get','pack','last','packed','buynext']) P.sec[k] = B.querySelector(`details.sec[data-fold=${k}]`);
+      P.add = P.sec.pack && P.sec.pack.querySelector('form.add');
+      P.kits = P.sec.pack ? [...P.sec.pack.querySelectorAll('details.sec[data-fold^=trip-kit-]')] : [];
+      P.toPackRows = P.sec.pack ? [...P.sec.pack.querySelectorAll('li.it[data-id]')] : [];
+      const mt = P.meter && P.meter.textContent.match(/(\d+) \/ (\d+)/); P.md = mt ? +mt[1] : 0; P.mt = mt ? +mt[2] : 0;
+      P.pct = P.meter ? +P.meter.getAttribute('aria-valuenow') : 0;
+      P.nLeft = (P.left.match(/^\d+/) || ['0'])[0] * 1;
+      P.review = P.t && P.t.phase === 'review';
+      const pl = q && q.querySelector('.ppl'); P.ppl = pl ? pl.textContent.split(' · ').map(x => { const m = x.match(/^(.*) (\d+)\/(\d+)$/); return m && { name: m[1], d: +m[2], n: +m[3] }; }).filter(Boolean) : [];
+      P.from = P.t && (P.t.from || ''); P.days = P.t ? ARENA.api.daysTo(P.t.start) : 0;
+      return P;
+    },
+    rest(P){ const box = document.createElement('div'); box.className = 'arena-rest';
+      if (P.q && !P.q.querySelector('button, .v-meter, .wxl')) P.q.remove();
+      if (P.hd && !P.hd.isConnected) {}
+      [...P.B.children].forEach(c => box.append(c)); return box; },
+    icon(name, cls = ''){ return `<span class="ic ms ${cls}" aria-hidden="true"><svg class="mi"><use href="#m-${name}"/></svg></span>`; },
     /* drop a section's header (when the board heading already says it) without leaving a hidden focus stop:
        the <details> becomes a plain <div> with the same data-fold and classes */
     unwrap(sec){ if (!sec) return null; const d = document.createElement('div'); d.className = sec.className + ' arena-open'; d.dataset.fold = sec.dataset.fold;

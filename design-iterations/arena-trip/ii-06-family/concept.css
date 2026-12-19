@@ -1,0 +1,18 @@
+.fm { display: grid; gap: 14px; }
+.fm-kick { margin: 0; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .08em; text-transform: uppercase; color: var(--bw-on); opacity: .85; }
+.fm-h { margin: 2px 0 0; font: 900 var(--v-t27) var(--bw-head); font-size: 27.3px; color: #fff8ea; }
+body[data-view=trip] #app .pf.fm-pf { display: flex; gap: 4px; overflow-x: auto; margin: 0 -16px; padding: 6px 12px 4px; scrollbar-width: none; align-items: flex-start; }
+body[data-view=trip] #app .pf.fm-pf button { flex: 0 0 auto; width: 74px; min-height: 0; height: auto; padding: 0; background: none; box-shadow: none; border: 0; display: grid; justify-items: center; gap: 4px; color: var(--bw-on); }
+.fm-med { position: relative; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; transition: transform var(--bw-t-ui, .2s);
+  background: radial-gradient(closest-side, var(--bw-cream) 80%, transparent 81%), conic-gradient(from -90deg, var(--bw-gold) calc(var(--p) * 1turn), #ffffff30 0); }
+.fm-ini { font: 900 var(--v-t28) var(--bw-head); color: light-dark(var(--bw-teal), #8fd6d2); } .fm-med .ic { width: 28px; height: 28px; color: light-dark(var(--bw-teal), #8fd6d2); }
+.fm-nm { font: 800 var(--v-t14) var(--bw-head); } .fm-n { font: 700 var(--v-t13) var(--bw-body); opacity: .85; }
+body[data-view=trip] #app .pf.fm-pf button[aria-pressed=true] .fm-med { transform: scale(1.12); box-shadow: 0 0 0 3px var(--bw-teal), 0 0 0 6px var(--bw-gold); }
+body[data-view=trip] #app .pf.fm-pf button[aria-pressed=true] .fm-nm { color: var(--bw-gold); }
+.fm-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font: 700 var(--v-t14) var(--bw-body); color: var(--bw-on); }
+.fm-meta > span { display: inline-flex; gap: 6px; align-items: center; } .fm-meta .ic { width: 18px; height: 18px; }
+body[data-view=trip] #app .fm-meta .remind { width: auto; margin: 0 0 0 auto; min-height: 44px; padding: 0 14px; }
+body[data-view=trip] #app .fm-trip { margin: 0; }
+body[data-view=trip] #app .fm-pack { display: grid; gap: 14px; }
+body[data-view=trip] #app .fm .list .it .nm .sub { display: inline-flex; gap: 4px; }
+body[data-view=trip] #app .v-board .list .it { flex-wrap: nowrap; } body[data-view=trip] #app .v-board .list .it > .main { min-width: 0; }

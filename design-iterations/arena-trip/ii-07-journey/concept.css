@@ -1,0 +1,21 @@
+.jr { display: grid; gap: 14px; color: var(--bw-on); }
+.jr-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; align-items: end; }
+.jr-num { display: flex; align-items: flex-end; gap: 8px; }
+.jr-num b { font: 900 96px/0.8 var(--bw-head); color: var(--bw-gold); letter-spacing: -.04em; }
+.jr-num span { font: 900 var(--v-t22) var(--bw-head); color: #fff8ea; line-height: 1.05; padding-bottom: 2px; } .jr-num small { display: block; font: 700 var(--v-t14) var(--bw-body); color: var(--bw-on); opacity: .85; }
+.jr-side { text-align: right; font: 700 var(--v-t14) var(--bw-body); } .jr-side p { margin: 2px 0; display: flex; justify-content: flex-end; gap: 6px; align-items: center; } .jr-side .ic { width: 16px; height: 16px; }
+.jr-bar { grid-column: 1 / -1; height: 10px; border-radius: 10px; background: #0003; margin-top: 10px; overflow: hidden; } .jr-bar i { display: block; height: 100%; background: var(--bw-gold); border-radius: 10px; }
+.jr-cap { grid-column: 1 / -1; margin: 0; font: 700 var(--v-t13) var(--bw-body); opacity: .85; }
+body[data-view=trip] #app .jr-trip { margin: 0; }
+.jr-line { list-style: none; margin: 4px 0 0; padding: 0 0 0 30px; position: relative; display: grid; gap: 20px; }
+.jr-line::before { content: ""; position: absolute; left: 9px; top: 10px; bottom: 30px; width: 8px; border-radius: 8px; background: linear-gradient(var(--bw-gold) 0 90px, #ffffff40 90px); }
+.jr-stop { position: relative; }
+.jr-stop::before { content: ""; position: absolute; left: -30px; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--bw-teal); border: 5px solid #ffffff60; box-sizing: border-box; }
+.jr-stop.now::before { background: var(--bw-gold); border-color: var(--bw-cream); box-shadow: 0 0 0 6px #ffd15c40; }
+.jr-stop.end::before { border-radius: 6px; background: var(--bw-cream); border-color: var(--bw-cream); }
+.jr-when { margin: 0; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .1em; text-transform: uppercase; color: var(--bw-gold); }
+.jr-t { margin: 0 0 8px; font: 900 var(--v-t22) var(--bw-head); color: #fff8ea; }
+body[data-view=trip] #app .jr-pack { display: grid; gap: 12px; }
+body[data-view=trip] #app .jr-stop > details.sec { margin: 0; } body[data-view=trip] #app .jr-stop > details.sec > summary .st { display: none; }
+body[data-view=trip] #app .jr-stop .remind, body[data-view=trip] #app .jr-stop .v-outcta { width: 100%; margin: 0 0 10px; }
+body[data-view=trip] #app .v-board .list .it { flex-wrap: nowrap; } body[data-view=trip] #app .v-board .list .it > .main { min-width: 0; }

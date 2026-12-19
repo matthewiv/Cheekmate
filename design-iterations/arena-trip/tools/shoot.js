@@ -17,9 +17,9 @@ const measure = () => {
   const tabs = document.getElementById('tabs'), fold = tabs ? Math.round(tabs.getBoundingClientRect().top) : innerHeight;
   const vis = e => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.visibility !== 'hidden' && !e.closest('[hidden]') && !e.closest('details:not([open]) > :not(summary)'); };
   const rings = [...document.querySelectorAll('#app [data-act=adv]')].filter(vis);
-  const T = window.ARENA && ARENA.api && ARENA.api.cur(); const stage = b => { const li = b.closest('li[data-id]'); const it = T && li && T.items.find(i => i.id === li.dataset.id); return it ? it.stage : null; };
-  const pack = rings.filter(b => stage(b) === 'pack');
-  const rowOf = b => b.closest('li') || b;
+  const T = window.ARENA && ARENA.api && ARENA.api.cur(); const stage = b => { const li = b.closest('[data-id]'); const it = T && li && T.items.find(i => i.id === li.dataset.id); return it ? it.stage : null; };
+  const pack = rings.filter(b => stage(b) === 'pack').sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top);
+  const rowOf = b => b.closest('li, [data-id]') || b;
   const full = pack.filter(b => { const r = rowOf(b).getBoundingClientRect(); return r.top >= 0 && r.bottom <= fold; });
   const tapHit = pack.filter(b => { const r = b.getBoundingClientRect(); return r.top >= 0 && r.bottom <= fold; });
   const small = [...document.querySelectorAll('#app button, #app [role=button], #app summary, #app input, #app select, header button, #tabs button')].filter(vis)

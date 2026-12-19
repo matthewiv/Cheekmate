@@ -1,0 +1,68 @@
+/* II-01 · Pinboard. Paper = cream sheet token; pins = the postcard prop's red pin; mesh = the cage wire continued in teal. */
+body[data-view=trip] #app .v-board.pb-board { background-color: var(--bw-teal);
+  background-image: repeating-linear-gradient(90deg, #ffffff10 0 2px, transparent 2px 28px), repeating-linear-gradient(0deg, #ffffff10 0 2px, transparent 2px 28px); padding-top: 10px; }
+.pb { display: grid; gap: 16px; }
+.pb-pin { position: absolute; top: -6px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #ef6f5a; box-shadow: 0 3px 0 #b9493a, inset -3px -3px 0 #0001; z-index: 2; }
+.pb-hero { position: relative; background: var(--bw-cream); color: var(--bw-cink); border-radius: 6px 6px 10px 6px; padding: 14px 16px 12px; rotate: -1.2deg; margin: 6px 4px 0;
+  box-shadow: 0 5px 0 #0002, 0 14px 22px -14px #0007; --ink: var(--bw-cink); }
+.pb-kicker { display: flex; align-items: center; gap: 8px; margin: 0; font: 800 var(--v-t14) var(--bw-head); color: var(--bw-cmute); text-transform: uppercase; letter-spacing: .06em; }
+.pb-kicker .v-seed { width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center; }
+.pb-kicker .v-seed svg { width: 16px; height: 16px; }
+.pb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.pb-count { margin: 0; font: 900 var(--v-t28) var(--bw-head); color: var(--bw-cink); }
+.pb-count b { font-size: 44px; line-height: 1; color: light-dark(var(--bw-teal), #8fd6d2); margin-right: 4px; }
+.pb-holes { display: grid; grid-template-columns: repeat(19, 1fr); gap: 5px 5px; padding: 9px 10px; border-radius: 8px; background: var(--bw-seed); }
+.pb-holes i { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--bw-cink) 14%, transparent); box-shadow: inset 0 2px 0 #0002; }
+.pb-holes i.on { background: var(--bw-gold); box-shadow: inset 0 -2px 0 var(--bw-gold-d); }
+.pb-cap { margin: 8px 0 0; font: 600 var(--v-t13) var(--bw-body); color: var(--bw-cmute); display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; } .pb-cap b { color: var(--bw-cink); }
+.pb-wx { display: inline-flex; align-items: center; gap: 4px; } .pb-wx .ic { width: 15px; height: 15px; color: light-dark(var(--bw-teal), #8fd6d2); }
+.pb-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 2px dashed color-mix(in srgb, var(--bw-cink) 18%, transparent); }
+.pb-chip { display: inline-flex; align-items: center; gap: 6px; font: 700 var(--v-t14) var(--bw-body); color: var(--bw-cink); }
+.pb-chip .ic { width: 18px; height: 18px; color: light-dark(var(--bw-teal), #8fd6d2); }
+body[data-view=trip] #app .pb-hero .remind.pb-stamp { flex: none; width: auto; margin: 0; min-height: 44px; padding: 0 12px; border: 2px dashed light-dark(var(--bw-teal), #8fd6d2); border-radius: 10px; background: none; color: light-dark(var(--bw-teal), #8fd6d2); font: 800 var(--v-t14) var(--bw-head); rotate: 2deg; }
+body[data-view=trip] #app .pb-hero .remind.pb-stamp .ic { color: light-dark(var(--bw-teal), #8fd6d2); }
+body[data-view=trip] #app .pb-trip { margin: 0; }
+/* people filter: index-card tabs */
+body[data-view=trip] #app .pf.pb-tabs { margin: 0 -16px; padding: 4px 16px 0; gap: 8px; }
+body[data-view=trip] #app .pf.pb-tabs button { min-height: 44px; border-radius: 3px; background: color-mix(in srgb, var(--bw-cream) 70%, var(--bw-teal)); color: var(--bw-cink); box-shadow: 0 2px 0 #0002; padding: 0 14px; rotate: -1deg; }
+body[data-view=trip] #app .pf.pb-tabs button:nth-child(even) { rotate: 1.2deg; }
+body[data-view=trip] #app .pf.pb-tabs button[aria-pressed=true] { background: var(--bw-gold); color: var(--bw-brown); }
+/* notes */
+body[data-view=trip] #app .pb-pack { display: grid; gap: 22px; padding-top: 6px; --ink: var(--bw-cink); --mute: var(--bw-cmute); color: var(--bw-cink); }
+body[data-view=trip] #app .pb-pack > form.add { margin: 0; box-shadow: none; border: 2px solid color-mix(in srgb, var(--bw-cink) 12%, transparent); }
+body[data-view=trip] #app details.sec.pb-note { position: relative; margin: 0; padding: 12px 12px 8px; background: #fffdf7; border-radius: 4px; rotate: var(--r, 0deg); box-shadow: 0 3px 0 #0001, 0 10px 16px -12px #0006; color: var(--bw-cink);
+ }
+body[data-view=trip] #app details.sec.pb-note, body[data-view=trip] #app details.sec.pb-last { background-color: light-dark(#fffdf7, #24403f); }
+body[data-view=trip] #app details.sec.pb-note::before { content: ""; position: absolute; top: -10px; left: 50%; width: 84px; height: 22px; margin-left: -42px; background: color-mix(in srgb, var(--bw-gold) 45%, #fff8); rotate: -3deg; border-radius: 2px; opacity: .85; }
+body[data-view=trip] #app details.sec.pb-note > summary .st { color: var(--bw-cink); font-size: var(--v-t18); }
+body[data-view=trip] #app details.sec.pb-note > summary .cnt { background: var(--bw-teal); color: #fff; }
+body[data-view=trip] #app details.sec.pb-note > summary::after { filter: none; background-color: color-mix(in srgb, var(--bw-cink) 10%, transparent); }
+body[data-view=trip] #app .pb .list { background: none; box-shadow: none; border-radius: 0; }
+body[data-view=trip] #app .pb .list .it { background: none; min-height: 64px; }
+body[data-view=trip] #app .pb .list .it::before, body[data-view=trip] #app .pb .list .it::after { display: none; }
+body[data-view=trip] #app .pb .ring { border-radius: 46% 54% 50% 50% / 52% 48% 52% 48%; border-width: 2.5px; border-color: var(--bw-teal); }
+body[data-view=trip] #app .pb .it.done .nm { text-decoration: line-through; text-decoration-color: var(--bw-gold); text-decoration-thickness: 6px; }
+
+body[data-view=trip] #app details.sec.pb-sticky { margin: 0; padding: 14px 12px 8px; background: #ffe2a8; color: var(--bw-brown); border-radius: 2px 2px 18px 2px; rotate: 1deg; box-shadow: 0 4px 0 #0002; --ink: var(--bw-brown); --mute: #6b4a26; }
+body[data-view=trip] #app details.sec.pb-sticky > summary .st, body[data-view=trip] #app details.sec.pb-sticky .note { color: var(--bw-brown); }
+body[data-view=trip] #app .wxp.pb-postcard { margin: 0; rotate: -.8deg; border-radius: 6px; background: var(--bw-cream); position: relative; }
+body[data-view=trip] #app .wxp.pb-postcard::after { content: ""; position: absolute; top: 12px; right: 12px; width: 40px; height: 48px; border: 3px dotted var(--bw-teal); border-radius: 4px; opacity: .5; }
+body[data-view=trip] #app .pb .list .it + .it { border-top: 2px dashed color-mix(in srgb, var(--bw-cink) 12%, transparent); }
+body[data-view=trip] #app .pb-pack > form.add { background: var(--bw-cream); border-radius: 4px; rotate: -.5deg; }
+body[data-view=trip] #app .v-board .list .it { flex-wrap: nowrap; } body[data-view=trip] #app .v-board .list .it > .main { min-width: 0; }
+/* round 3: paper slips tuck under the note's bottom edge; tighter stack so a whole first row clears the fold */
+.pb { gap: 12px; }
+.pb-hero { padding: 12px 16px 22px; }
+.pb-holes { padding: 7px 9px; gap: 4px 5px; }
+body[data-view=trip] #app .pf.pb-tabs { margin-top: -24px; position: relative; z-index: 1; padding-top: 0; }
+body[data-view=trip] #app .pb-pack { padding-top: 4px; gap: 20px; }
+body[data-view=trip] #app details.sec.pb-note { padding-top: 8px; }
+body[data-view=trip] #app .v-board .list .it > .main { overflow: hidden; } body[data-view=trip] #app .v-board .list .it .nm { min-width: 0; flex: 1 1 auto; overflow: hidden; } body[data-view=trip] #app .v-board .list .it .nm .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } body[data-view=trip] #app .v-board .list .it .qty { flex: none; }
+body[data-view=trip] #app .pf.pb-tabs { margin-top: 0; }
+body[data-view=trip] #app .pb-hero + .pf.pb-tabs { margin-top: -24px; }
+body[data-view=trip] #app .pb .v-outcta { margin: 0; width: 100%; }
+/* round 3 contrast: the sticky note is always yellow paper with brown ink, in both modes */
+body[data-view=trip] #app details.sec.pb-sticky .nm, body[data-view=trip] #app details.sec.pb-sticky .copy, body[data-view=trip] #app details.sec.pb-sticky > summary .st { color: #4a2e10; }
+body[data-view=trip] #app details.sec.pb-sticky .nm .sub, body[data-view=trip] #app details.sec.pb-sticky .note { color: #6b4a26; }
+body[data-view=trip] #app details.sec.pb-sticky .copy { text-decoration: underline; background: none; }
+body[data-view=trip] #app details.sec.pb-sticky .ring { border-color: #6b4a26; } body[data-view=trip] #app details.sec.pb-sticky .more .ic { color: #4a2e10; }

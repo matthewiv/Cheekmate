@@ -1,0 +1,42 @@
+.fd { display: grid; gap: 16px; }
+.fd-head { display: grid; grid-template-columns: 84px 1fr; gap: 14px; align-items: center; color: var(--bw-on); }
+.fd-pouch { position: relative; display: grid; place-content: center; text-align: center; width: 84px; height: 84px; border-radius: 50%;
+  background: radial-gradient(closest-side, var(--bw-teal) 72%, transparent 73% 100%), conic-gradient(var(--bw-gold) calc(var(--p) * 1turn), #ffffff2a 0); }
+.fd-pouch b { font: 900 var(--v-t28) var(--bw-head); color: #fff8ea; line-height: 1; } .fd-pouch small { font: 700 var(--v-t13) var(--bw-body); color: var(--bw-on); opacity: .85; }
+.fd-pouch::after { content: ""; position: absolute; right: -2px; top: 6px; width: 20px; height: 12px; border-radius: 50%; background: #f9a8a8; opacity: .9; }
+.fd-kick { margin: 0; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .08em; text-transform: uppercase; opacity: .82; }
+.fd-h { margin: 2px 0; font: 900 var(--v-t22) var(--bw-head); color: #fff8ea; }
+.fd-sub { margin: 0; font: 600 var(--v-t14) var(--bw-body); opacity: .85; }
+body[data-view=trip] #app .fd-trip { margin: 0; }
+.fd-deck { position: relative; padding: 12px 0 18px; }
+.fd-back { position: absolute; left: 22px; right: 22px; top: 0; bottom: 0; border-radius: 28px; background: color-mix(in srgb, var(--bw-cream) 55%, var(--bw-teal)); rotate: 3deg; }
+.fd-back.b1 { left: 12px; right: 12px; top: 6px; rotate: -2.5deg; background: color-mix(in srgb, var(--bw-cream) 80%, var(--bw-teal)); }
+.fd-card { position: relative; background: var(--bw-cream); color: var(--bw-cink); border-radius: 28px; padding: 18px 18px 16px; box-shadow: 0 6px 0 #0002, 0 20px 30px -20px #000a; text-align: center; }
+.fd-cat { display: flex; justify-content: space-between; margin: 0 40px 0 0; font: 800 var(--v-t13) var(--bw-head); letter-spacing: .08em; text-transform: uppercase; color: var(--bw-cmute); }
+.fd-ico .badge { width: 72px; height: 72px; margin: 8px auto 6px; border-radius: 24px; display: grid; place-items: center; } .fd-ico .badge .ic { width: 40px; height: 40px; }
+.fd-name { margin: 0; font: 900 var(--v-t28) var(--bw-head); color: var(--bw-cink); } .fd-who { margin: 2px 0 14px; font: 700 var(--v-t16) var(--bw-body); color: var(--bw-cmute); }
+.fd-acts { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+.fd-skip, .fd-go { min-height: 56px; border-radius: 18px; border: 0; font: 800 var(--v-t16) var(--bw-head); }
+.fd-skip { padding: 0 18px; background: color-mix(in srgb, var(--bw-cink) 9%, transparent); color: var(--bw-cink); }
+.fd-go { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 4px 0 var(--bw-gold-d); }
+.fd-go .ring { width: 22px; height: 22px; border-radius: 50%; border: 3px solid var(--bw-brown); }
+.fd-opt { position: absolute; top: 8px; right: 8px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--bw-cmute); display: grid; place-items: center; }
+.fd-opt .ic { width: 22px; height: 22px; }
+.fd-idx { margin: 6px 0 -6px; font: 800 var(--v-t18) var(--bw-head); color: var(--bw-on); }
+body[data-view=trip] #app .fd-pack { display: grid; gap: 10px; }
+body[data-view=trip] #app .fd-pack > details.sec > ul.list .it { min-height: 52px; }
+body[data-view=trip] #app .fd-pack > details.sec > ul.list .it .badge { width: 32px; height: 32px; }
+body[data-view=trip] #app .fd-rem .remind { width: 100%; }
+
+/* round 2: family medallions (from II-06) as the filter, smaller */
+body[data-view=trip] #app .pf.fd-pf { display: flex; gap: 2px; overflow-x: auto; margin: 0 -16px; padding: 4px 10px 0; scrollbar-width: none; }
+body[data-view=trip] #app .pf.fd-pf button { flex: 0 0 auto; width: 70px; min-height: 0; height: auto; padding: 0 0 2px; background: none; box-shadow: none; border: 0; display: grid; justify-items: center; gap: 4px; color: var(--bw-on); }
+.fd-med { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(closest-side, var(--bw-cream) 78%, transparent 79%), conic-gradient(from -90deg, var(--bw-gold) calc(var(--p) * 1turn), #ffffff30 0); }
+.fd-ini { font: 900 var(--v-t22) var(--bw-head); color: light-dark(var(--bw-teal), #8fd6d2); } .fd-med .ic { width: 24px; height: 24px; color: light-dark(var(--bw-teal), #8fd6d2); }
+.fd-nm { font: 800 var(--v-t13) var(--bw-head); }
+body[data-view=trip] #app .pf.fd-pf button[aria-pressed=true] .fd-med { box-shadow: 0 0 0 3px var(--bw-teal), 0 0 0 6px var(--bw-gold); }
+body[data-view=trip] #app .pf.fd-pf button[aria-pressed=true] .fd-nm { color: var(--bw-gold); }
+body[data-view=trip] #app .v-board .list .it { flex-wrap: nowrap; } body[data-view=trip] #app .v-board .list .it > .main { min-width: 0; }
+body[data-view=trip] #app .v-board .list .it > .main { overflow: hidden; } body[data-view=trip] #app .v-board .list .it .nm { min-width: 0; flex: 1 1 auto; overflow: hidden; } body[data-view=trip] #app .v-board .list .it .nm .sub { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } body[data-view=trip] #app .v-board .list .it .qty { flex: none; }
+body[data-view=trip] #app .pf.fd-pf button[aria-pressed=true] .fd-nm { color: #fff8ea; text-decoration: underline 3px var(--bw-gold); text-underline-offset: 4px; }

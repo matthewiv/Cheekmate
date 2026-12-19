@@ -253,3 +253,12 @@ Shared changes over the benchmark: de-duplicated metadata (destination and night
 - Source: `final-handcrafted-hybrid/variant.src.css` on the shared base (`hybrid-base/`). Regenerate with `python3 tools/make_variations.py && python3 tools/build.py final-handcrafted-hybrid`. The generator skips frozen folders and supports `@dark` rules for dark-mode overrides.
 - Gallery: `final-hybrid.html`. Boards (original hybrid, A, B and final side by side): `shots/art/final-board-*.webp`, regenerate with `tools/compose_final.py`.
 - Not integrated, not merged, not deployed. Awaiting approval.
+
+### Decision: Final hybrid
+
+Chosen direction: `final-handcrafted-hybrid` (checkpoint tag `checkpoint/final-handcrafted-hybrid`). Variations A, B and C and the original hybrid are retired but kept as frozen, recoverable checkpoints. Production (`index.html`, `burrow.css`, `skin.css`) is still untouched; integration into the app has not started and needs its own approval.
+
+Integration notes for when it is approved:
+- The prototype is a presentation layer over the app's own render functions (`tripHTML`, `ARENA.split`). Production work means porting `hybrid-base/concept.base.js` and the final variant CSS into `index.html` and `design-iterations/integration/skin.css` (then `build-burrow.sh`; never hand-edit `burrow.css`).
+- Replace the `tex()` data-URI tiles with real assets once the Higgsfield art exists (`MATERIALS-FOR-ART.md`); until then keep the tiles, which are about 1 KB each.
+- Keep: the cage room at 380 px (pixel-identical), Pip's layers and animations, feeding and cheek progression, Heading out, all sheets. Re-run `tests/test_app.py` and refresh the review-package screenshots.

@@ -1,0 +1,106 @@
+/* Dresser x Pinboard. One painted dresser: cage on top, a recessed pin panel in its upper section, then one drawer component for every section.
+   Palette, type and tokens are the app's; everything physical is gradients and shadows. */
+/* ---------- the case ---------- */
+html body[data-view=trip] #app .dr-board { --dr-case: var(--bw-teal); --dr-case-d: var(--bw-teal-d); --dr-front: light-dark(var(--bw-cream), #1d4d52); --dr-ink: var(--bw-cink); --dr-mute: light-dark(#3a5558, var(--bw-cmute)); --dr-line: light-dark(#12373d24, #ffffff24);
+  --dr-sand: light-dark(#f1e3c3, #0f3236); --dr-brass: var(--bw-gold); --dr-brass-d: var(--bw-gold-d); --dr-link: light-dark(#13656d, #8fd6d2);
+  background-color: var(--dr-case);
+  background-image: repeating-linear-gradient(0deg, #ffffff07 0 1px, #0000 1px 6px), linear-gradient(90deg, #0000002e 0 5px, #ffffff12 5px 7px, #0000 7px calc(100% - 7px), #ffffff12 calc(100% - 7px) calc(100% - 5px), #0000002e calc(100% - 5px));
+  padding: 0 16px 8px; }
+html body[data-view=trip] #app .dr-slab { height: 16px; margin: 0 -16px 20px; border-radius: 22px 22px 0 0; background: linear-gradient(180deg, color-mix(in srgb, var(--dr-case) 55%, #fff) 0 3px, color-mix(in srgb, var(--dr-case) 82%, #fff) 3px); box-shadow: 0 5px 0 var(--dr-case-d), 0 9px 10px -4px #0005; }
+/* ---------- the recessed pin panel (Pinboard, set into the dresser) ---------- */
+html body[data-view=trip] #app .dh-panel { position: relative; margin: 0 0 26px; padding: 22px 14px 18px; border-radius: 14px; --pad: 14px;
+  background-color: color-mix(in srgb, var(--dr-case-d) 70%, #000);
+  background-image: repeating-linear-gradient(90deg, #ffffff12 0 2px, transparent 2px 28px), repeating-linear-gradient(0deg, #ffffff12 0 2px, transparent 2px 28px), linear-gradient(180deg, #0000004d, #0000 38px);
+  box-shadow: 0 0 0 4px var(--dr-case-d), 0 0 0 6px #ffffff24, 0 8px 0 4px var(--dr-case-d), inset 0 10px 14px -6px #000a, inset 8px 0 12px -8px #0008, inset -8px 0 12px -8px #0008, inset 0 -3px 0 #ffffff17; }
+.pb { display: grid; gap: 14px; position: relative; }
+.pb-pin { position: absolute; top: -7px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #ef6f5a; box-shadow: 0 3px 0 #b9493a, 0 5px 6px #0005, inset -3px -3px 0 #0001; z-index: 2; }
+html body[data-view=trip] #app .pb-hero { position: relative; background: var(--bw-cream); color: var(--bw-cink); border-radius: 6px 6px 10px 6px; padding: 14px 16px 22px; rotate: -1.2deg; margin: 6px 2px 0; box-shadow: 0 5px 0 #0003, 0 14px 22px -12px #000a; --ink: var(--bw-cink); }
+.pb-kicker { display: flex; align-items: center; gap: 8px; margin: 0; font: 800 var(--v-t14) var(--bw-head); color: var(--bw-cmute); text-transform: uppercase; letter-spacing: .06em; }
+.pb-kicker .v-seed { width: 26px; height: 26px; border-radius: 8px; display: inline-grid; place-items: center; flex: none; } .pb-kicker .v-seed svg { width: 16px; height: 16px; }
+.pb-route { flex: none; padding: 2px 8px; border: 2px dashed color-mix(in srgb, var(--bw-cink) 28%, transparent); border-radius: 6px; font-size: var(--v-t13); letter-spacing: .04em; white-space: nowrap; } .pb-route i { font-style: normal; }
+.pb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 8px; }
+.pb-count { margin: 0; font: 900 var(--v-t28) var(--bw-head); color: var(--bw-cink); }
+.pb-count b { font-size: 44px; line-height: 1; color: light-dark(var(--bw-teal), #8fd6d2); margin-right: 4px; }
+.pb-holes { display: grid; grid-template-columns: repeat(19, 1fr); gap: 5px; padding: 9px 10px; border-radius: 8px; background: var(--bw-seed); box-shadow: inset 0 2px 0 #0000001a; }
+.pb-holes i { aspect-ratio: 1; border-radius: 50%; background: color-mix(in srgb, var(--bw-cink) 14%, transparent); box-shadow: inset 0 2px 0 #0002; }
+.pb-holes i.on { background: var(--bw-gold); box-shadow: inset 0 -2px 0 var(--bw-gold-d); }
+.pb-cap { margin: 8px 0 0; font: 600 var(--v-t13) var(--bw-body); color: var(--bw-cmute); display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; } .pb-cap b { color: var(--bw-cink); }
+.pb-wx { display: inline-flex; align-items: center; gap: 4px; } .pb-wx .ic { width: 15px; height: 15px; color: light-dark(var(--bw-teal), #8fd6d2); }
+html body[data-view=trip] #app .pb-hero .remind.pb-stamp { flex: none; width: auto; margin: 0; min-height: 44px; padding: 0 12px; border: 2px dashed light-dark(var(--bw-teal), #8fd6d2); border-radius: 10px; background: none; color: light-dark(var(--bw-teal), #8fd6d2); font: 800 var(--v-t14) var(--bw-head); rotate: 2deg; box-shadow: none; }
+html body[data-view=trip] #app .pb-hero .remind.pb-stamp .ic { color: light-dark(var(--bw-teal), #8fd6d2); }
+/* traveller tabs: index cards slid out from under the note */
+html body[data-view=trip] #app .pf.pb-tabs { margin: -22px calc(var(--pad) * -1) 0; padding: 0 var(--pad) 2px; gap: 8px; position: relative; z-index: 1; }
+html body[data-view=trip] #app .pf.pb-tabs button { min-height: 44px; border-radius: 3px 3px 6px 6px; background: color-mix(in srgb, var(--bw-cream) 78%, var(--bw-teal)); color: var(--bw-cink); box-shadow: 0 3px 0 #0003; padding: 0 12px; rotate: -1deg; gap: 6px; }
+html body[data-view=trip] #app .pf.pb-tabs button:nth-child(even) { rotate: 1.2deg; }
+html body[data-view=trip] #app .pf.pb-tabs button[aria-pressed=true] { background: var(--bw-gold); color: var(--bw-brown); }
+.dr-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: color-mix(in srgb, var(--bw-cink) 12%, transparent); font: 800 var(--v-t13) var(--bw-head); }
+.dr-n .ic { width: 14px; height: 14px; } .dr-n.ok { background: none; color: var(--dr-link); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html body[data-view=trip] #app .pf.pb-tabs { overflow-x: auto; } html body[data-view=trip] #app .pf.pb-tabs button { position: relative; }
+html body[data-view=trip] #app .pb-trip { margin: 0; } html body[data-view=trip] #app .pb .v-outcta { margin: 0; width: 100%; }
+html body[data-view=trip] #app .pb-trip, html body[data-view=trip] #app .pb .v-outcta { position: relative; }
+/* weather ideas: a postcard pinned beside the note */
+html body[data-view=trip] #app .wxp.pb-postcard { margin: 4px 2px 0; rotate: .8deg; border-radius: 6px; background: var(--bw-cream); color: var(--bw-cink); position: relative; box-shadow: 0 5px 0 #0003, 0 14px 22px -12px #000a; border: 0; }
+html body[data-view=trip] #app .wxp.pb-postcard::before { content: ""; position: absolute; top: -7px; left: 22px; width: 14px; height: 14px; border-radius: 50%; background: #ef6f5a; box-shadow: 0 3px 0 #b9493a, 0 5px 6px #0005, inset -3px -3px 0 #0001; }
+html body[data-view=trip] #app .wxp.pb-postcard::after { content: ""; position: absolute; top: 12px; right: 12px; width: 40px; height: 48px; border: 3px dotted var(--bw-teal); border-radius: 4px; opacity: .5; pointer-events: none; }
+html body[data-view=trip] #app .wxp.pb-postcard > p, html body[data-view=trip] #app .wxp.pb-postcard .st { color: var(--bw-cink); }
+html body[data-view=trip] #app .wxp.pb-postcard .wxb button:not([data-v="*"]) { background: light-dark(var(--bw-sheet), #2d5f64); color: var(--bw-cink); border: 2px solid color-mix(in srgb, var(--bw-cink) 14%, transparent); box-shadow: 0 2px 0 #0002; }
+html body[data-view=trip] #app .wxp.pb-postcard .wxb .txt:not([data-v="*"]) { color: var(--dr-link); }
+html body[data-view=trip] #app .wxp.wxp.wxp .wxb button[data-v="*"] { background: var(--bw-gold); color: var(--bw-brown); text-decoration: none; }
+/* ---------- the drawer component: every section ---------- */
+html body[data-view=trip] #app .dr-cab { display: grid; gap: 14px; margin: 0; }
+html body[data-view=trip] #app .dr-cab > form.add { margin: 4px 0 0; }
+html body[data-view=trip] #app .dr-board .arena-rest { display: grid; gap: 14px; }
+html body[data-view=trip] #app details.sec.dr-drawer { position: relative; margin: 0; padding: 0; background: none; box-shadow: none; border-radius: 0; color: var(--dr-ink); --ink: var(--dr-ink); --mute: var(--dr-mute); --front: var(--dr-front); --tray: var(--dr-sand); }
+/* front: cream paint, shaker panel, label plate, brass bar pull */
+html body[data-view=trip] #app details.sec.dr-drawer > summary { position: relative; min-height: 64px; padding: 0 84px 0 18px; gap: 10px; border-radius: 12px; background: var(--front); color: var(--dr-ink); cursor: pointer; display: flex; align-items: center; z-index: 2;
+  box-shadow: 0 4px 0 var(--dr-case-d), 0 7px 8px -3px #0005, inset 0 2px 0 light-dark(#fff, #ffffff1f), inset 0 -2px 0 #0000000f, inset 0 0 0 1px var(--dr-line);
+  transition: box-shadow var(--bw-t-ui, .2s) var(--bw-ease, ease), translate var(--bw-t-ui, .2s) var(--bw-ease, ease); }
+html body[data-view=trip] #app details.sec.dr-drawer > summary:active { translate: 0 2px; box-shadow: 0 2px 0 var(--dr-case-d), inset 0 0 0 1px var(--dr-line); }
+html body[data-view=trip] #app details.sec.dr-drawer > summary::before { content: ""; position: absolute; inset: 7px 68px 7px 7px; border-radius: 7px; border: 2px solid var(--dr-line); background: linear-gradient(180deg, #0000000d, #0000 40%); pointer-events: none; }
+html body[data-view=trip] #app details.sec.dr-drawer > summary .st { position: relative; flex: 1 1 auto; min-width: 0; margin: 0; color: var(--dr-ink); font-size: var(--v-t18); display: flex; align-items: center; gap: 10px; }
+html body[data-view=trip] #app details.sec.dr-drawer > summary .badge { flex: none; width: 36px; height: 36px; }
+html body[data-view=trip] #app details.sec.dr-drawer > summary .cnt { position: relative; display: inline-grid; place-items: center; flex: none; margin: 0; min-width: 28px; padding: 0 9px; background: color-mix(in srgb, var(--bw-cink) 11%, transparent); color: var(--dr-ink); }
+html body[data-view=trip] #app details.sec.dr-drawer > summary .cnt.done { background: var(--dr-brass); color: var(--bw-brown); }
+html body[data-view=trip] #app details.sec.dr-drawer > summary::after { content: ""; position: absolute; right: 18px; top: 50%; width: 46px; height: 14px; margin: -8px 0 0; border-radius: 7px; border: 0; -webkit-mask: none; mask: none; filter: none; transform: none;
+  background: linear-gradient(180deg, color-mix(in srgb, var(--dr-brass) 62%, #fff) 0 4px, var(--dr-brass) 4px 9px, var(--dr-brass-d) 9px);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--dr-brass-d) 22%, transparent), 0 4px 0 var(--dr-brass-d), 0 8px 6px -2px #0005; transition: translate var(--bw-t-ui, .2s) var(--bw-ease, ease), box-shadow var(--bw-t-ui, .2s) var(--bw-ease, ease); }
+html body[data-view=trip] #app details.sec.dr-drawer[open] > summary { box-shadow: 0 6px 0 var(--dr-case-d), 0 14px 16px -8px #000a, inset 0 2px 0 light-dark(#fff, #ffffff1f), inset 0 -2px 0 #0000000f, inset 0 0 0 1px var(--dr-line); }
+html body[data-view=trip] #app details.sec.dr-drawer[open] > summary::after { translate: 0 2px; box-shadow: 0 0 0 5px color-mix(in srgb, var(--dr-brass-d) 22%, transparent), 0 2px 0 var(--dr-brass-d), 0 4px 3px -1px #0005; }
+html body[data-view=trip] #app details.sec.dr-drawer > summary:focus-visible { outline: 3px solid var(--dr-brass); outline-offset: 3px; }
+/* tray: the recessed interior that hangs below an open front, with walls and a lip */
+html body[data-view=trip] #app details.sec.dr-drawer > .list, html body[data-view=trip] #app details.sec.dr-drawer > ul { position: relative; z-index: 1; margin: -10px 9px 0; padding: 20px 6px 8px 8px; background: var(--tray); border-radius: 0 0 14px 14px; color: var(--dr-ink);
+  box-shadow: inset 0 12px 14px -6px #0006, inset 6px 0 0 #0000001a, inset -6px 0 0 #0000001a, inset 0 -3px 0 #0000001a, 0 5px 0 var(--dr-case-d); }
+html body[data-view=trip] #app details.sec.dr-drawer > .note { position: relative; z-index: 1; margin: -10px 9px 0; padding: 22px 14px 4px; background: var(--tray); color: var(--dr-mute); box-shadow: inset 0 12px 14px -6px #0006, inset 6px 0 0 #0000001a, inset -6px 0 0 #0000001a; }
+html body[data-view=trip] #app details.sec.dr-drawer > .note + .list { margin-top: 0; padding-top: 4px; box-shadow: inset 6px 0 0 #0000001a, inset -6px 0 0 #0000001a, inset 0 -3px 0 #0000001a, 0 5px 0 var(--dr-case-d); }
+html body[data-view=trip] #app details.sec.dr-drawer .copy { color: var(--dr-link); }
+@media (prefers-reduced-motion: no-preference) { html body[data-view=trip] #app details.sec.dr-drawer[open] > :is(.list, ul, .note) { animation: dr-slide 240ms var(--bw-ease, ease-out); } }
+@keyframes dr-slide { from { opacity: 0; transform: translateY(-14px); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(0 0 -10px 0); } }
+/* rows inside any tray */
+html body[data-view=trip] #app .dr-drawer .list .it { background: none; min-height: 60px; flex-wrap: nowrap; } html body[data-view=trip] #app .dr-drawer .list .it::before, html body[data-view=trip] #app .dr-drawer .list .it::after { display: none; }
+html body[data-view=trip] #app .dr-drawer .list .it + .it { border-top: 2px dotted var(--dr-line); }
+html body[data-view=trip] #app .dr-drawer .list .it > .main { min-width: 0; overflow: hidden; }
+html body[data-view=trip] #app .dr-drawer .list .it .nm { min-width: 0; flex: 1 1 auto; overflow: hidden; color: var(--dr-ink); } html body[data-view=trip] #app .dr-drawer .list .it .nm .sub { display: inline-block; width: 100%; vertical-align: top; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dr-mute); } html body[data-view=trip] #app .dr-drawer .list .it .qty { flex: none; }
+html body[data-view=trip] #app .dr-drawer .list .it.done .nm { text-decoration: line-through; text-decoration-color: var(--dr-brass-d); text-decoration-thickness: 3px; }
+html body[data-view=trip] #app .dr-drawer .ring { border-color: var(--dr-link); border-width: 2.5px; background: light-dark(#fffaf0, #0a2a2e); box-shadow: inset 0 3px 0 #0000001a; }
+html body[data-view=trip] #app .dr-drawer :is(.it.done, .it.packing) .ring { background: var(--dr-brass); border-color: var(--dr-brass-d); }
+html body[data-view=trip] #app .dr-drawer .list .it .more .ic { color: var(--dr-mute); }
+/* ---------- the same drawer, subtly different ---------- */
+/* buy or prep: a warm, honey-tinted front and tray */
+html body[data-view=trip] #app details.sec.dr-buy { --front: light-dark(color-mix(in srgb, var(--dr-front) 80%, var(--bw-gold)), #46391f); --tray: light-dark(color-mix(in srgb, var(--dr-sand) 84%, var(--bw-gold)), #2c2616); }
+/* pack last: the same front with a dashed shaker panel and a key */
+html body[data-view=trip] #app details.sec.dr-last > summary::before { border-style: dashed; border-color: color-mix(in srgb, var(--dr-brass-d) 75%, transparent); }
+/* packed: the finished drawer, sage-tinted, with a gold check */
+html body[data-view=trip] #app details.sec.dr-packed { --front: color-mix(in srgb, var(--dr-front) 82%, var(--bw-teal)); --tray: color-mix(in srgb, var(--dr-sand) 78%, var(--bw-teal)); }
+html body[data-view=trip] #app details.sec.dr-packed > summary .badge { background: var(--dr-brass); color: var(--bw-brown); }
+/* buy for next time / review: a sandy front */
+html body[data-view=trip] #app details.sec.dr-next { --front: light-dark(color-mix(in srgb, var(--dr-front) 86%, #c9a779), #2f4a4a); --tray: light-dark(color-mix(in srgb, var(--dr-sand) 86%, #c9a779), #1c2f2c); }
+/* closed drawers read as closed: a flatter front and a shallower shadow */
+html body[data-view=trip] #app details.sec.dr-drawer:not([open]) > summary { box-shadow: 0 3px 0 var(--dr-case-d), 0 5px 6px -3px #0004, inset 0 2px 0 light-dark(#fff, #ffffff1f), inset 0 -2px 0 #0000000f, inset 0 0 0 1px var(--dr-line); }
+/* review items rows keep their buttons */
+html body[data-view=trip] #app .dr-drawer .list .it .chip, html body[data-view=trip] #app .dr-drawer .list .it button { max-width: 100%; }
+/* add field and feet */
+html body[data-view=trip] #app .dr-cab > form.add { border-radius: 14px; box-shadow: 0 4px 0 var(--dr-case-d), inset 0 0 0 1px var(--dr-line); }
+html body[data-view=trip] #app .dr-plinth { display: flex; justify-content: space-between; padding: 0 22px; margin: 26px -16px -8px; height: 26px; background: linear-gradient(180deg, var(--dr-case-d), var(--dr-case-d)) top / 100% 10px no-repeat; }
+.dr-plinth i { width: 60px; height: 26px; border-radius: 0 0 14px 14px; background: linear-gradient(180deg, var(--dr-case-d), color-mix(in srgb, var(--dr-case-d) 70%, #000)); }
+html body[data-view=trip] #app .dr-board .v-lefthd { margin: 0; }

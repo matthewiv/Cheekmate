@@ -215,3 +215,10 @@ Targeted exploration after the stopped Arena III tournament (no agents, no new c
 - `final-the-dresser/`: recovered a005 `concept.js` plus a new `concept.css` (painted dresser case, drawer fronts with brass pulls, sand-lined open trays, drawer-bin progress gauge, name tapes).
 - Gallery: `final-options.html`; images `shots/final-*.webp` (from `tools/compose_final.py`).
 - Verified (light and dark, 7 scenarios): action parity, 0 axe violations (wcag2a/aa/21aa), no overflow, cage room pixel-identical to the approved screen, packing interaction works with toast and Undo.
+
+## Hybrid: Dresser x Pinboard
+- `hybrid-dresser-pinboard/` (concept.js, concept.css, generated index.html): The Dresser's case, drawers, pulls, trays and feet, with Pinboard's pinned trip note, punched-seed progress, index-card traveller tabs, weather postcard and dashed reminder stamp set into a recessed pin panel in the dresser's upper section.
+- One drawer component for every section (standard and custom categories, Buy or prep, Pack last, Packed, Buy for next time, review Items): same front, shaker panel, badge, name, count chip, brass pull and tray; tints and badges mark the special ones. Drawers are native `<details>`, so any number can stay open.
+- Checkpoints: Pinboard is `benchmark-pinboard/` (frozen); The Dresser is `final-the-dresser/` (FROZEN.md, local tag `checkpoint/dresser-completed`).
+- Gallery: `hybrid-options.html`; images `shots/hybrid-*.webp` (`tools/compose_hybrid.py`).
+- Verified in light and dark across 7 scenarios: action parity, 0 axe violations, no overflow, cage room pixel-identical to the approved screen, packing works with toast and Undo, closing and opening drawers independently.

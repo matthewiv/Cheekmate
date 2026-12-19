@@ -669,3 +669,11 @@ html body #cheers { background: var(--bw-teal); }
 html body #dlg #f-cancel { font-size: var(--v-t16); }
 html body .ctitle { font-size: var(--v-t18); }
 html body #f-clash.clash { font-size: var(--v-t14); }
+
+/* ---------- Heading out: the page is the app's teal (as onboarding's), cards stay tiles ---------- */
+html body #leave.leave { --sheet: var(--bw-teal); background: var(--bw-teal); }
+html body #leave.leave .wrap { background: var(--bw-teal); }
+html body #leave.leave h2#lv-h, html body #leave.leave .wrap .lvh, html body #leave.leave .wrap .hamsay { color: #fff; }
+/* person filter on the teal page: Home's chip pair (translucent, pressed = white) */
+html body #leave.leave .pf button { background: var(--bw-on-teal-fill); color: #fff; box-shadow: 0 3px 0 var(--bw-on-teal-edge); }
+html body #leave.leave .pf button[aria-pressed=true] { background: var(--bw-float); color: var(--bw-teal-d); box-shadow: 0 3px 0 var(--bw-on-teal-edge); }

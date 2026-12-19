@@ -43,6 +43,6 @@ def build(cid):
     print('built', cid, '-', title)
 
 
-ids = sys.argv[1:] or sorted(p.name for p in ARENA.iterdir() if (p / 'concept.js').exists())
+ids = sys.argv[1:] or sorted(p.name for p in ARENA.iterdir() if (p / 'concept.js').exists() and not (p / 'FROZEN.md').exists())
 for i in ids:
     build(i)

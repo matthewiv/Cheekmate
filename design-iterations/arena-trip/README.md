@@ -245,3 +245,11 @@ Shared changes over the benchmark: de-duplicated metadata (destination and night
 - Custom artwork brief: `MATERIALS-FOR-ART.md`.
 - Verified: room pixel-identical to the approved screen, action parity in 7 scenarios × light/dark, 0 axe violations, no overflow, packing and feeding intact, multi-open drawers, reduced-motion path.
 - Not integrated, not merged, not deployed.
+
+## Final hybrid (Handcrafted foundation)
+
+`final-handcrafted-hybrid/` is the one refined prototype: Variation A's furniture construction as the foundation, softened to a matte illustrated finish, with B's soft lighting and felt backing and the original hybrid's coral pins, seed meter, tilted paper notes and tabs. Variations A, B and C are now frozen checkpoints (`FROZEN.md`, tag `checkpoint/art-variations`, commit 17f8216); the original hybrid stays frozen as before.
+
+- Source: `final-handcrafted-hybrid/variant.src.css` on the shared base (`hybrid-base/`). Regenerate with `python3 tools/make_variations.py && python3 tools/build.py final-handcrafted-hybrid`. The generator skips frozen folders and supports `@dark` rules for dark-mode overrides.
+- Gallery: `final-hybrid.html`. Boards (original hybrid, A, B and final side by side): `shots/art/final-board-*.webp`, regenerate with `tools/compose_final.py`.
+- Not integrated, not merged, not deployed. Awaiting approval.

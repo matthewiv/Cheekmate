@@ -5,7 +5,8 @@
 import pathlib
 ARENA = pathlib.Path(__file__).resolve().parents[1]
 PRE = 'html body[data-view=trip] #app '
-VARS = {'var-a-handcrafted': ('a', 'Variation A: Handcrafted Furniture'), 'var-b-illustrated': ('b', 'Variation B: Premium Illustrated'), 'var-c-modern': ('c', 'Variation C: Modern Tactile')}
+VARS = {'var-a-handcrafted': ('a', 'Variation A: Handcrafted Furniture'), 'var-b-illustrated': ('b', 'Variation B: Premium Illustrated'), 'var-c-modern': ('c', 'Variation C: Modern Tactile'),
+        'final-handcrafted-hybrid': ('d', 'Final hybrid: Handcrafted Dresser and Pinboard')}
 import re, urllib.parse
 def tex(w, h, freq, octv, seed, rgb, k, c):
     r, g, b = rgb
@@ -22,16 +23,37 @@ TEX = {
   'paperSoft':tex(300, 300, '0.018', 2, 5, (0.55, 0.40, 0.20), -0.9, 0.46),         # large soft paper mottling
   'paint':    tex(260, 260, '0.012', 2, 9, (1.0, 1.0, 1.0), 0.9, -0.42),            # painted-surface light patches
   'paintD':   tex(300, 300, '0.010', 2, 14, (0.0, 0.08, 0.10), -0.9, 0.46),         # painted-surface dark patches
+  'grainSoft': tex(360, 200, '0.008 0.26', 4, 11, (0.0, 0.10, 0.12), -0.22, 0.13),  # reduced-intensity dark grain (light mode)
+  'grainSoftHi': tex(430, 240, '0.007 0.22', 4, 4, (1.0, 0.95, 0.80), 0.30, -0.12), # reduced-intensity warm grain (light mode)
+  'grainDk':  tex(360, 200, '0.008 0.26', 4, 11, (0.0, 0.06, 0.08), -0.18, 0.10),   # barely-there grain for dark mode
+  'paintSoft': tex(260, 260, '0.012', 2, 9, (1.0, 1.0, 1.0), 0.50, -0.23),          # matte painted-surface light mottling
+  'paintSoftD': tex(300, 300, '0.010', 2, 14, (0.0, 0.08, 0.10), -0.50, 0.26),      # matte painted-surface dark mottling
+  'feltSoft': tex(180, 180, '0.9', 2, 2, (1.0, 1.0, 1.0), 0.50, -0.22),             # felt fuzz, light
+  'feltSoftD': tex(180, 180, '0.9', 3, 6, (0.0, 0.07, 0.09), -0.60, 0.30),          # felt fuzz, dark
   'felt':     tex(180, 180, '0.9', 2, 2, (1.0, 1.0, 1.0), 0.9, -0.42),              # fine felt / fabric fuzz (light)
   'feltD':    tex(180, 180, '0.9', 3, 6, (0.0, 0.07, 0.09), -0.9, 0.42),            # fine felt / fabric fuzz (dark)
 }
 def texurl(m):
     return 'url("data:image/svg+xml,' + urllib.parse.quote(TEX[m.group(1)], safe="/:=' ") .replace("'", "%27").replace(' ', '%20') + '")'
-expand = lambda s: re.sub(r'tex\((\w+)\)', texurl, s.replace('@@ ', PRE))
+PRE_D = 'html[data-theme=dark] body[data-view=trip] #app '
+PRE_D2 = 'html:not([data-theme=light]) body[data-view=trip] #app '
+def dark_rules(text):
+    out = []
+    for line in text.split('\n'):
+        if line.startswith('@dark '):
+            sel, body = line[6:].split('{', 1)
+            a = ','.join(PRE_D + x.strip() for x in sel.split(','))
+            b = ','.join(PRE_D2 + x.strip() for x in sel.split(','))
+            out.append(f'{a} {{{body}\n@media (prefers-color-scheme: dark) {{ {b} {{{body} }}')
+        else: out.append(line)
+    return '\n'.join(out)
+expand = lambda s: re.sub(r'tex\((\w+)\)', texurl, dark_rules(s).replace('@@ ', PRE))
+_old_expand = lambda s: re.sub(r'tex\((\w+)\)', texurl, s.replace('@@ ', PRE))
 base_js = (ARENA / 'hybrid-base/concept.base.js').read_text()
 base_css = expand((ARENA / 'hybrid-base/base.src.css').read_text())
 for d, (v, title) in VARS.items():
     f = ARENA / d; f.mkdir(exist_ok=True)
+    if (f / 'FROZEN.md').exists(): print('frozen, skipped', d); continue
     (f / 'concept.js').write_text(f"const DR_VARIANT = '{v}';\n" + base_js)
     var = f / 'variant.src.css'
     (f / 'concept.css').write_text(base_css + '\n' + (expand(var.read_text()) if var.exists() else ''))

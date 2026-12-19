@@ -1,29 +1,37 @@
-"""Arena III follow-up deliverables. Usage: python3 tools/compose_final.py <capture_dir_2x>
-Writes shots/final-*.webp: per-option shots and side-by-side comparisons of Pinboard / The Run / The Dresser."""
-import os, sys
+"""Comparison boards for the final hybrid: original hybrid, A, B and the final, side by side (outputs board-final-*.webp)."""
 from PIL import Image, ImageDraw, ImageFont
-F2 = sys.argv[1]
-OUT = os.path.join(os.path.dirname(__file__), '..', 'shots')
-OPT = [('benchmark-pinboard', '1  Pinboard (unchanged)', 'pinboard'), ('final-the-run', '2  The Run (refined)', 'run'), ('final-the-dresser', '3  The Dresser (completed)', 'dresser')]
-font = lambda s: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', s)
-BG = (28, 32, 34)
-def save(im, name, q=82): im.save(os.path.join(OUT, name + '.webp'), 'WEBP', quality=q, method=6)
-for i, _, short in OPT:
-    for mode in ['light', 'dark']:
-        for suf, tag in [('', 'expanded'), ('-s260', 'compact'), ('-s700', 'scrolled')]:
-            save(Image.open(f'{F2}/{i}-half-{mode}{suf}.png').convert('RGB'), f'final-{short}-{mode}-{tag}')
-        if short != 'pinboard':
-            save(Image.open(f'{F2}/{i}-away-{mode}.png').convert('RGB'), f'final-{short}-{mode}-ontrip')
-def board(suf, title, name, mode):
-    ims = [Image.open(f'{F2}/{i}-half-{mode}{suf}.png').convert('RGB') for i, _, _ in OPT]
-    w, h = ims[0].size; pad = 24; top = 110
-    out = Image.new('RGB', (pad + 3 * (w + pad), h + top + pad), BG); d = ImageDraw.Draw(out)
-    d.text((pad, 22), title, font=font(40), fill='white')
-    for k, (im, (_, lab, _)) in enumerate(zip(ims, OPT)):
-        x = pad + k * (w + pad); out.paste(im, (x, top)); d.text((x, 70), lab, font=font(30), fill='white')
-        d.line([(x, top + 774 * 2), (x + w, top + 774 * 2)], fill=(230, 60, 60), width=3)
-    save(out, name)
-for mode in ['light', 'dark']:
-    board('', f'Pinboard / The Run / The Dresser · expanded cage, 390x844 · {mode}', f'final-compare-expanded-{mode}', mode)
-    board('-s260', f'Pinboard / The Run / The Dresser · compact cage (260px scrolled) · {mode}', f'final-compare-compact-{mode}', mode)
-    board('-s700', f'Pinboard / The Run / The Dresser · scrolled into the lists · {mode}', f'final-compare-scrolled-{mode}', mode)
+import os
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+S = f'{R}/shots/art/'
+IDS = [('hybrid-dresser-pinboard', 'Original hybrid'), ('var-a-handcrafted', 'A  Handcrafted'), ('var-b-illustrated', 'B  Illustrated'), ('final-handcrafted-hybrid', 'FINAL hybrid')]
+FONT = '/home/user/Cheekmate/media/fonts/'
+def font(sz):
+    for f in ['/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf']:
+        if os.path.exists(f): return ImageFont.truetype(f, sz)
+    return ImageFont.load_default()
+def opn(p):
+    return Image.open(p if os.path.exists(p) else p[:-4] + '.webp')
+def board(rows, out, scale=0.5, title=None, crop=None):
+    """rows: list of (label, filename-template with {th})"""
+    imgs = [[opn(S + v + '/' + fn) for v, _ in IDS] for _, fn in rows]
+    if crop: imgs = [[im.crop(crop) for im in r] for r in imgs]
+    w, h = imgs[0][0].size; w, h = int(w * scale), int(h * scale)
+    g, lab, top = 16, 30, 52 if title else 12
+    W = len(IDS) * w + (len(IDS) + 1) * g; H = top + len(rows) * (h + lab + g)
+    c = Image.new('RGB', (W, H), (244, 238, 225)); d = ImageDraw.Draw(c)
+    if title: d.text((g, 14), title, fill=(20, 70, 76), font=font(22))
+    for r, (label, _) in enumerate(rows):
+        for i, (v, name) in enumerate(IDS):
+            x = g + i * (w + g); y = top + r * (h + lab + g)
+            d.text((x, y), f'{name}  ·  {label}', fill=(20, 70, 76), font=font(13))
+            c.paste(imgs[r][i].resize((w, h), Image.LANCZOS), (x, y + lab))
+    c.save(S + 'final-' + out[:-4] + '.webp', quality=88, method=5); print(out, c.size)
+for th in ('light', 'dark'):
+    board([('expanded cage', f'expanded-{th}.png'), ('compact scroll', f'compact-{th}.png')], f'board-states-{th}.png', 0.5, f'Trip screen, {th}: expanded cage and compact scrolling state')
+    board([('drawers closed', f'closed-{th}.png'), ('drawers open', f'open-{th}.png')], f'board-drawers-{th}.png', 0.5, f'Drawers, {th}: closed fronts and open interiors')
+    board([('Pack last / Packed', f'special-{th}.png'), ('Packed / Buy for next time', f'special2-{th}.png')], f'board-special-{th}.png', 0.5, f'Special sections, {th}')
+    board([('bottom edge', f'bottom-{th}.png')], f'board-bottom-{th}.png', 0.5, f'Dresser bottom and surrounding interface, {th}')
+# close-ups (3x clips): cage -> top, panel, weather, rail, drawers, feet
+board([('cage to dresser top', 'cu-cage-top-light.png'), ('pin panel', 'cu-panel-light.png')], 'board-closeups-a-light.png', 0.4, 'Close-ups (light): cage to top surface, pinned notes')
+board([('weather note', 'cu-weather-light.png'), ('panel to drawers', 'cu-rail-light.png')], 'board-closeups-b-light.png', 0.4, 'Close-ups (light): weather note, panel to drawers')
+board([('closed and open fronts', 'cu-drawers-light.png'), ('feet and floor', 'cu-feet-light.png')], 'board-closeups-c-light.png', 0.4, 'Close-ups (light): drawer fronts and trays, feet and floor')

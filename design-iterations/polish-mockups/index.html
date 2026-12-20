@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipsqueak polish mockups (review, not integrated)</title>
+<style>
+  body { margin: 0; font: 16px/1.45 "Nunito Sans", system-ui, sans-serif; background: #0f4f52; color: #fff8e6; }
+  header { padding: 28px 28px 12px; max-width: 1100px; margin: 0 auto; }
+  h1 { font: 800 28px/1.2 Nunito, system-ui, sans-serif; margin: 0 0 8px; }
+  header p { margin: 0 0 6px; color: #d7efe9; max-width: 760px; }
+  .key { font-size: 14px; color: #d7efe9; }
+  main { max-width: 1100px; margin: 0 auto; padding: 12px 28px 48px; display: grid; gap: 22px; }
+  article { background: #fff8e6; color: #3a2a12; border-radius: 18px; padding: 20px; display: grid; gap: 14px; }
+  article h2 { font: 800 20px/1.2 Nunito, system-ui, sans-serif; margin: 0; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+  .ok { background: #d8efe9; color: #0f4f52; }
+  .ask { background: #f6d58a; color: #5a3600; }
+  .ph { background: #ffd6cf; color: #7a1f14; }
+  article p { margin: 0; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  figure { margin: 0; }
+  figure img { width: 100%; height: auto; display: block; border-radius: 12px; border: 1px solid #e0cfa8; }
+  figcaption { font-size: 13px; color: #6b5630; margin-top: 4px; font-weight: 700; }
+  code { font-size: 13px; background: #efe3c4; padding: 1px 5px; border-radius: 5px; }
+  @media (max-width: 640px) { .pair { grid-template-columns: 1fr; } main, header { padding-left: 16px; padding-right: 16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Pipsqueak: ten polish mockups</h1>
+  <p>Each item is a separate, reversible CSS layer scoped to <code>html.pm-NN</code>. Nothing here is in the production app. Open <code>app.html?pm=NN</code> to view one item live, or <code>app.html?pm=none</code> for the current app.</p>
+  <p class="key"><span class="tag ok">Visual only</span> safe to review, no layout or behaviour change &nbsp; <span class="tag ask">Changes layout</span> needs your approval &nbsp; <span class="tag ph">Placeholder</span> stand-in for art or content not yet made</p>
+</header>
+<main>
+  <article>
+    <h2>01 Calmer dresser furniture<span class="tag ok">Visual only</span></h2>
+    <p>Quieter wood edges and shadow on the trip dresser, so the drawers read as the focus. Touches the dresser craft layer only.</p>
+    <div class="pair"><figure><img src="shots/01-before.png" alt="01 before"><figcaption>Before</figcaption></figure><figure><img src="shots/01-after.png" alt="01 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>02 Pill-shaped tabs<span class="tag ok">Visual only</span></h2>
+    <p>Tab bar selection shape softened to a pill. Labels and icons unchanged.</p>
+    <div class="pair"><figure><img src="shots/02-before.png" alt="02 before"><figcaption>Before</figcaption></figure><figure><img src="shots/02-after.png" alt="02 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>03 Heading out spacing<span class="tag ask">Changes layout</span></h2>
+    <p>Adds breathing room around the Heading out button and the note above it, which moves the content below slightly.</p>
+    <div class="pair"><figure><img src="shots/03-before.png" alt="03 before"><figcaption>Before</figcaption></figure><figure><img src="shots/03-after.png" alt="03 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>04 Section bands<span class="tag ok">Visual only</span></h2>
+    <p>Section titles sit on a light teal band, centred. Shows most clearly under “To buy”.</p>
+    <div class="pair"><figure><img src="shots/04-before.png" alt="04 before"><figcaption>Before</figcaption></figure><figure><img src="shots/04-after.png" alt="04 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>05 Count chips<span class="tag ok">Visual only</span></h2>
+    <p>Item counts in section headers become small chips instead of plain numbers.</p>
+    <div class="pair"><figure><img src="shots/05-before.png" alt="05 before"><figcaption>Before</figcaption></figure><figure><img src="shots/05-after.png" alt="05 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>06 Cream list rows with dividers<span class="tag ok">Visual only</span></h2>
+    <p>List rows on cream sheets get hairline dividers and a boxed edge. Item text and tap targets unchanged.</p>
+    <div class="pair"><figure><img src="shots/06-before.png" alt="06 before"><figcaption>Before</figcaption></figure><figure><img src="shots/06-after.png" alt="06 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>07 Active tab marker<span class="tag ok">Visual only</span></h2>
+    <p>A small gold dot under the active tab, in addition to the existing highlight.</p>
+    <div class="pair"><figure><img src="shots/07-before.png" alt="07 before"><figcaption>Before</figcaption></figure><figure><img src="shots/07-after.png" alt="07 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>08 Empty-state illustration<span class="tag ph">Placeholder</span></h2>
+    <p>A gold circle sits above “Nothing on the list yet”. It is a labelled placeholder only. Final artwork comes from Higgsfield; no replacement art was generated here.</p>
+    <div class="pair"><figure><img src="shots/08-before.png" alt="08 before"><figcaption>Before</figcaption></figure><figure><img src="shots/08-after.png" alt="08 after"><figcaption>After (placeholder)</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>09 Settings sheet band<span class="tag ask">Changes layout</span></h2>
+    <p>Teal title band across the top of sheets such as Settings. Settings stays one long sheet; the band adds height.</p>
+    <div class="pair"><figure><img src="shots/09-before.png" alt="09 before"><figcaption>Before</figcaption></figure><figure><img src="shots/09-after.png" alt="09 after"><figcaption>After</figcaption></figure></div>
+  </article>
+  <article>
+    <h2>10 Collection grid for Closet kits<span class="tag ask">Changes layout</span></h2>
+    <p>Closet kit items become a three-column tile grid (icon over label) instead of rows. Known gaps: a “Total collected” pill counter from the reference is not implemented, and a long sub-label such as “Skipped on cr…” truncates.</p>
+    <div class="pair"><figure><img src="shots/10-before.png" alt="10 before"><figcaption>Before</figcaption></figure><figure><img src="shots/10-after.png" alt="10 after"><figcaption>After</figcaption></figure></div>
+  </article>
+</main>
+</body>
+</html>

@@ -1,0 +1,4 @@
+/* 09 Sheet headers: a teal band with a centred title, cream body, one footer. Matches the Pocket Camp dialog structure. */
+html.pm-09 dialog .sheet > h2, html.pm-09 dialog .shead { background: var(--bw-teal); color: #fff; text-align: center; border-radius: 16px 16px 0 0; margin: -14px -14px 14px; padding: 14px 16px; }
+html.pm-09 dialog .shead h2 { color: #fff; }
+html.pm-09 dialog .shead .round { background: rgb(255 255 255 / .16); color: #fff; box-shadow: none; }

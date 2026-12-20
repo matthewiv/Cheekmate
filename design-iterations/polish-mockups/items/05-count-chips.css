@@ -1,0 +1,3 @@
+/* 05 Count chips: one size, one radius, one position on every section. */
+html.pm-05 #app .cnt { display: inline-grid; place-items: center; min-width: 30px; height: 26px; padding: 0 8px; border-radius: 999px; font: 800 13px var(--bw-body); justify-self: end; }
+html.pm-05 #app details.sec > summary { grid-template-columns: auto 1fr auto auto; }

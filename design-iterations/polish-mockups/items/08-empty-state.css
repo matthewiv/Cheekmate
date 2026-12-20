@@ -1,0 +1,2 @@
+/* 08 Empty states: a small illustrated object above the empty heading. PLACEHOLDER only: a flat shape stands in for the final Higgsfield art. */
+html.pm-08 body[data-view=trip] #app .pb-hero h2::before { content: ""; display: block; width: 56px; height: 56px; margin: 0 0 8px; border-radius: 50%; background: radial-gradient(circle at 40% 35%, #fff3c8, #ffb84e 60%, #d98a1c); box-shadow: 0 3px 0 #b7701a; }

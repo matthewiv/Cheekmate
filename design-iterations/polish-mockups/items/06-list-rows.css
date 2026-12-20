@@ -1,0 +1,4 @@
+/* 06 List rows: a little more air, quieter dividers, one cream field per list. */
+html.pm-06 #app details.sec .list li.it, html.pm-06 #app details.sec ul.list > li { padding-top: 14px !important; padding-bottom: 14px !important; }
+html.pm-06 #app .list li.it + li.it { border-top: 1px solid color-mix(in srgb, var(--bw-rule) 70%, transparent) !important; }
+html.pm-06 #app details.sec .list { background: var(--bw-cream) !important; border-radius: 0 0 14px 14px; }

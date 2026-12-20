@@ -1,0 +1,4 @@
+/* 02 Traveller tabs: one height, full pills, no overhang at the edge. */
+html.pm-02 body[data-view=trip] #app .pf.pb-tabs { overflow-x: auto; padding: 4px var(--pad) 6px; margin-right: 0; }
+html.pm-02 body[data-view=trip] #app .dr-v-d .pf.pb-tabs button { height: 36px; min-height: 36px; padding: 0 14px; border-radius: 999px !important; rotate: 0deg !important; flex: none; }
+html.pm-02 body[data-view=trip] #app .dr-v-d .pf.pb-tabs button:nth-child(even) { rotate: 0deg !important; }

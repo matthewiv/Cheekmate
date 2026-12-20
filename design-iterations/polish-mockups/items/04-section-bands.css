@@ -1,0 +1,6 @@
+/* 04 Section header bands: every section head is the same height, one weight, centred on a light teal band. */
+html.pm-04 body[data-view=closet] #app details.sec > summary { min-height: 52px; justify-content: center; position: relative; background: var(--bw-teal-l) !important; border-radius: 12px 12px 0 0; }
+html.pm-04 body[data-view=closet] #app details.sec > summary .st { font: 900 var(--v-t18) var(--bw-head); text-align: center; }
+html.pm-04 body[data-view=closet] #app details.sec > summary .cnt, html.pm-04 body[data-view=closet] #app details.sec > summary .chev { position: absolute; }
+html.pm-04 body[data-view=closet] #app details.sec > summary .cnt { right: 44px; }
+html.pm-04 body[data-view=closet] #app details.sec > summary .chev { right: 12px; }

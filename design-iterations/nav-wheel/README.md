@@ -46,8 +46,8 @@ All five use one new icon set: a suitcase on two little wheels, a T-shirt, and a
 
 ### D. The Illustrated Wheel
 - **Wheel idea:** the lower part of Pip's own wheel, in the cage art's colours. The top edge is the coral rim with pale-gold rungs (16px rise), the dividers are two splayed stand legs, and a brass bolt sits where each leg meets the rim.
-- **Selection:** the rungs above the current tab light up, and the icon fills coral.
-- **Motion:** switching tabs turns the wheel. The rungs roll by exactly the distance the light travels.
+- **Selection:** the current tab's whole bay (from the rim's inner rail to the bottom, leg to leg) fills warm gold, the rungs above it light up, and the icon fills coral. (Added after review: you asked for the full section to highlight.)
+- **Motion:** switching tabs turns the wheel. The rungs roll by exactly the distance the light travels while the new bay fades in (260ms).
 - Bar height 76px (+16px rim above it). The drawing is procedural CSS for now, and final art would come from Higgsfield.
 
 ### E. The Signature Curve

@@ -56,7 +56,7 @@
       if (ic) { ic.classList.remove('ms'); ic.innerHTML = `<svg class="nw-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#nw-${b.dataset.view}"/></svg>`; }
       b.querySelector('span:last-child')?.classList.add('nw-lb');
     }
-    nav.insertAdjacentHTML('afterbegin', '<span class="nw-deco" aria-hidden="true"><i class="nw-1"></i><i class="nw-2"></i><i class="nw-3"></i><i class="nw-4"></i><i class="nw-5"></i><i class="nw-6"></i></span>');
+    nav.insertAdjacentHTML('afterbegin', '<span class="nw-deco" aria-hidden="true"><i class="nw-1"></i><i class="nw-2"></i><i class="nw-3"></i><i class="nw-4"></i><i class="nw-5"></i><i class="nw-6"></i><i class="nw-7"></i><i class="nw-8"></i></span>');
     new MutationObserver(() => sync()).observe(nav, { subtree: true, attributes: true, attributeFilter: ['aria-current', 'hidden'] });
     addEventListener('resize', () => sync(true));
     sync(true);

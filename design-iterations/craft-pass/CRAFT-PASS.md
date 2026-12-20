@@ -91,3 +91,11 @@ What still falls short, without softening it:
 3. In dark mode the oak and the ivory fronts are close in value; the reveals and shadows carry the separation. Real art would separate them with paint sheen.
 4. The pinboard's teal felt is a brand-coloured material inside an oak frame. It reads as dyed felt, which is believable, but cork would be more natural if you want the pinboard to lose the teal too.
 5. The menu sheets keep their teal bands: they are interface, not furniture. They no longer match the dresser's paint, which was the stated reason for the colour. The note in `../menu-craft/MENU-CRAFT.md` is updated.
+
+## 8. The cage sits on the dresser
+
+The cage room's foreground edge (`#app .scenebar.v-room::after`, formerly a page-teal 22px curve that hides Pip's lower body) is repainted as the dresser's lit oak top surface, with the cage's contact shadow along its upper edge. Scoped by `:has(+ .v-board.dr-craft)`, so it applies only to the Trip dresser and is reversed by removing `.dr-craft`. The `.dr-top` slab below is the darker front face of the same board.
+
+Preservation flag: this repaints a preservation-list element's colour only. Its box (22px, bottom -1px), z-index and pointer-events are unchanged, so Pip's lower body is hidden by the same line as in the approved build. Cage art, Pip and animations are untouched. The corner radius changes from 22px to 2px (the curve read as a bubble, not a surface).
+
+Remaining weakness: grain is procedural until Higgsfield tiles exist. Shots: `shots/cage-top-{light,dark}.webp`.

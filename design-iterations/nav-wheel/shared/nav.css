@@ -1,0 +1,31 @@
+/* Hamster-wheel navigation exploration: what every concept shares (scoped to html.nw, set by nav.js only when ?nw=a..e).
+   Tokens fall back to the Burrow values so the isolated bar page works without burrow.css. */
+html.nw {
+  --nw-teal: var(--bw-teal, light-dark(#13656d, #0b3236)); --nw-teal-d: var(--bw-teal-d, light-dark(#0c4a50, #072428)); --nw-teal-l: var(--bw-teal-l, light-dark(#d9efef, #1d4d52));
+  --nw-cream: var(--bw-cream, light-dark(#fff8ea, #123a3e)); --nw-ink: var(--bw-cink, light-dark(#123a3f, #e9f5f5)); --nw-mute: var(--bw-cmute, light-dark(#4f6b6e, #a9c8ca));
+  --nw-gold: #ffb84e; --nw-gold-d: #d98a1c; --nw-gold-l: #ffd68a; --nw-brown: #3b2412;
+  --nw-deep: light-dark(#0a3f45, #061d20);          /* the deep teal of the B and E bars: darker than the teal page so the bar never melts into it */
+  --nw-head: 'Nunito', ui-rounded, system-ui, sans-serif;
+  --nw-t: 420ms; --nw-ease: cubic-bezier(.3, .75, .2, 1);
+}
+/* the bar: the concepts draw their silhouette in .nw-deco, so the nav itself is a transparent, fixed strip of three equal targets */
+html.nw #tabs.tabs { position: fixed; left: 0; right: 0; bottom: 0; transform: none; width: auto; display: flex; justify-content: space-around; gap: 0;
+  padding: 10px 12px calc(6px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: none; box-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; z-index: 40; isolation: isolate;
+  transition: --nw-x var(--nw-t) var(--nw-ease), --nw-run var(--nw-t) var(--nw-ease), --nw-roll var(--nw-t) var(--nw-ease), --nw-a var(--nw-t) var(--nw-ease), --nw-h var(--nw-t) var(--nw-ease); }
+html.nw #tabs.tabs[hidden] { display: none; }
+html.nw #tabs.tabs > button { position: relative; z-index: 2; flex: 1 1 0; max-width: none; min-width: 0; min-height: 56px; padding: 4px 0 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px;
+  border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--nw-ink); font: 800 .8125rem/1.15 var(--nw-head); letter-spacing: .01em;
+  -webkit-tap-highlight-color: transparent; --nw-f: 0; transition: --nw-f 260ms var(--nw-ease), color 260ms var(--nw-ease); }
+html.nw #tabs.tabs > button[aria-current=page] { --nw-f: 1; background: none; box-shadow: none; }
+html.nw #tabs.tabs > button > .ic { position: relative; width: 28px; height: 28px; display: grid; place-items: center; transition: scale 110ms ease-out, translate var(--nw-t) var(--nw-ease); }
+html.nw #tabs.tabs > button > .ic .nw-ic { width: 28px; height: 28px; overflow: visible; }
+html.nw #tabs.tabs > button:active > .ic { scale: .88; }
+html.nw #tabs.tabs > button > .nw-lb { max-width: none; overflow: visible; white-space: nowrap; }
+html.nw #tabs.tabs > button:focus-visible { outline: 3px solid var(--nw-gold); outline-offset: -3px; border-radius: 16px; }
+html.nw .tabs .tpip { display: none; }
+html.nw .nw-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+html.nw .nw-deco > i { position: absolute; display: none; }
+/* first placement and resizes jump; reduced motion never animates */
+html.nw #tabs.nw-snap, html.nw #tabs.nw-snap * { transition: none !important; }
+@media (prefers-reduced-motion: reduce) { html.nw #tabs.tabs, html.nw #tabs.tabs * { transition: none !important; animation: none !important; } }

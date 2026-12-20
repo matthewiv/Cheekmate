@@ -1,0 +1,29 @@
+/* Concept D, the Illustrated Wheel.
+   The bar is the lower part of Pip's own wheel, drawn in the cage art's colours (coral rim, pale-gold rungs): its top edge is the wheel's rim
+   (a circle, 16px rise), two splayed stand legs are the dividers, and a bolt sits where each leg meets the rim.
+   The current tab lights the rungs above it. Switching tabs TURNS the wheel: the rungs roll by exactly the distance the light travels. */
+html.nw-d #tabs.tabs { padding-top: 14px; --nw-coral: #f2875a; --nw-coral-d: #c65a35; --nw-rung: #ffe391; --nw-ic2: var(--nw-cream); }
+html.nw-d .nw-deco { top: -16px; overflow: hidden; filter: drop-shadow(0 -2px 5px rgb(8 40 44 / .2)); }
+/* the wheel: cream face, coral rim with a darker outer rail and inner rail */
+html.nw-d .nw-deco > .nw-1, html.nw-d .nw-deco > .nw-2, html.nw-d .nw-deco > .nw-6 { display: block; left: calc(50% - var(--nw-R) * 1px); top: 0; width: calc(var(--nw-R) * 2px); height: calc(var(--nw-R) * 2px); border-radius: 50%; }
+html.nw-d .nw-deco > .nw-1 { background: var(--nw-cream);
+  box-shadow: inset 0 0 0 2px var(--nw-coral-d), inset 0 0 0 12px var(--nw-coral), inset 0 0 0 14px var(--nw-coral-d), inset 0 0 0 15px light-dark(rgb(198 90 53 / .18), rgb(0 0 0 / .3)); }
+/* rungs: a ring of short pale-gold bars between the rails; this layer rotates by --nw-roll */
+html.nw-d .nw-deco > .nw-2 { rotate: var(--nw-roll);
+  background: repeating-conic-gradient(from 0deg, var(--nw-rung) 0 .14deg, #0000 .14deg .5deg);
+  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 11px), #000 calc(100% - 10.5px) calc(100% - 3.5px), #0000 calc(100% - 3px));
+  mask: radial-gradient(closest-side, #0000 calc(100% - 11px), #000 calc(100% - 10.5px) calc(100% - 3.5px), #0000 calc(100% - 3px)); }
+/* the light on the current segment: a warm glow on the rim band above the current tab, following the arc */
+html.nw-d .nw-deco > .nw-6 { --dx: calc(var(--nw-x) - var(--nw-w) / 2);
+  background: radial-gradient(46px 12px at calc(50% + var(--dx) * 1px) calc((var(--nw-R) - sqrt(var(--nw-R) * var(--nw-R) - var(--dx) * var(--dx))) * 1px + 7px), #fff6cf 0 55%, rgb(255 239 170 / .0) 100%);
+  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 12px), #000 calc(100% - 11.5px) calc(100% - 2.5px), #0000 calc(100% - 2px));
+  mask: radial-gradient(closest-side, #0000 calc(100% - 12px), #000 calc(100% - 11.5px) calc(100% - 2.5px), #0000 calc(100% - 2px)); opacity: .92; }
+/* stand legs: splayed coral struts between the tabs, each with a bolt where it meets the rim */
+html.nw-d .nw-deco > .nw-3, html.nw-d .nw-deco > .nw-4 { display: block; top: 12px; bottom: -6px; width: 7px; border-radius: 4px 4px 2px 2px;
+  background: linear-gradient(90deg, #ffb08c 0 1.5px, var(--nw-coral) 1.5px 60%, var(--nw-coral-d)); box-shadow: 1px 2px 3px rgb(120 50 20 / .2); }
+html.nw-d .nw-deco > .nw-3 { left: calc(33.33% + 4px); rotate: 9deg; transform-origin: 50% 0; }
+html.nw-d .nw-deco > .nw-4 { right: calc(33.33% + 4px); rotate: -9deg; transform-origin: 50% 0; }
+html.nw-d .nw-deco > .nw-3::before, html.nw-d .nw-deco > .nw-4::before { content: ""; position: absolute; left: -2px; top: -1px; width: 11px; height: 11px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff3c8, var(--nw-rung) 45%, #d9a441); box-shadow: 0 0 0 1px var(--nw-coral-d); }
+html.nw-d #tabs.tabs > button { color: light-dark(#8a5a45, #e0b9a6); }
+html.nw-d #tabs.tabs > button[aria-current=page] { color: light-dark(#b24c27, #ffb08c); font-weight: 900; }

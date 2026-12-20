@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipsqueak · Hamster-wheel navigation concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+  :root { color-scheme: light; --teal: #13656d; --teal-d: #0c4a50; --cream: #fff8ea; --paper: #fbf3e2; --ink: #123a3f; --mute: #4f6b6e; --gold: #ffb84e; --rule: #e6dcc6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 16px/1.55 'Nunito Sans', system-ui, sans-serif; }
+  h1, h2, h3, .chip, th { font-family: 'Nunito', ui-rounded, system-ui, sans-serif; }
+  header { background: var(--teal); color: #fff; padding: 40px 24px 32px; }
+  header .in, main > section { max-width: 1180px; margin: 0 auto; }
+  header p { max-width: 760px; color: #d7eeee; margin: 8px 0 0; }
+  h1 { font-size: 32px; font-weight: 900; margin: 0; line-height: 1.15; }
+  h2 { font-size: 27px; font-weight: 900; margin: 0 0 6px; }
+  h3 { font-size: 18px; font-weight: 800; margin: 18px 0 6px; }
+  main > section { padding: 36px 24px; border-bottom: 1px solid var(--rule); }
+  .lede { color: var(--mute); max-width: 760px; margin: 0 0 18px; }
+  .note { font-size: 14px; color: var(--mute); }
+  /* live phone */
+  .live { display: grid; grid-template-columns: auto 1fr; gap: 32px; align-items: start; }
+  .phone { width: 410px; height: 864px; border-radius: 44px; overflow: hidden; border: 10px solid #1b1b1f; box-shadow: 0 20px 50px -20px #0006; background: #13656d; }
+  .phone iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 16px; }
+  .chip { border: 2px solid var(--teal); background: #fff; color: var(--teal-d); border-radius: 999px; min-height: 44px; padding: 0 16px; font-size: 15px; font-weight: 800; cursor: pointer; }
+  .chip[aria-pressed=true] { background: var(--teal); color: #fff; }
+  /* isolated bars */
+  .bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(390px, 1fr)); gap: 18px; }
+  .bar { background: #fff; border-radius: 16px; padding: 12px; box-shadow: 0 1px 0 var(--rule); }
+  .bar b { font-family: 'Nunito', sans-serif; font-weight: 800; }
+  .bar .pair { display: grid; gap: 8px; margin-top: 8px; }
+  .bar iframe { width: 100%; max-width: 390px; height: 150px; border: 0; border-radius: 10px; display: block; }
+  /* concept blocks */
+  .concept .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  .concept figure { margin: 0; } .concept figure img { width: 100%; display: block; border-radius: 14px; box-shadow: 0 6px 18px -10px #0005; }
+  .concept figcaption { font-size: 13px; color: var(--mute); margin-top: 4px; }
+  .states img, .motion img { width: 100%; display: block; border-radius: 10px; margin-top: 8px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .tag { display: inline-block; font: 800 13px 'Nunito', sans-serif; color: var(--teal-d); background: #d9efef; border-radius: 6px; padding: 2px 8px; margin-right: 6px; }
+  .rec { background: #fff3d6; border-radius: 16px; padding: 18px 20px; border: 2px solid var(--gold); }
+  table { border-collapse: collapse; width: 100%; background: #fff; border-radius: 12px; overflow: hidden; font-size: 15px; }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+  th { background: #f3ead6; font-weight: 800; } td.n { text-align: center; font-weight: 700; }
+  tr.tot td { font-weight: 900; background: #fbf6ea; }
+  ul { padding-left: 20px; } li { margin: 4px 0; }
+  @media (max-width: 900px) { .live { grid-template-columns: 1fr; } .phone { width: 100%; max-width: 410px; } .concept .grid4 { grid-template-columns: 1fr 1fr; } .two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Hamster-wheel navigation: five concepts</h1>
+  <p>Five original bottom bars for Pipsqueak, each built from a different part of a hamster wheel, shown next to the current bar. They're previews only: the app's navigation is unchanged until you pick one.</p>
+</div></header>
+<main>
+
+<section>
+  <h2>Try them in the app</h2>
+  <p class="lede">This is the real app (a copy with demo data). Switch concepts, then tap the tabs to see the motion. Every concept keeps the same three destinations, targets and behaviour.</p>
+  <div class="live">
+    <div class="phone"><iframe id="ph" title="Pipsqueak app with the selected navigation concept" src="app.html?nw=e&amp;demo=half"></iframe></div>
+    <div>
+      <div class="chips" role="group" aria-label="Navigation concept">
+        <button class="chip" data-nw="base">Current</button><button class="chip" data-nw="a">A · Wheel Rim</button><button class="chip" data-nw="b">B · Running Track</button>
+        <button class="chip" data-nw="c">C · Spoke</button><button class="chip" data-nw="d">D · Illustrated Wheel</button><button class="chip" data-nw="e" aria-pressed="true">E · Signature Curve</button>
+      </div>
+      <div class="chips" role="group" aria-label="Theme"><button class="chip" data-th="light" aria-pressed="true">Light</button><button class="chip" data-th="dark">Dark</button></div>
+      <p class="note">Motion follows your system setting: with reduced motion on, the bar jumps straight to the new tab. A second tap mid-motion just retargets, so you never wait for an animation.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>The bars side by side</h2>
+  <p class="lede">Each bar is the production tab markup on a strip of page. They're interactive: tap any tab.</p>
+  <div class="bars" id="bars"></div>
+</section>
+
+<section id="concepts"></section>
+
+<section>
+  <h2>Evaluation</h2>
+  <p class="lede">My scores are judgements from 1 to 5, and none of this has been tested with users.</p>
+  <table>
+    <tr><th></th><th>A Rim</th><th>B Track</th><th>C Spoke</th><th>D Illustrated</th><th>E Signature</th></tr>
+    <tr><td>Brand originality</td><td class="n">3</td><td class="n">4</td><td class="n">4</td><td class="n">5</td><td class="n">4</td></tr>
+    <tr><td>Strength of wheel metaphor</td><td class="n">3</td><td class="n">4</td><td class="n">3</td><td class="n">5</td><td class="n">4</td></tr>
+    <tr><td>Visual craftsmanship</td><td class="n">4</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">4</td></tr>
+    <tr><td>Simplicity</td><td class="n">5</td><td class="n">3</td><td class="n">4</td><td class="n">2</td><td class="n">5</td></tr>
+    <tr><td>Usability</td><td class="n">5</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">5</td></tr>
+    <tr><td>Cohesion with Trip and Closet</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">4</td><td class="n">4</td></tr>
+    <tr><td>Motion potential</td><td class="n">4</td><td class="n">5</td><td class="n">4</td><td class="n">4</td><td class="n">5</td></tr>
+    <tr><td>Implementation practicality</td><td class="n">5</td><td class="n">4</td><td class="n">3</td><td class="n">3</td><td class="n">5</td></tr>
+    <tr class="tot"><td>Total (of 40)</td><td class="n">33</td><td class="n">32</td><td class="n">28</td><td class="n">30</td><td class="n">36</td></tr>
+  </table>
+  <div class="rec" style="margin-top:20px">
+    <h3 style="margin-top:0">Recommendation: E, the Signature Curve</h3>
+    <p style="margin:0">It's the only one that would still read as Pipsqueak's navigation on its own, as a circle rising out of a bar with one gold dot. It's also the simplest of the five, and its motion (a wheel that genuinely rolls) explains the metaphor without any decoration. It's cheap to build and keeps every target and label fixed. If you'd rather have more of Pip's world in the bar, <b>D</b> is the expressive alternative, but it would need Higgsfield art and a quieter rim so it doesn't compete with the dresser. The choice is yours.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Reference analysis</h2>
+  <p class="lede">This is based on the curved bottom menu in the Pocket Camp pages of the reference PDF you supplied. The source restricts AI asset generation and ML use, so no reference images appear here, and the concepts borrow principles, not shapes.</p>
+  <div class="two">
+    <ul>
+      <li><b>Silhouette.</b> A flat sage-teal band, flush with the bottom of the screen, whose top edge is three soft convex humps. The middle hump is taller and wider, so the main destination sits on a small hill. A thin darker line separates it from the home-indicator strip.</li>
+      <li><b>Icon placement.</b> One icon per hump, centred, label underneath. The main icon is larger and illustrated.</li>
+      <li><b>States.</b> Mostly contextual: in sub-screens the left slot becomes "Close" in a darker tab with a quarter-circle shoulder rising out of the bar. Unavailable items fade, and in one view the active item sits in a darker pill. State is carried by shape, not just colour.</li>
+      <li><b>Typography.</b> Small, bold, rounded labels, one size, white on teal.</li>
+    </ul>
+    <ul>
+      <li><b>Spacing.</b> Three destinations spread across the full width. The bar is about a tenth of the screen.</li>
+      <li><b>Relationship to content.</b> It's in the same family as the menu panels, and the hump overlaps the game world slightly without taking layout space.</li>
+      <li><b>Simplicity.</b> One colour with white glyphs. The only ornament is dotted dividers.</li>
+      <li><b>Personality.</b> The scalloped edge makes the bar feel like ground and a place, not a toolbar. That's the quality the wheel is meant to give Pipsqueak's bar.</li>
+    </ul>
+  </div>
+  <h3>Shared to all five</h3>
+  <ul>
+    <li><b>New icon set:</b> a suitcase on two little wheels, a T-shirt, and a clock with a return arrow, each with a 2-unit rounded stroke on a 24-unit grid. <b>Idle icons are outlines and the current one is the same silhouette filled</b>, so the state never relies on colour. Each concept adds a wheel-derived marker on top of that.</li>
+    <li><b>Fixed layout:</b> targets of about 122x56px never move or resize, labels never move, and a press scales the icon to 0.88.</li>
+    <li><b>Motion:</b> CSS transitions on registered custom properties, about 420ms with a gentle settle. They never block a tap, and reduced motion jumps to the end.</li>
+    <li><b>Platform:</b> safe-area padding, light and dark modes, and label contrast of 5.0:1 or better everywhere.</li>
+  </ul>
+</section>
+
+</main>
+<script>
+const C = [
+  { id: 'base', name: 'Current bar', h: '70px', idea: 'The production bar, a cream sheet with 22px top corners. The current tab sits in a pale-teal pill.', motion: 'None: the pill jumps.', sel: '' },
+  { id: 'a', name: 'A · The Wheel Rim', h: '74px, plus a 12px arc above it',
+    idea: 'The bar is a piece of rim. It\'s a cream slab whose top edge is a true circular arc, with a teal rim band and a cream bead line, and its ends are cut on radial lines so it reads as part of a circle rather than a rounded rectangle.',
+    sel: 'A gold capsule rides in the rim band above the current tab, and the icon fills in deep teal.',
+    motion: 'The capsule travels along the arc. Its height and tilt are computed from the same circle, so it follows the rim exactly.',
+    weak: 'This is the most refined of the five, but the wheel is subtle. Without the explanation it reads as an elegant curved bar.' },
+  { id: 'b', name: 'B · The Running Track', h: '78px',
+    idea: 'The inside of the wheel. It\'s a deep-teal bar with a gently concave top edge (the running surface seen from inside) and a lit lip, plus one recessed, ribbed track connecting all three destinations.',
+    sel: 'A gold tread plate on the track, with the icon filled brown on gold.',
+    motion: 'The plate slides and the tread ribs travel exactly the same distance with it, so the selection rides the wheel\'s surface.',
+    weak: 'It has the best motion, but the deep bar and ribs add visual weight under content that is already busy.' },
+  { id: 'c', name: 'C · The Spoke', h: '72px',
+    idea: 'The bar is the top of a wheel whose axle sits 300px below it. The dividers are dotted spokes on that axle, so they lean outward, echoing the dotted dividers of the reference.',
+    sel: 'The segment between two spokes: a tinted wedge with gold spoke edges, and the icon filled.',
+    motion: 'The wedge rotates about the hidden axle to the next segment. It\'s real rotation, and nothing else moves.',
+    weak: 'This is the most conceptual, and it needs explaining. On the outer tabs the wedge edges come close to the labels, and it relies on conic masks.' },
+  { id: 'd', name: 'D · The Illustrated Wheel', h: '76px, plus a 16px rim above it',
+    idea: 'The lower part of Pip\'s own wheel, in the cage art\'s coral and pale gold. The top edge is the rim with rungs, two splayed stand legs are the dividers, and a bolt sits where each leg meets the rim.',
+    sel: 'The rungs above the current tab light up, and the icon fills coral.',
+    motion: 'Switching tabs turns the wheel. The rungs roll by exactly the distance the light travels.',
+    weak: 'This is the most unmistakably Pipsqueak, but also the busiest. The coral rim competes with the content above it, and it is procedural CSS that needs final art.' },
+  { id: 'e', name: 'E · The Signature Curve', h: '74px, with the wheel rising 9px above it',
+    idea: 'The wheel reduced to one shape: a perfect circle rising out of a deep-teal bar. A hairline of negative space separates wheel from bar, and a single gold dot on the rim is the only detail.',
+    sel: 'The wheel itself, with the icon filled gold and lifted 12px into it.',
+    motion: 'The wheel rolls: it slides and turns by distance divided by radius, so the dot shows the roll, and the cut in the bar moves with it.',
+    weak: 'It lifts the current icon 12px (labels stay put), which is a small movement to weigh against "keep icons stable".' },
+];
+const bars = document.getElementById('bars'), cs = document.getElementById('concepts');
+for (const c of C) {
+  bars.insertAdjacentHTML('beforeend', `<div class="bar"><b>${c.name}</b><div class="pair">
+    <iframe loading="lazy" title="${c.name}, light" src="bar.html?nw=${c.id}&theme=light"></iframe>
+    <iframe loading="lazy" title="${c.name}, dark" src="bar.html?nw=${c.id}&theme=dark"></iframe></div></div>`);
+  cs.insertAdjacentHTML('beforeend', `<div class="concept" style="padding:28px 0;border-bottom:1px solid var(--rule)">
+    <h2>${c.name}</h2>
+    <p style="margin:4px 0"><span class="tag">Wheel</span>${c.idea}</p>
+    ${c.sel ? `<p style="margin:4px 0"><span class="tag">Selected</span>${c.sel}</p>` : ''}
+    <p style="margin:4px 0"><span class="tag">Motion</span>${c.motion}</p>
+    <p style="margin:4px 0"><span class="tag">Height</span>${c.h}</p>
+    ${c.weak ? `<p style="margin:4px 0"><span class="tag">Weakness</span>${c.weak}</p>` : ''}
+    <div class="two states"><div><h3>States, light (Trip · Closet · Past trips)</h3><img loading="lazy" src="shots/${c.id}-light-states.webp" alt="${c.name}, light: each tab selected"></div>
+      <div><h3>States, dark</h3><img loading="lazy" src="shots/${c.id}-dark-states.webp" alt="${c.name}, dark: each tab selected"></div></div>
+    ${c.id !== 'base' ? `<div class="motion"><h3>Motion, Trip to Past trips (70, 140 and 220ms, then settled)</h3><img loading="lazy" src="shots/${c.id}-motion.webp" alt="${c.name}: four frames of the transition"></div>` : ''}
+    <div class="grid4">
+      <figure><img loading="lazy" src="shots/${c.id}-light-trip.webp" alt="${c.name} on the Trip screen, light"><figcaption>Trip, light</figcaption></figure>
+      <figure><img loading="lazy" src="shots/${c.id}-light-closet.webp" alt="${c.name} on the Closet screen, light"><figcaption>Closet, light</figcaption></figure>
+      <figure><img loading="lazy" src="shots/${c.id}-dark-trip.webp" alt="${c.name} on the Trip screen, dark"><figcaption>Trip, dark</figcaption></figure>
+      <figure><img loading="lazy" src="shots/${c.id}-dark-closet.webp" alt="${c.name} on the Closet screen, dark"><figcaption>Closet, dark</figcaption></figure>
+    </div></div>`);
+}
+const ph = document.getElementById('ph'); let nw = 'e', th = 'light';
+const go = () => { ph.src = `app.html?nw=${nw}&demo=half&theme=${th}`; };
+document.querySelectorAll('[data-nw]').forEach(b => b.onclick = () => { nw = b.dataset.nw; document.querySelectorAll('[data-nw]').forEach(x => x.setAttribute('aria-pressed', x === b)); go(); });
+document.querySelectorAll('[data-th]').forEach(b => b.onclick = () => { th = b.dataset.th; document.querySelectorAll('[data-th]').forEach(x => x.setAttribute('aria-pressed', x === b)); go(); });
+</script>
+</body>
+</html>

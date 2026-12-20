@@ -1,0 +1,22 @@
+/* Concept C, the Spoke.
+   The bar is read as the top of a wheel whose axle sits just below the screen (300px under the bar's top edge).
+   The dividers are dotted spokes on that axle, so they lean out, and the current tab is the wheel segment between two spokes:
+   a gold-edged wedge that ROTATES about the axle to the next segment. Nothing else moves; targets and icons stay put. */
+html.nw-c #tabs.tabs { --nw-ic2: var(--nw-cream); --hub: 50% calc(var(--nw-D) * 1px); }
+/* conic angles run from straight down here (from 180deg) so wedges left of centre never cross the 0deg seam */
+html.nw-c .nw-deco { --A: calc(var(--nw-a) + 180deg); --S1: calc(var(--nw-s1) + 180deg); --S2: calc(var(--nw-s2) + 180deg); }
+html.nw-c .nw-deco { border-radius: 24px 24px 0 0; overflow: hidden; background: var(--nw-cream);
+  box-shadow: 0 -3px 14px rgb(8 40 44 / .2), inset 0 1px 0 light-dark(#fff, rgb(255 255 255 / .1)); }
+/* spokes: two thin conic lines from the axle, cut into dots by a radial dash pattern centred on the same axle */
+html.nw-c .nw-deco > .nw-1 { display: block; inset: 0; background: light-dark(rgb(19 101 109 / .5), rgb(169 200 202 / .45));
+  -webkit-mask: conic-gradient(from 180deg at var(--hub), #0000 calc(var(--S1) - .3deg), #000 0 calc(var(--S1) + .3deg), #0000 0 calc(var(--S2) - .3deg), #000 0 calc(var(--S2) + .3deg), #0000 0),
+    repeating-radial-gradient(circle at var(--hub), #000 0 2.6px, #0000 2.6px 7px);
+  -webkit-mask-composite: source-in; mask: conic-gradient(from 180deg at var(--hub), #0000 calc(var(--S1) - .3deg), #000 0 calc(var(--S1) + .3deg), #0000 0 calc(var(--S2) - .3deg), #000 0 calc(var(--S2) + .3deg), #0000 0) intersect,
+    repeating-radial-gradient(circle at var(--hub), #000 0 2.6px, #0000 2.6px 7px); }
+/* the wedge: the segment between two spokes, tinted, with solid gold spoke edges; --nw-a and --nw-h animate, so it turns about the axle */
+html.nw-c .nw-deco > .nw-2 { display: block; inset: 0;
+  background: conic-gradient(from 180deg at var(--hub), #0000 calc(var(--A) - var(--nw-h) - .6deg), var(--nw-gold) 0 calc(var(--A) - var(--nw-h)),
+      light-dark(rgb(255 184 78 / .22), rgb(255 184 78 / .16)) 0 calc(var(--A) + var(--nw-h)), var(--nw-gold) 0 calc(var(--A) + var(--nw-h) + .6deg), #0000 0); }
+html.nw-c #tabs.tabs > button { color: var(--nw-mute); }
+html.nw-c #tabs.tabs > button[aria-current=page] { color: light-dark(#7a4a08, #ffd68a); font-weight: 900; }
+html.nw-c #tabs.tabs > button[aria-current=page] > .ic { color: light-dark(#0c4a50, #ffd68a); }

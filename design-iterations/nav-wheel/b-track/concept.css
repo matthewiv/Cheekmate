@@ -1,0 +1,28 @@
+/* Concept B, the Running Track.
+   The bar is the inside of the wheel: a deep-teal band whose top edge dips in a gentle concave curve (the running surface seen from inside),
+   with a lit lip along that curve. One recessed track runs under all three destinations, ribbed like a wheel's tread.
+   The current tab is a gold tread plate on the track. When it moves, the ribs travel the same distance with it: the selection rides the wheel. */
+html.nw-b #tabs.tabs { padding-top: 12px; --nw-ic2: var(--nw-gold); }
+html.nw-b .nw-deco { filter: drop-shadow(0 -2px 6px rgb(4 30 34 / .28)); }
+/* lip (lighter) and body (deep) are the same shape; the body's concave edge sits 2.5px lower, leaving the lip as a lit line */
+html.nw-b .nw-deco > .nw-1, html.nw-b .nw-deco > .nw-2 { display: block; inset: 0; border-radius: 20px 20px 0 0;
+  -webkit-mask: radial-gradient(circle at 50% calc((var(--nw-R) - 8) * -1px + var(--o, 0px)), #0000 calc(var(--nw-R) * 1px), #000 calc(var(--nw-R) * 1px + .7px));
+  mask: radial-gradient(circle at 50% calc((var(--nw-R) - 8) * -1px + var(--o, 0px)), #0000 calc(var(--nw-R) * 1px), #000 calc(var(--nw-R) * 1px + .7px)); }
+html.nw-b .nw-deco > .nw-1 { background: light-dark(#2f7f86, #1d5a60); }
+html.nw-b .nw-deco > .nw-2 { --o: 2.5px; background: linear-gradient(180deg, light-dark(#0f4c52, #0a2e33), var(--nw-deep) 46px); }
+/* the track: a recessed groove behind the icons, with tread ribs that scroll by --nw-run */
+html.nw-b .nw-deco > .nw-3 { display: block; left: 16px; right: 16px; top: 15px; height: 34px; border-radius: 17px;
+  background-color: rgb(0 0 0 / .24);
+  background-image: repeating-linear-gradient(90deg, rgb(255 255 255 / .11) 0 2px, #0000 2px 10px);
+  background-position: calc(var(--nw-run) * 1px) 0;
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / .4), inset 0 -1px 0 rgb(255 255 255 / .06), 0 1px 0 rgb(255 255 255 / .1); }
+/* the plate: a gold tread segment on the track under the current tab; its own ribs show it is part of the same surface */
+html.nw-b .nw-deco > .nw-4 { display: block; left: calc(var(--nw-x) * 1px - 34px); top: 15px; width: 68px; height: 34px; border-radius: 17px;
+  background-color: var(--nw-gold);
+  background-image: repeating-linear-gradient(90deg, rgb(150 85 10 / .2) 0 2px, #0000 2px 10px), linear-gradient(180deg, rgb(255 255 255 / .45), #0000 50%, rgb(150 85 10 / .18));
+  background-position: calc(var(--nw-run) * 1px) 0, 0 0;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), 0 2px 0 var(--nw-gold-d), 0 4px 6px -1px rgb(0 0 0 / .4); }
+html.nw-b #tabs.tabs > button { gap: 6px; padding-top: 7px; color: light-dark(#cfe6e6, #a9c8ca); }
+html.nw-b #tabs.tabs > button[aria-current=page] { color: #fff3d6; }
+html.nw-b #tabs.tabs > button[aria-current=page] > .ic { color: var(--nw-brown); }
+html.nw-b #tabs.tabs > button[aria-current=page] > .nw-lb { color: var(--nw-gold-l); font-weight: 900; }

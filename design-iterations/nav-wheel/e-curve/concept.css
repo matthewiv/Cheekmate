@@ -1,0 +1,20 @@
+/* Concept E, the Signature Curve.
+   The wheel reduced to one shape: a deep-teal bar and a perfect circle that rises out of it under the current tab.
+   A hairline of negative space separates wheel from bar (the bar is cut by a slightly larger circle), and one gold dot on the wheel's rim
+   is its only detail. Switching tabs ROLLS the wheel: it slides and turns by distance / radius, so the dot shows the roll. */
+html.nw-e #tabs.tabs { padding-top: 12px; --nw-ic2: var(--nw-deep); --cy: 17px; }
+html.nw-e .nw-deco { filter: drop-shadow(0 -2px 6px rgb(4 30 34 / .3)); }
+/* the bar: flat, softly rounded, with a moving circular cut 3.5px wider (wheel radius 26) than the wheel */
+html.nw-e .nw-deco > .nw-1 { display: block; inset: 0; border-radius: 22px 22px 0 0; background: var(--nw-deep);
+  -webkit-mask: radial-gradient(circle at calc(var(--nw-x) * 1px) var(--cy), #0000 29.5px, #000 30.2px);
+  mask: radial-gradient(circle at calc(var(--nw-x) * 1px) var(--cy), #0000 29.5px, #000 30.2px); }
+/* the wheel: same colour, lit edge, an inner ring line, and the rim dot that turns with the roll */
+html.nw-e .nw-deco > .nw-2 { display: block; left: calc(var(--nw-x) * 1px - 26px); top: calc(var(--cy) - 26px); width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, light-dark(#155a61, #0c3236), var(--nw-deep) 70%);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / .16), inset 0 0 0 4px var(--nw-deep), inset 0 0 0 5px rgb(255 214 138 / .22); rotate: var(--nw-roll); }
+html.nw-e .nw-deco > .nw-2::after { content: ""; position: absolute; left: calc(50% - 3px); top: 1.5px; width: 6px; height: 6px; border-radius: 50%; background: var(--nw-gold); box-shadow: 0 0 6px rgb(255 184 78 / .6); }
+/* states: the current icon rises into the wheel (12px) and fills gold; labels stay on one baseline */
+html.nw-e #tabs.tabs > button { color: light-dark(#bfdcdc, #a9c8ca); }
+html.nw-e #tabs.tabs > button[aria-current=page] { color: #fff3d6; }
+html.nw-e #tabs.tabs > button[aria-current=page] > .ic { color: var(--nw-gold); translate: 0 -12px; }
+html.nw-e #tabs.tabs > button[aria-current=page] > .nw-lb { color: var(--nw-gold-l); font-weight: 900; }

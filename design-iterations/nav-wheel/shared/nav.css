@@ -10,7 +10,7 @@ html.nw {
 }
 /* the bar: the concepts draw their silhouette in .nw-deco, so the nav itself is a transparent, fixed strip of three equal targets */
 html.nw #tabs.tabs { position: fixed; left: 0; right: 0; bottom: 0; transform: none; width: auto; display: flex; justify-content: space-around; gap: 0;
-  padding: 10px 12px calc(6px + env(safe-area-inset-bottom)); border: 0; border-radius: 0; background: none; box-shadow: none;
+  padding: 10px 12px max(6px, calc(env(safe-area-inset-bottom) - 14px));   /* labels sit lower: on notch phones the bar is 14px shorter, so icons and labels move down toward the home indicator */ border: 0; border-radius: 0; background: none; box-shadow: none;
   -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; z-index: 40; isolation: isolate;
   transition: --nw-x var(--nw-t) var(--nw-ease), --nw-run var(--nw-t) var(--nw-ease), --nw-roll var(--nw-t) var(--nw-ease), --nw-a var(--nw-t) var(--nw-ease), --nw-h var(--nw-t) var(--nw-ease); }
 html.nw #tabs.tabs[hidden] { display: none; }

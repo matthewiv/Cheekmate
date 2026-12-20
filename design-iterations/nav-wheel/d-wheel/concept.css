@@ -2,7 +2,7 @@
    The bar is the lower part of Pip's own wheel, drawn in the cage art's colours (coral rim, pale-gold rungs): its top edge is the wheel's rim
    (a circle, 16px rise), two splayed stand legs are the dividers, and a bolt sits where each leg meets the rim.
    The current tab fills its whole bay (rim to bottom, leg to leg) and lights the rungs above it. Switching tabs TURNS the wheel: the rungs roll by exactly the distance the light travels. */
-html.nw-d #tabs.tabs { padding-top: 14px; --nw-coral: #f2875a; --nw-coral-d: #c65a35; --nw-rung: #ffe391; --nw-ic2: var(--nw-cream); }
+html.nw-d #tabs.tabs { padding-top: 20px; --nw-coral: #f2875a; --nw-coral-d: #c65a35; --nw-rung: #ffe391; --nw-ic2: var(--nw-cream); }
 html.nw-d .nw-deco { top: -16px; overflow: hidden; filter: drop-shadow(0 -2px 5px rgb(8 40 44 / .2)); }
 /* the wheel: cream face, coral rim with a darker outer rail and inner rail */
 html.nw-d .nw-deco > .nw-1, html.nw-d .nw-deco > .nw-2, html.nw-d .nw-deco > .nw-6 { display: block; left: calc(50% - var(--nw-R) * 1px); top: 0; width: calc(var(--nw-R) * 2px); height: calc(var(--nw-R) * 2px); border-radius: 50%; }

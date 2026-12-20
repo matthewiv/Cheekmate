@@ -70,3 +70,24 @@ What still falls short, without softening it:
 - **Painted dresser kit** (Higgsfield), to replace the `tex()` placeholders one for one: case/stile/rail paint with brush texture, a drawer front with shaker panel (stretchable middle), the brass pull, the natural-wood box sides with dovetails, the base with apron and legs. Same independence rules as `../arena-trip/MATERIALS-FOR-ART.md`: furniture is background art, never baked together with Pip, text or controls.
 - **A top board** for the dresser, if you approve changing the cage room's foreground card shape (flagged, not done).
 - **Recorded Foley** for every cue in `FOLEY-SPEC.md`; the four drawer placeholders are stand-ins only.
+
+## 7. Material pass: from branded container to one piece of furniture
+**Finding.** After the construction pass the dresser had the right shape but the wrong material story: a deep-teal case with ivory fronts read as a branded UI container, not an object. The case, the page wall and the app chrome were one hue, so nothing said "wood".
+
+**Rule adopted.** Brand colour is for the interface (navigation, buttons, menus, selected states, felt on the pinboard, the wall). Environmental colour is for physical things (wood, paint, paper, brass, canvas). Teal stays as the room's painted wall and the app's chrome. It is no longer the furniture.
+
+**The treatment (one, chosen, not explored):** a light-oak carcass with a painted-ivory front, which is a normal two-tone piece.
+- **Case, top slab, moulding, apron, legs and pinboard frame:** light oak (`#c89a62`, lit `#e0b985`, shade `#8a6035`; dark mode walnut-oak `#6e4d2f`). Grain follows each board: vertical on the sides and stiles, horizontal on rails, top, moulding and apron.
+- **Drawer fronts:** painted warm ivory (`#fbf0d9`; dark mode `#4d4234`), with a faint grain ghosting through, a recessed shaker panel and a lit lip. The state drawers (To buy, Packed, Buy for next time) are tints of the same ivory (butter, sage-ivory, parchment), never a different colour family; earlier they were teal in dark mode.
+- **Drawer boxes:** pale maple, one step lighter than the oak, with dovetails. Brass hardware unchanged.
+- **Light and shadow:** joints and reveals are warm brown, not teal-black. Shadows are a deep green-brown (`26 42 38`), so on the teal wall they read as shade, and on oak they stay warm. Contact shadows under the feet are unchanged.
+- **Unchanged on purpose:** the cage room and the teal foreground card above the oak top (preservation list), the felt pinboard back, the page wall and floor, the tab bar and every control.
+
+**The Cubby** follows the same philosophy in its own finish: a light-oak unit with cavities in dark walnut, a pale-maple peg rail and clipboard, cream canvas bins, brass label holders. Everything teal that was furniture is now wood. (The Wardrobe and Nook concepts keep their original teal for now; they are not selected.)
+
+**Remaining weaknesses.**
+1. The grain is procedural noise. It reads as oak at phone size, not as a painted illustration. This is the Higgsfield job (see `../arena-trip/MATERIALS-FOR-ART.md`; the oak, ivory front and maple tiles replace the `oakH`, `oakH2`, `frontGrain` and `grainVPale` tiles one for one).
+2. The cage room's teal foreground card still sits directly above the oak top slab, so the two meet at a hard teal-to-oak join. Changing the card touches the cage composition, so it is left for your decision.
+3. In dark mode the oak and the ivory fronts are close in value; the reveals and shadows carry the separation. Real art would separate them with paint sheen.
+4. The pinboard's teal felt is a brand-coloured material inside an oak frame. It reads as dyed felt, which is believable, but cork would be more natural if you want the pinboard to lose the teal too.
+5. The menu sheets keep their teal bands: they are interface, not furniture. They no longer match the dresser's paint, which was the stated reason for the colour. The note in `../menu-craft/MENU-CRAFT.md` is updated.

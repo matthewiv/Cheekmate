@@ -22,10 +22,15 @@ def tex(w, h, freq, octv, seed, rgb, k, c):
             f"<feTurbulence type='fractalNoise' baseFrequency='{freq}' numOctaves='{octv}' seed='{seed}' stitchTiles='stitch'/>"
             f"<feColorMatrix values='0 0 0 0 {r}  0 0 0 0 {g}  0 0 0 0 {b}  {k} 0 0 0 {c}'/></filter><rect width='100%' height='100%' filter='url(#f)'/></svg>")
 TEX = {
-  'grainV':      tex(200, 360, '0.24 0.007', 4, 21, (0.0, 0.10, 0.12), -0.34, 0.19),    # case sides: vertical grain, painted over
-  'grainVDk':    tex(200, 360, '0.24 0.007', 4, 21, (0.0, 0.05, 0.07), -0.26, 0.14),
+  'grainV':      tex(200, 360, '0.20 0.006', 5, 21, (0.28, 0.15, 0.05), -0.62, 0.34),    # case sides: vertical grain, painted over
+  'grainVDk':    tex(200, 360, '0.20 0.006', 5, 21, (0.05, 0.02, 0.0), -0.55, 0.36),
   'grainVPale':  tex(200, 360, '0.30 0.012', 4, 31, (0.45, 0.28, 0.08), -0.42, 0.24),   # drawer-box sides: natural wood, unpainted
   'grainVPaleDk':tex(200, 360, '0.30 0.012', 4, 31, (0.0, 0.0, 0.0), -0.30, 0.17),
+  'oakH':        tex(360, 200, '0.006 0.20', 5, 11, (0.28, 0.15, 0.05), -0.62, 0.34),   # oak: long grain along rails, top, moulding
+  'oakH2':       tex(430, 240, '0.005 0.14', 4, 23, (0.40, 0.24, 0.09), -0.46, 0.26),
+  'oakHDk':      tex(360, 200, '0.006 0.20', 5, 11, (0.05, 0.02, 0.0), -0.55, 0.36),
+  'oakH2Dk':     tex(430, 240, '0.005 0.14', 4, 23, (0.16, 0.09, 0.03), -0.40, 0.26),
+  'frontGrainDk':tex(300, 160, '0.005 0.42', 3, 7, (0.0, 0.0, 0.0), -0.20, 0.12),
   'frontGrain':  tex(300, 160, '0.005 0.42', 3, 7, (0.45, 0.30, 0.12), -0.20, 0.10),    # grain ghosting through the painted fronts
   'paper':       tex(240, 240, '0.75', 2, 8, (0.35, 0.24, 0.10), -0.40, 0.21),          # liner fibre (fine, no blotches)
   'paperDk':     tex(240, 240, '0.75', 2, 8, (0.0, 0.0, 0.0), -0.30, 0.16),

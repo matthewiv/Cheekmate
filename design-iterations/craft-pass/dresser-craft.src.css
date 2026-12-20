@@ -3,21 +3,23 @@
    A reversible layer over the approved Dresser & Pinboard: everything is scoped to .dr-craft, which the dresserTrip block adds to the board.
    Remove the class (or this section) and the previous build returns unchanged. No content box changes width; Pip and the cage are untouched.
    Construction rules: CRAFT-PASS.md section 2. One light, upper left; teal-tinted shadows. */
-@@ { --wall: var(--bw-teal); --dr-case: light-dark(#0f535a, #0e444d); --dr-case-l: light-dark(#1f707a, #16646d); --dr-case-d: light-dark(#083237, #072e34);
-  --box: light-dark(color-mix(in srgb, var(--bw-gold) 46%, #d6b68a), color-mix(in srgb, var(--bw-gold) 30%, #2a3a33));
-  --box-d: light-dark(color-mix(in srgb, var(--bw-gold-d) 40%, #b08a55), color-mix(in srgb, var(--bw-gold-d) 30%, #0b2a2d));
-  --reveal: light-dark(rgb(3 30 34 / .5), rgb(0 8 10 / .72)); --reveal-lo: light-dark(rgb(3 30 34 / .42), rgb(0 6 8 / .6)); --lip: light-dark(rgb(255 236 200 / .22), rgb(255 236 200 / .07));
+@@ { --wall: var(--bw-teal); --dr-case: light-dark(#c89a62, #6e4d2f); --dr-case-l: light-dark(#e0b985, #8c6740); --dr-case-d: light-dark(#8a6035, #43301d);
+  --dr-front: light-dark(#fbf0d9, #4d4234); --dr-sand: light-dark(#f2e2bd, #3a3023); --shade: 26 42 38; --hi: light-dark(rgb(255 240 205 / .42), rgb(255 226 175 / .14)); --hi2: light-dark(rgb(255 240 205 / .22), rgb(255 226 175 / .07));
+  --paper: light-dark(#fdf5e2, #3b382c); --joint: rgb(58 32 10 / .62); --g1: tex(oakH); --g2: tex(oakH2); --motd: none; --mot: none;
+  --box: light-dark(#ecd4a6, #8a6c47);
+  --box-d: light-dark(#c9a46c, #5c452b);
+  --reveal: light-dark(rgb(52 28 8 / .55), rgb(14 8 2 / .75)); --reveal-lo: light-dark(rgb(52 28 8 / .42), rgb(14 8 2 / .6)); --lip: light-dark(rgb(255 240 205 / .5), rgb(255 226 175 / .12));
   --gv: tex(grainV); --gvp: tex(grainVPale); --fg: tex(frontGrain); --fib: tex(paper); --dt: dovetail(L); --dtr: dovetail(R);
   background-color: var(--dr-case);
   background-image:
     linear-gradient(90deg, rgb(var(--shade) / .6), rgb(var(--shade) / .12)),
-    linear-gradient(90deg, var(--wall) 0 6px, rgb(3 30 34 / .7) 6px 7px, var(--hi) 7px 8.5px, #0000 8.5px calc(100% - 8.5px), rgb(0 0 0 / .26) calc(100% - 8.5px) calc(100% - 7px), rgb(3 30 34 / .7) calc(100% - 7px) calc(100% - 6px), var(--wall) calc(100% - 6px)),
+    linear-gradient(90deg, var(--wall) 0 6px, var(--joint) 6px 7px, var(--hi) 7px 8.5px, #0000 8.5px calc(100% - 8.5px), rgb(0 0 0 / .26) calc(100% - 8.5px) calc(100% - 7px), var(--joint) calc(100% - 7px) calc(100% - 6px), var(--wall) calc(100% - 6px)),
     linear-gradient(90deg, #0000 15px, rgb(0 0 0 / .2) 15px 16px, #0000 16px calc(100% - 16px), rgb(0 0 0 / .2) calc(100% - 16px) calc(100% - 15px), #0000 calc(100% - 15px)),
-    var(--gv), var(--gv), var(--g1), var(--g2), var(--motd);
-  background-size: 6px 100%, auto, auto, 8px 360px, 8px 360px, 360px 200px, 430px 240px, 300px 300px;
-  background-position: right 0 top 0, 0 0, 0 0, 7px 0, right 7px top 0, 0 0, 90px 60px, 40px 20px;
-  background-repeat: no-repeat, no-repeat, no-repeat, repeat-y, repeat-y, repeat, repeat, repeat; }
-@dark { --gv: tex(grainVDk); --gvp: tex(grainVPaleDk); --fg: none; --fib: tex(paperDk); }
+    var(--gv), var(--gv), var(--g1), var(--g2);
+  background-size: 6px 100%, auto, auto, 8px 360px, 8px 360px, 360px 200px, 430px 240px;
+  background-position: right 0 top 0, 0 0, 0 0, 7px 0, right 7px top 0, 0 0, 90px 60px;
+  background-repeat: no-repeat, no-repeat, no-repeat, repeat-y, repeat-y, repeat, repeat; }
+@dark { --gv: tex(grainVDk); --gvp: tex(grainVPaleDk); --fg: tex(frontGrainDk); --fib: tex(paperDk); --g1: tex(oakHDk); --g2: tex(oakH2Dk); }
 
 /* ---- drawer fronts: flush in their openings, separated by rails ---- */
 @@ details.sec.dr-drawer > summary { border-radius: 3px; background-color: var(--front);
@@ -33,8 +35,13 @@
 /* open: the front has come toward you, so the opening behind it goes dark and it throws its shadow onto the box */
 @@ details.sec.dr-drawer[open]:not(.dr-shutting) > summary { translate: none;
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 1px 0 0 rgb(255 255 255 / .3), inset -1px 0 0 rgb(0 0 0 / .1), inset 0 -1.5px 0 rgb(0 0 0 / .14),
-    0 0 0 1.5px light-dark(rgb(0 14 16 / .8), rgb(0 4 6 / .9)), 1px 7px 8px -2px rgb(var(--shade) / .6), 0 3.5px 0 1.5px var(--lip); }
+    0 0 0 1.5px light-dark(rgb(40 20 4 / .8), rgb(8 4 0 / .9)), 1px 7px 8px -2px rgb(var(--shade) / .6), 0 3.5px 0 1.5px var(--lip); }
 @@ details.sec.dr-drawer[open] .dr-pull { translate: none; }
+
+/* ---- state drawers are the same painted ivory in a different tint, never a different colour family ---- */
+@@ details.sec.dr-packed { --front: light-dark(#eaecd3, #4a4a38); --tray: light-dark(#dfe2c3, #2d2e22); }
+@@ details.sec.dr-next, @@ details.sec.dr-review { --front: light-dark(#f4e8cf, #4e4234); --tray: light-dark(#e8d7b2, #342b1f); }
+@@ details.sec.dr-buy { --front: light-dark(#fbe7bd, #56462c); --tray: light-dark(#eed4a2, #3a301d); }
 
 /* ---- the pull: a brass bar on two flat rosettes, standing off the panel ---- */
 @@ .dr-pull { width: 60px; height: 26px; margin-top: -13px; right: 16px; }
@@ -81,7 +88,7 @@
 @@ .dr-plinth b { z-index: 1; background-image: var(--g1), linear-gradient(180deg, var(--hi) 0 1px, rgb(255 236 200 / .16) 1px 4px, #0000 4px 8px, rgb(0 0 0 / .14) 8px 12px, rgb(255 236 200 / .12) 12px 13px, rgb(0 0 0 / .3) 13px 100%); }
 /* apron: a board between the legs with a shallow arch; ::before is the arch's lit lower edge, ::after the board */
 @@ .dr-plinth::before, @@ .dr-plinth::after { content: ""; position: absolute; top: 22px; left: 6px; right: 6px; z-index: 0; -webkit-mask: radial-gradient(47% 72% at 50% 100%, #0000 98%, #000 100%); mask: radial-gradient(46% 62% at 50% 100%, #0000 98%, #000 100%); }
-@@ .dr-plinth::before { height: 23.5px; background: light-dark(rgb(150 205 205 / .55), rgb(120 190 190 / .25)); }
+@@ .dr-plinth::before { height: 23.5px; background: light-dark(rgb(255 228 176 / .6), rgb(255 214 150 / .2)); }
 @@ .dr-plinth::after { height: 22px; background-color: var(--dr-case); background-image: var(--g1), linear-gradient(180deg, rgb(0 0 0 / .22), #0000 5px, #0000 60%, rgb(255 255 255 / .05)); background-size: 360px 200px, auto; }
 @@ .dr-plinth i { z-index: 1; top: 22px; width: 30px; height: 40px; background: linear-gradient(90deg, var(--dr-case-l) 0 3px, var(--dr-case) 3px 62%, var(--dr-case-d) 62%); box-shadow: inset 0 3px 3px -2px rgb(0 0 0 / .4); }
 @@ .dr-plinth i:nth-of-type(1) { left: 6px; clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%); }

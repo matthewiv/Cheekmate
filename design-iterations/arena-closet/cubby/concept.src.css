@@ -1,4 +1,9 @@
-/* The Cubby. The same painted teal joinery as the dresser; canvas bins in natural cream; brass label holders; a natural-wood peg rail. */
+/* The Cubby. Same material philosophy as the Trip dresser, in its own finish: a light-oak unit (grain along each board), a pale-maple peg rail and clipboard,
+   cream canvas bins, brass label holders. Teal stays in the interface (labels, controls), not in the furniture. */
+@@.cl-cubby { --paint: light-dark(#c89a62, #6e4d2f); --paint-l: light-dark(#e0b985, #8c6740); --paint-d: light-dark(#8a6035, #43301d);
+  --box: light-dark(#ecd4a6, #8a6c47); --reveal: light-dark(rgb(52 28 8 / .55), rgb(14 8 2 / .75)); --shade: 26 42 38;
+  --hi: light-dark(rgb(255 240 205 / .42), rgb(255 226 175 / .14)); --paper: light-dark(#fdf5e2, #3b382c);
+  --gh: tex(oakH); --gp: tex(oakH2); --cavity: light-dark(#4a3220, #1d130b); --cavity-d: rgb(18 8 0 / .6); --cv: light-dark(#efe4cc, #4a4236); --cv-d: light-dark(#dccbab, #3a342a); --cv-s: light-dark(#c9b48e, #2c261d); --cv-i: light-dark(#f6edd9, #3a342a); --cv-e: light-dark(#e6d6b6, #463f33); }
 /* ---- peg rail: a pale wood board with turned pegs, one under each bag; background-attachment: local so the pegs travel with the bags ---- */
 @@.cl-cubby details.cb-pegs { margin: 4px -16px 0; padding: 0; background: none; box-shadow: none; }
 @@.cl-cubby details.cb-pegs > summary { min-height: 44px; padding: 0 16px; background: none; box-shadow: none; }
@@ -21,19 +26,19 @@
 @@.cl-cubby .cb-clip details.cl-list { box-shadow: 0 1px 0 rgb(0 0 0 / .12), 0 3px 4px -2px rgb(0 0 0 / .2); border-radius: 2px; }
 /* ---- the cubby unit: a painted case, a lit top, square openings with deep shadow ---- */
 @@.cl-cubby .cb-unit { position: relative; margin: 0 -10px; padding: 0 10px 0; background-color: var(--paint); background-image: var(--gh); border-radius: 3px 3px 0 0;
-  box-shadow: 0 0 0 1px rgb(3 30 34 / .6), inset 2px 0 0 var(--hi), inset -2px 0 0 rgb(0 0 0 / .25); }
+  box-shadow: 0 0 0 1px rgb(52 28 8 / .6), inset 2px 0 0 var(--hi), inset -2px 0 0 rgb(0 0 0 / .25); }
 @@.cl-cubby .cb-top { display: grid; gap: 6px; margin: 0 -14px 12px; padding: 10px 14px 16px; border-radius: 3px; background-color: var(--paint-l); background-image: var(--gh), linear-gradient(180deg, var(--hi) 0 1px, rgb(255 236 200 / .12) 1px 8px, #0000 8px);
   box-shadow: 0 3px 0 var(--paint-d), 0 9px 10px -4px rgb(var(--shade) / .55); }
 @@.cl-cubby .cb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; grid-auto-flow: dense; padding-bottom: 10px; }
-@@.cl-cubby details.cl-bin { margin: 0; padding: 7px; border-radius: 2px; background-color: light-dark(#0a3f45, #072a2e); color: var(--ink);
-  background-image: linear-gradient(180deg, rgb(0 8 10 / .55), #0000 40px);
-  box-shadow: inset 0 8px 10px -4px rgb(0 8 10 / .65), inset 6px 0 8px -6px rgb(0 8 10 / .5), inset -6px 0 8px -6px rgb(0 8 10 / .5), 0 1px 0 var(--hi); }
+@@.cl-cubby details.cl-bin { margin: 0; padding: 7px; border-radius: 2px; background-color: var(--cavity); color: var(--ink);
+  background-image: linear-gradient(180deg, var(--cavity-d), #0000 40px);
+  box-shadow: inset 0 8px 10px -4px rgb(18 8 0 / .65), inset 6px 0 8px -6px rgb(18 8 0 / .5), inset -6px 0 8px -6px rgb(18 8 0 / .5), 0 1px 0 var(--hi); }
 @@.cl-cubby details.cl-bin[open] { grid-column: 1 / -1; }
 /* the bin: canvas with a folded cuff and a stitched edge, a brass label holder holding the name */
 @@.cl-cubby details.cl-bin > summary { position: relative; z-index: 2; display: grid; justify-items: center; align-content: end; gap: 6px; min-height: 104px; padding: 22px 8px 10px; border-radius: 6px 6px 4px 4px;
-  background-color: light-dark(#efe4cc, #3a4a42); background-image: linear-gradient(180deg, light-dark(#dccbab, #2e3d36) 0 14px, rgb(0 0 0 / .14) 14px 15.5px, #0000 15.5px), tex(canvas), radial-gradient(90% 80% at 30% 20%, rgb(255 255 255 / .25), #0000 70%);
+  background-color: var(--cv); background-image: linear-gradient(180deg, var(--cv-d) 0 14px, rgb(0 0 0 / .14) 14px 15.5px, #0000 15.5px), tex(canvas), radial-gradient(90% 80% at 30% 20%, rgb(255 255 255 / .25), #0000 70%);
   background-size: auto, 160px 160px, auto;
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -3px 0 rgb(0 0 0 / .08), 0 4px 0 -1px light-dark(#c9b48e, #26332d), 1px 8px 8px -4px rgb(0 8 10 / .6); transition: translate 220ms cubic-bezier(.2, .8, .3, 1), box-shadow 220ms; }
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -3px 0 rgb(0 0 0 / .08), 0 4px 0 -1px var(--cv-s), 1px 8px 8px -4px rgb(18 8 0 / .55); transition: translate 220ms cubic-bezier(.2, .8, .3, 1), box-shadow 220ms; }
 @@.cl-cubby details.cl-bin > summary::before { content: ""; position: absolute; left: 6px; right: 6px; top: 17px; border-top: 1.5px dashed rgb(110 80 40 / .35); pointer-events: none; }
 @@.cl-cubby details.cl-bin > summary .st { display: grid; justify-items: center; gap: 4px; margin: 0; font-size: var(--v-t16); color: var(--ink); text-align: center; }
 @@.cl-cubby details.cl-bin > summary .st > .ic:first-child { width: 32px; height: 32px; border-radius: 50%; background: light-dark(#fff8ea, #123a3e); display: inline-grid; place-items: center; box-shadow: inset 0 1px 2px rgb(0 0 0 / .12); }
@@ -43,8 +48,10 @@
 @@.cl-cubby details.cl-bin > summary .st { display: flex; align-items: center; gap: 5px; white-space: nowrap; padding: 3px 9px 4px 4px; }
 @@.cl-cubby details.cl-bin > summary .st > .ic:first-child { width: 26px; height: 26px; }
 /* pulled out: the bin comes forward out of its cubby */
-@@.cl-cubby details.cl-bin[open]:not(.dr-shutting) > summary { translate: 0 -2px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -3px 0 rgb(0 0 0 / .08), 0 4px 0 -1px light-dark(#c9b48e, #26332d), 2px 14px 12px -4px rgb(0 8 10 / .7); }
+@@.cl-cubby details.cl-bin[open]:not(.dr-shutting) > summary { translate: 0 -2px; box-shadow: inset 0 1px 0 rgb(255 255 255 / .5), inset 0 -3px 0 rgb(0 0 0 / .08), 0 4px 0 -1px var(--cv-s), 2px 14px 12px -4px rgb(18 8 0 / .65); }
 @@.cl-cubby details.cl-bin > .list { position: relative; z-index: 1; margin: -8px 6px 0; padding: 14px 12px 10px; border-radius: 0 0 6px 6px; color: var(--ink);
-  background-color: light-dark(#f6edd9, #2b3a34); background-image: tex(canvas); background-size: 160px 160px;
-  box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .45), inset 0 0 0 5px light-dark(#e6d6b6, #33433b), 0 6px 0 -1px light-dark(#c9b48e, #26332d); }
+  background-color: var(--cv-i); background-image: tex(canvas); background-size: 160px 160px;
+  box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .45), inset 0 0 0 5px var(--cv-e), 0 6px 0 -1px var(--cv-s); }
 @@.cl-cubby .cb-base { height: 40px; margin: 0 -10px; background: linear-gradient(180deg, var(--paint) 0 14px, #0000 14px), radial-gradient(60% 14px at 50% 14px, rgb(var(--shade) / .55), #0000); box-shadow: inset 0 1px 0 var(--hi); }
+/* labels that sit on the oak top read as brown ink, not as white on teal */
+@@.cl-cubby .cb-top .cl-foldall, @@.cl-cubby .cb-top .foldall { color: light-dark(#4a2e12, #f1dcb6); }

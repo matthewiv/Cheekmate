@@ -128,22 +128,22 @@
 @@ .pb-hero, @@ .wxp.pb-wxnote { rotate: 0deg; }
 /* no rail between the notes and the drawers; the opening's own shadow does that job */
 @@ .dr-rail { display: none; }
-@@ .arena-rest { padding-top: 22px; gap: 22px; }
-@@ .dr-cab { gap: 22px; }
-/* each drawer: an ivory front flush in a dark opening (the opening is a ring of shadow, so no box changes) */
-@@ details.sec.dr-drawer > summary { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(0 0 0 / .12), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35), 0 1px 0 8px var(--hi); background-image: var(--fg), linear-gradient(180deg, rgb(255 255 255 / .2), #0000 50%); background-size: 300px 160px, auto; }
+@@ .arena-rest { padding-top: 18px; gap: 16px; }
+@@ .dr-cab { gap: 16px; }
+/* each drawer: an ivory front set flush in the oak, with only a hairline joint and a soft shadow (no surround) */
+@@ details.sec.dr-drawer > summary { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(0 0 0 / .12), 0 0 0 1px rgb(52 28 8 / .5), 0 5px 6px -2px rgb(var(--shade) / .45); background-image: var(--fg), linear-gradient(180deg, rgb(255 255 255 / .2), #0000 50%); background-size: 300px 160px, auto; }
 @@ details.sec.dr-drawer > summary::before { display: none; }
 @@ details.sec.dr-last > summary { outline: 1.5px dashed color-mix(in srgb, var(--brass-mid) 70%, transparent); outline-offset: -6px; }
-@@ details.sec.dr-drawer[open]:not(.dr-shutting) > summary { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(0 0 0 / .12), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+@@ details.sec.dr-drawer[open]:not(.dr-shutting) > summary { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(0 0 0 / .12), 0 0 0 1px rgb(52 28 8 / .5), 0 5px 6px -2px rgb(var(--shade) / .45); }
 /* the open drawer: plain paper in the same opening */
 @@ details.sec.dr-drawer > :is(.list, ul, .note), @@ details.sec.dr-drawer > .note + :is(.list, ul) { margin-left: 0; margin-right: 0; border-radius: 0; background-color: var(--tray);
   background-image: var(--fib); background-size: 240px 240px; background-repeat: repeat; background-position: 0 0;
-  box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .4), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+  box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .4), 0 0 0 1px rgb(52 28 8 / .5), 0 5px 6px -2px rgb(var(--shade) / .45); }
 @@ details.sec.dr-drawer > :is(.list, ul) { padding-left: 14px; padding-right: 14px; }
-@@ details.sec.dr-drawer > .note { border-bottom: 0; box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .4), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+@@ details.sec.dr-drawer > .note { border-bottom: 0; box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .4), 0 0 0 1px rgb(52 28 8 / .5), 0 5px 6px -2px rgb(var(--shade) / .45); }
 /* "Add an item": paper in an opening, like the Cubby's */
 @@ .dr-cab > form.add { background-image: var(--fib); background-size: 240px 240px; padding-top: 0;
-  box-shadow: inset 0 -1.5px 0 rgb(0 0 0 / .1), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+  box-shadow: inset 0 -1.5px 0 rgb(0 0 0 / .1), 0 0 0 1px rgb(52 28 8 / .5), 0 5px 6px -2px rgb(var(--shade) / .45); }
 /* the base: one plain oak board, like the Cubby's */
 @@ .dr-plinth::before, @@ .dr-plinth::after, @@ .dr-plinth i { display: none; }
 @@ .dr-plinth b { background-color: var(--dr-case); background-image: var(--g1), linear-gradient(180deg, var(--hi) 0 1px, #0000 1px 8px, rgb(0 0 0 / .18) 100%); height: 32px; box-shadow: 0 8px 10px -4px rgb(var(--shade) / .5); }

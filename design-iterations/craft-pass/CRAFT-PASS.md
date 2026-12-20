@@ -104,8 +104,8 @@ Requested: fewer wood pieces and details, styled like the Closet's Cubby, with t
 
 - **Top:** one flat lit oak board (as the Cubby's top). The cage's soft shadow strip is gone.
 - **Trip notes:** the picture-frame bevel, stitched felt edge, pins and tilt are gone. The note, traveller tabs and weather card sit straight in one dark opening (the Cubby's cavity colour).
-- **Drawers:** each is a painted-ivory front flush in its own dark opening; the opening is a ring of box-shadow, so no box changes. The open drawer is plain paper in the same opening. Dropped: shaker panel, dovetails, box side strips, reveal rings, the rail under the notes.
+- **Drawers:** each is a painted-ivory front set flush in the oak with only a hairline joint and a soft shadow (no surround; a first version with a dark opening ring was rejected). The open drawer is plain paper. Dropped: shaker panel, dovetails, box side strips, reveal rings, the rail under the notes.
 - **Base:** one plain oak board; the arched apron and legs are removed.
 - **Kept:** brass pulls, state tints, DRM drawer motion, FOLEY cues, all markup and JS.
 
-Layout flags: the `.dr-rail` spacer is hidden; the gap between drawers is 22px (was 14px) to leave room for the openings; the notes frame loses its 14px padding. Reverse by deleting this section in `dresser-craft.src.css` and rebuilding. Shots: `shots/simple-*.webp`.
+Layout flags: the `.dr-rail` spacer is hidden; the gap between drawers is 16px (was 14px); the notes frame loses its 14px padding. Reverse by deleting this section in `dresser-craft.src.css` and rebuilding. Shots: `shots/simple-*.webp`.

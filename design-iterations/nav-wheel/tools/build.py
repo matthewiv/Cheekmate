@@ -13,6 +13,9 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 NW = ROOT / 'design-iterations' / 'nav-wheel'
 IDS = ['a-rim', 'b-track', 'c-spoke', 'd-wheel', 'e-curve']
 h = (ROOT / 'index.html').read_text()
+# the production copy of concept D (integrated by tools/integrate.py) is removed here, so ?nw=base shows the previous bar and every concept starts clean
+import re
+h = re.sub(r'<script>/\* >>> wheel navigation >>> \*/.*?/\* <<< wheel navigation <<< \*/</script>\n?', '', h, flags=re.S)
 def sub(old, new):
     global h
     assert h.count(old) == 1, (old[:60], h.count(old))

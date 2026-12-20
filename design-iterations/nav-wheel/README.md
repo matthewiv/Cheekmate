@@ -1,6 +1,6 @@
 # Hamster-wheel navigation: five concepts
 
-Exploration only. **Production navigation is unchanged** (`index.html`, `burrow.css` and `skin.css` are not touched). Pick a concept before anything is integrated.
+**Concept D was chosen and is integrated in production** (with the whole-bay highlight added after review). `tools/integrate.py` copies `shared/nav.css` + `d-wheel/concept.css` into `skin.css` and a D-only `shared/nav.js` into `index.html`, between `wheel navigation` markers; `--remove` reverts. The other concepts remain previews. `app.html` strips the production copy, so `?nw=base` shows the previous bar for comparison.
 
 - Gallery: `index.html` (live bars you can tap, light and dark, every rendering, the evaluation).
 - Live app with any concept: `app.html?nw=a|b|c|d|e` (`?nw=base` is the current bar), plus `&demo=half` and `&theme=light|dark`. Generated from the production `index.html` by `tools/build.py`; storage is namespaced, so the real app's data is never touched.

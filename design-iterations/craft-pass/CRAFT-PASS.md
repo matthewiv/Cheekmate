@@ -108,4 +108,4 @@ Requested: fewer wood pieces and details, styled like the Closet's Cubby, with t
 - **Base:** one plain oak board; the arched apron and legs are removed.
 - **Kept:** brass pulls, state tints, DRM drawer motion, FOLEY cues, all markup and JS.
 
-Layout flags: the `.dr-rail` spacer is hidden; the gap between drawers is 16px (was 14px); the notes frame loses its 14px padding. Reverse by deleting this section in `dresser-craft.src.css` and rebuilding. Shots: `shots/simple-*.webp`.
+Layout flags: the `.dr-rail` spacer is hidden; the gap between drawers is 5px (was 14px), so they stack like a real chest; the notes frame loses its 14px padding. Reverse by deleting this section in `dresser-craft.src.css` and rebuilding. Shots: `shots/simple-*.webp`.

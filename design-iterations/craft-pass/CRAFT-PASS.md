@@ -94,8 +94,6 @@ What still falls short, without softening it:
 
 ## 8. The cage sits on the dresser
 
-The cage room's foreground edge (`#app .scenebar.v-room::after`, formerly a page-teal 22px curve that hides Pip's lower body) is repainted as the dresser's lit oak top surface, with the cage's contact shadow along its upper edge. Scoped by `:has(+ .v-board.dr-craft)`, so it applies only to the Trip dresser and is reversed by removing `.dr-craft`. The `.dr-top` slab below is the darker front face of the same board.
+The cage room's foreground edge (`#app .scenebar.v-room::after`, formerly a page-teal 22px curve that hides Pip's lower body) is repainted as the cage's own base: pale glass-and-plastic with a lit top edge and a thin dark seam where it meets the dresser top. No ledge or lip (a first oak-lip attempt was rejected). Scoped by `:has(+ .v-board.dr-craft)`; removing `.dr-craft` reverses it. The `.dr-top` slab is unchanged from the material pass.
 
-Preservation flag: this repaints a preservation-list element's colour only. Its box (22px, bottom -1px), z-index and pointer-events are unchanged, so Pip's lower body is hidden by the same line as in the approved build. Cage art, Pip and animations are untouched. The corner radius changes from 22px to 2px (the curve read as a bubble, not a surface).
-
-Remaining weakness: grain is procedural until Higgsfield tiles exist. Shots: `shots/cage-top-{light,dark}.webp`.
+Preservation flag: colour only. Box (22px, bottom -1px), z-index and pointer-events are unchanged, so Pip's lower body is hidden at the same line. Corner radius 22px to 0. Cage art, Pip and animations are untouched. Shots: `shots/cage-top-{light,dark}.webp`.

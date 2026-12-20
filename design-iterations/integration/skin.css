@@ -926,7 +926,7 @@ html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-drawer[open] .dr-
 /* ---- state drawers are the same painted ivory in a different tint, never a different colour family ---- */
 html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-packed { --front: light-dark(#eaecd3, #4a4a38); --tray: light-dark(#dfe2c3, #2d2e22); }
 html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-next, html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-review { --front: light-dark(#f4e8cf, #4e4234); --tray: light-dark(#e8d7b2, #342b1f); }
-html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-buy { --front: light-dark(#fbe7bd, #56462c); --tray: light-dark(#eed4a2, #3a301d); }
+html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-buy { --front: light-dark(#fbe7bd, #56462c); --tray: var(--dr-sand); }
 
 /* ---- the pull: a brass bar on two flat rosettes, standing off the panel ---- */
 html body[data-view=trip] #app .dr-v-d.dr-craft .dr-pull { width: 60px; height: 26px; margin-top: -13px; right: 16px; }

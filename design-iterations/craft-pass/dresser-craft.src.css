@@ -41,7 +41,7 @@
 /* ---- state drawers are the same painted ivory in a different tint, never a different colour family ---- */
 @@ details.sec.dr-packed { --front: light-dark(#eaecd3, #4a4a38); --tray: light-dark(#dfe2c3, #2d2e22); }
 @@ details.sec.dr-next, @@ details.sec.dr-review { --front: light-dark(#f4e8cf, #4e4234); --tray: light-dark(#e8d7b2, #342b1f); }
-@@ details.sec.dr-buy { --front: light-dark(#fbe7bd, #56462c); --tray: light-dark(#eed4a2, #3a301d); }
+@@ details.sec.dr-buy { --front: light-dark(#fbe7bd, #56462c); --tray: var(--dr-sand); }
 
 /* ---- the pull: a brass bar on two flat rosettes, standing off the panel ---- */
 @@ .dr-pull { width: 60px; height: 26px; margin-top: -13px; right: 16px; }

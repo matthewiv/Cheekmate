@@ -108,3 +108,42 @@
 #app .scenebar.v-room:has(+ .v-board.dr-craft)::after { border-radius: 0; background-color: light-dark(#bfdcd8, #4f6d6c);
   background-image: linear-gradient(180deg, rgb(255 255 255 / .55) 0, rgb(255 255 255 / .12) 4px, #0000 8px, rgb(20 50 50 / .18) 100%);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -2px 0 rgb(20 50 50 / .28), inset 1px 0 0 rgb(255 255 255 / .3), inset -1px 0 0 rgb(20 50 50 / .12); }
+
+/* ======== Simplified, Cubby-style trip dresser ========
+   One flat lit oak top, then plain oak with square cut-outs: the trip notes sit in one dark opening, every drawer is a painted-ivory front in its own dark opening.
+   Dropped: picture-frame bevel, stitched felt edge, pins, tilt, shaker panels, dovetails, box strips, rails, arched apron and legs.
+   Same markup and JS; same content boxes except where noted in CRAFT-PASS.md section 9. Colours follow the Cubby (--cav is its --cavity). */
+@@ { --cav: light-dark(#4a3220, #1d130b); }
+/* the top: one board, lit edge, soft shadow down the front */
+@@ .dr-top { background-color: var(--dr-case-l); background-image: var(--g1), linear-gradient(180deg, var(--hi) 0 1px, rgb(255 236 200 / .12) 1px 8px, #0000 8px);
+  box-shadow: 0 3px 0 var(--dr-case-d), 0 9px 10px -4px rgb(var(--shade) / .55); }
+@@ .dr-top i { display: none; }
+/* the trip notes: no frame, one dark opening */
+@@ .dh-frame { margin: 12px 0 0; padding: 0; background: none; box-shadow: none; border-radius: 0; }
+@@ .dh-frame::before { display: none; }
+@@ .dh-back { border-radius: 2px; background-color: var(--cav); background-image: linear-gradient(180deg, rgb(18 8 0 / .6), #0000 40px); padding: 18px var(--pad) 16px;
+  box-shadow: inset 0 8px 10px -4px rgb(18 8 0 / .65), inset 6px 0 8px -6px rgb(18 8 0 / .5), inset -6px 0 8px -6px rgb(18 8 0 / .5), 0 1px 0 var(--hi); }
+@@ .dh-back::before { display: none; }
+@@ .pb-pin { display: none; }
+@@ .pb-hero, @@ .wxp.pb-wxnote { rotate: 0deg; }
+/* no rail between the notes and the drawers; the opening's own shadow does that job */
+@@ .dr-rail { display: none; }
+@@ .arena-rest { padding-top: 22px; gap: 22px; }
+@@ .dr-cab { gap: 22px; }
+/* each drawer: an ivory front flush in a dark opening (the opening is a ring of shadow, so no box changes) */
+@@ details.sec.dr-drawer > summary { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(0 0 0 / .12), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35), 0 1px 0 8px var(--hi); background-image: var(--fg), linear-gradient(180deg, rgb(255 255 255 / .2), #0000 50%); background-size: 300px 160px, auto; }
+@@ details.sec.dr-drawer > summary::before { display: none; }
+@@ details.sec.dr-last > summary { outline: 1.5px dashed color-mix(in srgb, var(--brass-mid) 70%, transparent); outline-offset: -6px; }
+@@ details.sec.dr-drawer[open]:not(.dr-shutting) > summary { box-shadow: inset 0 1px 0 rgb(255 255 255 / .6), inset 0 -1.5px 0 rgb(0 0 0 / .12), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+/* the open drawer: plain paper in the same opening */
+@@ details.sec.dr-drawer > :is(.list, ul, .note), @@ details.sec.dr-drawer > .note + :is(.list, ul) { margin-left: 0; margin-right: 0; border-radius: 0; background-color: var(--tray);
+  background-image: var(--fib); background-size: 240px 240px; background-repeat: repeat; background-position: 0 0;
+  box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .4), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+@@ details.sec.dr-drawer > :is(.list, ul) { padding-left: 14px; padding-right: 14px; }
+@@ details.sec.dr-drawer > .note { border-bottom: 0; box-shadow: inset 0 12px 12px -7px rgb(var(--shade) / .4), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+/* "Add an item": paper in an opening, like the Cubby's */
+@@ .dr-cab > form.add { background-image: var(--fib); background-size: 240px 240px; padding-top: 0;
+  box-shadow: inset 0 -1.5px 0 rgb(0 0 0 / .1), 0 0 0 7px var(--cav), 0 0 0 8px rgb(0 0 0 / .35); }
+/* the base: one plain oak board, like the Cubby's */
+@@ .dr-plinth::before, @@ .dr-plinth::after, @@ .dr-plinth i { display: none; }
+@@ .dr-plinth b { background-color: var(--dr-case); background-image: var(--g1), linear-gradient(180deg, var(--hi) 0 1px, #0000 1px 8px, rgb(0 0 0 / .18) 100%); height: 32px; box-shadow: 0 8px 10px -4px rgb(var(--shade) / .5); }

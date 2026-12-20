@@ -145,5 +145,15 @@
 @@ .dr-cab > form.add { background-image: var(--fib); background-size: 240px 240px; padding-top: 0;
   box-shadow: inset 0 -1.5px 0 rgb(0 0 0 / .1), 0 0 0 1px rgb(52 28 8 / .5), 0 5px 6px -2px rgb(var(--shade) / .45); }
 /* the base: one plain oak board, like the Cubby's */
-@@ .dr-plinth::before, @@ .dr-plinth::after, @@ .dr-plinth i { display: none; }
+@@ .dr-plinth::before, @@ .dr-plinth::after { display: none; }
 @@ .dr-plinth b { background-color: var(--dr-case); background-image: var(--g1), linear-gradient(180deg, var(--hi) 0 1px, #0000 1px 8px, rgb(0 0 0 / .18) 100%); height: 32px; box-shadow: 0 8px 10px -4px rgb(var(--shade) / .5); }
+/* legs: four-sided tapered oak legs under the case corners, standing on the floor; the page ends just below them (no empty floor to scroll through) */
+@@ .dr-plinth { height: 72px; }
+@@ .dr-plinth i { display: block; z-index: 0; top: 30px; width: 28px; height: 42px; box-shadow: inset 0 3px 3px -2px rgb(0 0 0 / .4);
+  background: linear-gradient(90deg, var(--dr-case-l) 0 3px, var(--dr-case) 3px 62%, var(--dr-case-d) 62%); }
+@@ .dr-plinth i:nth-of-type(1) { left: 12px; clip-path: polygon(0 0, 100% 0, 80% 100%, 8% 100%); }
+@@ .dr-plinth i:nth-of-type(2) { right: 12px; left: auto; clip-path: polygon(0 0, 100% 0, 92% 100%, 20% 100%); background: linear-gradient(90deg, var(--dr-case-l) 0 25%, var(--dr-case) 25% 70%, var(--dr-case-d) 70%); }
+@@ .dr-plinth b { z-index: 1; }
+/* the floor is just the teal that runs under the tab bar; the page's own bottom padding is dropped so scrolling stops at the dresser's feet */
+#app:has(.dr-v-d.dr-craft) { padding-bottom: 0; }
+@@ .dr-floor { height: calc(104px + env(safe-area-inset-bottom)); }

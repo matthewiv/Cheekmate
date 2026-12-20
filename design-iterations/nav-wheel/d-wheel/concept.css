@@ -35,9 +35,9 @@ html.nw-d .nw-deco > :is(.nw-5, .nw-7, .nw-8) { display: block; inset: 0; z-inde
   box-shadow: inset 0 -3px 0 light-dark(rgb(242 135 90 / .35), rgb(255 176 140 / .25));
   -webkit-mask: radial-gradient(circle calc(var(--nw-R) * 1px - 14.5px) at 50% calc(var(--nw-R) * 1px), #000 calc(100% - .5px), #0000 100%);
   mask: radial-gradient(circle calc(var(--nw-R) * 1px - 14.5px) at 50% calc(var(--nw-R) * 1px), #000 calc(100% - .5px), #0000 100%); }
-html.nw-d .nw-deco > .nw-5 { clip-path: polygon(0 0, calc(33.33% + 9.4px) 0, calc(33.33% - 8px) 110px, 0 110px); }
-html.nw-d .nw-deco > .nw-7 { clip-path: polygon(calc(33.33% + 9.4px) 0, calc(66.67% - 9.4px) 0, calc(66.67% + 8px) 110px, calc(33.33% - 8px) 110px); }
-html.nw-d .nw-deco > .nw-8 { clip-path: polygon(calc(66.67% - 9.4px) 0, 100% 0, 100% 110px, calc(66.67% + 8px) 110px); }
+html.nw-d .nw-deco > .nw-5 { clip-path: polygon(0 0, calc(33.33% + 9.4px) 0, calc(33.33% - 38.1px) 300px, 0 300px); }
+html.nw-d .nw-deco > .nw-7 { clip-path: polygon(calc(33.33% + 9.4px) 0, calc(66.67% - 9.4px) 0, calc(66.67% + 38.1px) 300px, calc(33.33% - 38.1px) 300px); }
+html.nw-d .nw-deco > .nw-8 { clip-path: polygon(calc(66.67% - 9.4px) 0, 100% 0, 100% 300px, calc(66.67% + 38.1px) 300px); }
 html.nw-d #tabs[data-nw-i="0"] .nw-deco > .nw-5, html.nw-d #tabs[data-nw-i="1"] .nw-deco > .nw-7, html.nw-d #tabs[data-nw-i="2"] .nw-deco > .nw-8 { opacity: 1; }
 html.nw-d #tabs.tabs > button { color: light-dark(#8a5a45, #e0b9a6); }
 html.nw-d #tabs.tabs > button[aria-current=page] { color: light-dark(#9a3a17, #ffc3a4); font-weight: 900; }

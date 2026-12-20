@@ -1057,7 +1057,7 @@ html body[data-view=trip] #app .pf.pb-tabs button { position: relative; min-heig
 .dr-n { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: color-mix(in srgb, var(--bw-cink) 12%, transparent); font: 800 var(--v-t13) var(--bw-head); }
 .dr-n .ic { width: 14px; height: 14px; } .dr-n.ok { background: none; color: var(--dr-link); }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-html body[data-view=trip] #app .pb-trip { margin: 0; position: relative; } html body[data-view=trip] #app .pb .v-outcta { margin: 0; width: 100%; position: relative; }
+html body[data-view=trip] #app .pb-trip { margin: 0; position: relative; } html body[data-view=trip] #app .pb .v-outcta { margin: 0; width: 100%; position: relative; border: 0; }   /* no pale hairline round the gold Heading out button */
 /* weather: one compact pinned note */
 html body[data-view=trip] #app .wxp.pb-wxnote { position: relative; margin: 2px 2px 0; padding: 10px 12px 10px; display: grid; gap: 6px; background: var(--paper); color: var(--paper-ink); border: 0; }
 html body[data-view=trip] #app .wxp.pb-wxnote > p { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--paper-ink); font-size: var(--v-t14); }
@@ -1219,6 +1219,10 @@ html[data-theme=dark] body[data-view=trip] #app .dr-v-d .pb-hero,html[data-theme
 @media (prefers-color-scheme: dark) { html:not([data-theme=light]) body[data-view=trip] #app .dr-v-d .pb-hero,html:not([data-theme=light]) body[data-view=trip] #app .dr-v-d .wxp.pb-wxnote { background-color: #35493f; background-image: url("data:image/svg+xml,%3Csvg%20xmlns=%27http://www.w3.org/2000/svg%27%20width=%27240%27%20height=%27240%27%3E%3Cfilter%20id=%27f%27%20x=%270%27%20y=%270%27%20width=%27100%25%27%20height=%27100%25%27%3E%3CfeTurbulence%20type=%27fractalNoise%27%20baseFrequency=%270.75%27%20numOctaves=%272%27%20seed=%278%27%20stitchTiles=%27stitch%27/%3E%3CfeColorMatrix%20values=%270%200%200%200%200.35%20%200%200%200%200%200.24%20%200%200%200%200%200.1%20%20-0.55%200%200%200%200.29%27/%3E%3C/filter%3E%3Crect%20width=%27100%25%27%20height=%27100%25%27%20filter=%27url%28%23f%29%27/%3E%3C/svg%3E"), linear-gradient(180deg, rgb(255 240 210 / .07), #0000 50%); box-shadow: inset 0 1px 0 rgb(255 240 210 / .12), 0 2px 0 rgb(0 0 0 / .25), 1px 4px 0 rgb(0 0 0 / .25), 2px 9px 12px -4px rgb(0 0 0 / .5); } }
 html[data-theme=dark] body[data-view=trip] #app .dr-v-d details.sec.dr-drawer > .list,html[data-theme=dark] body[data-view=trip] #app .dr-v-d details.sec.dr-drawer > ul,html[data-theme=dark] body[data-view=trip] #app .dr-v-d details.sec.dr-drawer > .note { background-image: linear-gradient(90deg, rgb(0 0 0 / .12), #0000 14px calc(100% - 14px), rgb(0 0 0 / .16)); }
 @media (prefers-color-scheme: dark) { html:not([data-theme=light]) body[data-view=trip] #app .dr-v-d details.sec.dr-drawer > .list,html:not([data-theme=light]) body[data-view=trip] #app .dr-v-d details.sec.dr-drawer > ul,html:not([data-theme=light]) body[data-view=trip] #app .dr-v-d details.sec.dr-drawer > .note { background-image: linear-gradient(90deg, rgb(0 0 0 / .12), #0000 14px calc(100% - 14px), rgb(0 0 0 / .16)); } }
+/* Full-bleed top: the page runs under the status bar (apple-mobile-web-app-status-bar-style black-translucent), so the cage art reaches the top edge.
+   A soft deep-teal scrim the height of the status area keeps the system clock and battery readable over the pale cage. Colour only; sits above the art, below the controls. */
+body[data-view=trip]::before { content: ""; position: fixed; z-index: 30; left: 0; right: 0; top: 0; height: calc(env(safe-area-inset-top) + 10px); pointer-events: none;
+  background: linear-gradient(180deg, rgb(8 52 58 / .62) 0, rgb(8 52 58 / .4) calc(100% - 22px), #0000 100%); }
 /* >>> craft-pass dresser layer (generated: edit design-iterations/craft-pass/dresser-craft.src.css) >>> */
 /* ======== Dresser construction pass (craft pass) ========
    Source: design-iterations/craft-pass/dresser-craft.src.css, built into skin.css by craft-pass/tools/build-craft.py.
@@ -1368,8 +1372,18 @@ html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-drawer > .note { 
 html body[data-view=trip] #app .dr-v-d.dr-craft .dr-cab > form.add { background-image: var(--fib); background-size: 240px 240px; padding-top: 0;
   box-shadow: inset 0 -1.5px 0 rgb(0 0 0 / .1), 0 0 0 1px rgb(52 28 8 / .5), 0 5px 6px -2px rgb(var(--shade) / .45); }
 /* the base: one plain oak board, like the Cubby's */
-html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth::before, html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth::after, html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth i { display: none; }
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth::before, html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth::after { display: none; }
 html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth b { background-color: var(--dr-case); background-image: var(--g1), linear-gradient(180deg, var(--hi) 0 1px, #0000 1px 8px, rgb(0 0 0 / .18) 100%); height: 32px; box-shadow: 0 8px 10px -4px rgb(var(--shade) / .5); }
+/* legs: four-sided tapered oak legs under the case corners, standing on the floor; the page ends just below them (no empty floor to scroll through) */
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth { height: 72px; }
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth i { display: block; z-index: 0; top: 30px; width: 28px; height: 42px; box-shadow: inset 0 3px 3px -2px rgb(0 0 0 / .4);
+  background: linear-gradient(90deg, var(--dr-case-l) 0 3px, var(--dr-case) 3px 62%, var(--dr-case-d) 62%); }
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth i:nth-of-type(1) { left: 12px; clip-path: polygon(0 0, 100% 0, 80% 100%, 8% 100%); }
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth i:nth-of-type(2) { right: 12px; left: auto; clip-path: polygon(0 0, 100% 0, 92% 100%, 20% 100%); background: linear-gradient(90deg, var(--dr-case-l) 0 25%, var(--dr-case) 25% 70%, var(--dr-case-d) 70%); }
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth b { z-index: 1; }
+/* the floor is just the teal that runs under the tab bar; the page's own bottom padding is dropped so scrolling stops at the dresser's feet */
+#app:has(.dr-v-d.dr-craft) { padding-bottom: 0; }
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-floor { height: calc(104px + env(safe-area-inset-bottom)); }
 /* <<< craft-pass dresser layer <<< */
 /* >>> wheel navigation >>> */
 /* Wheel navigation, concept D (approved). Generated from design-iterations/nav-wheel/ by tools/integrate.py: edit the sources there.
@@ -1440,9 +1454,9 @@ html.nw-d .nw-deco > :is(.nw-5, .nw-7, .nw-8) { display: block; inset: 0; z-inde
   box-shadow: inset 0 -3px 0 light-dark(rgb(242 135 90 / .35), rgb(255 176 140 / .25));
   -webkit-mask: radial-gradient(circle calc(var(--nw-R) * 1px - 14.5px) at 50% calc(var(--nw-R) * 1px), #000 calc(100% - .5px), #0000 100%);
   mask: radial-gradient(circle calc(var(--nw-R) * 1px - 14.5px) at 50% calc(var(--nw-R) * 1px), #000 calc(100% - .5px), #0000 100%); }
-html.nw-d .nw-deco > .nw-5 { clip-path: polygon(0 0, calc(33.33% + 9.4px) 0, calc(33.33% - 8px) 110px, 0 110px); }
-html.nw-d .nw-deco > .nw-7 { clip-path: polygon(calc(33.33% + 9.4px) 0, calc(66.67% - 9.4px) 0, calc(66.67% + 8px) 110px, calc(33.33% - 8px) 110px); }
-html.nw-d .nw-deco > .nw-8 { clip-path: polygon(calc(66.67% - 9.4px) 0, 100% 0, 100% 110px, calc(66.67% + 8px) 110px); }
+html.nw-d .nw-deco > .nw-5 { clip-path: polygon(0 0, calc(33.33% + 9.4px) 0, calc(33.33% - 38.1px) 300px, 0 300px); }
+html.nw-d .nw-deco > .nw-7 { clip-path: polygon(calc(33.33% + 9.4px) 0, calc(66.67% - 9.4px) 0, calc(66.67% + 38.1px) 300px, calc(33.33% - 38.1px) 300px); }
+html.nw-d .nw-deco > .nw-8 { clip-path: polygon(calc(66.67% - 9.4px) 0, 100% 0, 100% 300px, calc(66.67% + 38.1px) 300px); }
 html.nw-d #tabs[data-nw-i="0"] .nw-deco > .nw-5, html.nw-d #tabs[data-nw-i="1"] .nw-deco > .nw-7, html.nw-d #tabs[data-nw-i="2"] .nw-deco > .nw-8 { opacity: 1; }
 html.nw-d #tabs.tabs > button { color: light-dark(#8a5a45, #e0b9a6); }
 html.nw-d #tabs.tabs > button[aria-current=page] { color: light-dark(#9a3a17, #ffc3a4); font-weight: 900; }

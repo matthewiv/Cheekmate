@@ -4,7 +4,8 @@
    ?inv=fresh    a new user: five belongings, so most groups are empty
    Nothing here reaches the real app's data. */
 (function(){
-  const q = new URLSearchParams(location.search), inv = q.get('inv');
+  const q = new URLSearchParams(location.search); new URLSearchParams(location.hash.slice(1)).forEach((v, k) => { if (!q.has(k)) q.set(k, v); });
+  const inv = q.get('inv');
   const ls = window.localStorage, get = k => { try { return JSON.parse(ls.getItem(k)); } catch (e) { return null; } };
   if (!inv && get('pw:closet') && get('pw:closet').invSeed) return;
   if (!get('pw:prefs') || inv) { if (window.ARENA) ARENA.seed('half', q.get('theme') || undefined); }

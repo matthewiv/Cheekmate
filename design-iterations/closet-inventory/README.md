@@ -6,6 +6,8 @@ The approved direction for the Closet: the Cubby holds the day packs, and below 
 
 Open `index.html` in this folder (serve the repo root with `python3 -m http.server`). It has a live phone you can switch between A, B and C, light and dark, and three closet sizes, plus all 27 screens, the comparison and the drawing set.
 
+`live.html` shows A, B and C side by side as three live phones. One set of controls changes all three at once: theme (switched live), closet size, and 12 screen states. Each phone also works on its own. The phones are driven by named `postMessage` commands that only the frame's parent can send (see the end of `shared/inventory.js`).
+
 ## Recommendation: C · Balanced
 C shows six belongings above the fold, between A's 8 and B's 3. It has framed cream tiles, index tabs that open into a recessed well, and a cubby with a brass name plate. It reads as one piece of furniture continuing from the Cubby down into the inventory, which follows the Dresser's material rules without copying its drawers.
 

@@ -16,7 +16,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[3]
 D = ROOT / 'design-iterations' / 'closet-inventory'
 SRC = (ROOT / 'index.html').read_text()
 NAMES = {'a': 'Compact', 'b': 'Collectible', 'c': 'Balanced'}
-HOOK = ("if(window.INV){closetHTML=INV.wrap(closetHTML,{esc,packs,put,render,toast,kitSelect,KITS,TYPES,isPersonal,uid,openPk,"
+HOOK = ("if(window.INV){closetHTML=INV.wrap(closetHTML,{esc,packs,put,render,toast,kitSelect,KITS,TYPES,isPersonal,uid,openPk,setTheme,"
         "getS:()=>S,getOpen:()=>openId,setOpen:v=>{openId=v},getRen:()=>renId});}"
         "if(location.hash!=='#trip')view='closet';\n")
 

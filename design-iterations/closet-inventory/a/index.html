@@ -3513,7 +3513,7 @@ const DRM = {
     a.oncancel = done; }
 };
 tripHTML=dresserTrip(tripHTML);
-if(window.INV){closetHTML=INV.wrap(closetHTML,{esc,packs,put,render,toast,kitSelect,KITS,TYPES,isPersonal,uid,openPk,getS:()=>S,getOpen:()=>openId,setOpen:v=>{openId=v},getRen:()=>renId});}if(location.hash!=='#trip')view='closet';
+if(window.INV){closetHTML=INV.wrap(closetHTML,{esc,packs,put,render,toast,kitSelect,KITS,TYPES,isPersonal,uid,openPk,setTheme,getS:()=>S,getOpen:()=>openId,setOpen:v=>{openId=v},getRen:()=>renId});}if(location.hash!=='#trip')view='closet';
 render();boot();
 /* opening splash: hide after the first render, minimum display time */
 {const sp=document.getElementById('splash');if(sp){setTimeout(()=>{sp.classList.add('gone');setTimeout(()=>sp.remove(),500)},1400)}}

@@ -292,6 +292,26 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   </defs></svg>`;
   const add = () => document.body.appendChild(d); if (document.body) add(); else document.addEventListener('DOMContentLoaded', add); })();
 
+/* commands from a parent page (live.html drives A, B and C together). Only the frame's own parent is obeyed, and only these named commands. */
+function closeAll(){ st.add = false; st.groups = false; st.moveFor = null; st.sel = null; st.search = false; st.q = ''; A.setOpen(null);
+  const d = document.getElementById('pkd'); if (d && d.open) d.close(); }
+addEventListener('message', e => {
+  const m = e.data; if (!A || e.source !== window.parent || !m || typeof m.inv !== 'string') return;
+  const v = typeof m.v === 'string' ? m.v : '';
+  if (m.inv === 'theme'){ if (A.setTheme && (v === 'light' || v === 'dark')) A.setTheme(v); return; }
+  if (document.body.dataset.view !== 'closet'){ const t = document.querySelector('#tabs [data-view=closet]'); if (t) t.click(); }
+  closeAll(); scrollTab = true; window.scrollTo(0, 0);
+  if (m.inv === 'home'){ st.cat = 'all'; }
+  else if (m.inv === 'cat'){ st.cat = v; }
+  else if (m.inv === 'open'){ const i = items().find(x => x.name === v); if (i){ st.cat = A.KITS[i.kit] && m.inCat ? i.kit : st.cat; A.setOpen(i.id); } }
+  else if (m.inv === 'pack'){ rer(); const p = A.packs().find(x => x.name === v) || A.packs()[0]; if (p) A.openPk(p.id); return; }
+  else if (m.inv === 'sel'){ st.sel = new Set(); if (v) st.cat = v; }
+  else if (m.inv === 'groups'){ st.groups = true; wantFocus = '#iv-g-h'; }
+  else if (m.inv === 'add'){ st.add = true; wantFocus = '#c-name'; }
+  else if (m.inv === 'search'){ st.search = true; st.q = v; st.cat = 'all'; }
+  rer();
+});
+
 window.INV = {
   st,
   wrap(orig, api){ A = api; const f = function(){ return screen(); }; f.orig = orig; return f; },

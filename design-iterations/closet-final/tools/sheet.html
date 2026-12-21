@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Belongings sheet</title>
+<link rel="stylesheet" href="../shared/illus.css">
+<style>body{margin:0;padding:16px;background:#f8eed6;font:600 11px 'Nunito Sans',system-ui;color:#123a3f}
+.g{display:grid;grid-template-columns:repeat(9,1fr);gap:10px}.c{padding:8px 6px 6px;text-align:center}
+.c div{width:72px;height:72px;margin:0 auto 4px}</style>
+<div class="g" id="g"></div><script src="../shared/illus.js"></script>
+<script>g.innerHTML=ILL.keys.map(k=>`<div class="c"><div>${ILL.draw(k)}</div>${k}</div>`).join('');ILL.fit()</script>

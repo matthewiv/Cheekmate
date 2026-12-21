@@ -44,7 +44,7 @@ tr:last-child td{border-bottom:0}
 <header class="top"><div class="in">
   <span class="badge">Ready for approval · production Closet unchanged until you say go</span>
   <h1>Closet, final: Open collection</h1>
-  <p>The approved Concept B with the final craftsmanship pass: one normalised illustration set, a grid that aligns whatever the label, a category rail that peeks and pins, temporary game-style feedback, and a cubby that stands on the baseboard. One design, no alternatives.</p>
+  <p>The approved Concept B with the final craftsmanship pass: the app’s original flat icons, a grid that aligns whatever the label, a category rail that peeks and pins, temporary game-style feedback, and a cubby that stands on the baseboard. One design, no alternatives.</p>
   <a class="btn" href="live.html">Open the live demo</a>
 </div></header>
 <div class="wrap">
@@ -62,11 +62,10 @@ tr:last-child td{border-bottom:0}
 <section aria-labelledby="h-changed">
   <h2 id="h-changed">What the final pass changed</h2>
   <div class="two">
-    <div class="card"><h3>Illustrations</h3><ul>
-      <li>Every drawing is measured once and normalised: one visual size, one shared baseline, constant outline weight at any scale. The tab icons use the same drawings, centred.</li>
-      <li>The drawings themselves are the original set, unchanged (73), so Higgsfield’s icons can replace them one for one. Name matching is corrected (sunglasses vs glasses, travel pillow vs pills, laptop and charger, notebook and pen).</li>
-      <li>A custom belonging with no drawing gets its group’s picture, marked with a small tag.</li>
-      <li>Contact shadows are softer and shorter; dark mode gets a faint rim light.</li>
+    <div class="card"><h3>Icons</h3><ul>
+      <li>Belongings, group tabs, the group chip and the sheets use the app’s original flat single-colour icons (the same set as the bottom bar), tinted in each group’s colour, with no badge or container.</li>
+      <li>One switch (<code>GLYPHS</code> in <code>inventory.js</code>) is the single place to swap in the Higgsfield icons. The drawn set stays in <code>illus.js</code> for reference only.</li>
+      <li>A belonging with no icon of its own gets its group’s icon, marked with a small tag.</li>
     </ul></div>
     <div class="card"><h3>Grid</h3><ul>
       <li>Three columns. Every cell has the same drawing box (92 px, one baseline) and the same two-line name box, so rows stay level with one-word and long names alike.</li>
@@ -114,12 +113,6 @@ tr:last-child td{border-bottom:0}
   </div>
 </section>
 
-<section aria-labelledby="h-set">
-  <h2 id="h-set">The illustration set</h2>
-  <p class="note">Placeholder drawings in the project’s own style; final art comes from Higgsfield. Headphones, jacket and first-aid kit were the quality benchmarks.</p>
-  <div class="ill" id="ill"></div>
-</section>
-
 <section aria-labelledby="h-checks">
   <h2 id="h-checks">Checks</h2>
   <table>
@@ -142,9 +135,5 @@ tr:last-child td{border-bottom:0}
   </ul></div>
 </section>
 </div>
-<script src="shared/illus.js"></script>
-<script>
-document.getElementById('ill').innerHTML = ILL.keys.map(k => `<div><span>${ILL.draw(k)}</span>${k}</div>`).join(''); ILL.fit();
-</script>
 </body>
 </html>

@@ -23,11 +23,18 @@ const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
 const MI = (n, c = '') => `<span class="ic ms${c}" aria-hidden="true"><svg class="mi"><use href="#m-${n}"/></svg></span>`;
 
 /* ---------- small drawn glyphs for the special tabs ---------- */
-const GLYPH = {
+const DRAWN = {
   all: `<svg class="il" viewBox="0 0 64 64" aria-hidden="true"><g class="fit"><g class="obj"><rect class="o" x="10" y="10" width="19" height="19" rx="5" fill="#ee8a6c"/><rect class="o" x="35" y="10" width="19" height="19" rx="5" fill="#8cc6da"/><rect class="o" x="10" y="35" width="19" height="19" rx="5" fill="#9dbb8a"/><rect class="o" x="35" y="35" width="19" height="19" rx="5" fill="#f2b64a"/></g></g></svg>`,
   buy: `<svg class="il" viewBox="0 0 64 64" aria-hidden="true"><g class="fit"><g class="obj"><path class="o" d="M12 22 H52 L48 54 H16 Z" fill="#f2b64a"/><path class="o" d="M23 24 V18 Q23 9 32 9 Q41 9 41 18 V24" fill="none"/><circle class="n" cx="32" cy="38" r="6" fill="#fffdf7"/><path class="l" d="M29 38 H35 M32 35 V41"/></g></g></svg>`,
   more: `<svg class="il" viewBox="0 0 64 64" aria-hidden="true"><g class="fit"><g class="obj"><rect class="o" x="8" y="17" width="48" height="30" rx="15" fill="#fbf5e6"/><circle class="n" cx="21" cy="32" r="4.2" fill="#4a2f1c"/><circle class="n" cx="32" cy="32" r="4.2" fill="#4a2f1c"/><circle class="n" cx="43" cy="32" r="4.2" fill="#4a2f1c"/></g></g></svg>`
 };
+
+/* ---------- icons: the app's own flat glyphs (sprite media/icons.svg, chosen by the app's iconFor) ----------
+   GLYPHS=false switches to the drawn set in illus.js (kept for reference). Final icons from Higgsfield replace this one place. */
+const GLYPHS = true;
+const GL = id => `<svg class="il gl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#m-${id}"/></svg>`;
+const GLYPH = GLYPHS ? { all: GL('checkroom'), buy: GL('sell'), more: GL('more_horiz') } : DRAWN;
+const itemArt = (name, kit) => { if (!GLYPHS) return ILL.svg(name, kit); const id = A.iconFor(kit, name); return { svg: GL(id), fallback: id === A.iconFor(kit, '') }; };
 
 /* ---------- the day-pack bag: same illustration rules as the belongings ---------- */
 const bag = (pk, big) => `<span class="iv-bag${big ? ' big' : ''}" style="--pc:${esc(pk.c)}" aria-hidden="true"><svg viewBox="0 0 80 92" class="il">
@@ -64,7 +71,7 @@ const tabLabel = k => k === 'all' ? 'All' : k === 'buy' ? 'To buy' : (KITNAME[k]
 /* category icons: one object that reads as the group at tab size (a custom belonging with no drawing still falls back to ILL.kit) */
 const CATART = { Clothes:'tshirt', Toiletries:'toothbrush', Tech:'headphones', Documents:'passport', Health:'firstaid', Sport:'ball', Kids:'bear', Beach:'bucket',
   Outdoors:'tent', Car:'car', Work:'briefcase', Cruise:'ship', 'Theme park':'balloon', Pets:'bone', Other:'parcel' };
-const catArt = k => CATART[k] ? ILL.draw(CATART[k]) : ILL.kit(k);
+const catArt = k => GLYPHS ? GL(A.KMS[k] || A.KMS.Other) : CATART[k] ? ILL.draw(CATART[k]) : ILL.kit(k);
 const tabArt = k => k === 'all' ? GLYPH.all : k === 'buy' ? GLYPH.buy : catArt(k);
 function chipsFor(i){ const c = [];
   if (i.last) c.push(['last', 'Pack last', 'iv-clock']);
@@ -94,9 +101,9 @@ function tabsHTML(){
   </div><span class="iv-fade l" aria-hidden="true"></span><span class="iv-fade r" aria-hidden="true"></span></div>`;
 }
 function tileHTML(i){
-  const il = ILL.svg(i.name, i.kit), sel = st.sel, on = sel && sel.has(i.id), ch = chipsFor(i);
+  const il = itemArt(i.name, i.kit), sel = st.sel, on = sel && sel.has(i.id), ch = chipsFor(i);
   const desc = [A.KITS[i.kit] ? i.kit : '', i.buy ? 'to buy' : '', ...ch.map(c => c[1].toLowerCase())].filter(Boolean).join(', ');
-  return `<li class="iv-cell2${on ? ' on' : ''}${il.fallback ? ' fb' : ''}${!sel && A.getOpen() === i.id ? ' opened' : ''}" data-cid="${esc(i.id)}">
+  return `<li style="--k:${A.KITS[i.kit] || '#7b8496'}" class="iv-cell2${on ? ' on' : ''}${il.fallback ? ' fb' : ''}${!sel && A.getOpen() === i.id ? ' opened' : ''}" data-cid="${esc(i.id)}">
     <button class="iv-item" title="${esc(i.name)}" ${sel ? `data-inv="pick" aria-pressed="${on}"` : 'data-act="more" aria-haspopup="dialog"'} aria-label="${esc(i.name)}${desc ? ', ' + esc(desc) : ''}">
       <span class="iv-art">${il.svg}${il.fallback ? '<span class="iv-fbtag" aria-hidden="true"></span>' : ''}</span>
       <span class="iv-nm">${esc(shortName(i.name))}</span>
@@ -123,7 +130,7 @@ function gridHTML(){
     : st.cat === 'buy' ? '<h3>Nothing to buy</h3><p>Everything is in the closet.</p>'
     : `<h3>Nothing in ${esc(tabLabel(st.cat))} yet</h3><p>Add the things you always bring and I’ll suggest them for every trip.</p><button class="iv-pri" data-inv="add">${MI('add')}Add a belonging</button>`;
   return `<div class="iv-panel" id="iv-panel" role="tabpanel" aria-labelledby="${esc(tabId)}"><div class="iv-body">
-    ${empty ? `<div class="iv-empty">${st.q.trim() ? '' : `<span class="iv-eart">${st.cat === 'buy' ? GLYPH.buy : catArt(st.cat)}</span>`}${emptyMsg}</div>`
+    ${empty ? `<div class="iv-empty">${st.q.trim() ? '' : `<span class="iv-eart" style="--k:${tabColour(st.cat)}">${st.cat === 'buy' ? GLYPH.buy : catArt(st.cat)}</span>`}${emptyMsg}</div>`
     : `<ul class="iv-grid" id="iv-grid">${a.map(tileHTML).join('')}
         ${st.sel || st.cat === 'buy' ? '' : `<li class="iv-cell2 iv-addcell"><button class="iv-item" data-inv="add" aria-label="Add a belonging"><span class="iv-art">${MI('add')}</span><span class="iv-nm">Add</span></button></li>`}</ul>`}</div></div>`;
 }
@@ -137,7 +144,7 @@ function trayHTML(){
 function detailHTML(){
   const id = A.getRen() || A.getOpen(), i = id && items().find(x => x.id === id);
   if (!i || st.sel) return '';
-  const il = ILL.svg(i.name, i.kit), ren = A.getRen() === i.id, T = A.TYPES;
+  const il = itemArt(i.name, i.kit), ren = A.getRen() === i.id, T = A.TYPES;
   const facts = [i.trips ? `Used on ${i.used || 0} of ${plural(i.trips, 'trip')}` : 'Not packed on a trip yet',
     (i.noT || []).length ? 'Skipped on ' + i.noT.map(x => (T[x] ? T[x].n : x).toLowerCase()).join(', ') : ''].filter(Boolean);
   const tog = (act, on, icon, label, sub) => `<button class="iv-tog" data-act="${act}" aria-pressed="${!!on}">${MI(icon)}<span><b>${label}</b><small>${sub}</small></span><i class="iv-sw" aria-hidden="true"></i></button>`;
@@ -146,7 +153,7 @@ function detailHTML(){
     <div class="iv-grab" aria-hidden="true"></div>
     <button class="iv-x" data-act="more" aria-label="Close">${MI('close')}</button>
     <div class="iv-dhead">
-      <div class="iv-dart${il.fallback ? ' fb' : ''}">${il.svg}</div>
+      <div class="iv-dart${il.fallback ? ' fb' : ''}" style="--k:${A.KITS[i.kit] || '#7b8496'}">${il.svg}</div>
       <div class="iv-dtxt">
         ${ren ? `<input class="ren iv-ren" id="ren" value="${esc(i.name)}" maxlength="40" aria-label="New name">` : `<h2 id="iv-d-name" tabindex="-1">${esc(i.name)}</h2>`}
         <div class="iv-dmeta"><button class="iv-kit" data-inv="move" style="--k:${A.KITS[i.kit] || '#7b8496'}" aria-label="Group: ${esc(i.kit)}. Move to another group"><span class="iv-kart">${catArt(i.kit)}</span>${esc(i.kit)}${MI('expand_more')}</button>
@@ -176,7 +183,7 @@ function addHTML(){
   <section class="iv-detail iv-addsheet" role="dialog" aria-modal="true" aria-labelledby="iv-add-h">
     <div class="iv-grab" aria-hidden="true"></div><button class="iv-x" data-inv="addx" aria-label="Close">${MI('close')}</button>
     <h2 id="iv-add-h" tabindex="-1">Add a belonging</h2>
-    <p class="iv-facts">Anything you own can go in. If I don’t have a drawing for it yet, it gets its group’s picture.</p>
+    <p class="iv-facts">Anything you own can go in. If I don’t have an icon for it yet, it gets its group’s icon.</p>
     <form class="add iv-addf" data-act="addcloset"><input type="text" id="c-name" pattern=".*[^ ].*" placeholder="What is it?" maxlength="40" required aria-label="Belonging name" autocomplete="off">${A.kitSelect('c-kit', k)}<button class="addgo" type="submit" aria-label="Add">${MI('add')}</button></form>
     <div class="iv-addprev" aria-live="polite"></div>
   </section>`;
@@ -250,8 +257,8 @@ function refreshList(){ const h = document.querySelector('.inv .iv-pin .iv-cathe
 document.addEventListener('change', e => { if (e.target.id === 'c-kit') addPreview(); });
 function addPreview(){ const p = document.querySelector('.iv-addprev'), n = document.getElementById('c-name'), k = document.getElementById('c-kit'); if (!p || !n) return;
   const v = n.value.trim(); if (!v){ p.innerHTML = ''; return; }
-  const il = ILL.svg(v, k ? k.value : 'Other');
-  p.innerHTML = `<span class="iv-art">${il.svg}</span><span>${il.fallback ? `No drawing for “${esc(v)}” yet, so it uses the ${esc(k.value)} picture.` : `It will look like this.`}</span>`; fit(); }
+  const il = itemArt(v, k ? k.value : 'Other');
+  p.innerHTML = `<span class="iv-art" style="--k:${A.KITS[k ? k.value : 'Other'] || '#7b8496'}">${il.svg}</span><span>${il.fallback ? `No icon of its own for “${esc(v)}” yet, so it uses the ${esc(k.value)} icon.` : `It will look like this.`}</span>`; fit(); }
 document.addEventListener('keydown', e => {
   if (!A || document.body.dataset.view !== 'closet') return;
   if (e.key === 'Escape' && e.target.id !== 'ren'){

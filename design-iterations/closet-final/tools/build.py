@@ -15,7 +15,7 @@ import pathlib, re, urllib.parse
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 D = ROOT / 'design-iterations' / 'closet-final'
 SRC = (ROOT / 'index.html').read_text()
-HOOK = ("if(window.INV){closetHTML=INV.wrap(closetHTML,{esc,packs,put,render,toast,kitSelect,KITS,TYPES,isPersonal,uid,openPk,setTheme,"
+HOOK = ("if(window.INV){closetHTML=INV.wrap(closetHTML,{esc,packs,put,render,toast,kitSelect,KITS,TYPES,isPersonal,uid,iconFor,KMS,openPk,setTheme,"
         "getS:()=>S,getOpen:()=>openId,setOpen:v=>{openId=v},getRen:()=>renId});}"
         "if(location.hash!=='#trip')view='closet';\n")
 

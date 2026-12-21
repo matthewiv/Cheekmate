@@ -62,6 +62,6 @@ await p.click('.iv-tog[data-act=clast]');await p.waitForTimeout(80);ok('panel dr
 await p.keyboard.press('Escape');await p.waitForTimeout(120);ok('closed belonging settles',await p.locator('.iv-cell2.settle').count()===1);
 await p.click('.iv-ib.iv-plus');await p.fill('#c-name','Kite');await p.selectOption('#c-kit','Kids');await p.click('.iv-addf .addgo');await p.waitForTimeout(120);await p.click('[data-inv=addx]');await p.waitForTimeout(120);
 ok('new belonging arrives',await p.locator('.iv-cell2.arrive').count()===1);
-ok('fallback drawing for a custom belonging',await p.evaluate(()=>{const c=[...document.querySelectorAll('.iv-cell2')].find(x=>/Kite/.test(x.textContent));return !!c&&c.classList.contains('fb')&&!!c.querySelector('svg.il .obj')}));
+ok('fallback drawing for a custom belonging',await p.evaluate(()=>{const c=[...document.querySelectorAll('.iv-cell2')].find(x=>/Kite/.test(x.textContent));return !!c&&c.classList.contains('fb')&&!!c.querySelector('svg.il')}));
 console.log('final',r.filter(x=>x.startsWith('FAIL')).join(' | ')||'all ok ('+r.length+')',JSON.stringify(g),errs.join(';'));await c.close()}
 await b.close()})();

@@ -1409,11 +1409,6 @@ html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it > butt
 html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it > button.main .nm { flex: none !important; width: 100%; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-align: center; line-height: 1.15; }
 /* <<< polish items 01, 09, 10 <<< */
 /* >>> polish items 02, 07 >>> */
-/* polish 02 traveller tabs as pills (from design-iterations/polish-mockups/items) */
-/* 02 Traveller tabs: one height, full pills, no overhang at the edge. */
-html body[data-view=trip] #app .pf.pb-tabs { overflow-x: auto; padding: 4px var(--pad) 6px; margin-right: 0; }
-html body[data-view=trip] #app .dr-v-d .pf.pb-tabs button { height: 36px; min-height: 36px; padding: 0 14px; border-radius: 999px !important; rotate: 0deg !important; flex: none; }
-html body[data-view=trip] #app .dr-v-d .pf.pb-tabs button:nth-child(even) { rotate: 0deg !important; }
 
 /* polish 07 gold marker under active tab (from design-iterations/polish-mockups/items) */
 /* 07 Active tab: a small raised gold marker under the label, so the current section is clear without relying on the bay alone. */

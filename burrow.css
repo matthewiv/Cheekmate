@@ -2396,4 +2396,6 @@ html body .v-board.sw-still + .sw-trip li.it { scroll-margin-top: calc(var(--v-r
 html:has(body[data-view=history]), html:has(body[data-view=closet]) { overscroll-behavior-y: none; }
 html #tabs.tabs { will-change: transform; transform: translateZ(0); }
 html body[data-view=history], html body[data-view=closet] { min-height: 100dvh; }
+/* Trip tabs: the chosen icon sits level with the others (same size, same centre line); only the cream tab behind it rises. */
+html.sw-on body[data-view=trip] .sw-nav .iv-tab[aria-selected=true] .iv-tart { scale: 1; translate: 0 6px; }
 /* <<< final polish layer <<< */

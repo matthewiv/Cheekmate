@@ -2334,4 +2334,7 @@ html body #leave .wrap .in .syn > :not(:first-child) { border-left: 2px solid va
 html body #leave .syn b { font-size: var(--v-t22); line-height: 1.1; }
 html body #leave .syn .tile { cursor: pointer; }
 html body #leave .syn .tile::after { display: none; }
+/* the tab band already says "To pack N": keep the count heading for screen readers only */
+html body[data-view=trip] #app .v-board > .v-lefthd { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+html body[data-view=trip] #app .v-board > .pf { margin-top: 16px; }
 /* <<< final polish layer <<< */

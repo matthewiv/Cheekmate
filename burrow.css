@@ -2391,4 +2391,8 @@ html body .qbar .v-meter { flex: 0 0 96px; margin: 0; }
 @media (prefers-reduced-motion: reduce) { html body[data-view=trip] .qbar { transition: none; } }
 html:has(body[data-view=trip]) { scroll-snap-type: y proximity; }
 html body[data-view=trip] .sw-nav { scroll-snap-align: start; scroll-margin-top: calc(var(--v-rmin) + var(--v-safe-t) + 52px); }
+/* iOS Home Screen app: on the short Past trips page the bottom bar was seen floating about 60pt above the screen edge. Best guess without a device: the page rubber-bands and the fixed bar is repainted late. No overscroll bounce on the short pages, the page is at least one screen tall (the document was only 727px high there), and the bar gets its own compositing layer. */
+html:has(body[data-view=history]), html:has(body[data-view=closet]) { overscroll-behavior-y: none; }
+html #tabs.tabs { will-change: transform; transform: translateZ(0); }
+html body[data-view=history], html body[data-view=closet] { min-height: 100dvh; }
 /* <<< final polish layer <<< */

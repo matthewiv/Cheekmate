@@ -2371,4 +2371,10 @@ html.sw-on body[data-view=closet] [style*="--k"], html.sw-on body[data-view=clos
 html.sw-on body[data-view=closet] .il.gly, html.sw-on body[data-view=closet] .sw-closet details.iv-drawer > summary .badge { color: var(--bw-seed-ink); }
 /* the pinned strip is separated by colour only: no shadow under it */
 .iv-pin::after, .iv-pin.stuck::after { display: none; }
+/* bottom bar: taller, buttons inset from the screen edge and clear of the home indicator / rounded corners */
+:root, html body { --v-tabbar-h: 84px; }
+html #tabs.tabs { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); gap: 6px; }
+html #tabs.tabs > button { min-height: 64px; border-radius: 18px; }
+/* Closet: the dresser is already full width (-16px margin, 12px padding), so the plinth and floor only reach back by the padding. Reaching 16px made the page 4px wider than the screen, which zoomed the viewport out and pushed the bottom bar below the screen edge. */
+html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-plinth, html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-floor { margin-inline: -12px; }
 /* <<< final polish layer <<< */

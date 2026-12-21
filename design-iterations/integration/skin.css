@@ -2003,4 +2003,5 @@ html body[data-view=trip] #app .v-board > .pf { margin-top: 16px; }
 html body.qpast[data-view=trip] #app .scenebar.v-room::after { background-color: var(--bw-teal); }
 html body[data-view=trip]:has(.sw-nav.stuck) #app .scenebar.v-room::after { background-color: var(--bw-sage); }
 html body[data-view=trip] #app ~ .sw-nav, html body[data-view=trip] .sw-nav.iv-pin { z-index: 31; }
+html body[data-view=trip] .sw-nav.stuck .iv-tabs-wrap { border-radius: 22px 22px 0 0; overflow: hidden; }
 /* <<< final polish layer <<< */

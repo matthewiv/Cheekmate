@@ -1974,4 +1974,10 @@ html dialog .shead .round, html body #setd .sclose { background: var(--bw-float)
 /* item options menu: one cream panel, neutral rows, the destructive action last */
 html body #ctx .menu { background: var(--bw-cream); }
 html body #toast button { color: light-dark(var(--bw-teal-d), var(--bw-gold)); }
+/* reference action tray: one sage tray, dark-teal neutral buttons, one gold commit */
+html body dialog .btns { background: var(--bw-sage); box-shadow: none; }
+html body dialog .btns button:not(.pri):not(.txt):not(.ios #tripform button) { background: var(--bw-teal-d); color: var(--bw-on); box-shadow: none; }
+html body dialog .btns button:not(.pri):not(.txt):not(.ios #tripform button):active { transform: scale(.98); box-shadow: none; }
+html body dialog .btns .txt.danger { color: light-dark(var(--bw-edge), var(--bw-on)); }
+html body.ios #tripform .btns button:not(.pri), html.ios body #tripform .btns button:not(.pri), .ios #tripform .btns button:not(.pri) { color: light-dark(var(--bw-edge), var(--bw-on)); font-weight: 800; }
 /* <<< final polish layer <<< */

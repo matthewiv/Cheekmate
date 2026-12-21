@@ -318,3 +318,25 @@ html.inv-on #pkd input.pkn{font:900 28px/1.15 var(--bw-head)}
 .iv-addprev .iv-art > .il{width:72px;height:72px}
 
 @media (prefers-reduced-motion: reduce){.inv *,.inv *::before,.inv *::after{animation:none!important;transition:none!important}}
+
+/* ---- the tools live in the category band (search, choose several, sort, add), like the reference; no separate title row ---- */
+.iv-tray{padding-top:14px}
+.iv-cathead .iv-tools{margin-left:auto;gap:0;flex:none}
+.iv-cathead .iv-ib{position:relative;width:44px;height:44px;background:none;box-shadow:none;color:var(--ink);border-radius:50%}
+.iv-cathead .iv-ib::before{content:"";position:absolute;inset:4px;border-radius:50%;background:light-dark(rgb(255 255 255 / .62),rgb(0 0 0 / .24));box-shadow:0 1.5px 0 color-mix(in srgb,var(--k) 30%,transparent)}
+.iv-cathead .iv-ib .ic{position:relative}
+.iv-cathead .iv-ib .ic svg{width:20px;height:20px}
+.iv-cathead .iv-ib:active::before{scale:.92}
+.iv-cathead .iv-ib[aria-expanded=true]::before{background:var(--bw-gold);box-shadow:none}
+.iv-cathead .iv-ib[aria-expanded=true]{color:var(--bw-brown)}
+.iv-cathead .iv-ib.iv-plus{color:var(--bw-brown)}
+.iv-cathead .iv-ib.iv-plus::before{background:var(--bw-gold);box-shadow:0 2px 0 var(--bw-gold-d)}
+.iv-cathead .iv-sort{margin-left:0;padding:0 8px}
+.iv-cathead .iv-txt{min-height:40px;padding:0 14px;margin-left:6px;background:light-dark(rgb(255 255 255 / .62),rgb(0 0 0 / .24));box-shadow:none;color:var(--ink)!important}
+.iv-cathead .iv-txt.strong{background:var(--bw-gold);color:var(--bw-brown)!important;box-shadow:0 2px 0 var(--bw-gold-d)}
+.iv-cathead{padding-right:2px;--hf:22px}
+.iv-pin .iv-search{margin:0;border-radius:0;background:var(--surface);box-shadow:inset 0 -1.5px 0 var(--frame);padding:0 4px 0 14px}
+.iv-cathead{gap:6px;padding-left:14px}
+.inv .iv-search input:focus-visible{outline:none}
+.iv-search input::-webkit-search-cancel-button,.iv-search input::-webkit-search-decoration{-webkit-appearance:none;display:none}
+.iv-pin .iv-search:focus-within{box-shadow:inset 0 0 0 2.5px var(--bw-pick)}

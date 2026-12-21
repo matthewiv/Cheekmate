@@ -106,10 +106,16 @@ function tileHTML(i){
     </button></li>`;
 }
 function headHTML(){
-  const a = list(), empty = !a.length;
+  const a = list(), empty = !a.length, sel = st.sel;
+  const title = sel ? (sel.size ? sel.size + ' chosen' : 'Choose') : st.cat === 'all' ? 'All' : tabLabel(st.cat);
+  const tools = sel ? `<button class="iv-txt" data-inv="selall">${a.every(i => sel.has(i.id)) && a.length ? 'Clear' : 'All'}</button><button class="iv-txt strong" data-inv="seldone">Done</button>`
+    : `<button class="iv-ib" data-inv="search" aria-label="Search belongings" aria-expanded="${st.search}">${MI('search')}</button>
+       <button class="iv-ib" data-inv="sel" aria-label="Choose several">${MI('iv-select')}</button>
+       ${st.cat === 'buy' ? (a.length ? '<button class="iv-sort" data-act="shopall">Copy list</button>' : '') : `<button class="iv-ib" data-inv="sort" aria-label="Sort: ${SORTS[st.sort]}. Change" title="Sort: ${SORTS[st.sort]}">${MI('iv-sort')}</button>`}
+       <button class="iv-ib iv-plus" data-inv="add" aria-label="Add a belonging">${MI('add')}</button>`;
   return `<div class="iv-cathead" style="--k:${tabColour(st.cat)}">
-      <h3 class="iv-catname" id="iv-cat-h">${esc(st.cat === 'all' ? 'All belongings' : tabLabel(st.cat))}</h3>${empty ? '' : `<span class="iv-catn">${a.length}<span class="iv-vh"> ${a.length === 1 ? 'belonging' : 'belongings'}${st.q.trim() ? ' matching ' + esc(st.q.trim()) : ''}</span></span>`}
-      ${st.cat === 'buy' ? (a.length ? '<button class="iv-sort" data-act="shopall">Copy list</button>' : '') : `<button class="iv-sort" data-inv="sort" aria-label="Sort: ${SORTS[st.sort]}. Change">${MI('iv-sort')}<span>${SORTS[st.sort]}</span></button>`}</div>`;
+      <h3 class="iv-catname" id="iv-cat-h">${esc(title)}${st.cat === 'all' && !sel ? '<span class="iv-vh"> belongings</span>' : ''}</h3>${empty || sel ? '' : `<span class="iv-catn">${a.length}<span class="iv-vh"> ${a.length === 1 ? 'belonging' : 'belongings'}${st.q.trim() ? ' matching ' + esc(st.q.trim()) : ''}</span></span>`}
+      <div class="iv-tools">${tools}</div></div>`;
 }
 function gridHTML(){
   const a = list(), tabId = tabKey(st.cat), empty = !a.length;
@@ -124,15 +130,8 @@ function gridHTML(){
 function trayHTML(){
   const sel = st.sel;
   return `<section class="iv-tray" aria-labelledby="iv-bel-h">
-    <div class="iv-bar">
-      <h2 id="iv-bel-h">${sel ? (sel.size ? plural(sel.size, 'belonging') + ' chosen' : 'Choose belongings') : 'My belongings'}</h2>
-      <div class="iv-tools">${sel ? `<button class="iv-txt" data-inv="selall">${list().every(i => sel.has(i.id)) && list().length ? 'Clear' : 'All'}</button><button class="iv-txt strong" data-inv="seldone">Done</button>`
-        : `<button class="iv-ib" data-inv="search" aria-label="Search belongings" aria-expanded="${st.search}">${MI('search')}</button>
-           <button class="iv-ib" data-inv="sel" aria-label="Choose several">${MI('iv-select')}</button>
-           <button class="iv-ib iv-plus" data-inv="add" aria-label="Add a belonging">${MI('add')}</button>`}</div>
-    </div>
-    ${st.search && !sel ? `<div class="iv-search">${MI('search')}<input type="search" id="inv-q" value="${esc(st.q)}" placeholder="Search belongings" aria-label="Search belongings" autocomplete="off" enterkeyhint="search"><button class="iv-ib sm" data-inv="qx" aria-label="Clear search">${MI('close')}</button></div>` : ''}
-    <div class="iv-surface" style="--kk:${tabColour(st.cat)}"><div class="iv-pin">${tabsHTML()}${headHTML()}</div><div class="iv-well">${gridHTML()}</div></div>
+    <h2 class="iv-vh" id="iv-bel-h" tabindex="-1">My belongings</h2>
+    <div class="iv-surface" style="--kk:${tabColour(st.cat)}"><div class="iv-pin">${tabsHTML()}${headHTML()}${st.search && !sel ? `<div class="iv-search">${MI('search')}<input type="search" id="inv-q" value="${esc(st.q)}" placeholder="Search belongings" aria-label="Search belongings" autocomplete="off" enterkeyhint="search"><button class="iv-ib sm" data-inv="qx" aria-label="Clear search">${MI('close')}</button></div>` : ''}</div><div class="iv-well">${gridHTML()}</div></div>
   </section>`;
 }
 function detailHTML(){

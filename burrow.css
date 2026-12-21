@@ -2421,3 +2421,12 @@ html body .sw-trip .pull-btn { margin-left: auto; flex: none; width: 44px; heigh
 html.pulled .pull-btn svg { rotate: 180deg; }
 @media (prefers-reduced-motion: reduce) { html body[data-view=trip] #app .v-board.sw-still + .sw-trip { transition: none; } .pull-btn svg { transition: none; } }
 /* <<< pull-up list layer <<< */
+
+/* >>> tab bar height and iOS Home Screen bottom gap >>> */
+:root { --v-bar-pad: max(12px, calc(env(safe-area-inset-bottom) - 10px)); }
+html #tabs.tabs { padding-bottom: var(--v-bar-pad); }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip { bottom: calc(var(--v-tabbar-h) - 12px + var(--v-bar-pad) - 22px); }
+/* In the Home Screen app a page that does not scroll gets a viewport short by the status bar, which lifts the bar off the screen edge
+   (WebKit bug 301108). 100vh is still the whole screen there; dvh and % are not, so the root is sized with it. */
+@media (display-mode: standalone) { html.ios, html.ios body { min-height: 100vh; } }
+/* <<< tab bar height and iOS Home Screen bottom gap <<< */

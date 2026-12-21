@@ -1951,9 +1951,8 @@ html body:is([data-view=closet], [data-view=history]) #appr-btn { background: li
 /* Add an item: the add button is always the orange action, not only once something is typed */
 html body form.add .addgo, html body .add .addgo { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
 /* Trip: the trip card is flush under Pip; the curved top of the foreground card is the card's own colour, so they read as one */
-html body[data-view=trip] #app .scenebar.v-room::after { background-color: var(--bw-teal-d); }
 html body[data-view=trip] #app .v-board { padding-top: 0; }
-html body[data-view=trip] #app .v-board .hero.v-quest { border-radius: 0; padding-top: 4px; }
+html body[data-view=trip] #app .v-board .hero.v-quest { border-radius: 0; padding-top: 26px; }
 /* Menus and dialogs, as in the reference: one frame for every modal. A sage title bar, a cream message well, and a sage action tray.
    Dismiss sits on the left in dark teal (neutral actions are always dark teal), the one committing action sits on the right in the action colour. */
 html body dialog.asheet { width: min(calc(100% - 32px), 360px); margin: auto; padding: 0; gap: 0; border-radius: var(--v-r-xl); background: transparent; }
@@ -1999,11 +1998,14 @@ html body #leave .syn .tile::after { display: none; }
 /* the tab band already says "To pack N": keep the count heading for screen readers only */
 html body[data-view=trip] #app .v-board > .v-lefthd { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 html body[data-view=trip] #app .v-board > .pf { margin-top: 16px; }
-/* pinned tabs sit flush under Pip: the foreground card takes the strip's sage, so no dark band shows between */
-html body.qpast[data-view=trip] #app .scenebar.v-room::after { background-color: var(--bw-teal); }
-html body[data-view=trip]:has(.sw-nav.stuck) #app .scenebar.v-room::after { background-color: var(--bw-sage); }
 html body[data-view=trip] #app ~ .sw-nav, html body[data-view=trip] .sw-nav.iv-pin { z-index: 31; }
 html body[data-view=trip] .sw-nav.stuck .iv-tabs-wrap { border-radius: 22px 22px 0 0; overflow: hidden; }
 /* title band: no colour rule underneath, a little taller */
 html.sw-on .sw-nav .iv-cathead { box-shadow: none; min-height: 64px; }
+/* no bar under Pip: the room's bottom 22px is a rounded cut-out, so whatever is below (trip card, weather card, tabs) shows flush with rounded top corners */
+html body[data-view=trip] #app .scenebar.v-room::after { display: none; }
+html body[data-view=trip] #app .scenebar.v-room {
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat, radial-gradient(circle at 100% 0, #0000 21.5px, #000 22px) bottom left / 22px 22px no-repeat, radial-gradient(circle at 0 0, #0000 21.5px, #000 22px) bottom right / 22px 22px no-repeat;
+  mask: linear-gradient(#000 0 0) top / 100% calc(100% - 22px) no-repeat, radial-gradient(circle at 100% 0, #0000 21.5px, #000 22px) bottom left / 22px 22px no-repeat, radial-gradient(circle at 0 0, #0000 21.5px, #000 22px) bottom right / 22px 22px no-repeat; }
+html body[data-view=trip] #app .v-board { margin-top: calc(var(--v-rmax) + var(--v-safe-t) - 23px); }
 /* <<< final polish layer <<< */

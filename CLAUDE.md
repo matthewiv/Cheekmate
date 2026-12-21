@@ -57,7 +57,7 @@ Pipsqueak is a family trip-packing app with a hamster mascot, Pip. It is a **sin
 ## Project structure
 - `index.html`: the whole app (markup, JS, base CSS, about 3330 lines).
 - `burrow.css`: **generated, never hand-edit.** Edit `design-iterations/integration/skin.css`, then run `bash design-iterations/integration/tools/build-burrow.sh` (uses `tools/build-v2css.py`).
-- `sw.js`: service worker (network-first, cache `pipsqueak-v41`). `manifest.webmanifest`, `icons/`, `media/` (Pip layers, cage art, sprites, fonts, SVG icons).
+- `sw.js`: service worker (network-first, cache `pipsqueak-v42`). `manifest.webmanifest`, `icons/`, `media/` (Pip layers, cage art, sprites, fonts, SVG icons).
 - `art/`: source artwork and welcome video. `supabase/`: backend notes/config.
 - `tests/test_app.py`: Python Playwright + axe walk-through, light and dark.
 - `.github/workflows/pages.yml`: on push to `main`, runs the tests, then copies `index.html burrow.css manifest.webmanifest sw.js` into the site. A new runtime file must be added to that copy step.

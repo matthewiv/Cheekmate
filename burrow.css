@@ -1385,79 +1385,38 @@ html body[data-view=trip] #app .dr-v-d.dr-craft .dr-plinth b { z-index: 1; }
 #app:has(.dr-v-d.dr-craft) { padding-bottom: 0; }
 html body[data-view=trip] #app .dr-v-d.dr-craft .dr-floor { height: calc(104px + env(safe-area-inset-bottom)); }
 /* <<< craft-pass dresser layer <<< */
-/* >>> wheel navigation >>> */
-/* Wheel navigation, concept D (approved). Generated from design-iterations/nav-wheel/ by tools/integrate.py: edit the sources there.
-   Tokens, the transparent fixed strip of three targets, icon states and reduced motion, then the wheel itself. Applies once the script sets html.nw.nw-d. */
-html.nw {
-  --nw-teal: var(--bw-teal, light-dark(#13656d, #0b3236)); --nw-teal-d: var(--bw-teal-d, light-dark(#0c4a50, #072428)); --nw-teal-l: var(--bw-teal-l, light-dark(#d9efef, #1d4d52));
-  --nw-cream: var(--bw-cream, light-dark(#fff8ea, #123a3e)); --nw-ink: var(--bw-cink, light-dark(#123a3f, #e9f5f5)); --nw-mute: var(--bw-cmute, light-dark(#4f6b6e, #a9c8ca));
-  --nw-gold: #ffb84e; --nw-gold-d: #d98a1c; --nw-gold-l: #ffd68a; --nw-brown: #3b2412;
-  --nw-deep: light-dark(#0a3f45, #061d20);          /* the deep teal of the B and E bars: darker than the teal page so the bar never melts into it */
-  --nw-head: 'Nunito', ui-rounded, system-ui, sans-serif;
-  --nw-t: 420ms; --nw-ease: cubic-bezier(.3, .75, .2, 1);
-}
-/* the bar: the concepts draw their silhouette in .nw-deco, so the nav itself is a transparent, fixed strip of three equal targets */
-html.nw #tabs.tabs { position: fixed; left: 0; right: 0; bottom: 0; transform: none; width: auto; display: flex; justify-content: space-around; gap: 0;
-  padding: 10px 12px max(6px, calc(env(safe-area-inset-bottom) - 14px));   /* labels sit lower: on notch phones the bar is 14px shorter, so icons and labels move down toward the home indicator */ border: 0; border-radius: 0; background: none; box-shadow: none;
-  -webkit-backdrop-filter: none; backdrop-filter: none; overflow: visible; z-index: 40; isolation: isolate;
-  transition: --nw-x var(--nw-t) var(--nw-ease), --nw-run var(--nw-t) var(--nw-ease), --nw-roll var(--nw-t) var(--nw-ease), --nw-a var(--nw-t) var(--nw-ease), --nw-h var(--nw-t) var(--nw-ease); }
-html.nw #tabs.tabs[hidden] { display: none; }
-html.nw #tabs.tabs > button { position: relative; z-index: 2; flex: 1 1 0; max-width: none; min-width: 0; min-height: 56px; padding: 4px 0 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 3px;
-  border: 0; border-radius: 0; background: none; box-shadow: none; color: var(--nw-ink); font: 800 .8125rem/1.15 var(--nw-head); letter-spacing: .01em;
-  -webkit-tap-highlight-color: transparent; --nw-f: 0; transition: --nw-f 260ms var(--nw-ease), color 260ms var(--nw-ease); }
-html.nw #tabs.tabs > button[aria-current=page] { --nw-f: 1; background: none; box-shadow: none; }
-html.nw #tabs.tabs > button > .ic { position: relative; width: 28px; height: 28px; display: grid; place-items: center; transition: scale 110ms ease-out, translate var(--nw-t) var(--nw-ease); }
-html.nw #tabs.tabs > button > .ic .nw-ic { width: 28px; height: 28px; overflow: visible; }
-html.nw #tabs.tabs > button:active > .ic { scale: .88; }
-html.nw #tabs.tabs > button > .nw-lb { max-width: none; overflow: visible; white-space: nowrap; }
-html.nw #tabs.tabs > button:focus-visible { outline: 3px solid var(--nw-gold); outline-offset: -3px; border-radius: 16px; }
-html.nw .tabs .tpip { display: none; }
-html.nw .nw-deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-html.nw .nw-deco > i { position: absolute; display: none; }
-/* first placement and resizes jump; reduced motion never animates */
-html.nw #tabs.nw-snap, html.nw #tabs.nw-snap * { transition: none !important; }
-@media (prefers-reduced-motion: reduce) { html.nw #tabs.tabs, html.nw #tabs.tabs * { transition: none !important; animation: none !important; } }
-/* Concept D, the Illustrated Wheel.
-   The bar is the lower part of Pip's own wheel, drawn in the cage art's colours (coral rim, pale-gold rungs): its top edge is the wheel's rim
-   (a circle, 16px rise), two splayed stand legs are the dividers, and a bolt sits where each leg meets the rim.
-   The current tab fills its whole bay (rim to bottom, leg to leg) and lights the rungs above it. Switching tabs TURNS the wheel: the rungs roll by exactly the distance the light travels. */
-html.nw-d #tabs.tabs { padding-top: 20px; --nw-coral: #f2875a; --nw-coral-d: #c65a35; --nw-rung: #ffe391; --nw-ic2: var(--nw-cream); }
-html.nw-d .nw-deco { top: -16px; overflow: hidden; filter: drop-shadow(0 -2px 5px rgb(8 40 44 / .2)); }
-/* the wheel: cream face, coral rim with a darker outer rail and inner rail */
-html.nw-d .nw-deco > .nw-1, html.nw-d .nw-deco > .nw-2, html.nw-d .nw-deco > .nw-6 { display: block; left: calc(50% - var(--nw-R) * 1px); top: 0; width: calc(var(--nw-R) * 2px); height: calc(var(--nw-R) * 2px); border-radius: 50%; }
-html.nw-d .nw-deco > .nw-1 { background: var(--nw-cream);
-  box-shadow: inset 0 0 0 2px var(--nw-coral-d), inset 0 0 0 12px var(--nw-coral), inset 0 0 0 14px var(--nw-coral-d), inset 0 0 0 15px light-dark(rgb(198 90 53 / .18), rgb(0 0 0 / .3)); }
-/* rungs: a ring of short pale-gold bars between the rails; this layer rotates by --nw-roll */
-html.nw-d .nw-deco > .nw-2 { rotate: var(--nw-roll);
-  background: repeating-conic-gradient(from 0deg, var(--nw-rung) 0 .14deg, #0000 .14deg .5deg);
-  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 11px), #000 calc(100% - 10.5px) calc(100% - 3.5px), #0000 calc(100% - 3px));
-  mask: radial-gradient(closest-side, #0000 calc(100% - 11px), #000 calc(100% - 10.5px) calc(100% - 3.5px), #0000 calc(100% - 3px)); }
-/* the light on the current segment: a warm glow on the rim band above the current tab, following the arc */
-html.nw-d .nw-deco > .nw-6 { --dx: calc(var(--nw-x) - var(--nw-w) / 2);
-  background: radial-gradient(46px 12px at calc(50% + var(--dx) * 1px) calc((var(--nw-R) - sqrt(var(--nw-R) * var(--nw-R) - var(--dx) * var(--dx))) * 1px + 7px), #fff6cf 0 55%, rgb(255 239 170 / .0) 100%);
-  -webkit-mask: radial-gradient(closest-side, #0000 calc(100% - 12px), #000 calc(100% - 11.5px) calc(100% - 2.5px), #0000 calc(100% - 2px));
-  mask: radial-gradient(closest-side, #0000 calc(100% - 12px), #000 calc(100% - 11.5px) calc(100% - 2.5px), #0000 calc(100% - 2px)); opacity: .92; }
-/* stand legs: splayed coral struts between the tabs, each with a bolt where it meets the rim */
-html.nw-d .nw-deco > .nw-3, html.nw-d .nw-deco > .nw-4 { display: block; top: 12px; bottom: -6px; width: 7px; border-radius: 4px 4px 2px 2px;
-  background: linear-gradient(90deg, #ffb08c 0 1.5px, var(--nw-coral) 1.5px 60%, var(--nw-coral-d)); box-shadow: 1px 2px 3px rgb(120 50 20 / .2); }
-html.nw-d .nw-deco > .nw-3 { left: calc(33.33% + 4px); rotate: 9deg; transform-origin: 50% 0; }
-html.nw-d .nw-deco > .nw-4 { right: calc(33.33% + 4px); rotate: -9deg; transform-origin: 50% 0; }
-html.nw-d .nw-deco > .nw-3::before, html.nw-d .nw-deco > .nw-4::before { content: ""; position: absolute; left: -2px; top: -1px; width: 11px; height: 11px; border-radius: 50%;
-  background: radial-gradient(circle at 40% 35%, #fff3c8, var(--nw-rung) 45%, #d9a441); box-shadow: 0 0 0 1px var(--nw-coral-d); }
-/* layer order inside the wheel: face and rails, bay fills, rungs, rung light, legs on top */
-html.nw-d .nw-deco > .nw-1 { z-index: 0; } html.nw-d .nw-deco > .nw-2 { z-index: 2; } html.nw-d .nw-deco > .nw-6 { z-index: 3; }
-html.nw-d .nw-deco > .nw-3, html.nw-d .nw-deco > .nw-4 { z-index: 4; }
-/* bays: the area each tab owns, between the rim's inner rail and the bottom, cut along the splayed legs (9deg, matching .nw-3/.nw-4).
-   The mask is the wheel's inner circle, so a bay's top follows the rim exactly. Only the current tab's bay is lit; it fades in as the wheel turns. */
-html.nw-d .nw-deco > :is(.nw-5, .nw-7, .nw-8) { display: block; inset: 0; z-index: 1; opacity: 0; transition: opacity 260ms var(--nw-ease);
-  background: linear-gradient(180deg, light-dark(#ffefcc, #5a4030) 0, light-dark(#ffe2ad, #4a3426) 70%);
-  box-shadow: inset 0 -3px 0 light-dark(rgb(242 135 90 / .35), rgb(255 176 140 / .25));
-  -webkit-mask: radial-gradient(circle calc(var(--nw-R) * 1px - 14.5px) at 50% calc(var(--nw-R) * 1px), #000 calc(100% - .5px), #0000 100%);
-  mask: radial-gradient(circle calc(var(--nw-R) * 1px - 14.5px) at 50% calc(var(--nw-R) * 1px), #000 calc(100% - .5px), #0000 100%); }
-html.nw-d .nw-deco > .nw-5 { clip-path: polygon(0 0, calc(33.33% + 9.4px) 0, calc(33.33% - 38.1px) 300px, 0 300px); }
-html.nw-d .nw-deco > .nw-7 { clip-path: polygon(calc(33.33% + 9.4px) 0, calc(66.67% - 9.4px) 0, calc(66.67% + 38.1px) 300px, calc(33.33% - 38.1px) 300px); }
-html.nw-d .nw-deco > .nw-8 { clip-path: polygon(calc(66.67% - 9.4px) 0, 100% 0, 100% 300px, calc(66.67% + 38.1px) 300px); }
-html.nw-d #tabs[data-nw-i="0"] .nw-deco > .nw-5, html.nw-d #tabs[data-nw-i="1"] .nw-deco > .nw-7, html.nw-d #tabs[data-nw-i="2"] .nw-deco > .nw-8 { opacity: 1; }
-html.nw-d #tabs.tabs > button { color: light-dark(#8a5a45, #e0b9a6); }
-html.nw-d #tabs.tabs > button[aria-current=page] { color: light-dark(#9a3a17, #ffc3a4); font-weight: 900; }
-/* <<< wheel navigation <<< */
+/* >>> polish items 01, 09, 10 >>> */
+/* polish 01 calmer dresser furniture (from design-iterations/polish-mockups/items) */
+/* 01 Calmer furniture: one flat colour per panel, grain and bevels reduced so the packing list reads first. */
+html body[data-view=trip] #app .dr-v-d.dr-craft { background-image: linear-gradient(90deg, rgb(0 0 0 / .08), rgb(0 0 0 / .02)), linear-gradient(90deg, var(--wall) 0 6px, #0000 6px calc(100% - 6px), var(--wall) calc(100% - 6px)) !important; background-size: auto, auto !important; }
+html body[data-view=trip] #app .dr-v-d.dr-craft details.sec.dr-drawer > summary::before { display: none; }
+html body[data-view=trip] #app .dr-v-d.dr-craft .dr-top { background-image: none !important; box-shadow: 0 3px 0 var(--dr-case-d) !important; }
+
+/* polish 09 sheet title band (from design-iterations/polish-mockups/items) */
+/* 09 Sheet headers: a teal band with a centred title, cream body, one footer. Matches the Pocket Camp dialog structure. */
+html dialog .sheet > h2, html dialog .shead { background: var(--bw-teal); color: #fff; text-align: center; border-radius: 16px 16px 0 0; margin: -14px -14px 14px; padding: 14px 16px; }
+html dialog .shead h2 { color: #fff; }
+html dialog .shead .round { background: rgb(255 255 255 / .16); color: #fff; box-shadow: none; }
+
+/* polish 10 closet collection grid (from design-iterations/polish-mockups/items) */
+/* 10 Closet as a collection: each kit's items as a tile grid, not a list. Tiles are display only in this mockup. */
+html body[data-view=closet] #app details[data-fold^=kit-] ul.list { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; overflow: visible !important; flex-wrap: wrap !important; }
+html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it { width: auto !important; min-width: 0 !important; flex: none !important; flex-direction: column; align-items: center; text-align: center; padding: 10px 6px !important; border-radius: 14px; background: var(--bw-card); box-shadow: 0 2px 0 var(--bw-rule); }
+html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it > * { margin: 0 auto; }
+html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; justify-items: center; gap: 6px; white-space: normal !important; overflow: visible !important; min-height: 96px; align-content: center; }
+html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it > * { white-space: normal !important; overflow: visible !important; text-align: center; max-width: 100%; }
+html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it > button.main { flex-direction: column !important; align-items: center !important; justify-content: center; text-align: center; gap: 4px; width: 100%; min-width: 0; }
+html body[data-view=closet] #app details[data-fold^=kit-] ul.list > li.it > button.main .nm { flex: none !important; width: 100%; white-space: normal !important; overflow: visible !important; text-overflow: clip !important; text-align: center; line-height: 1.15; }
+/* <<< polish items 01, 09, 10 <<< */
+/* >>> polish items 02, 07 >>> */
+/* polish 02 traveller tabs as pills (from design-iterations/polish-mockups/items) */
+/* 02 Traveller tabs: one height, full pills, no overhang at the edge. */
+html body[data-view=trip] #app .pf.pb-tabs { overflow-x: auto; padding: 4px var(--pad) 6px; margin-right: 0; }
+html body[data-view=trip] #app .dr-v-d .pf.pb-tabs button { height: 36px; min-height: 36px; padding: 0 14px; border-radius: 999px !important; rotate: 0deg !important; flex: none; }
+html body[data-view=trip] #app .dr-v-d .pf.pb-tabs button:nth-child(even) { rotate: 0deg !important; }
+
+/* polish 07 gold marker under active tab (from design-iterations/polish-mockups/items) */
+/* 07 Active tab: a small raised gold marker under the label, so the current section is clear without relying on the bay alone. */
+html #tabs.tabs > button { position: relative; }
+html #tabs.tabs > button[aria-current=page]::after { content: ""; position: absolute; bottom: 2px; left: 50%; translate: -50% 0; width: 22px; height: 5px; border-radius: 3px; background: var(--nw-gold, #ffb84e); box-shadow: 0 1px 0 #7a4a08; }
+/* <<< polish items 02, 07 <<< */

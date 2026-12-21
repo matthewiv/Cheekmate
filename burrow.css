@@ -2274,7 +2274,8 @@ html.sw-on .sw-surface { --hdd: 28%; }
 html body[data-view=trip] #app > .empty:first-child { margin-top: clamp(48px, 16dvh, 140px); }
 html body #leave ul li button > .ic { color: light-dark(var(--bw-teal), var(--bw-on)); }
 /* bottom bar: the current tab is the same sage as the Trip category strip, so the two navigation levels read as one family */
-#tabs.tabs button[aria-current=page] { background: var(--bw-sage); color: light-dark(var(--bw-edge), var(--bw-on)); box-shadow: none; }
+#tabs.tabs button[aria-current=page] { background: light-dark(var(--bw-teal), var(--bw-sage)); color: light-dark(var(--bw-cream), var(--bw-on)); box-shadow: none; }
+#tabs.tabs button[aria-current=page] * { color: inherit; }
 /* the sage box alone marks the current tab (reference); no orange underline */
 html #tabs.tabs > button[aria-current=page]::after { content: none; display: none; }
 /* Trip: the trip card, weather card and category panel run the full screen width (corners stay rounded); text keeps the 16 margin */

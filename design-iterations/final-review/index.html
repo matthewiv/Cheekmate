@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipsqueak final design review</title>
+<meta name="claude:search" content="A pre-launch design and production polish review of Pipsqueak, a family trip-packing app with a hamster mascot. It ranks findings from essential fixes to post-launch ideas, with annotated phone screenshots, before-and-after mockups, scores and a top-ten implementation order. Reads like a studio design audit or UX critique report.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf5e8,#0f2a2d);--card:light-dark(#fffaf0,#163a3e);--ink:light-dark(#123a3f,#e9f1ee);--soft:light-dark(#4b6669,#a9c3c2);--teal:#13656d;--teal-d:#0d4a50;--gold:#ffb84d;--coral:#e24c34;--line:light-dark(#e6dcc6,#2b5156)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;line-height:1.1;margin:0}
+h1{font-size:clamp(32px,6vw,50px);font-weight:900}
+h2{font-size:clamp(26px,4vw,34px);font-weight:900;margin-bottom:6px}
+h3{font-size:20px;font-weight:800}
+p{margin:.5em 0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--teal);color:#fbf5e8;padding:36px 0 30px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:28px;align-items:center}
+header p{font-size:18px;color:#d8ecea;max-width:60ch}
+header .verdict{font-size:19px;color:#fff;font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hero figure{margin:0}.hero img{width:100%;border-radius:18px;display:block;box-shadow:0 10px 30px rgb(0 0 0/.25)}
+.hero figcaption{font-size:13px;color:#cfe5e2;margin-top:6px}
+.scores{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.score{background:#0d4a50;border-radius:14px;padding:10px 16px}
+.score b{font:900 34px Nunito,sans-serif;color:var(--gold);display:block;line-height:1}
+.score span{font-size:13px;color:#cfe5e2}
+nav.scroll{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;overflow-x:auto;padding:8px 20px;white-space:nowrap}
+nav.scroll a{flex:none;text-decoration:none;font-weight:700;font-size:14px;padding:10px 12px;border-radius:10px;min-height:44px;display:inline-flex;align-items:center}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--card);outline:2px solid var(--teal)}
+@media(max-width:900px){nav.scroll{position:static}header .wrap{grid-template-columns:1fr}}
+section{padding:42px 0 10px}
+.lead{color:var(--soft);max-width:70ch}
+.note{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.note.warn{border-color:var(--coral);border-width:2px}
+.top10{list-style:none;padding:0;margin:18px 0;display:grid;gap:10px;counter-reset:t}
+.top10 li{counter-increment:t;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.top10 li::before{content:counter(t);font:900 30px Nunito,sans-serif;color:var(--teal)}
+.top10 small{color:var(--soft);display:block}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:99px;padding:2px 10px;background:light-dark(#e3efe9,#21474b);white-space:nowrap}
+.tag.hi{background:#ffe1d6;color:#8a2a14}.tag.obs{background:light-dark(#dcecf6,#1e3f55)}.tag.sub{background:light-dark(#f3e6c8,#4a3d1f)}
+.f{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin:16px 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:22px}
+.f.wide{grid-template-columns:1fr}
+.f .num{font:900 15px Nunito,sans-serif;background:var(--coral);color:#fff;border-radius:99px;min-width:30px;height:30px;display:inline-grid;place-items:center;margin-right:8px;padding:0 6px}
+.f h3{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.f dl{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:6px 12px;margin:10px 0 0;font-size:15px}
+.f dt{font-weight:700;color:var(--soft)}.f dd{margin:0}
+.f .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.f .imgs{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));align-content:start}
+.f .imgs:not(.pair){grid-template-columns:repeat(auto-fill,minmax(140px,230px));justify-content:end}
+.f .imgs.pair{grid-template-columns:1fr}
+html{scroll-padding-top:72px}
+.f img{width:100%;border-radius:12px;border:1px solid var(--line);display:block;cursor:zoom-in}
+@media(max-width:760px){.f{grid-template-columns:1fr}.f dl{grid-template-columns:1fr}.f dt{margin-top:6px}.top10 li{grid-template-columns:40px minmax(0,1fr)}.top10 li .tag{grid-column:2}}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Nunito,sans-serif;font-weight:800}
+.scroll{overflow-x:auto}
+pre{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px;line-height:1.45}
+details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+footer{padding:40px 0 60px;color:var(--soft);font-size:14px}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:94vh}
+dialog img{max-width:96vw;max-height:90vh;border-radius:14px;display:block}
+dialog::backdrop{background:rgb(0 0 0/.75)}
+dialog button{position:fixed;top:12px;right:12px;min-width:44px;min-height:44px;border-radius:12px;border:0;font:800 16px Nunito,sans-serif;background:#fff;color:#123a3f;cursor:pointer}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <div>
+   <h1>Pipsqueak is one restraint pass away from launch quality</h1>
+   <p class="verdict">The direction holds. The cage, Pip, the oak furniture and the Open collection already read as a cozy game. What keeps it from feeling finished is a handful of real defects and an interface that decorates every surface equally.</p>
+   <p>Seven defects should be fixed before launch, and two of them need a decision from you first. The biggest visual win is subtraction: one colour for the selected tab instead of seven, a raised lip only on things you press, and one way to build a sheet. Nothing here has been implemented. Every mockup is the real app with a proposal stylesheet injected in the browser only.</p>
+   <div class="scores">
+    <div class="score"><b>B</b><span>Design Score (capped: 3 high findings open)<br>raw 2.90, was 3.65 on 18 Dec</span></div>
+    <div class="score"><b>A</b><span>AI Slop Score<br>raw 3.80, was 3.90</span></div>
+    <div class="score"><b>28</b><span>findings, 7 essential<br>light and dark, 390 x 844</span></div>
+   </div>
+  </div>
+  <div class="hero">
+   <figure><img src="img/shot-light-T01-trip-top.webp" alt="Trip screen in light mode: Pip in the cage above the pinboard compartment"><figcaption>Trip, light</figcaption></figure>
+   <figure><img src="img/shot-dark-T01-trip-top.webp" alt="Trip screen in dark mode: the cage stays in daylight above dark interface"><figcaption>Trip, dark</figcaption></figure>
+  </div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+ <a href="#top-ten">Top ten</a><a href="#before">Read first</a><a href="#reference">Pocket Camp principles</a><a href="#essential">1 Essential</a><a href="#visual">2 High-impact visual</a><a href="#minor">3 Craftsmanship</a><a href="#motion">4 Motion</a><a href="#post">5 Post-launch</a><a href="#nav">Navigation read</a><a href="#scores">Scores</a><a href="#method">Method</a>
+</nav>
+
+<main class="wrap">
+
+<section id="top-ten">
+ <h2>The ten most valuable improvements, in implementation order</h2>
+ <p class="lead">Ordered so that each step is safe on its own: defects first, then decisions, then subtraction. Items 1 to 6 are small and low risk; 7 to 10 change how things look and need your sign-off on the mockups.</p>
+ <ol class="top10" id="t10"></ol>
+</section>
+
+<section id="before">
+ <h2>Read this first</h2>
+ <div class="note warn"><h3>A decision is needed on the bottom navigation</h3>
+  <p>Your brief and CLAUDE.md both treat the hamster-wheel bottom bar as approved and integrated. The build that is live (<code>main</code> and this branch, both at <code>37241c5</code>) has the flat cream tab bar instead. Commit <code>6676dde</code> ("Integrate approved polish items 01, 09, 10 and tab items 02, 07") removed the wheel and kept its sources. The wheel's integration script can no longer re-run either: it anchors on the craft-pass end marker, which <code>skin.css</code> now contains twice (once for the Trip dresser, once re-scoped for the Closet).</p>
+  <p>I reviewed the deployed flat bar as the source of truth and assessed the wheel from its committed live preview (below). Both are sound. Please tell me which one is approved; that is finding 3.</p>
+ </div>
+ <div class="note"><h3>About the reference</h3>
+  <p>All 42 panels of your Pocket Camp PDF (7 pages) were studied, and each citation below names its panel number. The PDF notes that its source restricts AI asset generation and machine-learning uses, so nothing in the mockups is traced or sampled from it. They change only Pipsqueak's own CSS.</p>
+ </div>
+ <div class="note"><h3>Observed versus subjective</h3>
+  <p><span class="tag obs">Observed</span> means measured or reproduced in the running build, with the evidence shown. <span class="tag sub">Creative</span> means my recommendation as a designer, which you may reasonably decline. Nothing in this review asks you to undo an approved decision; where a proposal would touch one, it says so.</p>
+ </div>
+</section>
+
+<section id="reference">
+ <h2>What Pocket Camp does that Pipsqueak can use</h2>
+ <p class="lead">These are principles, not layouts. The column on the right says where Pipsqueak already agrees and where it doesn't.</p>
+ <div class="scroll"><table class="stack">
+  <thead><tr><th>Principle</th><th>Where in the PDF</th><th>Pipsqueak today</th></tr></thead>
+  <tbody id="ref"></tbody>
+ </table></div>
+</section>
+
+<section id="essential"><h2>1. Essential pre-launch corrections</h2><p class="lead">Defects and decisions. Each is observed in the running build unless marked otherwise.</p><div id="s1"></div></section>
+<section id="visual"><h2>2. High-impact visual refinements</h2><p class="lead">The restraint pass. Each has a before-and-after built on the real app.</p><div id="s2"></div></section>
+<section id="minor"><h2>3. Minor craftsmanship improvements</h2><p class="lead">Small relationships that a studio would catch in final QA.</p><div id="s3"></div></section>
+<section id="motion"><h2>4. Motion and interaction refinements</h2><p class="lead">Sound and on-device feel could not be judged from a headless browser. These are based on code timings and rendered states; see the unverified list under Method.</p><div id="s4"></div></section>
+<section id="post"><h2>5. Post-launch opportunities</h2><p class="lead">Worth doing, but not before launch, and some touch approved decisions or depend on the Higgsfield art.</p><div id="s5"></div></section>
+
+<section id="nav">
+ <h2>Navigation read (mobile-nav-plan)</h2>
+ <p class="lead">The current structure, adapted from the skill's Expo Router format to this single-file web app. It is a reading, not a restructure proposal.</p>
+<pre>NAV READ
+platforms: iPhone PWA first-class (Capacitor wrap next), Android best-effort
+tabs (3): Trip · Closet · Past trips          labels always visible, 116 x 58 targets
+Trip       sheet  Your trips (#tripsd)  → modal Edit / New trip (#dlg)
+           menu   item options (#ctx), long-press or row tap
+           sheet  Settings (#setd)       (reached from the gear on every tab)
+           full   Heading out (#leave)   only within ~1 day of departure
+           inter  Cheeks full (#cheers)
+           in-screen tabs: 13 icon tabs (5 stages + 8 categories) over one list
+Closet     sheet  day-pack editor (#pkd), item detail (.iv-detail), groups, add
+Past trips confirm delete (dialog.asheet) · Pack like this → New trip modal
+android back: closes the top sheet first (app keeps its own history)  ✓
+max taps to any core action: 2 (pack an item: 1)</pre>
+ <div class="note"><p><b>Checks.</b> Tab count 3 passes. No Settings tab passes. Android back passes. Two rules bend. (a) The Trip screen presents five distinct sheets; the skill's limit is two. That is defensible because Trip is the one working surface, but it is why item 11 (one sheet construction) matters. (b) The 13 in-screen tabs mix two dimensions, stage and category, in one row; see post-launch P1. Settings as one long sheet is still open from the 18 December baseline.</p></div>
+ <figure style="margin:0;max-width:320px"><img src="img/shot-light-W01-wheel-preview.webp" alt="The wheel navigation concept D in its committed preview" style="width:100%;border-radius:14px"><figcaption class="lead" style="font-size:14px">The wheel bar (concept D) from its committed preview, for the decision in finding 3. Its bays are 44 pt or taller, the gold bay marks the current tab, and labels stay visible, so it passes the same checks as the flat bar.</figcaption></figure>
+</section>
+
+<section id="scores">
+ <h2>Scores, and what changed since 18 December</h2>
+ <p class="lead">Mechanical scoring from the mobile-design-review rubric: each category starts at 4.0, minus 1.0 per high and 0.5 per medium finding. Open findings from the last baseline are carried. The Design Score is capped at B while any high finding is open.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Category</th><th>18 Dec</th><th>Now</th><th>Why it moved</th></tr></thead><tbody id="sc"></tbody></table></div>
+ <details><summary>Baseline JSON for design-iterations/design-baseline.json (not written: you asked for no changes during the review)</summary><pre id="bj"></pre></details>
+</section>
+
+<section id="method">
+ <h2>Method, and what was not verified</h2>
+ <div class="note">
+  <p><b>Skills used.</b> mobile-design-review (rubric, tells catalog, scoring, regression delta), mobile-nav-plan (the navigation read above), and the HIG skills hig-foundations, hig-components-layout and hig-components-dialogs, plus <code>npx hig-doctor</code> 2.1.0 over <code>index.html</code> and <code>burrow.css</code>. mobile-redesign-screen was not invoked; it is reserved for screens you approve below.</p>
+  <p><b>Live pass.</b> Headless Chromium with the iPhone 14 profile at 390 x 844, iOS user agent, light and dark (dark set through the app's own Settings preference, since the app stays light unless the user picks Auto or Dark). 34 states per theme: onboarding, Trip at the top and scrolled, every stage tab, item options, toast, trips sheet, Settings, Edit trip, Closet, an open drawer, item detail, search, day-pack editor, Past trips, Heading out, Cheeks full, empty trip, no trip, and the wheel preview. Contrast, touch targets, type sizes and radii were measured from computed styles and screenshot pixels.</p>
+  <p><b>hig-doctor triage.</b> 247 concerns. 106 hardcoded hex values are the token findings carried from the last baseline. 80 "SVG without accessible name" are decorative icons inside <code>aria-hidden</code> wrappers (sampled; dismissed). 9 <code>outline: none</code> hits each replace the outline with an inset focus ring (dismissed). The single "empty button" is the day-pack swatch, which has an <code>aria-label</code>, but its label is "Colour 1" to "Colour 10" rather than the colour's name (kept as polish under finding 6).</p>
+  <p><b>Not verified.</b> A real iPhone or Android device (Safari rendering, safe areas, haptics). Foley sound and its timing. Tilt walking. System large text. VoiceOver and TalkBack end to end. Scroll performance on low-end hardware. Feeding animation timing beyond the captured states.</p>
+ </div>
+</section>
+</main>
+<footer><div class="wrap">Review of build <code>37241c5</code>, 21 Dec 2026. Screens are the real app; "after" images are proposals rendered in the browser only. No production file was changed.</div></footer>
+<dialog id="zoom"><button type="button" id="zx" aria-label="Close">Close</button><img alt=""></dialog>
+
+<script>
+{
+const T10=[
+ ['Make the category tabs reachable when the list is scrolled','Finding 1. A one-line fix to where the tabs pin on the Trip screen.','Low'],
+ ['Settle one "packed" total for a trip','Finding 2. Needs your decision on which number Pip shows, then a copy change.','Low'],
+ ['Confirm which bottom bar is approved','Finding 3. Then update CLAUDE.md or re-integrate the wheel.','Low'],
+ ['Fix the accessibility misses','Findings 4 and 6: dark-mode weather icon contrast, 36 px swatches and group chip.','Low'],
+ ['Put "Remove for everyone" last in item options','Finding 5. Destructive action separated at the end, as HIG and the reference both do.','Low'],
+ ['Correct the placeholder icon mapping','Finding 7. Choose better existing glyphs; no new artwork.','Low'],
+ ['Trim the trip summary card','Finding 9. Remove the repeated count, make Remind me a real button. Pulls the list up 26 px.','Low'],
+ ['Colour only the selected category','Finding 8. Monochrome inactive tabs, then a calmer category palette.','Low to medium'],
+ ['Quiet the list and the Closet tools','Findings 12 and 13. Drop item-row icon discs; flatten the five tool circles.','Low'],
+ ['Depth on pressables only, one sheet construction','Findings 10 and 11. Uses the existing menu-craft preview if you approve it.','Medium'],
+];
+const REF=[
+ ['Colour marks the selection. Unselected category icons are one quiet tone; only the chosen tab takes colour and lifts into the content below.','01.02 to 01.06','Seven different saturated icon colours on the Trip strip, all at full strength. Finding 8.'],
+ ['A category row fits the screen. Seven tabs including an overflow, never a cut-off icon; a slim sub-header carries the name and one sort control.','01.02, 01.05','13 tabs scroll sideways and the last is cut mid-icon. The band under the tabs already does the sub-header job well.'],
+ ['One panel construction for every interruption: coloured title band, cream well, action tray at the bottom with cancel left and the primary action right.','05.01 to 05.06, 07.01 to 07.06, 02.04','Five different sheet headers. Finding 11. Your menu-craft preview already applies this principle.'],
+ ['Buttons are restrained. Dark teal pills with a small edge; exactly one coloured primary per panel (pink "Craft it!", "Yes").','02.04, 02.06, 05.05, 05.06','Gold primary is used well, but the raised lip also sits on fields, cards, segment options and rows, so nothing reads as the primary. Finding 10.'],
+ ['Objects stand on the surface with no tile behind them; quantity sits in a tiny label beneath.','01.02, 01.03, 01.06','The Open collection already does this. The Trip list wraps every icon in a disc. Finding 12.'],
+ ['The object is the hero: a large preview above its information panel.','02.02 to 02.06, 04.02, 04.03','Item detail and the day-pack editor show the object, but small and off to the left. Post-launch P4.'],
+ ['Swatches in rows of four with a ring for the current choice, from a muted palette.','03.04 to 03.06','The ring is right. The ten canvas colours are fully saturated, including electric blue and indigo. Finding 8.'],
+ ['The environment keeps the upper part of the screen; panels take the lower half and leave the world visible.','01.01, 02.02, 03.02, 04.02','The protected 380 px cage room matches this proportion (45 percent). Keep it.'],
+ ['Completion is a full colour field with the character, the rewards as illustrated objects, and one OK.','06.01 to 06.04','Cheeks full has the colour field and one Done, but no "rewards". Post-launch P3.'],
+];
+const F=[
+// section 1
+{s:1,n:1,t:'Category tabs disappear behind the cage when you scroll the list',hi:1,k:'obs',w:'Trip, packing list, any tab',
+ i:'Once the list is scrolled, the icon tab strip pins at y 60 to 116, but the compact cage room covers y 0 to 120. Only the coloured band below the tabs stays visible, so you cannot switch lists without scrolling back up.',
+ e:'Measured: the pinned strip sits at 60 to 116 px and the compact room at 0 to 120 px; a tap on the centre of a tab lands on the room header (class pt), not the tab. Cause: <code>after()</code> at index.html:2443 pins below <code>header.top</code> (about 60 px) because the strip came from the Closet, which has no compact room. Introduced by the dresser/tabs swap, 37241c5.',
+ p:'On the Trip screen, pin the strip below the compact room (118 px). Nothing else moves.',y:'The tabs are the list\'s only navigation. Pocket Camp never hides its category row while you browse (01.02 to 01.06).',ac:'01.02 to 01.06',im:'High',cx:'Low (one value)',img:['ann-light-T03-trip-tabs-topack','M1-scrolled-pair']},
+{s:1,n:2,t:'The same trip shows two different "packed" totals',hi:1,k:'obs',w:'Pinboard, compact room, Your trips, Heading out, Cheeks full',
+ i:'The Trip screen says 19 of 38 in Pip\'s cheeks. The trips sheet says the same trip is 19 of 47 packed, Heading out says 27/47, and Cheeks full says 47 packed. 38 is the main list; 47 adds the 5 to buy or prep and 4 to pack last. Neither label says which it means.',
+ e:'Reproduced with one seeded trip; see the annotated trips sheet and Heading out.',
+ p:'Choose one total for "packed" everywhere (I recommend the full 47, since Pip\'s cheeks should fill only when everything is in) or keep 38 and label it, for example "19 of 38 on the main list". Your call; this changes what the meter means.',y:'A packing app lives on trust in its count. Two numbers for one trip reads as a bug.',ac:'Pocket Camp shows one collected total per panel (04.01, 04.05).',im:'High',cx:'Low after the decision',img:['ann-light-S01-trips-sheet','ann-light-L01-heading-out']},
+{s:1,n:3,t:'Approved bottom bar does not match the deployed build',k:'obs',w:'Tab bar, CLAUDE.md, nav-wheel integration script',
+ i:'See "Read this first". The wheel is documented as integrated; the flat bar is what ships. The wheel\'s integrate.py fails on the current skin.css (ambiguous anchor).',
+ e:'git history: aae7200 integrates the wheel, 6676dde replaces it with polish item 07.',
+ p:'Tell me which bar is approved. If the flat bar: correct CLAUDE.md. If the wheel: fix the script anchor and re-integrate (reversible, as before).',y:'The project guide is what future sessions trust; today it would send them to the wrong source of truth.',ac:'',im:'Medium',cx:'Low',img:['shot-light-W01-wheel-preview']},
+{s:1,n:4,t:'Weather icon nearly invisible in dark mode',k:'obs',w:'Trip pinboard, weather note, dark',
+ i:'The umbrella glyph keeps its light-mode dark teal on the dark green card.',e:'Pixel contrast 1.75:1; non-text graphics need 3:1 (WCAG 1.4.11). Light mode measures 6.5:1.',
+ p:'Use the light teal ink already used for "Not now" (4.65:1) in dark mode.',y:'It is the only cue for what the suggestion card is about.',ac:'',im:'Low',cx:'Low',img:['ann-dark-T04-tab-get']},
+{s:1,n:5,t:'"Remove for everyone" sits in the middle of item options',k:'obs',w:'Item options menu (#ctx)',
+ i:'The destructive action is fourth of five, between two everyday actions, with the same spacing as the rest.',e:'Rendered menu; HIG (dialogs, action sheets) places destructive actions last and separated.',
+ p:'Move it to the end with a gap above, as in the mockup. No wording change.',y:'Prevents a reflexive tap on the wrong row; matches what iOS users expect.',ac:'05.06 puts the commit action last and apart.',im:'Medium',cx:'Low',img:['M5-menu-pair']},
+{s:1,n:6,t:'Three controls below the 44 pt touch target',k:'obs',w:'Day-pack editor swatches; item detail group chip',
+ i:'Canvas colour swatches are 36 x 36 (they were 34 x 44 on 18 Dec). The "Theme park" group chip in item detail is 36 tall. Swatches are announced as "Colour 1" to "Colour 10".',
+ e:'Computed sizes; hig-doctor web/empty-button triage.',p:'Swatches 44 x 44 in rows of five, which the reference\'s rows of four support. Chip padding to 44. Name the colours in the labels ("Raspberry", "Teal").',y:'HIG minimum; families pack one-handed.',ac:'03.04 to 03.06',im:'Low',cx:'Low',img:['ann-light-C06-daypack-editor']},
+{s:1,n:7,t:'Placeholder icons that name the wrong thing',k:'obs',w:'Trip list, Closet drawers',
+ i:'Portable fan is drawn as a Ferris wheel, Tablet as a plug, Toothbrush and Toothpaste share one tooth, Diapers and Wipes are plain dots, Headphones is a phone shape, First-aid kit repeats the Health jar.',
+ e:'Annotated list and drawer. The stray cream shape to the right of the Ferris wheel is part of the same glyph.',
+ p:'Remap to better icons from the existing set until the Higgsfield art arrives. No new artwork.',y:'Wrong objects are the fastest way for an illustrated inventory to look unfinished.',ac:'Pocket Camp objects are always literal (01.02, 04.02).',im:'Medium',cx:'Low to medium',img:['ann-light-C03-closet-drawer-open']},
+// section 2
+{s:2,n:8,t:'Colour only the selected category',k:'sub',w:'Trip tab strip, Closet drawer badges, category palette (KITS, index.html:2460)',
+ i:'Every inactive tab shows its own saturated colour (gold, teal, green, orange, red, olive, pink), so the strip competes with Pip and nothing reads as selected except the small lift. The palette has 15 fully saturated hues, including electric blue #2f6bff (Clothes) and indigo #5b5bd6, which clash with the oak and ivory materials. Your own rule is brand colour for interface, natural colour for objects.',
+ e:'Annotated strip and Closet; palette in code.',
+ p:'Step one (mockup): inactive tab icons in one muted tone; the selected tab keeps its colour. Step two: pull the category palette about 20 percent toward the wood and cream, keeping each hue recognisable. The same palette feeds the day-pack swatches.',y:'Calmer strip, clearer selection, and Pip stays the brightest thing on screen.',ac:'01.02 to 01.06: monochrome unselected tabs, colour on the active one.',im:'High',cx:'Low (step one), medium (palette)',img:['ann-light-T04-tab-get','ann-light-C01-closet-top','M1-scrolled-pair']},
+{s:2,n:9,t:'The trip summary card says the same number four times',k:'sub',w:'Trip pinboard summary',
+ i:'"19 to go", 38 beads, "19 of 38 in Pip\'s cheeks", then "To pack 19" in the band below, and "19 / 38" again once the room collapses. "Remind me" has a dashed border, which reads as a placeholder or drop target rather than a button.',
+ e:'Annotated Trip screen. The first packing row starts at y 1002 on an 844 px screen, 39 px lower than on 18 Dec (open finding 001).',
+ p:'Remove the caption line (the beads and "19 to go" carry it), and give Remind me a solid outline. The list rises 26 px.',y:'One number, said once, is easier to trust and gets packing closer to the fold without touching the protected cage room.',ac:'04.01: one total in one pill.',im:'Medium',cx:'Low',img:['ann-light-T01-trip-top','M2-pinboard-pair']},
+{s:2,n:10,t:'Depth on pressables only',k:'sub',w:'Fields, cards, segment options, list rows, toasts, menus (app-wide)',
+ i:'A 3 to 4 px raised "lip" sits under buttons, but also under text fields, trip cards, the Appearance and On/Off options, past-trip cards, the five Closet tools, the toast and the options menu. When everything is raised, the primary action no longer stands out, and fields look like buttons.',
+ e:'Settings, Edit trip, Past trips, Closet screenshots.',
+ p:'Keep the lip on buttons and selected options. Fields get a hairline border that turns teal on focus; cards and menus sit flat or on a soft shadow. Mockup shows the fields step.',y:'Restraint is what makes the gold Save and Plan a trip buttons feel special.',ac:'05.05, 05.06: only the buttons have an edge; the panel is flat.',im:'High',cx:'Low (fields), medium (all surfaces)',img:['M3-fields-pair']},
+{s:2,n:11,t:'One sheet construction instead of five',k:'sub',w:'Settings, Edit/New trip, Your trips, day-pack editor, item detail',
+ i:'Settings has a teal band with a white close tile, inset 2 px from the sheet so a cream sliver shows. Edit trip has a Cancel/Save toolbar over a large title. Your trips has a plain title, and its Edit, Share and New trip actions are styled as the same raised cards as the trips themselves. The day-pack editor has no header, only Done at the bottom. Item detail has a floating round close.',
+ e:'Annotated trips sheet and Settings; Edit trip and item detail screenshots.',
+ p:'Approve one construction and apply it to all five: title row with close on the same line, content well, action tray at the bottom with cancel left and the primary right. Your <code>menu-craft</code> preview already builds this; I recommend reviewing it for this item rather than designing anything new. Trips become a list; actions move to the tray.',y:'Consistency is the single strongest signal of production quality in game UI.',ac:'05.01 to 05.06, 07.01 to 07.06.',im:'High',cx:'Medium',img:['ann-light-S02-settings','shot-light-S03-new-trip']},
+{s:2,n:12,t:'Item rows carry the same icon disc as their group header',k:'sub',w:'Trip packing list',
+ i:'Group headers ("Tech 2") and items ("Tablet") both lead with a 40 px cream disc, so the list reads as one flat stack of equal rows. This is tell 4 (icon chip row) and the open finding 009 from 18 Dec.',
+ e:'Annotated list.',p:'Keep discs on group headers; show item icons bare at the same width. Mockup.',y:'Group headers become landmarks; rows get lighter without losing their icons.',ac:'01.03: objects with no tile behind them.',im:'Medium',cx:'Low',img:['M6-rows-pair']},
+{s:2,n:13,t:'Five white circles are the loudest thing in the Closet',k:'sub',w:'Closet, Belongings header',
+ i:'Search, choose several, sort, all groups and add are 44 px white discs with drop shadows on dark walnut, right-aligned under the title with empty space to their left. They outshine the day packs and the drawers.',
+ e:'Annotated Closet.',p:'Cream icons on the walnut with no disc; only the gold Add keeps its disc. Targets stay 44 px. Mockup.',y:'Tools should be found, not seen first.',ac:'01.02: one small sort control in a slim header.',im:'Medium',cx:'Low',img:['M4-tools-pair']},
+// section 3
+{s:3,n:14,t:'The Trip dresser top is a flat tan band',k:'sub',w:'Trip, between the cage ledge and the pinboard',i:'On the Closet the dresser top shows oak grain; on Trip the same board is flat tan, so a 36 px featureless stripe separates the cage from the pinboard.',e:'Compare the annotated Trip screen with the Closet.',p:'Use the Closet\'s grained top on Trip too.',y:'Material consistency between the two dressers.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:15,t:'Words cut mid-letter at scroll edges',k:'obs',w:'Traveller tabs, weather chips, Heading out filters',i:'"Umbrell", "Sha" and "Ava 8" are cut mid-word. "71 to 86°F, rain likely" is squeezed into a narrow two-line column.',e:'Annotated Trip and Heading out.',p:'Scroll-snap with end padding so a cut falls between chips, not through a word; put the temperature on its own line under "For the weather".',y:'Scroll affordance without looking broken.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:16,t:'The Settings gear moves between tabs',k:'obs',w:'Trip (top right), Closet and Past trips (top left)',i:'Same control, two positions. In dark mode it stays a bright white tile.',e:'Annotated Closet.',p:'Top right on every tab, and a dark tile in dark mode.',y:'Muscle memory.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:17,t:'Toggle icons sit off-centre on their discs',k:'obs',w:'Item detail, "When I pack it"',i:'Each icon is pinned to the top left of a larger pale disc (offset 10 px). Rename and Delete are equal-weight pills.',e:'Annotated item detail.',p:'Centre the icon on the disc; make Delete a text button in danger red.',y:'Precision in small things.',ac:'',im:'Low',cx:'Low',img:['ann-light-C04-item-detail']},
+{s:3,n:18,t:'A teal seam crosses the Closet wall',k:'obs',w:'Closet, behind the cubby base',i:'A 1 px line runs edge to edge at the cubby\'s base.',e:'Annotated Closet.',p:'Remove it, or make it a deliberate chair rail.',y:'Reads as a rendering seam.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:19,t:'Heading out uses circles where the list uses squares',k:'obs',w:'Heading out',i:'"Pack" is a rounded square on the main list and a circle here. The three stat cards (27/47, 4, 3) are tell 8.',e:'Annotated Heading out.',p:'Same check shape everywhere; one summary line instead of three tiles.',y:'One gesture, one shape.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:20,t:'17 corner radii on one screen',k:'obs',w:'App-wide',i:'2, 3, 4, 5, 6, 8, 10, 11, 12, 14, 16, 20, 22, 28, 99, 999, 50% on the Trip screen alone. Wood needs tight corners, but interface radii have drifted (open finding 017).',e:'Computed styles.',p:'Lock interface radii by role (chip, control, card, sheet) and leave the furniture radii as they are.',y:'Shape consistency.',ac:'',im:'Low',cx:'Medium',img:[]},
+{s:3,n:21,t:'Day-pack editor hero is 8 px from the edge',k:'obs',w:'Day-pack editor',i:'The bag cubby starts 8 px in while everything else aligns at 16 px.',e:'Annotated editor.',p:'Align to 16 px.',y:'One left edge.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:22,t:'"New pack" label fails contrast',k:'obs',w:'Closet cubby, last compartment',i:'13 px cream on mid-brown.',e:'3.36:1; needs 4.5:1.',p:'Darker compartment ink or the ivory label tag used on the other packs.',y:'Readability.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:23,t:'Category bands go muddy in dark mode',k:'obs',w:'Trip band, dark',i:'"Buy or prep" becomes an olive brown band.',e:'Annotated dark screenshot.',p:'Dark-specific band tones (deeper, less yellow).',y:'Dark mode as the same idea at night.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:3,n:24,t:'No-trip state leaves 60 percent of the screen empty',k:'obs',w:'Trip with no trips',i:'A cream card holds Pip and Plan a trip in the top third; the rest is flat teal. Pip is drawn in a flat style here, a third style beside the cage and Heading out.',e:'Annotated screenshot.',p:'Centre the card vertically for now; the art question is P5.',y:'First impression after deleting the last trip.',ac:'',im:'Low',cx:'Low',img:['ann-light-E02-no-trip']},
+{s:3,n:25,t:'The compact progress label straddles two fills',k:'obs',w:'Trip, compact room',i:'"19 / 38 in" sits on gold and "Pip\'s cheeks" on white, so one phrase is split by the fill edge.',e:'Annotated scrolled Trip.',p:'Put the label beside the bar or on a single-colour track.',y:'Legibility while scrolling.',ac:'',im:'Low',cx:'Low',img:[]},
+// section 4
+{s:4,n:26,t:'Switching list tabs is an instant swap',k:'sub',w:'Trip tab strip',i:'The panel and band colour change with no transition, while the drawers have a well-tuned 240 to 420 ms motion with a small settle.',e:'Code (SWAP click handler) and captures.',p:'120 ms cross-fade of the panel and a matching ease on the band colour; none under reduced motion.',y:'Ties the tabs to the same physical world as the drawers.',ac:'01.02 to 01.05: the selected tab lifts.',im:'Low',cx:'Low',img:[]},
+{s:4,n:27,t:'A vibration on every tab switch',k:'obs',w:'Trip tabs (navigator.vibrate(5))',i:'Haptics on navigation are tell 39. iOS Safari ignores vibrate, so this only matters once wrapped in Capacitor.',e:'index.html:2426.',p:'In the Capacitor build, map it to the system selection haptic (as for pickers) or drop it.',y:'Keeps haptics meaningful for packing and the cheeks-full moment.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:4,n:28,t:'Drawers: keep the motion, verify sound and scroll on device',k:'obs',w:'Closet drawers (DRM, FOLEY)',i:'Opening is 240 to 420 ms by height with a 3 px overshoot and settle; closing is 70 percent of that with an ease-in and a 1 px handle knock. This is good work. Two things need a device: the Foley (only drawer cues have synth placeholders), and whether a drawer opened near the bottom scrolls its contents into view.',e:'Code at index.html:4177.',p:'Device check; if contents open below the fold, scroll the opened drawer to the top of the view.',y:'Protects the best interaction in the app.',ac:'',im:'Low',cx:'Low',img:[]},
+{s:4,n:29,t:'Sheet and menu timing is consistent',k:'obs',w:'Tokens --bw-t-press .1s, --bw-t-ui .2s, --bw-t-sheet .32s',i:'Recorded as a strength: one set of timings, spring easing tokens, reduced motion honoured across Pip, drawers and sheets. No change proposed.',e:'skin.css tokens.',p:'Keep.',y:'',ac:'',im:'n/a',cx:'n/a',img:[]},
+// section 5
+{s:5,n:'P1',t:'Two-tier list tabs: stages above, categories below',k:'sub',w:'Trip tab strip',i:'The 13 tabs mix two questions in one row: what stage (Buy or prep, To pack, Pack last, Packed, Buy next time) and what kind (8 categories, which repeat the To pack items). Abstract icons (tag, key, clock) are hard to learn without labels.',e:'Navigation read.',p:'A stage row of five, with categories as a second row under To pack only. Touches approved navigation, so it is listed here and would go through mobile-redesign-screen only if you approve it.',y:'Everything fits without sideways scrolling.',ac:'01.02: category row plus a sub-filter row.',im:'High',cx:'Medium',img:[]},
+{s:5,n:'P2',t:'A night version of the cage art',k:'sub',w:'Trip room in dark mode',i:'The cage stays in daylight above dark interface; the jump is large.',e:'Dark screenshots.',p:'Add to the Higgsfield brief. Do not edit the current art.',y:'',ac:'',im:'Medium',cx:'Art',img:[]},
+{s:5,n:'P3',t:'Cheeks full as a reward moment',k:'sub',w:'#cheers',i:'Flat teal field, flat-style Pip, one line of stats.',e:'Screenshot.',p:'A subtle pattern in the field, the painted Pip, and a row of the belongings that went in, as illustrated objects.',y:'',ac:'06.01 to 06.04',im:'Medium',cx:'Medium',img:['shot-light-B01-cheeks-full']},
+{s:5,n:'P4',t:'The object as hero in item detail and the day-pack editor',k:'sub',w:'Closet sheets',i:'The object preview is small and off to the left.',e:'Screenshots.',p:'Larger, centred preview above the panel, once Higgsfield objects exist.',y:'',ac:'02.02, 04.02',im:'Medium',cx:'Medium',img:[]},
+{s:5,n:'P5',t:'One Pip across every screen',k:'sub',w:'Empty states, Heading out, Cheeks full',i:'Three renderings of Pip: painted in the cage, vector with goggles on Heading out, flat on the empty and celebration screens.',e:'Screenshots.',p:'Higgsfield brief. No change to Pip now.',y:'',ac:'',im:'Medium',cx:'Art',img:[]},
+];
+const SC=[['Navigation','A-','C','Finding 1 (high, new with the swap), 3, and Settings sheet length carried'],['Screen anatomy','B','C','List below the fold regressed 39 px; repeated counts (9); empty no-trip state (24)'],['Typography','A-','A-','Unchanged; large text still open'],['Colour','A-','C','Category palette (8), dark icon contrast (4), "New pack" contrast (22), hex tokens carried'],['Surfaces','A-','C+','Depth everywhere (10), five sheet constructions (11), row discs (12)'],['States','A','A','Empty, toast and celebration states all present'],['Interaction','A-','B','Destructive order (5); row tap opening options carried'],['Forms','A','A-','36 px swatches and chip (6)'],['Performance','A','A','Not verified on device'],['Copy and content','A','C+','Two totals (2, high), wrong object icons (7)']];
+const esc=s=>String(s);
+document.getElementById('t10').innerHTML=T10.map(([a,b,c])=>`<li><div><b>${a}</b><small>${b}</small></div><span class="tag">${c}</span></li>`).join('');
+document.getElementById('ref').innerHTML=REF.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+for(const s of [1,2,3,4,5])document.getElementById('s'+s).innerHTML=F.filter(f=>f.s===s).map(f=>{
+ const pair=f.img.some(x=>/pair/.test(x));
+ const imgs=f.img.length?`<div class="imgs${pair?' pair':''}">${f.img.map(x=>`<img loading="lazy" src="img/${x}.webp" alt="${/pair/.test(x)?'Before and after mockup':'Screenshot'} for finding ${f.n}">`).join('')}</div>`:'';
+ return `<article class="f${f.img.length?'':' wide'}" id="f${f.n}"><div><h3><span class="num">${f.n}</span>${f.t}</h3>
+ <div class="meta">${f.hi?'<span class="tag hi">High impact</span>':''}<span class="tag ${f.k}">${f.k==='obs'?'Observed':'Creative'}</span><span class="tag">Impact: ${f.im}</span><span class="tag">Effort: ${f.cx}</span></div>
+ <dl><dt>Where</dt><dd>${f.w}</dd><dt>Issue</dt><dd>${f.i}</dd><dt>Evidence</dt><dd>${f.e}</dd><dt>Proposal</dt><dd>${f.p}</dd>${f.y?`<dt>Why</dt><dd>${f.y}</dd>`:''}${f.ac?`<dt>Pocket Camp</dt><dd>${f.ac}</dd>`:''}</dl></div>${imgs}</article>`}).join('');
+document.getElementById('sc').innerHTML=SC.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td><b>${r[2]}</b></td><td>${r[3]}</td></tr>`).join('');
+const BJ={tool:'mobile-design-review',version:1,date:'2026-12-21',app:'index.html (vanilla HTML/CSS/JS PWA), build 37241c5',designScore:'B',designScoreRaw:2.9,slopScore:'A',slopScoreRaw:3.8,
+ categories:{navigation:'C',anatomy:'C',typography:'A-',color:'C',surfaces:'C+',states:'A',interaction:'B',forms:'A-',performance:'A',copy:'C+'},
+ findings:F.filter(f=>typeof f.n==='number'&&f.n!==29).map(f=>({id:'R21-'+String(f.n).padStart(3,'0'),impact:f.hi?'high':(f.s<=2?'medium':'polish'),summary:f.t.replace(/<[^>]+>/g,''),status:'open'})),
+ carried:['FINDING-001 open (regressed: first row y 1002)','FINDING-005 open','FINDING-008 open','FINDING-009 open (= R21-012)','FINDING-011 open','FINDING-015 open','FINDING-016 open','FINDING-017 open (= R21-020)','FINDING-018 open','FINDING-019 changed: swatches now 36x36 (= R21-006)'],
+ unverified:['real iOS/Android device','Foley sound','system large text','VoiceOver and TalkBack end to end','scroll performance on low-end hardware','tilt walking']};
+document.getElementById('bj').textContent=JSON.stringify(BJ,null,1);
+const dz=document.getElementById('zoom');
+document.addEventListener('click',e=>{const i=e.target.closest('.f img');if(!i)return;dz.querySelector('img').src=i.src;dz.querySelector('img').alt=i.alt;dz.showModal()});
+document.getElementById('zx').addEventListener('click',()=>dz.close());
+dz.addEventListener('click',e=>{if(e.target===dz)dz.close()});
+}
+</script>
+</body>
+</html>

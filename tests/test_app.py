@@ -278,8 +278,8 @@ async def data_safety(b):
     await shot(pg, 'daytrip-list')
     await pg.click('#tab-closet')
     await pg.wait_for_timeout(300)
-    check(await pg.locator('.pkrow .pkt').count() == 7, 'the Closet shows six starter packs and New pack')
-    await pg.click(f'.pkt[data-v="{dog}"]')
+    check(await pg.locator('.iv-shelf .iv-cell').count() == 7, 'the Closet shows six starter packs and New pack')
+    await pg.click(f'.iv-pack[data-v="{dog}"]')
     await pg.wait_for_timeout(200)
     await pg.fill('#pk-item', 'Frisbee')
     await pg.press('#pk-item', 'Enter')
@@ -289,7 +289,7 @@ async def data_safety(b):
     await axe(pg, 'pack editor')
     await pg.click('[data-pk=done]')
     await pg.wait_for_timeout(300)
-    check('7 things' in await pg.inner_text(f'.pkt[data-v="{dog}"]'), 'pack count updates')
+    check('7 things' in await pg.inner_text(f'.iv-pack[data-v="{dog}"]'), 'pack count updates')
     check(not pg.errors, f'no script errors (data safety) {pg.errors}')
 
 

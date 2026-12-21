@@ -26,5 +26,5 @@ Brand colour for interface, natural colour for objects; Nunito / Nunito Sans; ty
 ## New capabilities to approve
 Move to another group (one or several) and select several. Both write the existing `kit` field only.
 
-## To integrate (after approval)
-Replace production's Closet markup with `INV.wrap`, fold `inventory.css` into `skin.css`, add the two scripts to `index.html`, add `illus.js`/`inventory.js` to the Pages copy step and the service worker cache list, and update the Closet tests.
+## Integrated
+Approved and integrated into production: `python3 design-iterations/closet-final/tools/integrate.py` writes the marked blocks into `index.html` and `skin.css` (and bumps the `sw.js` cache). Then run `sh design-iterations/integration/tools/build-burrow.sh`. `--remove` reverts. Tests updated for the new day-pack selectors (`.iv-shelf .iv-cell`, `.iv-pack`).

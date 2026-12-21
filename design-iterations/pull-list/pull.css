@@ -1,0 +1,14 @@
+/* Pull-up list (demo): the items card is its own sheet. At rest it sits exactly where it does in the app; pulled up it slides over the trip line and Pip, stopping under the trip drop-down. */
+:root { --pull-down: calc(var(--v-rmax) + var(--v-safe-t) + 53px); --pull-up: calc(var(--v-safe-t) + 64px); }
+html:has(body[data-view=trip] .v-board.sw-still) { overflow: hidden; }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip { position: fixed; z-index: 35; left: 0; right: 0; top: var(--pull-down); bottom: calc(var(--v-tabbar-h) + env(safe-area-inset-bottom) - 22px); margin: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 22px 22px 0 0; background: transparent !important; transition: top .34s cubic-bezier(.32, .72, 0, 1); }
+html.pulled body[data-view=trip] #app .v-board.sw-still + .sw-trip { top: var(--pull-up); box-shadow: 0 -6px 20px rgb(0 0 0 / .22); }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip.pull-drag { transition: none; }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip .sw-nav.iv-pin { position: sticky; top: 0; }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip .sw-more { padding-bottom: 40px; }
+html body .sw-trip .sw-nav, html body .sw-trip .sw-nav * { touch-action: pan-x; }
+html body .sw-trip .sw-nav .iv-tabs-wrap::after { content: ""; position: absolute; z-index: 3; top: 2px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 2px; background: rgb(0 0 0 / .22); pointer-events: none; }
+html body .sw-trip .pull-btn { margin-left: auto; flex: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.pull-btn svg { width: 24px; height: 24px; transition: rotate .3s; }
+html.pulled .pull-btn svg { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { html body[data-view=trip] #app .v-board.sw-still + .sw-trip { transition: none; } .pull-btn svg { transition: none; } }

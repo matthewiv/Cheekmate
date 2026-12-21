@@ -4081,7 +4081,7 @@ const dresserTrip = orig => function(){ const h = orig(); return DZ.dom(h, R => 
     [...B.children].forEach(c => { if (c !== P.q && c !== P.hd && c !== P.pf && c !== P.wxp && c !== P.vleave) rest.append(c); });
     B.classList.add('sw-pinmount');
     const sw = window.SWAP && SWAP.trip(rest, window.__swapApi);
-    if (sw) B.after(sw); else B.append(rest);
+    if (sw){ B.after(sw); if (P.vleave){ const lw = document.createElement('div'); lw.className = 'sw-leave'; lw.append(P.vleave); sw.after(lw); } } else B.append(rest);
     /* ---- Foley for item ticks ---- */
     if (!window.__drMotion){ window.__drMotion = 1;
       document.addEventListener('click', e => {

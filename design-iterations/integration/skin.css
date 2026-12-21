@@ -1881,7 +1881,7 @@ html.sw-on .sw-closet .iv-grid .iv-empty{grid-column:1/-1}
 :root { --bw-sage: light-dark(#72b9ab, #1f5a54); }
 /* Trip: the card block and the tab panel stand on one teal page (no dark band between them) */
 html.sw-on body[data-view=trip] #app .v-board.sw-pinmount { padding-bottom: 0; }
-html.sw-on body[data-view=trip] #app .sw-trip.dr-board { background: var(--bw-teal) !important; padding: 16px 0 calc(var(--v-tabbar-h) + 28px + var(--v-safe-b)); }
+html.sw-on body[data-view=trip] #app .sw-trip.dr-board { background: var(--bw-teal-d) !important; padding: 16px 0 calc(var(--v-tabbar-h) + 28px + var(--v-safe-b)); }
 /* category tabs (reference 01.02 to 01.06): a teal strip with cream icons; the chosen tab joins a cream title band with dark ink.
    Every pair is the app's own teal / cream / ink and clears 7:1; the category colour stays as the band's bottom rule. */
 html.sw-on .sw-nav .iv-tab, html.sw-on .sw-nav .iv-cathead { --hd: var(--bw-cream); }
@@ -2006,4 +2006,31 @@ html body[data-view=trip] #app ~ .sw-nav, html body[data-view=trip] .sw-nav.iv-p
 html body[data-view=trip] .sw-nav.stuck .iv-tabs-wrap { border-radius: 22px 22px 0 0; overflow: hidden; }
 /* title band: no colour rule underneath, a little taller */
 html.sw-on .sw-nav .iv-cathead { box-shadow: none; min-height: 64px; }
+
+/* ---- Trip: trip-card colour carries under the categories; Heading out sits beneath them ---- */
+html body .sw-trip.dr-board { background: var(--bw-teal-d) !important; }
+html.sw-on body[data-view=trip] #app .sw-trip.dr-board:has(+ .sw-leave) { padding-bottom: 14px; }
+html body .sw-leave { background: var(--bw-teal-d); padding: 0 16px calc(var(--v-tabbar-h) + 28px + var(--v-safe-b)); }
+html body .sw-leave .v-outcta { margin: 0; width: 100%; }
+/* no drop shadow under the bar Pip sits on when the top is condensed */
+html body[data-view=trip] #app .scenebar.v-room { box-shadow: none; }
+/* category strip is anchored: it rests on whole tabs (six fit), never part-way */
+html body .sw-nav .iv-tabs { scroll-snap-type: x mandatory; scroll-padding: 0 var(--rp); }
+html body .sw-nav .iv-tab { --tw: clamp(48px, calc((100cqw - 2 * var(--rp)) / 6 - var(--tg)), 72px); scroll-snap-align: start; scroll-snap-stop: always; }
+html body .sw-nav .iv-tabs { --tw: clamp(48px, calc((100cqw - 2 * var(--rp)) / 6 - var(--tg)), 72px); }
+
+/* ---- Trip: Add an item = white field, orange button in the Heading out style ---- */
+html body .sw-trip form.add { background: #fff; box-shadow: inset 0 0 0 2px var(--bw-sand); border-radius: var(--v-r-m); padding: 8px 8px 11px 16px; align-items: center; }
+html body .sw-trip form.add input[type=text] { background: transparent; color: var(--bw-brown); }
+html body .sw-trip form.add input[type=text]::placeholder { color: #75675a; opacity: 1; }
+html body .sw-trip form.add .addgo, html body .sw-trip form.add:has(input:valid) .addgo { background: var(--bw-gold); color: var(--bw-brown); border-radius: var(--v-r-s); min-height: 46px; min-width: 54px; box-shadow: 0 3px 0 var(--bw-gold-d); }
+html body .sw-trip form.add input[type=text] { min-height: 46px; }
+
+/* ---- Closet: dresser wider, icons one colour (the Trip's) ---- */
+html.sw-on body[data-view=closet] #app .sw-closet.dr-board { margin-inline: -16px; padding-inline: 12px; }
+html.sw-on body[data-view=closet] #app .sw-closet.dr-board > :first-child { margin-inline: -12px; }
+html.sw-on body[data-view=closet] [style*="--k"], html.sw-on body[data-view=closet] .iv-detail { --k: var(--bw-seed-ink) !important; }
+html.sw-on body[data-view=closet] .il.gly, html.sw-on body[data-view=closet] .sw-closet details.iv-drawer > summary .badge { color: var(--bw-seed-ink); }
+/* the pinned strip is separated by colour only: no shadow under it */
+.iv-pin::after, .iv-pin.stuck::after { display: none; }
 /* <<< final polish layer <<< */

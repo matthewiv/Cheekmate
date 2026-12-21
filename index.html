@@ -2156,17 +2156,15 @@ function detailHTML(){
   return `<div class="iv-scrim" data-act="more" aria-hidden="true"></div>
   <section class="iv-detail" role="dialog" aria-modal="true" aria-labelledby="iv-d-name" data-cid="${esc(i.id)}">
     <div class="iv-grab" aria-hidden="true"></div>
-    <button class="iv-x" data-act="more" aria-label="Close">${MI('close')}</button>
+    <div class="iv-band">${ren ? `<input class="ren iv-ren" id="ren" value="${esc(i.name)}" maxlength="40" aria-label="New name">` : `<h2 id="iv-d-name" tabindex="-1">${esc(i.name)}</h2>`}</div>
     <div class="iv-dhead">
       <div class="iv-dart${il.fallback ? ' fb' : ''}" style="--k:${A.KITS[i.kit] || '#7b8496'}">${il.svg}</div>
       <div class="iv-dtxt">
-        ${ren ? `<input class="ren iv-ren" id="ren" value="${esc(i.name)}" maxlength="40" aria-label="New name">` : `<h2 id="iv-d-name" tabindex="-1">${esc(i.name)}</h2>`}
         <div class="iv-dmeta"><button class="iv-kit" data-inv="move" style="--k:${A.KITS[i.kit] || '#7b8496'}" aria-label="Group: ${esc(i.kit)}. Move to another group"><span class="iv-kart">${catArt(i.kit)}</span>${esc(i.kit)}${MI('expand_more')}</button>
           ${i.buy ? '<span class="iv-buy">To buy</span>' : ''}</div>
         <p class="iv-facts">${facts.map(esc).join(' · ')}</p>
       </div>
     </div>
-    ${i.buy ? `<button class="iv-pri wide" data-act="bought">${MI('check')}Bought it</button>` : ''}
     <h3 class="iv-sub">When I pack it</h3>
     <div class="iv-togs">
       ${tog('clast', i.last, 'iv-clock', 'Pack last', 'On the way-out list')}
@@ -2179,6 +2177,7 @@ function detailHTML(){
       ${(i.noT || []).length || i.types || (i.noW || []).length ? `<button class="iv-act" data-act="calltypes">${MI('restart_alt')}Suggest for every trip</button>` : ''}
       <button class="iv-act danger" data-act="rmc">${MI('delete')}Delete</button>
     </div>
+    <div class="iv-bar"><button class="iv-x" data-act="more" aria-label="Close">${MI('close')}</button>${i.buy ? `<button class="iv-pri wide" data-act="bought">${MI('check')}Bought it</button>` : `<button class="iv-pri wide" data-act="more">Done</button>`}</div>
   </section>`;
 }
 function addHTML(){

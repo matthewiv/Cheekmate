@@ -2318,4 +2318,20 @@ html body dialog .btns button:not(.pri):not(.txt):not(.ios #tripform button) { b
 html body dialog .btns button:not(.pri):not(.txt):not(.ios #tripform button):active { transform: scale(.98); box-shadow: none; }
 html body dialog .btns .txt.danger { color: light-dark(var(--bw-edge), var(--bw-on)); }
 html body.ios #tripform .btns button:not(.pri), html.ios body #tripform .btns button:not(.pri), .ios #tripform .btns button:not(.pri) { color: light-dark(var(--bw-edge), var(--bw-on)); font-weight: 800; }
+/* item detail, reference construction: sage title band, tan chips, bottom bar with a dark round close and one wide commit */
+html body .iv-detail:not(.iv-addsheet):not(.iv-groups) { padding-bottom: 0; }
+html body .iv-detail .iv-band { margin: 0 -18px 4px; padding: 14px 18px; background: var(--bw-sage); text-align: center; }
+html body .iv-detail .iv-band h2 { margin: 0; font: 900 22px/1.2 var(--bw-head); color: light-dark(var(--bw-edge), var(--bw-on)); }
+html body .iv-detail .iv-band .iv-ren { text-align: center; background: var(--bw-float); }
+html body .iv-detail .iv-dhead { padding-right: 0; }
+html body .iv-detail .iv-bar { position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px; margin: 16px -18px 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom)); background: var(--bw-sage); }
+html body .iv-detail .iv-bar .iv-x { position: static; flex: none; width: 52px; height: 52px; background: var(--bw-teal-d); color: var(--bw-on); box-shadow: none; }
+html body .iv-detail .iv-bar .iv-pri { flex: 1; width: auto; margin: 0; }
+/* Heading out: one summary strip instead of three tiles */
+html body #leave .syn { display: flex; align-items: stretch; gap: 0; padding: 12px 4px; border-radius: var(--v-r-m); background: var(--bw-tile); }
+html body #leave .wrap .in .syn > div, html body #leave .wrap .in .syn > .tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 0 8px; min-height: 52px; background: none; box-shadow: none; border: 0; border-radius: 0; }
+html body #leave .wrap .in .syn > :not(:first-child) { border-left: 2px solid var(--bw-sand); }
+html body #leave .syn b { font-size: var(--v-t22); line-height: 1.1; }
+html body #leave .syn .tile { cursor: pointer; }
+html body #leave .syn .tile::after { display: none; }
 /* <<< final polish layer <<< */

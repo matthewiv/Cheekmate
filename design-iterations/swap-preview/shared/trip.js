@@ -50,7 +50,11 @@ function trip(rest, a){
   const wrap = DZ.el(`<section class="sw-trip dr-board dr-v-d dr-craft" aria-label="Packing"><div class="iv-surface sw-surface" style="--kk:${cur.col}"></div></section>`);
   const surf = wrap.firstChild; surf.append(nav, panel);
   /* whatever the app rendered that is not a section (quick-turnaround note, install card) stays where it was, under the lists */
-  if (rest.children.length){ const left = [...rest.children].filter(c => !c.matches('details.sec[data-fold]')); if (left.length){ const box = document.createElement('div'); box.className = 'sw-rest'; left.forEach(c => box.append(c)); wrap.append(box); } }
+  /* whatever the app rendered that is not a section stays on the side of the lists where it was: above (quick-turnaround note, kid-list button) or below (install card) */
+  const kids = [...rest.children], first = kids.findIndex(c => c.matches('details.sec[data-fold]'));
+  const mk = list => { if (!list.length) return null; const box = document.createElement('div'); box.className = 'sw-rest'; list.forEach(c => box.append(c)); return box; };
+  const above = mk(kids.filter((c, i) => i < first && !c.matches('details.sec[data-fold]'))), below = mk(kids.filter((c, i) => i > first && !c.matches('details.sec[data-fold]')));
+  if (above) wrap.prepend(above); if (below) wrap.append(below);
   return wrap;
 }
 

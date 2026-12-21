@@ -205,7 +205,7 @@ async def edge_cases(b):
     await pg.click('.list [data-act=adv] .ring')
     await pg.wait_for_timeout(900)
     check(await pg.is_visible('#sfail'), 'a banner stays when the phone cannot save')
-    each = await pg.evaluate("[...document.querySelectorAll('.it[data-ids] .main')].map(b=>b.getAttribute('aria-label')).join('|')")
+    each = await pg.evaluate("""()=>{const out=[];const tabs=[...document.querySelectorAll('.sw-nav [role=tab]')];const grab=()=>document.querySelectorAll('.it[data-ids] .main').forEach(b=>out.push(b.getAttribute('aria-label')));if(!tabs.length)grab();for(let i=0;i<tabs.length;i++){document.querySelectorAll('.sw-nav [role=tab]')[i].click();grab()}return out.join('|')}""")
     check(' each' in each, 'screen readers hear "4 each"')
     check(not pg.errors, f'no script errors (edge cases) {pg.errors}')
 
@@ -272,9 +272,11 @@ async def data_safety(b):
     await shot(pg, 'daytrip-form')
     await pg.click('#f-go')
     await pg.wait_for_timeout(700)
-    txt = await pg.inner_text('#app')
+    # the Trip shows one list at a time (tabs): gather the text of every tab
+    txt = await pg.evaluate("""()=>{let t='';const n=document.querySelectorAll('.sw-nav [role=tab]').length;for(let i=0;i<n;i++){document.querySelectorAll('.sw-nav [role=tab]')[i].click();t+=' '+document.querySelector('.sw-panel').innerText}return t||document.getElementById('app').innerText}""")
     check('Leash' in txt and 'Sunscreen' in txt and 'Phone' in txt, 'the day trip list has the basics and both packs')
-    check(txt.count('Sunscreen') == 1, 'things in two packs show up once')
+    nsun = await pg.evaluate("""()=>{const ids=new Set();const n=document.querySelectorAll('.sw-nav [role=tab]').length;for(let i=0;i<n;i++){document.querySelectorAll('.sw-nav [role=tab]')[i].click();document.querySelectorAll('.sw-panel li.it[data-id]').forEach(l=>{if(/Sunscreen/.test(l.innerText))ids.add(l.dataset.id)})}return ids.size}""")
+    check(nsun == 1, 'things in two packs show up once')
     await shot(pg, 'daytrip-list')
     await pg.click('#tab-closet')
     await pg.wait_for_timeout(300)

@@ -1,6 +1,6 @@
 # Swap preview: dresser and category tabs, swapped between Trip and Closet
 
-**Status: preview for approval. Not integrated, not deployed.** Production `index.html`, `skin.css`, `burrow.css` and `sw.js` are untouched.
+**Status: approved and integrated into production** (`tools/integrate.py`; revert with git, tag `checkpoint/pre-swap-integration`). `tools/build.py` and the preview app are a snapshot from before integration. Further polish is expected.
 
 ## What changes (presentation and navigation only)
 **Trip page**

@@ -2433,7 +2433,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t.classList &
 function edge(t){ const w = t.parentNode; w.classList.toggle('at-l', t.scrollLeft < 4); w.classList.toggle('at-r', t.scrollLeft + t.clientWidth > t.scrollWidth - 4); }
 let pinTop = 60;
 function pinIsStuck(){ const p = document.querySelector('.sw-nav'); return !!p && p.classList.contains('stuck'); }
-function stuck(){ const p = document.querySelector('.sw-nav'); if (!p) return; const r = p.getBoundingClientRect(), sf = p.parentNode.getBoundingClientRect();
+function stuck(){ const q = document.querySelector('.v-board .v-quest'), rm = document.querySelector('.scenebar.v-room'); document.body.classList.toggle('qpast', !!(q && rm && q.getBoundingClientRect().bottom <= rm.getBoundingClientRect().bottom)); const p = document.querySelector('.sw-nav'); if (!p) return; const r = p.getBoundingClientRect(), sf = p.parentNode.getBoundingClientRect();
   p.classList.toggle('stuck', r.top <= pinTop + 0.5 && sf.top < pinTop - 1 && sf.bottom > pinTop + p.offsetHeight + 40); }
 let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; stuck(); }); }, { passive: true });
 function after(){
@@ -2441,7 +2441,7 @@ function after(){
   const hd = document.querySelector('header.top'); let ph = hd ? hd.getBoundingClientRect().height : 60;
   /* on the Trip the compact cage room (fixed, full width) is taller than the header: the strip pins just under it, never behind it */
   if (document.querySelector('.scenebar.v-room')){ const pr = document.createElement('i'); pr.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none;height:calc(var(--v-rmin) + var(--v-safe-t))'; document.body.append(pr); ph = Math.max(ph, pr.offsetHeight); pr.remove(); }
-  pinTop = Math.max(0, Math.round(ph) - 2); nav.style.setProperty('--iv-pin-top', pinTop + 'px');
+  pinTop = Math.max(0, Math.round(ph) - 2 - (document.querySelector('.scenebar.v-room') ? 20 : 0)); nav.style.setProperty('--iv-pin-top', pinTop + 'px');
   const tabs = nav.querySelector('.iv-tabs'); if (tabs){ tabs.scrollLeft = tabX;
     const on = tabs.querySelector('[aria-selected=true]'); if (on){ const l = on.offsetLeft - tabs.offsetLeft, r = l + on.offsetWidth;
       if (l < tabs.scrollLeft + 16) tabs.scrollLeft = Math.max(0, l - 24); else if (r > tabs.scrollLeft + tabs.clientWidth - 16) tabs.scrollLeft = r - tabs.clientWidth + 40; tabX = tabs.scrollLeft; }

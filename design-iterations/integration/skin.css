@@ -2062,3 +2062,24 @@ html body[data-view=history], html body[data-view=closet] { min-height: 100dvh; 
 html.sw-on body[data-view=trip] .sw-nav .iv-tab .iv-tart { translate: 0 -7.5px; }
 html.sw-on body[data-view=trip] .sw-nav .iv-tab[aria-selected=true] .iv-tart { scale: 1; translate: 0 -1.5px; }
 /* <<< final polish layer <<< */
+
+/* >>> pull-up list layer (remove this block and the index.html block of the same name to revert) >>> */
+/* The Trip items card is its own sheet. At rest it sits where it did; pulled up it slides over the trip line and Pip, stopping under the trip drop-down. */
+:root { --pull-down: min(calc(var(--v-rmax) + var(--v-safe-t) + 53px), calc(100dvh - var(--v-tabbar-h) - var(--v-safe-b) - 106px)); --pull-up: calc(var(--v-safe-t) + 64px); }
+html:has(body[data-view=trip] .v-board.sw-still) { overflow: hidden; }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip { position: fixed; z-index: 35; left: 0; right: 0; top: var(--pull-down); bottom: calc(var(--v-tabbar-h) + env(safe-area-inset-bottom) - 22px); margin: 0; padding: 0; overflow: hidden auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; border-radius: 22px 22px 0 0; background: transparent !important; transition: top .34s cubic-bezier(.32, .72, 0, 1); }
+html.pulled body[data-view=trip] #app .v-board.sw-still + .sw-trip { top: var(--pull-up); box-shadow: 0 -6px 20px rgb(0 0 0 / .22); }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip.pull-drag { transition: none; }
+html body[data-view=trip] .v-board.sw-still + .sw-trip .sw-nav.iv-pin { position: sticky; top: 0; }
+/* a short list still fills the card, so nothing behind shows through under it */
+html body .v-board.sw-still + .sw-trip > .sw-surface { display: flex; flex-direction: column; min-height: 100%; }
+html body .v-board.sw-still + .sw-trip .sw-surface > .sw-more { flex: 1 0 auto; align-content: start; padding-bottom: 40px; }
+html body .v-board.sw-still + .sw-trip > .sw-rest { margin: 0; padding: 14px 16px 40px; background: var(--bw-teal-d); }
+html body .v-board.sw-still + .sw-trip li.it { scroll-margin-top: 140px; }
+html body .sw-still + .sw-trip .sw-nav, html body .sw-still + .sw-trip .sw-nav * { touch-action: pan-x; }
+html body .sw-still + .sw-trip .sw-nav .iv-tabs-wrap::after { content: ""; position: absolute; z-index: 3; top: 2px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 2px; background: rgb(0 0 0 / .22); pointer-events: none; }
+html body .sw-trip .pull-btn { margin-left: auto; flex: none; width: 44px; height: 44px; border: 0; border-radius: 14px; background: transparent; color: inherit; display: grid; place-items: center; cursor: pointer; }
+.pull-btn svg { width: 24px; height: 24px; transition: rotate .3s; }
+html.pulled .pull-btn svg { rotate: 180deg; }
+@media (prefers-reduced-motion: reduce) { html body[data-view=trip] #app .v-board.sw-still + .sw-trip { transition: none; } .pull-btn svg { transition: none; } }
+/* <<< pull-up list layer <<< */

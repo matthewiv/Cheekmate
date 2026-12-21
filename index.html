@@ -2434,7 +2434,7 @@ function edge(t){ const w = t.parentNode; w.classList.toggle('at-l', t.scrollLef
 let pinTop = 60;
 function pinIsStuck(){ const p = document.querySelector('.sw-nav'); return !!p && p.classList.contains('stuck'); }
 function stuck(){ const q = document.querySelector('.v-board .v-quest'), rm = document.querySelector('.scenebar.v-room'); document.body.classList.toggle('qpast', !!(q && rm && q.getBoundingClientRect().bottom <= rm.getBoundingClientRect().bottom)); const p = document.querySelector('.sw-nav'); if (!p) return; const r = p.getBoundingClientRect(), sf = p.parentNode.getBoundingClientRect();
-  p.classList.toggle('stuck', r.top <= pinTop + 0.5 && sf.top < pinTop - 1 && sf.bottom > pinTop + p.offsetHeight + 40); }
+  p.classList.toggle('stuck', !p.closest('.sw-still + .sw-trip') && r.top <= pinTop + 0.5 && sf.top < pinTop - 1 && sf.bottom > pinTop + p.offsetHeight + 40); }
 let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; stuck(); }); }, { passive: true });
 function after(){
   const nav = document.querySelector('.sw-nav'); if (!nav) return;
@@ -2454,6 +2454,69 @@ window.SWAP = { trip, state };
 })();
 </script>
 <!-- <<< closet final layer <<< -->
+<!-- >>> pull-up list layer (the Trip items card slides up over the trip line and the cage; CSS: the block of the same name in skin.css) >>> -->
+<script>
+/* Pull-up list. Drag the category tabs or the title band up and down, or tap the arrow. Pulled up, a downward swipe on the top of the list also brings Pip back.
+   The card is its own scroller, so render() calls keep() and dress() around each redraw to hold the place in the list. Nothing is restyled or moved otherwise. */
+(() => {
+  const root = document.documentElement;
+  const BTN = '<button type="button" class="pull-btn" aria-label="Expand list" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14.5 12 8.5l6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
+  let pulled = false, drag = null, swallow = false, saved = { top: 0, tab: null, trip: null };
+  const sheet = () => document.querySelector('#app .v-board.sw-still + .sw-trip');
+  const tabOf = s => { const t = s.querySelector('[role=tab][aria-selected=true]'); return t && t.dataset.v; };
+  const tripId = () => window.__swapApi && window.__swapApi.tripId();
+  const px = v => { const i = document.createElement('i'); i.style.cssText = 'position:fixed;visibility:hidden;height:var(' + v + ')'; document.body.append(i); const h = i.offsetHeight; i.remove(); return h; };
+  function sync(){ const b = document.querySelector('.pull-btn'); if (b){ b.setAttribute('aria-expanded', pulled); b.setAttribute('aria-label', pulled ? 'Shrink list' : 'Expand list'); } }
+  function set(v){ pulled = v; root.classList.toggle('pulled', v); const s = sheet(); if (s){ s.classList.remove('pull-drag'); s.style.top = ''; } sync(); }
+  function keep(){ const s = sheet(); if (s) saved = { top: s.scrollTop, tab: tabOf(s), trip: s.dataset.trip }; }
+  function dress(){
+    const s = sheet(); if (!s){ saved.top = 0; if (pulled) set(false); return; }
+    s.dataset.trip = tripId();
+    if (saved.trip && saved.trip !== s.dataset.trip && pulled) set(false);   /* another trip starts with Pip showing */
+    const head = s.querySelector('.iv-cathead'); if (head && !head.querySelector('.pull-btn')){ head.insertAdjacentHTML('beforeend', BTN); sync(); }
+    s.scrollTop = saved.trip === s.dataset.trip && saved.tab === tabOf(s) ? saved.top : 0;
+    /* a downward swipe on the list, only while pulled up and already at the top */
+    s.addEventListener('touchstart', e => { if (!pulled || e.touches.length !== 1 || e.target.closest('.sw-nav') || s.scrollTop > 0) return; begin(e.touches[0].clientX, e.touches[0].clientY); if (drag) drag.list = true; }, { passive: true });
+    s.addEventListener('touchmove', e => { if (!drag) return; if (!drag.list){ if (drag.on && e.cancelable) e.preventDefault(); return; }   /* a drag on the tabs or title must not also fling, or the next tap is lost */
+      const t = e.touches[0]; if (!drag.on && t.clientY < drag.y){ drag = null; return; } if (move(t.clientX, t.clientY) || t.clientY > drag.y) e.preventDefault(); }, { passive: false });
+    s.addEventListener('touchend', () => { if (drag && drag.list) end(); });
+    s.addEventListener('touchcancel', () => { if (drag && drag.list) end(); });
+  }
+  function begin(x, y){ const s = sheet(); if (s) drag = { s, x, y, top: s.getBoundingClientRect().top, ly: y, lt: performance.now(), v: 0, on: false }; }
+  function move(x, y){
+    if (!drag) return false; const dx = x - drag.x, dy = y - drag.y;
+    if (!drag.on){ if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)){ drag = null; return false; } if (Math.abs(dy) < 8) return false; drag.on = true; drag.s.classList.add('pull-drag'); }
+    const now = performance.now(); drag.v = (y - drag.ly) / Math.max(1, now - drag.lt); drag.ly = y; drag.lt = now;
+    drag.s.style.top = Math.min(px('--pull-down'), Math.max(px('--pull-up'), drag.top + dy)) + 'px'; return true;
+  }
+  function end(){
+    if (!drag) return; const d = drag; drag = null; if (!d.on) return;
+    const mid = (px('--pull-up') + px('--pull-down')) / 2;
+    set(d.v < -.3 ? true : d.v > .3 ? false : d.s.getBoundingClientRect().top < mid);
+    swallow = true; setTimeout(() => { swallow = false; }, 80);   /* the drag must not also press a tab */
+  }
+  document.addEventListener('click', e => {
+    if (swallow){ swallow = false; e.preventDefault(); e.stopPropagation(); return; }
+    if (e.target.closest && e.target.closest('.pull-btn')) set(!pulled);
+  }, true);
+  /* tabs and title band: touch and mouse */
+  document.addEventListener('pointerdown', e => { if (e.isPrimary && e.button === 0 && e.target.closest && e.target.closest('.sw-still + .sw-trip .sw-nav') && !e.target.closest('.pull-btn')) begin(e.clientX, e.clientY); });
+  document.addEventListener('pointermove', e => { if (drag && !drag.list) move(e.clientX, e.clientY); });
+  document.addEventListener('pointerup', () => { if (drag && !drag.list) end(); });
+  document.addEventListener('pointercancel', () => { if (drag && !drag.list) end(); });
+  /* typing (Add an item): pull the card up so the field stays above the keyboard */
+  document.addEventListener('focusin', e => {
+    const x = e.target, s = sheet(); if (!s || !s.contains(x) || !x.matches('input[type=text], input:not([type])')) return;
+    set(true); setTimeout(() => { if (!x.isConnected || document.activeElement !== x) return; const over = x.getBoundingClientRect().top - innerHeight * .4; if (over > 0) sheet().scrollTop += over; }, 380);
+  });
+  window.PULL = {
+    sheet, keep, dress, up: () => pulled,
+    top(){ const s = sheet(); if (!s) return; set(false); s.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); },
+    restore(y, up){ const s = sheet(); if (!s) return false; if (up) set(true); s.scrollTop = y || 0; return true; }
+  };
+})();
+</script>
+<!-- <<< pull-up list layer <<< -->
 <script>
 if(/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))document.documentElement.classList.add('ios');
 if(document.documentElement.classList.contains('ios')){const fd=document.getElementById('f-del'),fm=document.getElementById('tripform');if(fd&&fm){fd.classList.add('fdel');fm.appendChild(fd)}}
@@ -2763,12 +2826,12 @@ function growCheeks(root){root.querySelectorAll('[data-key]').forEach(hc=>{const
   if(from==null||from===to)return;if(RM()){hc.style.setProperty('--c',to);return}
   if(to>from){hc.classList.remove('puff');void hc.getBBox;requestAnimationFrame(()=>hc.classList.add('puff'));setTimeout(()=>hc.classList.remove('puff'),600)}
   requestAnimationFrame(()=>requestAnimationFrame(()=>{hc.style.setProperty('--c',to);if(to>from&&hc.classList.contains('sham')){hc.classList.remove('chomp');void hc.getBBox();hc.classList.add('chomp');setTimeout(()=>hc.classList.remove('chomp'),560)}}))})}
-function saveUI(){if(!ready)return;try{localStorage.setItem('pw:ui',JSON.stringify({view,pf,y:Math.round(scrollY),cur:S.prefs.cur||null,ts:Date.now()}))}catch(x){}}
+function saveUI(){if(!ready)return;try{localStorage.setItem('pw:ui',JSON.stringify({view,pf,y:Math.round(window.PULL&&PULL.sheet()?PULL.sheet().scrollTop:scrollY),up:!!(window.PULL&&PULL.up()),cur:S.prefs.cur||null,ts:Date.now()}))}catch(x){}}
 {const hd=document.querySelector('header.top');addEventListener('scroll',()=>{const on=scrollY>4;if(hd.classList.contains('scrolled')!==on)hd.classList.toggle('scrolled',on)},{passive:true})}
 {let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(saveUI,400)},{passive:true});addEventListener('pagehide',saveUI);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveUI();else welcomeBack(true)})}
 function restoreUI(){if(restoreUI.done||!ready)return;restoreUI.done=true;if(S.closet.items.length){S.prefs.sessions=(S.prefs.sessions||0)+1;put('prefs')}let u=null;try{u=JSON.parse(localStorage.getItem('pw:ui')||'null')}catch(x){}
   if(!u)return;if(['trip','closet','history'].includes(u.view))view=u.view;if(u.pf)pf=u.pf;
-  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(u.y&&(!u.cur||u.cur===S.prefs.cur))window.scrollTo(0,u.y);welcomeBack(false,u.ts)}))}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if((u.y||u.up)&&(!u.cur||u.cur===S.prefs.cur)&&!(window.PULL&&PULL.restore(u.y,u.up)))window.scrollTo(0,u.y||0);welcomeBack(false,u.ts)}))}
 function welcomeBack(fromHidden,ts){let u=null;try{u=JSON.parse(localStorage.getItem('pw:ui')||'null')}catch(x){}
   const last=ts||(u&&u.ts)||0;if(!last||Date.now()-last<10*60*1000)return;const t=cur();if(!t||view!=='trip'||!$('#toast').hidden)return;
   const d=daysTo(t.start),over=d+(+t.nights||0)<0,left=t.items.filter(i=>i.stage!=='packed').length,lastLeft=t.items.filter(i=>i.last&&i.stage==='pack').length;
@@ -3050,7 +3113,9 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   app.querySelectorAll('input[id]').forEach(x=>{keep[x.id]=x.type==='checkbox'?x.checked:x.value});
   app.querySelectorAll('#st-kits input').forEach(x=>{keep['kit:'+x.value]=x.checked});
   const oldSB=app.querySelector('.scenebar');
+  if(window.PULL)PULL.keep();
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
+  if(window.PULL)PULL.dress();
   {const nSB=app.querySelector('.scenebar');if(oldSB&&nSB&&oldSB.dataset.trip===nSB.dataset.trip){oldSB.classList.toggle('slim',nSB.classList.contains('slim'));oldSB.querySelectorAll('.v-bubble,.v-mini,.v-prop').forEach(e=>e.remove());const nb=nSB.querySelector('.v-bubble'),nc=nSB.querySelector('.cage');if(nb)oldSB.appendChild(nb);nSB.querySelectorAll('.v-mini').forEach(e=>oldSB.appendChild(e));nSB.querySelectorAll('.v-prop').forEach(e=>oldSB.querySelector('.cage').appendChild(e));nSB.replaceWith(oldSB)}else if(nSB)pipArrive(nSB)}
   {const sc=app.querySelector('.scenebar');if(sc){pipWatch(sc);if(!(sc._feed>performance.now()))pfCheeks(sc,cur())}}
   for(const k in keep){if(k.startsWith('kit:')){const x=app.querySelector(`#st-kits input[value="${CSS.escape(k.slice(4))}"]`);if(x)x.checked=keep[k]}else{const x=document.getElementById(k);if(x&&app.contains(x)&&x.tagName==='INPUT'){if(x.type==='checkbox')x.checked=keep[k];else if(keep[k])x.value=keep[k]}}}
@@ -3647,7 +3712,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act],button[data-view],#undo,#alt');if(!b||b===document.body)return;
   if(b.id==='undo')return doUndo();
   if(b.id==='alt'){const f=alt;alt=null;hideToast();if(f)f.fn();return}
-  if(b.dataset.view){hideToast();if(b.dataset.view===view){window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}view=b.dataset.view;openId=null;render.n=0;window.scrollTo(0,0);render();return}
+  if(b.dataset.view){hideToast();if(b.dataset.view===view){if(window.PULL)PULL.top();window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}view=b.dataset.view;openId=null;render.n=0;window.scrollTo(0,0);render();return}
   const a=b.dataset.act,t=cur(),tk=t?'trip_'+t.id:null;
   const li=b.closest('[data-id]'),it=li&&t?t.items.find(i=>i.id===li.dataset.id):null;
   const cli=b.closest('[data-cid]'),c=cli?S.closet.items.find(x=>x.id===cli.dataset.cid):null;
@@ -3941,7 +4006,7 @@ pkd.addEventListener('input',e=>{if(e.target.id!=='pk-name')return;const pk=pack
 pkd.addEventListener('submit',e=>{e.preventDefault();const pk=packs().find(p=>p.id===pkId),inp=$('#pk-item'),v=inp&&inp.value.trim();if(!pk||!v)return;if(pk.items.some(x=>x.toLowerCase()===v.toLowerCase())){toast('Already in this pack');return}pk.items.push(v);put('closet');drawPk(true)});
 const ctx=$('#ctx');let ctxRow=null;
 const rowSel=k=>k.id?`#app [data-id="${CSS.escape(k.id)}"]`:`#app [data-cid="${CSS.escape(k.cid)}"]`;
-function ctxMenu(r){hideToast();{const rr=r.getBoundingClientRect();const hd=document.querySelector('.v-board.sw-still + .sw-trip .sw-nav'),top=Math.max(innerHeight*.22,hd?hd.getBoundingClientRect().bottom+8:0);if(rr.bottom>innerHeight*.56&&rr.top>top)window.scrollBy({top:rr.top-top,behavior:'instant'})}const k={id:r.dataset.id,cid:r.dataset.cid},key=k.id||k.cid,rect=r.getBoundingClientRect(),ghost=r.cloneNode(true);
+function ctxMenu(r){hideToast();{const rr=r.getBoundingClientRect();const hd=document.querySelector('.v-board.sw-still + .sw-trip .sw-nav'),top=Math.max(innerHeight*.22,hd?hd.getBoundingClientRect().bottom+8:0);if(rr.bottom>innerHeight*.56&&rr.top>top)((window.PULL&&PULL.sheet())||window).scrollBy({top:rr.top-top,behavior:'instant'})}const k={id:r.dataset.id,cid:r.dataset.cid},key=k.id||k.cid,rect=r.getBoundingClientRect(),ghost=r.cloneNode(true);
   openId=key;render();const nr=document.querySelector(rowSel(k));let opts=nr?[...nr.querySelectorAll('.opts button')].filter(b=>!b.closest('.stepper')):[];const ppFold=opts.filter(b=>b.classList.contains('pp')).length>2;if(ppFold)opts=opts.filter(b=>!b.classList.contains('pp'));
   const items=opts.map((b,n)=>({n,label:b.textContent.trim(),danger:b.classList.contains('danger'),on:b.getAttribute('aria-pressed')}));
   openId=null;render();if(!items.length)return;ctxRow=k;

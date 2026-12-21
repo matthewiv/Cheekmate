@@ -23,7 +23,7 @@ const MI = (n, c = '') => `<span class="ic ms${c}" aria-hidden="true"><svg class
 const GLYPH = {
   all: `<svg class="il" viewBox="0 0 64 64" aria-hidden="true"><rect class="o" x="10" y="10" width="19" height="19" rx="5" fill="#ee8a6c"/><rect class="o" x="35" y="10" width="19" height="19" rx="5" fill="#8cc6da"/><rect class="o" x="10" y="35" width="19" height="19" rx="5" fill="#9dbb8a"/><rect class="o" x="35" y="35" width="19" height="19" rx="5" fill="#f2b64a"/></svg>`,
   buy: `<svg class="il" viewBox="0 0 64 64" aria-hidden="true"><path class="o" d="M12 22 H52 L48 54 H16 Z" fill="#f2b64a"/><path class="o" d="M23 24 V18 Q23 9 32 9 Q41 9 41 18 V24" fill="none"/><circle class="n" cx="32" cy="38" r="6" fill="#fffdf7"/><path class="l" d="M29 38 H35 M32 35 V41"/></svg>`,
-  more: `<svg class="il" viewBox="0 0 64 64" aria-hidden="true"><circle class="o" cx="32" cy="32" r="20" fill="#fbf5e6"/><path class="l" d="M32 23 V41 M23 32 H41"/></svg>`
+  more: `<svg class="il" viewBox="0 0 64 64" aria-hidden="true"><rect class="o" x="8" y="17" width="48" height="30" rx="15" fill="#fbf5e6"/><circle class="n" cx="21" cy="32" r="4.2" fill="#4a2f1c"/><circle class="n" cx="32" cy="32" r="4.2" fill="#4a2f1c"/><circle class="n" cx="43" cy="32" r="4.2" fill="#4a2f1c"/></svg>`
 };
 
 /* ---------- the day-pack bag: same illustration rules as the belongings ---------- */
@@ -54,7 +54,11 @@ function list(){
 }
 const SORTS = { az: 'A to Z', used: 'Most used', group: 'By group' };
 const tabLabel = k => k === 'all' ? 'All' : k === 'buy' ? 'To buy' : (KITNAME[k] || k);
-const tabArt = k => k === 'all' ? GLYPH.all : k === 'buy' ? GLYPH.buy : ILL.kit(k);
+/* category icons: one object that reads as the group at tab size (a custom belonging with no drawing still falls back to ILL.kit) */
+const CATART = { Clothes:'tshirt', Toiletries:'toothbrush', Tech:'headphones', Documents:'passport', Health:'firstaid', Sport:'ball', Kids:'bear', Beach:'bucket',
+  Outdoors:'tent', Car:'car', Work:'briefcase', Cruise:'ship', 'Theme park':'balloon', Pets:'bone', Other:'parcel' };
+const catArt = k => CATART[k] ? ILL.draw(CATART[k]) : ILL.kit(k);
+const tabArt = k => k === 'all' ? GLYPH.all : k === 'buy' ? GLYPH.buy : catArt(k);
 function chipsFor(i){ const c = [];
   if (i.last) c.push(['last', 'Pack last', 'iv-clock']);
   if (i.perNight) c.push(['night', 'One per night', 'bedtime']);
@@ -71,13 +75,15 @@ function cubbyHTML(){
       <div class="iv-cell" role="listitem"><button class="iv-pack new" data-act="pknew" aria-label="New pack"><span class="iv-bag ghost" aria-hidden="true">${MI('add')}</span><span class="iv-tag"><b>New pack</b></span></button></div>
     </div></div></section>`;
 }
+/* the category navigation: a rail of icon-only tabs; the chosen tab and the category header below it share one colour block */
+const tabKey = k => 'iv-tab-' + k.replace(/\s/g, '-');
+const tabColour = k => k === 'all' ? 'var(--bw-teal)' : k === 'buy' ? '#d98a1c' : (A.KITS[k] || '#7b8496');
 function tabsHTML(){
-  const by = counts(), buyN = items().filter(i => i.buy).length;
   return `<div class="iv-tabs-wrap"><div class="iv-tabs"><div class="iv-tlist" role="tablist" aria-label="Belonging groups">
-    ${visibleTabs().map(k => { const on = st.cat === k, n = k === 'all' ? items().length : k === 'buy' ? buyN : (by[k] || 0);
-      return `<button role="tab" class="iv-tab${k === 'buy' ? ' buy' : ''}" id="iv-tab-${esc(k.replace(/\s/g, '-'))}" data-inv="cat" data-v="${esc(k)}" aria-selected="${on}" aria-controls="iv-panel" tabindex="${on ? 0 : -1}" style="--k:${k === 'all' ? 'var(--bw-teal)' : k === 'buy' ? '#d98a1c' : A.KITS[k]}">
-        <span class="iv-tart">${tabArt(k)}</span><span class="iv-tl">${esc(tabLabel(k))}</span><span class="iv-tc" aria-label="${plural(n, 'belonging')}">${n}</span></button>`; }).join('')}
-    </div><button class="iv-tab more" data-inv="groups" aria-haspopup="dialog" aria-label="All groups"><span class="iv-tart">${GLYPH.more}</span><span class="iv-tl">Groups</span></button>
+    ${visibleTabs().map(k => { const on = st.cat === k;
+      return `<button role="tab" class="iv-tab${k === 'buy' ? ' buy' : ''}" id="${esc(tabKey(k))}" data-inv="cat" data-v="${esc(k)}" aria-selected="${on}" aria-controls="iv-panel" tabindex="${on ? 0 : -1}" aria-label="${esc(tabLabel(k))}" title="${esc(tabLabel(k))}" style="--k:${tabColour(k)}">
+        <span class="iv-tart">${tabArt(k)}</span></button>`; }).join('')}
+    </div><button class="iv-tab more" data-inv="groups" aria-haspopup="dialog" aria-label="All groups" title="All groups"><span class="iv-tart">${GLYPH.more}</span></button>
   </div><span class="iv-fade l" aria-hidden="true"></span><span class="iv-fade r" aria-hidden="true"></span></div>`;
 }
 function tileHTML(i){
@@ -93,16 +99,18 @@ function tileHTML(i){
     </button></li>`;
 }
 function gridHTML(){
-  const a = list(), tabId = 'iv-tab-' + st.cat.replace(/\s/g, '-');
+  const a = list(), tabId = tabKey(st.cat);
   const empty = !a.length;
   const emptyMsg = st.q.trim() ? `<h3>No belongings match “${esc(st.q.trim())}”</h3><p>Try another word, or look in All.</p>`
     : st.cat === 'buy' ? '<h3>Nothing to buy</h3><p>Everything is in the closet.</p>'
     : `<h3>Nothing in ${esc(tabLabel(st.cat))} yet</h3><p>Add the things you always bring and I’ll suggest them for every trip.</p><button class="iv-pri" data-inv="add">${MI('add')}Add a belonging</button>`;
-  return `<div class="iv-panel" id="iv-panel" role="tabpanel" aria-labelledby="${esc(tabId)}"><div class="iv-meta"><span>${plural(a.length, 'belonging')}${st.cat !== 'all' && st.cat !== 'buy' ? '' : ''}</span>
-      ${st.cat === 'buy' && a.length ? '<button class="iv-link" data-act="shopall">Copy list</button>' : `<button class="iv-sort" data-inv="sort" aria-label="Sort: ${SORTS[st.sort]}. Change">${MI('iv-sort')}${SORTS[st.sort]}</button>`}</div>
-    ${empty ? `<div class="iv-empty">${st.q.trim() ? '' : `<span class="iv-eart">${st.cat === 'buy' ? GLYPH.buy : ILL.kit(st.cat)}</span>`}${emptyMsg}</div>`
+  const head = `<div class="iv-cathead" style="--k:${tabColour(st.cat)}">
+      <h3 class="iv-catname" id="iv-cat-h">${esc(st.cat === 'all' ? 'All belongings' : tabLabel(st.cat))}</h3>${empty ? '' : `<span class="iv-catn">${a.length}<span class="iv-vh"> ${a.length === 1 ? 'belonging' : 'belongings'}${st.q.trim() ? ' matching ' + esc(st.q.trim()) : ''}</span></span>`}
+      ${st.cat === 'buy' ? (a.length ? '<button class="iv-sort" data-act="shopall">Copy list</button>' : '') : `<button class="iv-sort" data-inv="sort" aria-label="Sort: ${SORTS[st.sort]}. Change">${MI('iv-sort')}<span>${SORTS[st.sort]}</span></button>`}</div>`;
+  return `<div class="iv-panel" id="iv-panel" role="tabpanel" aria-labelledby="${esc(tabId)}">${head}<div class="iv-body">
+    ${empty ? `<div class="iv-empty">${st.q.trim() ? '' : `<span class="iv-eart">${st.cat === 'buy' ? GLYPH.buy : catArt(st.cat)}</span>`}${emptyMsg}</div>`
     : `<ul class="iv-grid" id="iv-grid">${a.map(tileHTML).join('')}
-        ${st.sel || st.cat === 'buy' ? '' : `<li class="iv-cell2 iv-addcell"><button class="iv-item" data-inv="add" aria-label="Add a belonging"><span class="iv-art">${MI('add')}</span><span class="iv-nm">Add</span></button></li>`}</ul>`}</div>`;
+        ${st.sel || st.cat === 'buy' ? '' : `<li class="iv-cell2 iv-addcell"><button class="iv-item" data-inv="add" aria-label="Add a belonging"><span class="iv-art">${MI('add')}</span><span class="iv-nm">Add</span></button></li>`}</ul>`}</div></div>`;
 }
 function trayHTML(){
   const sel = st.sel;
@@ -134,7 +142,7 @@ function detailHTML(){
       <div class="iv-dart${il.fallback ? ' fb' : ''}">${il.svg}</div>
       <div class="iv-dtxt">
         ${ren ? `<input class="ren iv-ren" id="ren" value="${esc(i.name)}" maxlength="40" aria-label="New name">` : `<h2 id="iv-d-name" tabindex="-1">${esc(i.name)}</h2>`}
-        <div class="iv-dmeta"><button class="iv-kit" data-inv="move" style="--k:${A.KITS[i.kit] || '#7b8496'}" aria-label="Group: ${esc(i.kit)}. Move to another group"><span class="iv-kart">${ILL.kit(i.kit)}</span>${esc(i.kit)}${MI('expand_more')}</button>
+        <div class="iv-dmeta"><button class="iv-kit" data-inv="move" style="--k:${A.KITS[i.kit] || '#7b8496'}" aria-label="Group: ${esc(i.kit)}. Move to another group"><span class="iv-kart">${catArt(i.kit)}</span>${esc(i.kit)}${MI('expand_more')}</button>
           ${i.buy ? '<span class="iv-buy">To buy</span>' : ''}</div>
         <p class="iv-facts">${facts.map(esc).join(' · ')}</p>
       </div>
@@ -174,7 +182,7 @@ function groupsHTML(){
     <div class="iv-grab" aria-hidden="true"></div><button class="iv-x" data-inv="gx" aria-label="Close">${MI('close')}</button>
     <h2 id="iv-g-h" tabindex="-1">${mv ? 'Move ' + (mv.length === 1 ? 'to' : plural(mv.length, 'belonging') + ' to') : 'All groups'}</h2>
     <p class="iv-facts">${mv ? 'Pick the group it belongs in.' : 'Groups with nothing in them stay out of the tabs until you add something.'}</p>
-    <ul class="iv-glist">${kits().map(k => `<li><button data-inv="${mv ? 'moveto' : 'cat'}" data-v="${esc(k)}" ${k === cur ? 'aria-current="true"' : ''} style="--k:${A.KITS[k]}"><span class="iv-gart">${ILL.kit(k)}</span><b>${esc(k)}</b><small>${by[k] ? by[k] : 'Empty'}</small></button></li>`).join('')}</ul>
+    <ul class="iv-glist">${kits().map(k => `<li><button data-inv="${mv ? 'moveto' : 'cat'}" data-v="${esc(k)}" ${k === cur ? 'aria-current="true"' : ''} style="--k:${A.KITS[k]}"><span class="iv-gart">${catArt(k)}</span><b>${esc(k)}</b><small>${by[k] ? by[k] : 'Empty'}</small></button></li>`).join('')}</ul>
   </section>`;
 }
 function selbarHTML(){
@@ -202,7 +210,7 @@ function rer(){ A.render(); }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-inv]'); if (!b || !A || document.body.dataset.view !== 'closet') return;
   const a = b.dataset.inv, v = b.dataset.v;
-  if (a === 'cat'){ st.cat = v; st.groups = false; scrollTab = true; A.setOpen(null); wantFocus = '#iv-tab-' + CSS.escape(v.replace(/\s/g, '-')); rer(); return; }
+  if (a === 'cat'){ st.cat = v; st.groups = false; scrollTab = true; A.setOpen(null); wantFocus = '#' + CSS.escape(tabKey(v)); rer(); return; }
   if (a === 'search'){ st.search = !st.search; if (!st.search) st.q = ''; wantFocus = st.search ? '#inv-q' : '[data-inv=search]'; rer(); return; }
   if (a === 'qx'){ st.q = ''; st.search = false; wantFocus = '[data-inv=search]'; rer(); return; }
   if (a === 'sort'){ const o = Object.keys(SORTS); st.sort = o[(o.indexOf(st.sort) + 1) % o.length]; wantFocus = '[data-inv=sort]'; rer(); return; }

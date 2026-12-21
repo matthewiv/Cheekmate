@@ -65,21 +65,41 @@ html :where(.inv) button{border-radius:0;border:0;min-height:0;padding:0;backgro
 .iv-search{display:flex;align-items:center;gap:6px;background:var(--tile);border-radius:14px;padding:0 4px 0 12px;margin:0 0 12px;box-shadow:inset 0 0 0 1.5px var(--frame);color:var(--mute)}
 .iv-search input{flex:1;min-width:0;height:44px;border:0;background:none;font:600 16px var(--bw-body);color:var(--ink);outline:none;box-shadow:none;padding:0}
 .iv-search:focus-within{box-shadow:inset 0 0 0 2px var(--bw-pick)}
-.iv-tabs-wrap{position:relative}
-.iv-tabs{display:flex;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding:0 24px}
+/* ---- category navigation: icon-only tabs on a rail; the chosen tab runs down into the category header as one colour block ----
+   Sizes per variation: --tw/--th tab, --ti icon, --tr corner, --rp rail padding, --tg gap, --hh header height, --hf header type. */
+.iv-tray{--tw:54px;--th:50px;--ti:40px;--tr:14px;--rp:6px;--tg:2px;--hh:52px;--hf:22px;--hdk:22%;--hdd:34%;--rail:light-dark(#e9dcbf,#164246)}
+.iv-tab,.iv-cathead{--hd:light-dark(color-mix(in srgb,var(--k) var(--hdk),#fff),color-mix(in srgb,var(--k) var(--hdd),#0e3134))}
+.iv-tabs-wrap{position:relative;background:var(--rail);border-radius:20px 20px 0 0;overflow:hidden;
+  box-shadow:inset 0 2px 0 rgb(255 255 255 / .35),inset 0 -1.5px 0 light-dark(rgb(74 47 28 / .12),rgb(0 0 0 / .25))}
+.iv-tabs{display:flex;gap:var(--tg);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding:0 32px;padding:var(--rp) var(--rp) 0}
 .iv-tabs::-webkit-scrollbar{display:none}
 .iv-tlist{display:contents}
-.iv-fade{position:absolute;top:0;bottom:0;width:30px;pointer-events:none;transition:opacity .2s;z-index:2}
-.iv-fade.l{left:0;background:linear-gradient(90deg,var(--fadec,var(--bw-cream)),#0000)}
-.iv-fade.r{right:0;background:linear-gradient(270deg,var(--fadec,var(--bw-cream)) 20%,#0000)}
+.iv-tab{position:relative;flex:none;display:grid;place-items:center;width:var(--tw);height:var(--th);border-radius:var(--tr) var(--tr) 0 0;cursor:pointer;
+  transition:background-color var(--bw-t-ui)}
+.iv-tart{display:block;width:var(--ti);height:var(--ti);filter:saturate(.7) brightness(1.02);
+  transition:filter var(--bw-t-ui),opacity var(--bw-t-ui),scale var(--bw-t-ui) var(--bw-spring),translate var(--bw-t-ui) var(--bw-spring)}
+.iv-tart svg{width:100%;height:100%}
+.iv-tab:hover .iv-tart{filter:none}
+.iv-tab:active .iv-tart{scale:.92}
+.iv-tab[aria-selected=true]{background:var(--hd);z-index:1}
+.iv-tab[aria-selected=true] .iv-tart{filter:none;scale:1.08;translate:0 1px}
+.iv-tab[aria-selected=true]::before,.iv-tab[aria-selected=true]::after{content:"";position:absolute;bottom:0;width:var(--tr);height:var(--tr);
+  background:radial-gradient(circle at var(--cx) 0,#0000 calc(var(--tr) - .5px),var(--hd) var(--tr))}
+.iv-tab[aria-selected=true]::before{left:calc(var(--tr) * -1);--cx:0}
+.iv-tab[aria-selected=true]::after{right:calc(var(--tr) * -1);--cx:100%}
+.iv-tab.more .iv-tart{filter:none;scale:.8}
+.iv-fade{position:absolute;top:0;bottom:0;width:34px;pointer-events:none;transition:opacity .2s;z-index:2}
+.iv-fade.l{left:0;background:linear-gradient(90deg,var(--rail) 25%,#0000)}
+.iv-fade.r{right:0;background:linear-gradient(270deg,var(--rail) 25%,#0000)}
 .iv-tabs-wrap.at-l .iv-fade.l,.iv-tabs-wrap.at-r .iv-fade.r{opacity:0}
-.iv-tab{flex:none;border:0;cursor:pointer;display:flex;align-items:center;gap:6px;background:none;padding:0}
-.iv-tart{display:block;flex:none}
-.iv-tl{font:800 14px/1.1 var(--bw-head);white-space:nowrap}
-.iv-tc{font:800 13px/1 var(--bw-head)}
-.iv-meta{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:0 4px;color:var(--mute);font-size:14px;font-weight:600}
-.iv-sort,.iv-link{display:inline-flex;align-items:center;gap:4px;min-height:44px;border:0;background:none;color:var(--bw-link);font:800 14px var(--bw-head);cursor:pointer;padding:0 4px}
+.iv-well{background:var(--well);border-radius:0 0 20px 20px;overflow:hidden}
+.iv-cathead{display:flex;align-items:center;gap:8px;min-height:var(--hh);padding:0 4px 0 16px;background:var(--hd);color:var(--ink)}
+.iv-catname{margin:0;font:900 var(--hf)/1.1 var(--bw-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.iv-catn{flex:none;font:800 14px/1 var(--bw-head);padding:4px 8px;border-radius:99px;background:light-dark(rgb(255 255 255 / .7),rgb(0 0 0 / .22));color:var(--ink)}
+.iv-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.iv-sort{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink);font:800 14px var(--bw-head);cursor:pointer}
 .iv-sort .ic svg{width:18px;height:18px}
+.iv-body{padding:14px 10px 14px}
 .iv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,3),minmax(0,1fr));gap:var(--gap,10px)}
 .iv-item{position:relative;width:100%;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;text-align:center;color:var(--ink)}
 .iv-art{position:relative;display:grid;place-items:center}
@@ -185,15 +205,9 @@ html[data-inv=a] .iv-frame{padding:7px}
 html[data-inv=a] .iv-shelf{gap:7px}
 html[data-inv=a] .iv-head{padding-bottom:8px}
 html[data-inv=a] .iv-tray{padding:12px 10px 14px;border-radius:22px}
-html[data-inv=a] .iv-tabs-wrap{background:var(--well);border-radius:16px;padding:4px;--fadec:var(--well)}
-html[data-inv=a] .iv-tabs{gap:2px}
-html[data-inv=a] .iv-tab{height:44px;padding:0 10px 0 6px;border-radius:12px;color:var(--mute)}
-html[data-inv=a] .iv-tart{width:26px;height:26px}
-html[data-inv=a] .iv-tc{display:none}
-html[data-inv=a] .iv-tab[aria-selected=true]{background:var(--tile);color:var(--ink);box-shadow:0 2px 0 var(--tile-edge)}
-html[data-inv=a] .iv-tab[aria-selected=true] .iv-tc{display:inline;color:var(--mute)}
-html[data-inv=a] .iv-tab.more .iv-tl{display:none}
-html[data-inv=a] .iv-tab.more{padding:0 6px}
+html[data-inv=a] .iv-tray{--tw:46px;--th:44px;--ti:34px;--tr:12px;--rp:4px;--tg:0px;--hh:44px;--hf:18px;--hdk:18%}
+html[data-inv=a] .iv-well{--well:var(--bw-cream);box-shadow:inset 0 0 0 1.5px var(--frame)}
+html[data-inv=a] .iv-body{padding:12px 6px 8px}
 html[data-inv=a] .iv-grid{--cols:4;--gap:10px 6px}
 html[data-inv=a] .iv-item .iv-art{width:100%;aspect-ratio:1;border-radius:14px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--frame),0 2px 0 var(--tile-edge);padding:17%;transition:scale var(--bw-t-press)}
 html[data-inv=a] .iv-item:active .iv-art{scale:.95}
@@ -230,19 +244,14 @@ html[data-inv=b] .iv-tag{position:relative;border-radius:4px 10px 10px 4px;paddi
 html[data-inv=b] .iv-tag::before{content:"";position:absolute;left:5px;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:var(--back);box-shadow:0 0 0 1px rgb(0 0 0 / .3)}
 html[data-inv=b] .iv-pack.new .iv-tag::before{display:none}
 html[data-inv=b] .iv-tray{padding:16px 12px 18px;border-radius:28px}
-html[data-inv=b] .iv-tabs{gap:8px;padding:4px 2px 12px}
-html[data-inv=b] .iv-fade{bottom:8px}
-html[data-inv=b] .iv-tab{position:relative;flex-direction:column;gap:3px;width:76px;height:84px;justify-content:center;border-radius:20px;
   background:color-mix(in srgb,var(--k) 13%,var(--tile));color:var(--ink);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 22%,transparent),0 3px 0 color-mix(in srgb,var(--k) 30%,var(--tile-edge));
   transition:translate var(--bw-t-ui) var(--bw-spring)}
-html[data-inv=b] .iv-tart{width:40px;height:40px}
-html[data-inv=b] .iv-tl{font-size:13px;max-width:70px;overflow:hidden;text-overflow:ellipsis}
-html[data-inv=b] .iv-tc{position:absolute;top:-5px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:var(--tile);color:var(--mute);box-shadow:0 0 0 1.5px var(--frame)}
-html[data-inv=b] .iv-tab[aria-selected=true]{background:var(--tile);translate:0 -3px;box-shadow:inset 0 0 0 2.5px var(--k),0 5px 0 color-mix(in srgb,var(--k) 55%,var(--tile-edge))}
-html[data-inv=b] .iv-tab[aria-selected=true] .iv-tc{background:var(--bw-gold);color:var(--bw-brown);box-shadow:0 1.5px 0 var(--bw-gold-d)}
-html[data-inv=b] .iv-tab[aria-selected=true]::after{content:"";position:absolute;bottom:-12px;left:50%;margin-left:-7px;border:7px solid transparent;border-top-color:var(--k)}
-html[data-inv=b] .iv-tab.more{--k:var(--bw-cmute);background:none;box-shadow:inset 0 0 0 2px var(--frame)}
-html[data-inv=b] .iv-well{background:var(--well);border-radius:22px;padding:4px 10px 14px}
+html[data-inv=b] .iv-tray{--tw:64px;--th:60px;--ti:50px;--tr:18px;--rp:8px;--tg:4px;--hh:58px;--hf:22px;--hdk:30%;--hdd:42%}
+html[data-inv=b] .iv-tabs-wrap{border-radius:26px 26px 0 0}
+html[data-inv=b] .iv-well{border-radius:0 0 26px 26px}
+html[data-inv=b] .iv-tab[aria-selected=true] .iv-tart{scale:1.14;translate:0 -2px}
+html[data-inv=b] .iv-cathead{padding:0 4px 0 18px}
+html[data-inv=b] .iv-body{padding:16px 10px 16px}
 html[data-inv=b] .iv-grid{--cols:3;--gap:14px 8px}
 html[data-inv=b] .iv-item .iv-art{width:86px;height:86px;border-radius:50%;padding:13px;
   background:radial-gradient(circle at 50% 38%,var(--tile) 55%,color-mix(in srgb,var(--tile) 80%,var(--frame)) 100%);box-shadow:0 4px 0 var(--tile-edge),inset 0 -3px 0 var(--frame);
@@ -256,7 +265,6 @@ html[data-inv=b] .iv-item .iv-buy{top:-4px;left:50%;translate:-50% 0;rotate:-4de
 html[data-inv=b] .iv-cell2.on .iv-art{box-shadow:0 4px 0 var(--bw-pick-edge),inset 0 0 0 3px var(--bw-pick)}
 html[data-inv=b] .iv-check{left:auto;right:8px}
 html[data-inv=b] .iv-cell2.iv-addcell .iv-art{background:none;box-shadow:inset 0 0 0 2px var(--frame)}
-html[data-inv=b] .iv-meta{padding-top:6px}
 html[data-inv=b] .iv-detail{text-align:center}
 html[data-inv=b] .iv-dhead{flex-direction:column;padding:6px 0 0}
 html[data-inv=b] .iv-dart{width:148px;height:148px;border-radius:50%;padding:22px;background:radial-gradient(circle at 50% 38%,var(--tile) 55%,color-mix(in srgb,var(--tile) 80%,var(--frame)));box-shadow:0 6px 0 var(--tile-edge),inset 0 -4px 0 var(--frame)}
@@ -281,25 +289,8 @@ html[data-inv=c] .iv-cell{grid-template-rows:1fr}
 html[data-inv=c] .iv-pack{padding-bottom:7px;gap:5px}
 html[data-inv=c] .iv-tray{padding:12px 12px 14px}
 html[data-inv=c] .iv-bar{padding-bottom:6px}
-html[data-inv=c] .iv-meta{min-height:40px}
-html[data-inv=c] .iv-tabs-wrap{--fadec:var(--bw-cream)}
-html[data-inv=c] .iv-tabs{gap:4px;padding:0 2px}
-html[data-inv=c] .iv-fade{bottom:0}
-html[data-inv=c] .iv-tab{height:46px;padding:0 12px 0 8px;border-radius:14px 14px 0 0;background:var(--tab-off);color:light-dark(#3a5356,#c2dadc);position:relative;
   box-shadow:inset 0 2px 0 rgb(255 255 255 / .35);margin-top:6px;transition:margin var(--bw-t-ui) var(--bw-spring),height var(--bw-t-ui) var(--bw-spring)}
-html[data-inv=c] .iv-tart{width:28px;height:28px}
-html[data-inv=c] .iv-tc{color:inherit}
-html[data-inv=c] .iv-tab[aria-selected=true]{background:var(--well);color:var(--ink);height:52px;margin-top:0}
-html[data-inv=c] .iv-tab[aria-selected=true] .iv-tc{opacity:1;background:var(--bw-teal-l);color:light-dark(#0c4a50,#e9f5f5);border-radius:99px;padding:3px 7px}
-html[data-inv=c] .iv-tab[aria-selected=true]::before,html[data-inv=c] .iv-tab[aria-selected=true]::after{content:"";position:absolute;bottom:0;width:14px;height:14px;background:radial-gradient(circle at var(--cx) 0,#0000 13.5px,var(--well) 14px)}
-html[data-inv=c] .iv-tab[aria-selected=true]::before{left:-14px;--cx:0}
-html[data-inv=c] .iv-tab[aria-selected=true]::after{right:-14px;--cx:14px}
-html[data-inv=c] .iv-tab.more .iv-tl{display:none}
-html[data-inv=c] .iv-tab.more{padding:0 9px}
-html[data-inv=c] .iv-well{background:var(--well);border-radius:0 0 20px 20px;padding:2px 10px 14px;position:relative;box-shadow:inset 0 -2px 0 rgb(0 0 0 / .03)}
-html[data-inv=c] .iv-tabs-wrap.at-l + .iv-well{border-top-left-radius:0}
-html[data-inv=c] .iv-tabs-wrap:not(.at-l) + .iv-well{border-top-left-radius:20px}
-html[data-inv=c] .iv-well{border-top-right-radius:20px}
+html[data-inv=c] .iv-body{padding:12px 10px 14px}
 html[data-inv=c] .iv-grid{--cols:3;--gap:10px}
 html[data-inv=c] .iv-item{min-height:114px;justify-content:flex-start;border-radius:var(--r-tile);background:var(--tile);padding:9px 6px 9px;
   box-shadow:inset 0 0 0 1.5px var(--frame),0 3px 0 var(--tile-edge);transition:scale var(--bw-t-press),box-shadow var(--bw-t-ui)}

@@ -66,10 +66,10 @@ td.best{background:#fff4dc;font-weight:700}
 <section class="rec" aria-labelledby="rec-h">
   <div class="mark" aria-hidden="true">C</div>
   <div><h2 id="rec-h">Recommendation: C · Balanced</h2>
-  <p>C keeps the most personality per pixel. It has framed cream tiles, index tabs that open into a recessed well, and a cubby with a brass plate, and still shows six belongings above the fold. It reads as one piece of furniture continuing from the Cubby down into the inventory, which matches the material rules of the Dresser on the Trip screen without copying its drawers.</p>
+  <p>C keeps the most personality per pixel. It has framed cream tiles, an icon tab rail whose chosen tab runs into the category header, and a cubby with a brass plate, and still shows six belongings above the fold. It reads as one piece of furniture continuing from the Cubby down into the inventory, which matches the material rules of the Dresser on the Trip screen without copying its drawers.</p>
   <ul>
-    <li><b>A</b> is the most efficient: eight belongings above the fold and the shortest page. Its tab rail is the closest of the three to an ordinary segmented control, and the 80px tiles keep names to 13px.</li>
-    <li><b>B</b> is the most playful and the most "collectible". It also shows the fewest belongings: three above the fold, and a 33-item closet is 2,440px long.</li>
+    <li><b>A</b> is the most efficient: eight belongings above the fold and the shortest page. Its tab rail and header are the most compact (44px), and the 80px tiles keep names to 13px.</li>
+    <li><b>B</b> is the most playful and the most "collectible". It also shows the fewest belongings: three above the fold, and a 33-item closet is 2,410px long.</li>
   </ul></div>
 </section>
 
@@ -105,7 +105,7 @@ td.best{background:#fff4dc;font-weight:700}
     <tbody>
       <tr><td>Grid</td><td>4 columns, 80px tiles</td><td>3 columns, 86px plates</td><td>3 columns, 98×114 framed tiles</td></tr>
       <tr><td>Belongings above the fold</td><td class="best">8</td><td>3</td><td>6</td></tr>
-      <tr><td>Page length, 33 belongings</td><td class="best">1,830px</td><td>2,440px</td><td>2,250px</td></tr>
+      <tr><td>Page length, 33 belongings</td><td class="best">1,820px</td><td>2,410px</td><td>2,280px</td></tr>
       <tr><td>Tabs</td><td>Rail, 44px, icon + label</td><td>Picture tiles 76×84, colour-blocked, count bubbles</td><td>Index tabs 46/52px opening into the well</td></tr>
       <tr><td>Cubby compartment / bag</td><td>84×100 / 52px, name only</td><td>118×156 / 80px, hanging tag</td><td>102×112 / 58px, brass plate</td></tr>
       <tr><td>Item panel</td><td>Switch rows</td><td>Centred plate, 2×2 tiles</td><td>Framed art, 2×2 tiles</td></tr>
@@ -122,9 +122,9 @@ td.best{background:#fff4dc;font-weight:700}
       <li>Every control is at least 44px. Tabs are a real tablist with a tabpanel and arrow keys. Sheets are modal dialogs that take focus and close on Escape. Reduced motion turns off the bounces.</li>
     </ul></div>
     <div class="card"><h3>Honest weaknesses</h3><ul>
-      <li><b>A</b>: the tab rail is the closest of the three to a web filter control; 13px names under small tiles; it shows one status chip only.</li>
+      <li><b>A</b>: the smallest tab icons (34px) are the hardest to tell apart; 13px names under small tiles; it shows one status chip only.</li>
       <li><b>B</b>: three belongings above the fold; the per-category tints need tuning in dark mode; it is the longest page.</li>
-      <li><b>C</b>: only two tabs are fully visible at once (the rest scroll behind a fade); the index-tab corner pieces are extra CSS to maintain.</li>
+      <li><b>C</b>: six of the tabs are visible at once (the rest scroll behind a fade); with icons only, the group name appears only in the header after a tap.</li>
       <li><b>All</b>: the illustrations are working placeholders in the final style, not final art. The cubby oak is the same procedural texture the dresser uses until Higgsfield art exists.</li>
     </ul></div>
   </div>
@@ -168,7 +168,7 @@ const go=()=>{ph.src=`${V}/index.html?inv=${S}&theme=${T}`};
 const seg=(id,fn)=>document.getElementById(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b.dataset.v);go()});
 seg('sv',v=>V=v);seg('st',v=>T=v);seg('ss',v=>S=v);
 document.querySelector('.acts').addEventListener('click',e=>{const b=e.target.closest('[data-js]');if(!b)return;try{const w=ph.contentWindow;w.document.querySelectorAll('[data-inv=gx],[data-inv=addx],[data-inv=seldone]').forEach(x=>x.click());const d=w.document.getElementById('pkd');if(d&&d.open)d.close();w.eval(b.dataset.js)}catch(x){}});
-const NAMES={a:'Compact',b:'Collectible',c:'Balanced'},CAP={a:'Four columns, a tab rail and a slim shelf. Built for scanning a big closet.',b:'Objects on plates, chunky picture tabs and a tall cubby. The most game-like.',c:'Framed cream tiles, index tabs into a recessed well, and a brass-plate cubby.'};
+const NAMES={a:'Compact',b:'Collectible',c:'Balanced'},CAP={a:'Four columns, a compact icon rail and a slim shelf. Built for scanning a big closet.',b:'Objects on plates, big icon tabs and a tall cubby. The most game-like.',c:'Framed cream tiles, icon tabs joined to the category header, and a brass-plate cubby.'};
 const ST=[['1-home','Closet, All'],['2-category','Kids tab'],['3-empty','Empty group (Outdoors)'],['4-detail','Item panel, long name'],['5-daypack','Day-pack editor'],['6-add-custom','Adding a custom belonging (gets its group picture)'],['7-select','Select several, Move or Delete'],['8-large-dark','Large closet, dark'],['9-detail-dark','Item panel, dark']];
 document.getElementById('shotsets').innerHTML=['a','b','c'].map(v=>`<div style="margin-top:26px"><div class="vtitle"><span class="k">${v.toUpperCase()}</span><h3>${NAMES[v]}</h3><span class="note">${CAP[v]}</span></div>
 <div class="shots">${ST.map(([f,c])=>`<figure><a href="shots/${v}-${f}.webp"><img loading="lazy" src="shots/${v}-${f}.webp" alt="${NAMES[v]}: ${c}" width="390" height="844"></a><figcaption>${c}</figcaption></figure>`).join('')}</div></div>`).join('');

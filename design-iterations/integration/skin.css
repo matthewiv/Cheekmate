@@ -1875,3 +1875,62 @@ html.sw-on .sw-closet details.iv-drawer > summary .badge svg{width:24px;height:2
 html.sw-on .sw-closet details.iv-drawer > ul.iv-grid{--surface:light-dark(#f8eed6,#123c40);--ink:var(--bw-cink);--mute:var(--bw-cmute);--frame:light-dark(#efe4cb,#285956);--tile:var(--bw-tile);--tile-edge:light-dark(#e2d6bb,#082426);color:var(--ink);font-family:var(--bw-body)}
 html.sw-on .sw-closet .iv-grid .iv-empty{grid-column:1/-1}
 /* <<< swap layer <<< */
+
+/* >>> final polish layer (reference-aligned; remove this block to revert) >>> */
+/* Trip: the card block and the tab panel stand on one teal page (no dark band between them) */
+html.sw-on body[data-view=trip] #app .v-board.sw-pinmount { padding-bottom: 0; }
+html.sw-on body[data-view=trip] #app .sw-trip.dr-board { background: var(--bw-teal) !important; padding: 16px 16px calc(var(--v-tabbar-h) + 28px + var(--v-safe-b)); }
+/* category tabs (reference 01.02 to 01.06): a teal strip with cream icons; the chosen tab joins a cream title band with dark ink.
+   Every pair is the app's own teal / cream / ink and clears 7:1; the category colour stays as the band's bottom rule. */
+html.sw-on .sw-nav .iv-tab, html.sw-on .sw-nav .iv-cathead { --hd: var(--bw-cream); }
+html.sw-on .sw-nav .iv-tabs-wrap { background: var(--bw-teal-d); box-shadow: none; }
+html.sw-on .sw-nav .iv-fade.l { background: linear-gradient(90deg, var(--bw-teal-d) 25%, #0000); }
+html.sw-on .sw-nav .iv-fade.r { background: linear-gradient(270deg, var(--bw-teal-d) 25%, #0000); }
+html.sw-on .sw-nav .iv-tab .iv-tart { filter: none; }
+html.sw-on .sw-nav .iv-tab .iv-tart .gly { color: var(--bw-on); }
+html.sw-on .sw-nav .iv-tab[aria-selected=true] { box-shadow: none; }
+html.sw-on .sw-nav .iv-tab[aria-selected=true] .iv-tart .gly { color: light-dark(var(--bw-cink), var(--bw-gold)); }
+html.sw-on .sw-nav .iv-cathead { color: var(--bw-cink); box-shadow: inset 0 -4px 0 var(--k); }
+html.sw-on .sw-nav .iv-catn { background: var(--bw-teal-l); color: var(--bw-cink); }
+/* switching lists: a short cross-fade of the panel */
+@keyframes sw-fade { from { opacity: .35; } to { opacity: 1; } }
+html[data-swfade] .sw-panel, html[data-swfade] .iv-cathead { animation: sw-fade .14s ease-out; }
+@media (prefers-reduced-motion: reduce) { html[data-swfade] .sw-panel, html[data-swfade] .iv-cathead { animation: none; } }
+/* item menu: the destructive action stands apart at the end */
+html body #ctx .menu button.danger { margin-top: 8px; }
+/* rows: item icons bare, discs stay on group headers */
+html.sw-on #sw-panel li.it > .main .badge { background: transparent; box-shadow: none; }
+/* Closet tools: cream icons on the wood, only Add keeps its disc */
+html.sw-on .sw-closet .iv-tools { justify-content: flex-start; gap: 4px; }
+html.sw-on .sw-closet .iv-ib:not(.iv-plus) { background: transparent; box-shadow: none; color: #f6e7cb; border: 0; }
+html.sw-on .sw-closet .iv-ib.iv-plus { margin-left: auto; }
+/* fields: a hairline, teal on focus; the raised lip stays on buttons */
+html body dialog input[type=text], html body dialog input[type=date], html body dialog input[type=number], html body dialog input[type=search] { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--bw-teal) 22%, transparent); }
+html body dialog input:focus { box-shadow: inset 0 0 0 2.5px var(--bw-teal); }
+/* weather card: the glyph takes the link ink so it reads on the dark card too */
+html body .wxp > p .ic { color: var(--bw-link); }
+/* simple shading (reference): the Closet wall is a flat teal, cards sit flat, and only buttons keep their lip */
+.iv-top::before, .iv-top::after, .iv-tray::before { display: none; }
+html body :is(.turn, .heads, .banner, .wxp, .hamb, .install, .hcard) { box-shadow: none; }
+/* Settings gear: top right on every tab; a dark tile in dark mode on the teal pages */
+html body:is([data-view=closet], [data-view=history]) header.top .wrap { display: flex; justify-content: flex-end; align-items: center; }
+html body:is([data-view=closet], [data-view=history]) #appr-btn { order: 2; margin-left: auto; background: light-dark(#fff, #0f3f45); color: light-dark(var(--bw-teal-d), #e9f6f4); }
+/* day packs: the New pack label uses the ivory tag the other packs use (it failed contrast on the wood) */
+.iv-pack.new .iv-tag { background: var(--ivory); color: light-dark(#3b2412, #fbf0d9); }
+/* day-pack editor: colour swatches are 44 tap targets in rows of five; the hero sits on the 16 edge */
+html.inv-on #pkd .pkcol { display: grid; grid-template-columns: repeat(5, 44px); justify-content: start; gap: 8px 14px; }
+html.inv-on #pkd .pkcol button { width: 44px; height: 44px; }
+html body #pkd .pkcol button::after { inset: 0; }
+html.inv-on #pkd .iv-pkprev { margin: 8px 0 2px 8px; }
+/* item detail: icons centred on their discs, the group chip is a 44 target, Delete is a quiet danger text action */
+.iv-tog > .ic { padding: 0; line-height: 0; } .iv-tog > .ic svg { width: 18px; height: 18px; margin: 0; }
+.iv-kit { min-height: 44px; }
+.iv-act.danger { background: none; box-shadow: none; }
+/* Heading out: the same rounded square as the packing rows, not a circle */
+html body #leave ul li button b { border-radius: 10px; }
+/* dark bands: deeper, less yellow */
+html.sw-on .sw-surface { --hdd: 28%; }
+/* no trip yet: the card sits in the middle third, not at the very top */
+html body[data-view=trip] #app > .empty:first-child { margin-top: clamp(48px, 16dvh, 140px); }
+html body #leave ul li button > .ic { color: light-dark(var(--bw-teal), var(--bw-on)); }
+/* <<< final polish layer <<< */

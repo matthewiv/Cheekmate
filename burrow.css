@@ -2376,10 +2376,11 @@ html #tabs.tabs > button { min-height: 64px; border-radius: 18px; }
 html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-plinth, html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-floor { margin-inline: -12px; }
 /* Trip: the cage keeps its full height, and under it the trip line and the category tabs never move. Only the list scrolls, passing under them. The tabs sit on the trip card like a second card (rounded top corners, the card's dark teal behind them). */
 html body[data-view=trip] #app .v-board.sw-still { height: 54px; min-height: 0; padding-top: 0; padding-bottom: 0; }
-html body[data-view=trip] #app .v-board.sw-still .hero.v-quest { position: fixed; z-index: 27; left: 0; right: 0; top: calc(var(--v-rmax) + var(--v-safe-t) - 1px); height: 76px; box-sizing: border-box; margin: 0; padding: 4px 16px 32px; border-radius: 0; display: flex; align-items: center; gap: 10px; }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest { position: fixed; z-index: 27; left: 0; right: 0; top: calc(var(--v-rmax) + var(--v-safe-t) - 1px); height: 76px; box-sizing: border-box; margin: 0; padding: 0 16px 44px; border-radius: 0; display: flex; align-items: center; gap: 10px; }
 html body[data-view=trip] #app .v-board.sw-still .v-quest-top { flex: 1 1 auto; min-width: 0; gap: 10px; }
 html body[data-view=trip] #app .v-board.sw-still .v-quest-top > span:last-child { min-width: 0; }
 html body[data-view=trip] #app .v-board.sw-still .v-quest-top b { font-size: 16px; }
+html body[data-view=trip] #app .v-board.sw-still .v-quest-top .v-seed { width: 32px; height: 32px; }
 html body[data-view=trip] #app .v-board.sw-still .v-quest-top small { display: none; }
 html body[data-view=trip] #app .v-board.sw-still .v-quest .v-meter { flex: 0 0 auto; min-width: 96px; margin: 0; }
 html body .v-quest .v-meter .vm-rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

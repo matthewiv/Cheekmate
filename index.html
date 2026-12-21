@@ -2433,7 +2433,7 @@ document.addEventListener('scroll', e => { const t = e.target; if (t.classList &
 function edge(t){ const w = t.parentNode; w.classList.toggle('at-l', t.scrollLeft < 4); w.classList.toggle('at-r', t.scrollLeft + t.clientWidth > t.scrollWidth - 4); }
 let pinTop = 60;
 function pinIsStuck(){ const p = document.querySelector('.sw-nav'); return !!p && p.classList.contains('stuck'); }
-function stuck(){ const p = document.querySelector('.sw-nav'); if (!p) return; const r = p.getBoundingClientRect(), sf = p.parentNode.getBoundingClientRect();
+function stuck(){ const q = document.querySelector('.v-board .v-quest'), rm = document.querySelector('.scenebar.v-room'); document.body.classList.toggle('qpast', !!(q && rm && q.getBoundingClientRect().bottom <= rm.getBoundingClientRect().bottom)); const p = document.querySelector('.sw-nav'); if (!p) return; const r = p.getBoundingClientRect(), sf = p.parentNode.getBoundingClientRect();
   p.classList.toggle('stuck', r.top <= pinTop + 0.5 && sf.top < pinTop - 1 && sf.bottom > pinTop + p.offsetHeight + 40); }
 let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; stuck(); }); }, { passive: true });
 function after(){

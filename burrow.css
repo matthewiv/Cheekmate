@@ -2374,23 +2374,23 @@ html #tabs.tabs { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); ga
 html #tabs.tabs > button { min-height: 64px; border-radius: 18px; }
 /* Closet: the dresser is already full width (-16px margin, 12px padding), so the plinth and floor only reach back by the padding. Reaching 16px made the page 4px wider than the screen, which zoomed the viewport out and pushed the bottom bar below the screen edge. */
 html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-plinth, html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-floor { margin-inline: -12px; }
-/* Trip: the category strip pins directly under the condensed trip card (never higher than the trip details). It stacks on the card like a second card: its top corners are rounded and the trip card's dark teal runs behind them. */
-html body[data-view=trip] .sw-nav.iv-pin { position: sticky; top: calc(var(--v-rmin) + var(--v-safe-t) + 52px); z-index: 28; }
+/* Trip: the cage keeps its full height, and under it the trip line and the category tabs never move. Only the list scrolls, passing under them. The tabs sit on the trip card like a second card (rounded top corners, the card's dark teal behind them). */
+html body[data-view=trip] #app .v-board.sw-still { height: 54px; min-height: 0; padding-top: 0; padding-bottom: 0; }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest { position: fixed; z-index: 27; left: 0; right: 0; top: calc(var(--v-rmax) + var(--v-safe-t) - 1px); height: 76px; box-sizing: border-box; margin: 0; padding: 4px 16px 32px; border-radius: 0; display: flex; align-items: center; gap: 10px; }
+html body[data-view=trip] #app .v-board.sw-still .v-quest-top { flex: 1 1 auto; min-width: 0; gap: 10px; }
+html body[data-view=trip] #app .v-board.sw-still .v-quest-top > span:last-child { min-width: 0; }
+html body[data-view=trip] #app .v-board.sw-still .v-quest-top b { font-size: 16px; }
+html body[data-view=trip] #app .v-board.sw-still .v-quest-top small { display: none; }
+html body[data-view=trip] #app .v-board.sw-still .v-quest .v-meter { flex: 0 0 auto; min-width: 96px; margin: 0; }
+html body .v-quest .v-meter .vm-rest { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html body[data-view=trip] #app .v-board.sw-still + .sw-trip { padding: 0; }
+html body[data-view=trip] .v-board.sw-still + .sw-trip .sw-nav.iv-pin { position: sticky; top: calc(var(--v-rmax) + var(--v-safe-t) + 53px); z-index: 28; }
 html body[data-view=trip] .sw-nav .iv-tabs-wrap { border-radius: 22px 22px 0 0; overflow: hidden; }
-/* Trip: condensed trip card. Once the full card has scrolled behind Pip, a slim copy (title row and meter) slides down from under him; scrolling back up hands over to the full card. The category tabs snap just below it. */
-html body .qbar { display: none; }
-html body[data-view=trip] .qbar { display: block; position: fixed; left: 0; right: 0; z-index: 27; top: calc(var(--v-rmax) - (var(--v-rmax) - var(--v-rmin)) * var(--v-k, 1) + var(--v-safe-t) - 14px); height: 90px; box-sizing: border-box; padding: 10px 16px 40px; background: var(--bw-teal-d); color: #fff; border-radius: 0; transform: translateY(-110%); opacity: 0; pointer-events: none; transition: transform var(--bw-t-ui) var(--bw-ease), opacity var(--bw-t-ui) var(--bw-ease); }
-html body.qpast[data-view=trip] .qbar { transform: none; opacity: 1; }
-html body .qbar-in { display: flex; align-items: center; gap: 10px; min-height: 40px; }
-html body .qbar .v-quest-top { flex: 1 1 auto; min-width: 0; gap: 10px; }
-html body .qbar .v-quest-top .v-seed { width: 32px; height: 32px; }
-html body .qbar .v-quest-top > span:last-child { min-width: 0; }
-html body .qbar .v-quest-top b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html body .qbar .v-quest-top small { display: none; }
-html body .qbar .v-meter { flex: 0 0 96px; margin: 0; }
-@media (prefers-reduced-motion: reduce) { html body[data-view=trip] .qbar { transition: none; } }
-html:has(body[data-view=trip]) { scroll-snap-type: y proximity; }
-html body[data-view=trip] .sw-nav { scroll-snap-align: start; scroll-margin-top: calc(var(--v-rmin) + var(--v-safe-t) + 52px); }
+html body .sw-more { background: var(--bw-teal-d); padding: 16px 16px calc(var(--v-tabbar-h) + 28px + var(--v-safe-b)); display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; color: #fff; }
+html body .sw-more .sw-leave { padding: 0; background: none; }
+html body[data-view=trip] #app .sw-more .hero.v-quest.sw-quest-more { margin: 0; padding: 0; min-height: 0; background: none; box-shadow: none; border-radius: 0; }
+html body[data-view=trip] #app .v-board.sw-still .v-quest .v-meter.v-none { display: none; }
+html body .v-board.sw-still + .sw-trip li.it { scroll-margin-top: calc(var(--v-rmax) + var(--v-safe-t) + 190px); }
 /* iOS Home Screen app: on the short Past trips page the bottom bar was seen floating about 60pt above the screen edge. Best guess without a device: the page rubber-bands and the fixed bar is repainted late. No overscroll bounce on the short pages, the page is at least one screen tall (the document was only 727px high there), and the bar gets its own compositing layer. */
 html:has(body[data-view=history]), html:has(body[data-view=closet]) { overscroll-behavior-y: none; }
 html #tabs.tabs { will-change: transform; transform: translateZ(0); }

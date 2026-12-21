@@ -23,8 +23,6 @@ const rr = (x, y, w, hh, r, f, cls = 'o') => `<rect class="${cls}" x="${x}" y="$
 const el = (x, y, a, b, f, cls = 'o', t = '') => `<ellipse class="${cls}" cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}"${t ? ` transform="${t}"` : ''}/>`;
 
 /* one flip-flop, seen from above: a footprint sole, a V strap and a toe post */
-const sandal = () => o('M20 8 C27 8 29.5 14 28.5 21 C27.7 28 25 31 25 37 C25 43 26.6 47 25.2 51 C23.8 55.4 16.2 55.4 14.8 51 C13.4 47 15 43 15 37 C15 31 11.5 27 12 20 C12.5 13 14 8 20 8 Z', C.tan)
-  + s('M25.5 38 C25.5 43 26.8 47 25.4 51 C24.6 53.6 21 54.6 18.5 54 C22 52 23 46 22 38 Z') + o('M12.6 26 Q20 20 27.4 26 L26.4 31 Q20 26.5 13.6 31 Z', C.coral) + o('M18.6 18 H21.4 V27 H18.6 Z', C.coral) + h('M15.5 14 Q16 11 18.5 10');
 const D = {
   tshirt: () => o('M21 14 L27 11 Q32 16 37 11 L43 14 L53 23 L47 30 L43 27 V53 H21 V27 L17 30 L11 23 Z', C.coral)
     + s('M36 53 H43 V27 L47 30 L50 26.5 L44 21 Q42 40 36 53 Z') + l('M27 11 Q32 18 37 11') + h('M25 31 V45'),
@@ -36,7 +34,9 @@ const D = {
   pajamas: () => o('M21 12 L28 10 L32 15 L36 10 L43 12 L53 26 L47 30 L43 25 V54 H21 V25 L17 30 L11 26 Z', C.lilac)
     + l('M32 15 V54') + l('M26 20 V52') + l('M38 20 V52') + ci(32, 24, 1.3, C.paper, 'n') + ci(32, 33, 1.3, C.paper, 'n') + ci(32, 42, 1.3, C.paper, 'n')
     + s('M39 54 H43 V25 L47 30 L49.5 28.5 L43 18 Q41 38 39 54 Z') + h('M23 30 V40'),
-  sandals: () => `<g transform="translate(-3 2)">${sandal()}</g><g transform="translate(24 5)">${sandal()}</g>`,
+  sandals: () => el(24, 37, 8, 17, C.tan, 'o', 'rotate(-12 24 37)') + el(41, 38, 8, 17, C.tan, 'o', 'rotate(12 41 38)')
+    + l('M19 27 Q24 31 27 24') + l('M46 28 Q41 32 38 25') + o('M19.5 28 Q24 36 28.5 27 L27 25 Q24 31 21 26.5 Z', C.coral) + o('M45.5 29 Q41 37 36.5 28 L38 26 Q41 32 44 27.5 Z', C.coral)
+    + s('M30 30 Q32 44 26 53 Q31 53 32 44 Z') + h('M19 40 Q19 46 21 49'),
   shoes: () => o('M8 45 Q8 31 19 30 L28 33 Q34 37 46 38 Q57 39 57 46 V47 H8 Z', C.sky)
     + o('M7.5 46 H57.5 V50 Q57.5 53 54 53 H11 Q7.5 53 7.5 50 Z', C.paper) + l('M22 33 L26 40') + l('M26 34.5 L30 41') + l('M30 36 L33 42')
     + s('M40 38.5 Q52 39 56 43 L57 46 H38 Z') + h('M12 38 Q14 33 18 32'),
@@ -131,13 +131,11 @@ const D = {
   tent: () => o('M6 52 L32 10 L58 52 Z', C.mustard) + o('M32 10 L58 52 H40 Z', C.amber) + o('M24 52 L32 30 L40 52 Z', C.char) + l('M32 10 L29 4') + h('M20 36 L26 26'),
   sleepingbag: () => o('M10 30 Q10 20 20 20 H46 Q50 20 50 26 V46 Q50 52 44 52 H20 Q10 52 10 42 Z', C.denim) + el(18, 36, 8, 14, C.denimD)
     + el(18, 36, 4, 7, C.sky, 'n') + l('M28 21 V51') + l('M38 21 V51') + o('M44 18 H50 V54 H44 Z', C.char) + h('M24 24 H34'),
-  headlamp: () => o('M5 36 Q32 20 59 36 V43 Q32 28 5 43 Z', C.denim) + n('M5 36 Q32 20 59 36 V39 Q32 24 5 39 Z', C.denimD)
-    + rr(19, 21, 26, 25, 8, C.mustard) + rr(23, 17, 18, 6, 3, C.char) + ci(32, 34, 9.5, C.paper) + ci(32, 34, 6, C.gold) + `<circle class="n" cx="29.5" cy="31.5" r="2" fill="#fff" opacity=".85"/>`
-    + s('M40 22 Q45 24 45 30 V40 Q45 46 38 46 Q42 36 40 22 Z') + h('M22 26 Q22 24 24 23'),
-  leash: () => `<path d="M17 18 Q6 18 6 29 Q6 40 17 40 Q27 40 29 32 Q31 24 40 24 Q50 24 50 34 Q50 43 43 46" fill="none" stroke="#5a3a24" stroke-width="7.4" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="M17 18 Q6 18 6 29 Q6 40 17 40 Q27 40 29 32 Q31 24 40 24 Q50 24 50 34 Q50 43 43 46" fill="none" stroke="${C.red}" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="M14 21 Q9 23 9 29" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>`
-    + o('M40 43 L53 41 Q58 41 58 46 Q58 51 53 51 L41 53 Q37 53 37 48 Q37 44 40 43 Z', C.steel) + ci(41, 48, 3, C.paper, 'n') + l('M48 45 V50') + h('M43 44.5 H52'),
+  headlamp: () => o('M8 34 Q8 22 32 22 Q56 22 56 34 Q56 44 32 44 Q8 44 8 34 Z', 'none') + l('M11 34 Q11 26 32 26 Q53 26 53 34')
+    + rr(22, 23, 20, 18, 5, C.coral) + ci(32, 32, 6, C.gold) + `<circle class="n" cx="30" cy="30" r="1.8" fill="#fff"/>` + h('M25 27 V31'),
+  leash: () => `<path d="M20 22 Q8 22 8 32 Q8 42 20 42 Q30 42 34 34 Q38 26 46 26 Q54 26 54 36 Q54 46 44 48" fill="none" stroke="#4a2f1c" stroke-width="7" stroke-linecap="round"/>`
+    + `<path d="M20 22 Q8 22 8 32 Q8 42 20 42 Q30 42 34 34 Q38 26 46 26 Q54 26 54 36 Q54 46 44 48" fill="none" stroke="${C.red}" stroke-width="3.6" stroke-linecap="round"/>`
+    + o('M14 14 Q26 8 30 18 Q32 26 22 26 Q14 26 14 14 Z', C.red) + el(22, 18, 4, 3, C.cream, 'n') + rr(36, 45, 9, 7, 2, C.steel) + o('M38 52 Q38 57 42 57 Q46 57 46 53', 'none'),
   bone: () => o('M18 26 Q12 20 17 16 Q22 13 24 19 L40 27 Q46 21 50 25 Q54 30 48 33 Q54 37 50 42 Q46 45 42 39 L26 31 Q22 37 17 34 Q12 30 18 26 Z', C.cream)
     + s('M42 39 Q46 45 50 42 Q53 39 50 36 Q48 40 42 39 Z') + h('M18 20 Q19 18 21 18'),
   ball: () => ci(32, 33, 21, C.paper) + `<path class="n" d="M32 24 L40 30 L37 39 H27 L24 30 Z" fill="${C.char}"/>` + l('M32 24 V13') + l('M40 30 L50 26') + l('M37 39 L43 48') + l('M27 39 L21 48') + l('M24 30 L14 26')
@@ -151,16 +149,6 @@ const D = {
     + ci(32, 23, 2.5, C.char, 'n') + o('M28 38 H36 L37 57 H27 Z', C.char) + h('M20 16 Q22 12 26 10'),
   lanyard: () => o('M20 6 L30 30 M44 6 L34 30', 'none') + l('M20 6 L30 30') + l('M44 6 L34 30') + rr(29, 27, 6, 5, 1.5, C.steel)
     + rr(18, 31, 28, 24, 4, C.paper) + n('M22 36 H32 V46 H22 Z', C.sky) + l('M35 38 H42') + l('M35 43 H40') + n('M18.6 50 H45.4 V54 H18.6 Z', C.coral),
-  idcard: () => o('M7 14 H57 Q60 14 60 17 V47 Q60 50 57 50 H7 Q4 50 4 47 V17 Q4 14 7 14 Z', C.paper) + rr(10, 20, 17, 20, 3, C.sky, 'n') + ci(18.5, 28, 4.2, C.tan, 'n')
-    + n('M11 40 Q18.5 31 26 40 Z', C.tan) + l('M33 22 H53') + l('M33 29 H49') + l('M33 36 H45') + n('M4 43 H60 V47 Q60 50 57 50 H7 Q4 50 4 47 Z', C.coral)
-    + s('M50 14 H57 Q60 14 60 17 V47 Q60 50 57 50 H50 Z') + h('M9 18 H17'),
-  stove: () => el(32, 18, 14, 4.6, C.steel) + l('M18 17 L12 10') + l('M46 17 L52 10') + l('M24 21 L23 12') + l('M40 21 L41 12')
-    + o('M27 21 H37 V27 H27 Z', C.char) + o('M20 27 H44 V52 Q44 55 41 55 H23 Q20 55 20 52 Z', C.red) + n('M24 33 H40 V46 H24 Z', C.paper) + ci(32, 39.5, 3.4, C.gold, 'n')
-    + s('M40 27 H44 V52 Q44 55 41 55 H40 Z') + h('M23 31 V36'),
-  pad: () => el(15, 36, 8, 16, C.sageD) + o('M15 20 H49 Q57 20 57 36 Q57 52 49 52 H15 Q7 52 7 36 Q7 20 15 20 Z', C.mustard) + el(15, 36, 8, 16, C.sage) + el(15, 36, 4.6, 9.5, C.sageD, 'n')
-    + l('M15 31 Q18 36 15 41') + o('M33 18 H40 V54 H33 Z', C.coral) + s('M42 21 Q57 22 57 36 Q57 50 49 52 H46 Q52 38 42 21 Z') + h('M22 25 H30'),
-  filter: () => o('M17 20 H47 L45 53 Q45 55 43 55 H21 Q19 55 19 53 Z', C.sky) + o('M15 13 H49 V21 H15 Z', C.paper) + o('M26 5 H38 V13 H26 Z', C.char)
-    + n('M32 28 Q39 38 39 43 Q39 49 32 49 Q25 49 25 43 Q25 38 32 28 Z', C.paper) + l('M22 16.5 H42') + s('M41 21 H47 L45 53 Q45 55 43 55 H40 Q44 40 41 21 Z') + h('M21 26 V32'),
   pillow: () => o('M16 50 Q6 44 8 30 Q10 14 26 12 Q38 11 46 18 Q50 22 44 26 Q36 22 30 26 Q24 31 30 40 Q34 47 26 51 Q21 53 16 50 Z', C.lilac)
     + s('M30 40 Q34 47 26 51 Q22 52.5 18 51 Q28 46 30 40 Z') + h('M13 30 Q14 22 20 18'),
   spray: () => o('M22 22 H42 V53 Q42 56 39 56 H25 Q22 56 22 53 Z', C.sage) + o('M24 14 H40 V22 H24 Z', C.paper) + o('M30 8 H38 V14 H30 Z', C.char)
@@ -190,9 +178,8 @@ const D = {
     + n('M22 31 L25 24 H31 V31 Z', C.sky) + n('M35 31 V24 H40 L44 31 Z', C.sky) + ci(20, 47, 6, C.char) + ci(46, 47, 6, C.char) + ci(20, 47, 2, C.steel, 'n') + ci(46, 47, 2, C.steel, 'n') + h('M14 36 H20'),
   briefcase: () => o('M8 24 Q8 20 12 20 H52 Q56 20 56 24 V50 Q56 54 52 54 H12 Q8 54 8 50 Z', C.leather) + o('M24 20 V15 Q24 12 27 12 H37 Q40 12 40 15 V20', 'none')
     + l('M8 33 H56') + rr(29, 30, 6, 7, 1.5, C.gold) + s('M8 50 Q8 54 12 54 H52 Q56 54 56 50 V47 H8 Z') + h('M12 26 V30'),
-  parcel: () => o('M9 22 H55 V53 Q55 55 53 55 H11 Q9 55 9 53 Z', C.tan) + o('M7 14 H57 Q59 14 59 16 V24 Q59 26 57 26 H7 Q5 26 5 24 V16 Q5 14 7 14 Z', C.straw)
-    + n('M27 14 H37 V55 H27 Z', C.paper) + l('M27 14 V55') + l('M37 14 V55') + n('M12 33 H22 V43 H12 Z', C.paper) + l('M14 37 H20') + l('M14 40 H18')
-    + s('M46 26 H55 V53 Q55 55 53 55 H46 Z') + h('M10 18 H18')
+  parcel: () => o('M10 22 L32 12 L54 22 V46 L32 56 L10 46 Z', C.tan) + o('M10 22 L32 32 L54 22 L32 12 Z', C.straw) + l('M32 32 V56')
+    + n('M19 17.5 L41 27.5 L41 32 L19 22 Z', C.paper) + s('M32 32 L54 22 V46 L32 56 Z')
 };
 /* keyword -> drawing. Order matters: specific before general. */
 const MATCH = [
@@ -201,16 +188,16 @@ const MATCH = [
   [/bug spray|repellent|spray/i, 'spray'], [/laptop|computer|macbook/i, 'laptop'], [/charger|cable|plug|adapter|power strip/i, 'charger'], [/earbud|airpod/i, 'earbuds'], [/headphone/i, 'headphones'],
   [/medic|\bpills?\b|\btablets\b|pain reliever|vitamin|fever|motion sickness|allerg|ibuprofen/i, 'meds'], [/first[- ]aid|band-?aid/i, 'firstaid'],
   [/tablet|ipad|kindle|e-?reader/i, 'tablet'], [/power ?bank|battery/i, 'powerbank'], [/camera/i, 'camera'], [/\bphone\b(?! (charger|mount))/i, 'phone'],
-  [/wallet|purse/i, 'wallet'], [/passport/i, 'passport'], [/\bid\b|licen[sc]e|registration|business card|\bcards?\b(?! game)/i, 'idcard'], [/ticket|boarding|pass\b|park app/i, 'ticket'], [/keys?\b/i, 'keys'],
+  [/wallet|purse/i, 'wallet'], [/passport|\bid\b|license|registration/i, 'passport'], [/ticket|boarding|pass\b|park app/i, 'ticket'], [/keys?\b/i, 'keys'],
   [/lanyard|badge/i, 'lanyard'], [/sunglass/i, 'sunglasses'], [/glasses|contacts/i, 'glasses'],
   [/swim ?suit|bathing|swim diaper/i, 'swimsuit'], [/pajama|sleepwear|pyjama/i, 'pajamas'], [/sandal|flip[- ]?flop|slides/i, 'sandals'],
   [/cleat|shoe|sneaker|boot|trainer/i, 'shoes'], [/poncho/i, 'poncho'], [/rain ?(jacket|coat)/i, 'raincoat'], [/jacket|coat|hoodie|sweater|fleece/i, 'jacket'],
   [/sock/i, 'socks'], [/underwear|boxers|briefs/i, 'underwear'], [/short/i, 'shorts'], [/pants|jeans|trousers|leggings/i, 'pants'],
   [/hat\b|cap\b|beanie/i, 'hat'], [/t-?shirt|tee|shirt|top|outfit|clothes|dress|work clothes/i, 'tshirt'],
-  [/sippy|bottles?\b(?=.*baby)|formula|bottles$/i, 'sippy'], [/water filter|purifier|filter/i, 'filter'], [/water bottle|bottle/i, 'bottle'], [/stuffed|teddy|comfort toy|lovey|plush|unicorn toy/i, 'bear'],
+  [/sippy|bottles?\b(?=.*baby)|formula|bottles$/i, 'sippy'], [/water bottle|bottle/i, 'bottle'], [/stuffed|teddy|comfort toy|lovey|plush|unicorn toy/i, 'bear'],
   [/diaper|pull-?up/i, 'diapers'], [/wipe/i, 'wipes'], [/stroller|pram|buggy/i, 'stroller'], [/snack|cracker|treat(?!s? for)|orange slices/i, 'snacks'],
   [/notebook|journal|\bpen\b/i, 'notebook'], [/book|magazine|activity/i, 'book'], [/towel/i, 'towel'], [/umbrella|parasol/i, 'umbrella'], [/sand toy|bucket|spade/i, 'bucket'],
-  [/stove|burner|grill/i, 'stove'], [/sleeping pad|camp(ing)? mat|yoga mat|foam mat|\bmat\b/i, 'pad'], [/tent/i, 'tent'], [/sleeping bag|sleep sack/i, 'sleepingbag'], [/headlamp|flashlight|torch|night light/i, 'headlamp'], [/leash|collar|poop bag/i, 'leash'],
+  [/tent/i, 'tent'], [/sleeping bag|sleep sack/i, 'sleepingbag'], [/headlamp|flashlight|torch|night light/i, 'headlamp'], [/leash|collar|poop bag/i, 'leash'],
   [/dog treat|bone|bowl/i, 'bone'], [/ball\b|soccer/i, 'ball'], [/watch\b/i, 'watch'], [/fan\b/i, 'fan'], [/pillow|cushion/i, 'pillow'], [/quilt|blanket|throw/i, 'quilt'], [/\bbags?\b|tote/i, 'tote']
 ];
 const KIT = { Clothes:'clothes', Toiletries:'washbag', Tech:'gadget', Documents:'folder', Health:'firstaid', Sport:'duffel', Kids:'blocks', Beach:'bucket',

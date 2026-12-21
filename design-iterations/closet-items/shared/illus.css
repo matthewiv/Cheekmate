@@ -1,0 +1,27 @@
+/* Belonging illustrations (shared/illus.js). Objects keep natural colours in both themes; only the shadows adapt.
+   Miniature-object treatment: a thinner, softer outline, a multiplied shade, and form lighting from the top left (filter #iv-obj, defined once in inventory.js). */
+.il{display:block;width:100%;height:100%;overflow:visible}
+.il .obj{filter:url(#iv-obj);transition:translate var(--bw-t-ui,.2s) var(--bw-spring,ease)}
+.il .o{stroke:#5a3a24;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.il .l{fill:none;stroke:#5a3a24;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.il .l2 path{fill:none;stroke:#5a3a24;stroke-width:1.1;stroke-dasharray:2 2;opacity:.65}
+.il .s{fill:#3b1d0a;opacity:.2}
+.il .h{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:.5}
+.il .n{stroke:none}
+.il .g{fill:none;stroke:#f2c14e;stroke-width:1.5;stroke-linecap:round}
+.il .bar path{stroke:#5a3a24;stroke-width:1.2}
+.il .ring path{stroke:#5a3a24;stroke-width:1.8;stroke-linecap:round}
+.il .win circle{fill:#64a7c0;stroke:#5a3a24;stroke-width:1}
+.il .blk{font:900 13px 'Nunito',system-ui,sans-serif;fill:#fffdf7;text-anchor:middle;paint-order:stroke;stroke:#5a3a24;stroke-width:2.2px;stroke-linejoin:round}
+.il .gs{fill:#3b1d0a;opacity:.14}
+.il .gc{fill:#2b1405;opacity:.3}
+:root[data-theme=dark] .il .gs{fill:#000;opacity:.3}
+:root[data-theme=dark] .il .gc{fill:#000;opacity:.5}
+/* on the dark surfaces the warm outline disappears, so a thin warm rim keeps dark objects (sunglasses, headphones) readable */
+:root[data-theme=dark] .iv-art .il .obj,:root[data-theme=dark] .iv-dart .il .obj{filter:url(#iv-obj) drop-shadow(0 0 .6px rgb(255 244 220 / .7))}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme=light]) .il .gs{fill:#000;opacity:.3}
+  :root:not([data-theme=light]) .il .gc{fill:#000;opacity:.5}
+  :root:not([data-theme=light]) .iv-art .il .obj,:root:not([data-theme=light]) .iv-dart .il .obj{filter:url(#iv-obj) drop-shadow(0 0 .6px rgb(255 244 220 / .7))}
+}
+@media (prefers-reduced-motion: reduce){.il .obj{transition:none}}

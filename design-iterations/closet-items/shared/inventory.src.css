@@ -1,0 +1,291 @@
+/* Closet item presentation preview: A Refined tiles, B Open collection, C Collectible objects (html[data-inv=a|b|c]).
+   All three share the approved C navigation (icon-only tabs joined to a coloured category header), the same cubby, frame and sheets;
+   only how a belonging is presented in the grid (and in the item panel) differs.
+   Source file. tools/build.py expands the tex() calls into procedural texture placeholders and writes inventory.css.
+   Rules kept from the project: brand colour for interface, natural colour for objects; Nunito / Nunito Sans; type sizes 13/14/16/18/22/28/32;
+   the 44px control standard; light and dark through the app's light-dark() tokens. Nothing here is loaded by the production app. */
+@import url("illus.css");
+
+/* ================= shared ================= */
+html[data-inv] body[data-view=closet] #app{padding-top:0}
+html.iv-modal, html.iv-modal body{overflow:hidden}
+.inv{--oak:light-dark(#c89a62,#6e4d2f);--oak-l:light-dark(#e0b985,#8c6740);--oak-d:light-dark(#8a6035,#43301d);--back:light-dark(#a87648,#44301d);
+  --ivory:light-dark(#fbf0d9,#4d4234);--brass:light-dark(#d6a645,#b88a32);--brass-l:light-dark(#f4d589,#e0b85e);
+  --well:light-dark(#f4ead3,#0e3134);--surface:light-dark(#f8eed6,#123c40);--tab-off:light-dark(#e9dcbf,#0a2a2d);--tile:var(--bw-tile);--tile-edge:light-dark(#e2d6bb,#082426);
+  --frame:light-dark(#efe4cb,#285956);--ink:var(--bw-cink);--mute:var(--bw-cmute);--r-tile:16px;
+  color:var(--ink);font-family:var(--bw-body);position:relative}
+.inv button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+/* undo the app's base button (pill, border, 44px, press scale) inside the preview; any class rule below wins over this */
+html :where(.inv) button{border-radius:0;border:0;min-height:0;padding:0;background:none;transform:none;font-weight:inherit}
+.inv :focus-visible{outline:3px solid var(--bw-gold);outline-offset:2px}
+.inv [tabindex="-1"]:focus{outline:none}
+.inv .ic svg{width:20px;height:20px}
+.iv-head{padding:4px 2px 8px;color:#fff8ea}
+.iv-head h1{margin:0;font:900 32px/1.1 var(--bw-head);letter-spacing:-.01em;color:#fff8ea}
+.iv-head p{margin:4px 0 0;font-size:16px;color:light-dark(#d4ecea,#a9c8ca)}
+
+
+/* ---- the room behind the Closet: a board-and-batten wall with a pool of lamp light behind the cubby, a baseboard at its feet,
+   and a slightly darker floor under the inventory. Restrained: tone-on-tone teal, no new colours.
+   Remove it with html[data-wall=plain] (live page: Background control, or ?wall=plain). ---- */
+.iv-top{position:relative;isolation:isolate;padding-bottom:16px}
+.iv-top::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:-2px;bottom:0;pointer-events:none;
+  background:
+    radial-gradient(80% 62% at 50% 70%,light-dark(rgb(255 238 190 / .2),rgb(255 226 160 / .1)),#0000 76%),
+    repeating-linear-gradient(90deg,light-dark(rgb(0 0 0 / .15),rgb(0 0 0 / .24)) 0 2px,light-dark(rgb(255 255 255 / .09),rgb(255 255 255 / .045)) 2px 3px,#0000 3px 54px);
+  -webkit-mask-image:linear-gradient(180deg,#0000,#000 28%);mask-image:linear-gradient(180deg,#0000,#000 28%)}
+.iv-top::after{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;bottom:0;height:9px;pointer-events:none;
+  background:linear-gradient(180deg,light-dark(rgb(255 246 220 / .24),rgb(255 246 220 / .11)),light-dark(rgb(255 246 220 / .12),rgb(255 246 220 / .05)));
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .28),0 1px 0 rgb(0 0 0 / .2)}
+.iv-tray{isolation:isolate}
+.iv-tray::before{content:"";position:absolute;z-index:-1;left:-16px;right:-16px;top:0;bottom:-60px;pointer-events:none;
+  background:linear-gradient(180deg,rgb(0 0 0 / .16),rgb(0 0 0 / .08) 140px,#0000)}
+html[data-wall=plain] .iv-top::before,html[data-wall=plain] .iv-top::after,html[data-wall=plain] .iv-tray::before{display:none}
+
+/* ---- the cubby: light oak carcass lit from the top left, warm back panels, a floor under each pack, ivory name tags ---- */
+.iv-cubby{--cellw:100px;--cellh:108px;--bagw:50px;position:relative;margin:12px 0 0}
+.iv-cubby-h{position:absolute;z-index:2;top:-12px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:8px;margin:0;padding:3px 12px 4px;border-radius:6px;
+  background:linear-gradient(180deg,var(--brass-l),var(--brass));box-shadow:inset 0 0 0 1.2px rgb(90 60 10 / .5),0 2px 0 rgb(60 35 8 / .3);color:#3b2412}
+.iv-cubby-h h2{margin:0;font:800 14px/1.2 var(--bw-head);color:#3b2412;letter-spacing:.02em}
+.iv-n{font:800 13px/1 var(--bw-head);background:#3b24121f;color:#3b2412;border-radius:99px;padding:3px 6px}
+.iv-frame{position:relative;border-radius:14px;padding:14px 9px 10px;background-color:light-dark(#dfb87f,#7b5834);
+  background-image:linear-gradient(180deg,rgb(255 246 220 / .6),#0000 7px),linear-gradient(0deg,rgb(80 44 10 / .2),#0000 10px),tex(oakH),tex(oakH2);
+  background-size:auto,auto,360px 200px,430px 240px;
+  box-shadow:inset 0 0 0 1px rgb(120 76 30 / .4),inset 1.5px 0 0 rgb(255 240 205 / .35),0 4px 0 light-dark(#a8763f,#2e1e0f),0 14px 16px -8px rgb(20 10 0 / .45)}
+.iv-shelf{display:grid;grid-auto-flow:column;grid-auto-columns:var(--cellw);gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+  border-radius:5px;overscroll-behavior-x:contain}
+.iv-shelf::-webkit-scrollbar{display:none}
+.iv-cell{position:relative;overflow:hidden;scroll-snap-align:start;height:var(--cellh);border-radius:5px;display:grid;
+  background:linear-gradient(180deg,rgb(40 18 0 / .36),#0000 24px),linear-gradient(90deg,rgb(40 18 0 / .2),#0000 14px),
+    radial-gradient(90% 70% at 50% 80%,light-dark(#c9955f,#6b4a30),#0000),var(--back);
+  box-shadow:inset 0 0 0 1px rgb(60 30 5 / .35)}
+.iv-cell::after{content:"";position:absolute;left:0;right:0;bottom:0;height:9px;pointer-events:none;
+  background:linear-gradient(180deg,light-dark(#e6bd83,#90693f),light-dark(#cc9d65,#70502f));box-shadow:inset 0 1px 0 rgb(255 240 200 / .55)}
+.iv-pack{appearance:none;position:relative;z-index:1;border:0;background:none;padding:5px 4px 11px;margin:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;cursor:pointer;
+  border-radius:4px;min-width:0}
+.iv-bag{position:relative;display:block;width:var(--bagw);aspect-ratio:80/92;transition:translate var(--bw-t-ui) var(--bw-spring),scale var(--bw-t-press)}
+.iv-pack:hover .iv-bag{translate:0 -2px}
+.iv-pack:active .iv-bag{scale:.96}
+.iv-patch{position:absolute;left:50%;top:41%;translate:-50% -50%;width:38%;aspect-ratio:1;border-radius:50%;background:#fffaf0;display:grid;place-items:center;
+  box-shadow:0 0 0 1.4px #5a3a24,0 0 0 3.2px color-mix(in srgb,var(--pc) 60%,#fff),0 0 0 4.6px #5a3a2433}
+.iv-patch .ic{color:var(--pc)} .iv-patch .ic svg{width:calc(var(--bagw) * .26);height:calc(var(--bagw) * .26)}
+.iv-bag.ghost{display:grid;place-items:center;border-radius:20px 20px 12px 12px;border:2px dashed light-dark(#f1d9b0,#c9a46c);color:light-dark(#fbeccf,#e0b985);aspect-ratio:80/92;width:calc(var(--bagw) * .9)}
+.iv-bag.ghost .ic svg{width:28px;height:28px}
+.iv-tag{display:flex;flex-direction:column;align-items:center;max-width:100%;padding:2px 8px 3px;border-radius:6px;background:var(--ivory);color:light-dark(#3b2412,#fbf0d9);
+  box-shadow:0 1px 0 rgb(60 30 5 / .35);line-height:1.15}
+.iv-tag b{font:800 13px/1.2 var(--bw-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.iv-tag small{font-size:13px;opacity:.8}
+.iv-pack.new .iv-tag{background:transparent;box-shadow:none;color:light-dark(#fbeccf,#e0b985)}
+
+/* ---- the inventory: the heading bar sits on the page; below it, ONE surface holds the tab rail, the category band and the grid ---- */
+.iv-tray{position:relative;padding:0}
+.iv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 2px 8px}
+.iv-bar h2{margin:0;font:900 22px/1.15 var(--bw-head);color:#fff8ea}
+.iv-tools{display:flex;gap:6px;align-items:center}
+.iv-ib{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--tile);color:var(--bw-link);box-shadow:0 2px 0 var(--tile-edge);cursor:pointer;padding:0}
+.iv-ib[aria-expanded=true]{background:var(--bw-cream);color:var(--bw-teal);box-shadow:0 0 0 3px var(--bw-gold)}
+.iv-ib.iv-plus{background:var(--bw-gold);color:var(--bw-brown);box-shadow:0 2px 0 var(--bw-gold-d)}
+.iv-ib.sm{width:36px;height:36px;box-shadow:none;background:none;color:var(--mute)}
+.iv-txt{min-height:44px;padding:0 14px;border-radius:99px;border:0;background:var(--tile);box-shadow:0 2px 0 var(--tile-edge);font:800 16px var(--bw-head)!important;color:var(--bw-link)!important;cursor:pointer}
+.iv-txt.strong{background:var(--bw-gold);color:var(--bw-brown)!important;box-shadow:0 2px 0 var(--bw-gold-d)}
+.iv-search{display:flex;align-items:center;gap:6px;background:var(--tile);border-radius:14px;padding:0 4px 0 12px;margin:0 0 12px;box-shadow:inset 0 0 0 1.5px var(--frame);color:var(--mute)}
+.iv-search input{flex:1;min-width:0;height:44px;border:0;background:none;font:600 16px var(--bw-body);color:var(--ink);outline:none;box-shadow:none;padding:0}
+.iv-search:focus-within{box-shadow:inset 0 0 0 2px var(--bw-pick)}
+.iv-surface{--tw:54px;--th:50px;--ti:40px;--tr:14px;--rp:6px;--tg:2px;--hh:46px;--hf:22px;--hdk:34%;--hdd:42%;
+  --rail:color-mix(in srgb,var(--kk) 9%,light-dark(#e6d6b2,#174549));
+  border-radius:22px;overflow:hidden;background:var(--surface);box-shadow:0 4px 0 var(--bw-edge)}
+
+/* ---- category navigation: icon-only tabs on a rail. The chosen tab is taller than the others and runs down into the category band
+   as one colour block (same colour, concave corners, no seam); the rail itself takes a trace of that colour. ---- */
+.iv-tab,.iv-cathead{--hd:light-dark(color-mix(in srgb,var(--k) var(--hdk),#fff4dc),color-mix(in srgb,var(--k) var(--hdd),#0d2f33))}
+.iv-tabs-wrap{position:relative;background:var(--rail);box-shadow:inset 0 2px 0 rgb(255 255 255 / .3)}
+.iv-tabs{display:flex;align-items:flex-end;gap:var(--tg);overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain;scroll-padding:0 32px;padding:var(--rp) var(--rp) 0;min-height:calc(var(--th) + var(--rp))}
+.iv-tabs::-webkit-scrollbar{display:none}
+.iv-tlist{display:contents}
+.iv-tab{position:relative;flex:none;display:grid;place-items:center;width:var(--tw);height:calc(var(--th) - 6px);border-radius:var(--tr) var(--tr) 0 0;cursor:pointer;
+  transition:background-color var(--bw-t-ui),height var(--bw-t-ui) var(--bw-spring)}
+.iv-tart{display:block;width:var(--ti);height:var(--ti);margin-top:2px;filter:saturate(.7);
+  transition:filter var(--bw-t-ui),scale var(--bw-t-ui) var(--bw-spring),translate var(--bw-t-ui) var(--bw-spring)}
+.iv-tart svg{width:100%;height:100%}
+.iv-tab:hover .iv-tart{filter:none}
+.iv-tab:active .iv-tart{scale:.92}
+.iv-tab[aria-selected=true]{height:var(--th);background:var(--hd);z-index:1}
+.iv-tab[aria-selected=true] .iv-tart{filter:none;scale:1.1;translate:0 -1px}
+.iv-tab[aria-selected=true]::before,.iv-tab[aria-selected=true]::after{content:"";position:absolute;bottom:0;width:var(--tr);height:var(--tr);
+  background:radial-gradient(circle at var(--cx) 0,#0000 calc(var(--tr) - .5px),var(--hd) var(--tr))}
+.iv-tab[aria-selected=true]::before{left:calc(var(--tr) * -1);--cx:0}
+.iv-tab[aria-selected=true]::after{right:calc(var(--tr) * -1);--cx:100%}
+.iv-tab.more .iv-tart{filter:none;scale:.8}
+.iv-fade{position:absolute;top:0;bottom:0;width:34px;pointer-events:none;transition:opacity .2s;z-index:2}
+.iv-fade.l{left:0;background:linear-gradient(90deg,var(--rail) 25%,#0000)}
+.iv-fade.r{right:0;background:linear-gradient(270deg,var(--rail) 25%,#0000)}
+.iv-tabs-wrap.at-l .iv-fade.l,.iv-tabs-wrap.at-r .iv-fade.r{opacity:0}
+.iv-well{background:var(--surface)}
+.iv-cathead{display:flex;align-items:center;gap:8px;min-height:var(--hh);padding:0 4px 0 16px;background:var(--hd);color:var(--ink);
+  box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--k) 26%,transparent)}
+.iv-catname{margin:0;font:900 var(--hf)/1.1 var(--bw-head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.iv-catn{flex:none;font:800 14px/1 var(--bw-head);padding:4px 8px;border-radius:99px;background:light-dark(rgb(255 255 255 / .62),rgb(0 0 0 / .22));color:var(--ink)}
+.iv-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.iv-sort{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;min-height:44px;padding:0 12px;border:0;background:none;color:var(--ink);font:800 14px var(--bw-head);cursor:pointer}
+.iv-sort .ic svg{width:18px;height:18px}
+.iv-body{padding:12px 10px 14px}
+
+/* ---- the grid: shared parts. Each variation below decides how one belonging is presented. ---- */
+.iv-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap,10px)}
+.iv-cell2{display:flex;min-width:0}
+.iv-item{position:relative;width:100%;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;color:var(--ink)}
+.iv-art{position:relative;display:grid;place-items:center;flex:none}
+.iv-art > .il{position:relative}
+.iv-nm{font:700 13px/1.2 var(--bw-body);text-wrap:balance;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;max-width:100%;padding:0 2px}
+.iv-chips{position:absolute;display:flex;gap:3px;z-index:2}
+.iv-chip{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--bw-teal-l);color:light-dark(#0c4a50,#e9f5f5);font-style:normal;box-shadow:0 0 0 2px var(--surface)}
+.iv-chip .ic svg{width:14px;height:14px}
+.iv-chip.last{background:light-dark(#fde7c2,#4a3a1c);color:light-dark(#8a4d06,#ffcf7a)}
+.iv-buy{display:inline-block;white-space:nowrap;font:800 13px/1 var(--bw-head);color:var(--bw-brown);background:var(--bw-gold);border-radius:6px;padding:4px 6px 3px;box-shadow:0 1.5px 0 var(--bw-gold-d)}
+.iv-item .iv-buy{position:absolute;z-index:2}
+.iv-fbtag{position:absolute;right:2px;bottom:6px;width:16px;height:12px;border-radius:2px 5px 5px 2px;background:#fbf0d9;box-shadow:0 0 0 1.3px #5a3a24;clip-path:polygon(25% 0,100% 0,100% 100%,25% 100%,0 50%)}
+.iv-check{position:absolute;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--tile);box-shadow:inset 0 0 0 2px var(--mute);z-index:3}
+.iv-cell2.on .iv-check{background:var(--bw-pick);color:var(--bw-pick-ink);box-shadow:none}
+.iv-cell2.on .iv-check .ic svg{width:18px;height:18px}
+.iv-cell2.iv-addcell .iv-art{color:var(--bw-link)}
+.iv-cell2.iv-addcell .iv-art .ic svg{width:30px;height:30px}
+.iv-item:active .il .obj{translate:0 -2px}
+.iv-empty{text-align:center;padding:18px 18px 22px;color:var(--mute)}
+.iv-empty h3{margin:6px 0 4px;font:900 18px/1.25 var(--bw-head);color:var(--ink)}
+.iv-empty p{margin:0 auto 14px;max-width:30ch;font-size:14px;line-height:1.4}
+.iv-eart{display:block;width:88px;height:88px;margin:4px auto 0}
+.iv-pri{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:52px;padding:0 22px;border:0;border-radius:99px;background:var(--bw-gold);color:var(--bw-brown)!important;
+  font:900 16px var(--bw-head)!important;box-shadow:0 3px 0 var(--bw-gold-d);cursor:pointer}
+.iv-pri.wide{width:100%;margin:12px 0 2px}
+
+/* ---- sheets: item detail, add, groups (the app's sheet colours and grab handle) ---- */
+.iv-scrim{position:fixed;inset:0;z-index:68;background:var(--bw-scrim)}
+.iv-detail{position:fixed;left:0;right:0;bottom:0;z-index:69;max-width:560px;margin:0 auto;max-height:88dvh;overflow:auto;overscroll-behavior:contain;
+  background:var(--bw-sheet);color:var(--ink);border-radius:28px 28px 0 0;padding:8px 18px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px rgb(0 0 0 / .18)}
+.iv-detail.iv-enter{animation:iv-up var(--bw-t-sheet) var(--bw-ease) both}
+.iv-scrim.iv-enter{animation:iv-fade var(--bw-t-sheet) ease both}
+@keyframes iv-up{from{translate:0 40px;opacity:0}}
+@keyframes iv-fade{from{opacity:0}}
+.iv-grab{width:40px;height:5px;border-radius:3px;background:light-dark(#d9cfba,#2f5e5b);margin:0 auto 6px}
+.iv-x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--tile);box-shadow:0 2px 0 var(--tile-edge);color:var(--mute);cursor:pointer;padding:0}
+.iv-dhead{display:flex;gap:14px;align-items:center;padding:8px 44px 4px 0}
+.iv-dart{flex:none;width:96px;height:96px;border-radius:22px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--frame),0 3px 0 var(--tile-edge);display:grid;place-items:center;padding:12px;position:relative}
+.iv-dtxt{min-width:0;flex:1}
+.iv-dtxt h2{margin:0;font:900 22px/1.2 var(--bw-head);overflow-wrap:anywhere;outline:none}
+.iv-ren{width:100%;height:44px;font:800 18px var(--bw-head)!important;border-radius:12px;border:0;box-shadow:inset 0 0 0 2px var(--bw-pick);padding:0 10px;background:var(--tile);color:var(--ink)}
+.iv-dmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.iv-kit{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 6px 0 4px;border:0;border-radius:99px;background:color-mix(in srgb,var(--k) 14%,var(--tile));
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--k) 35%,transparent);font:800 14px var(--bw-head);color:var(--ink);cursor:pointer}
+.iv-kit .iv-kart{width:28px;height:28px}
+.iv-kit .ic svg{width:18px;height:18px;color:var(--mute)}
+.iv-facts{margin:6px 0 0;font-size:14px;line-height:1.35;color:var(--mute)}
+.iv-sub{margin:16px 0 8px;font:900 16px var(--bw-head);color:var(--ink)}
+.iv-togs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.iv-tog{position:relative;display:flex;align-items:flex-start;gap:8px;text-align:left;min-height:64px;padding:10px 10px 10px 10px;border:0;border-radius:16px;background:var(--tile);
+  box-shadow:inset 0 0 0 1.5px var(--frame),0 2px 0 var(--tile-edge);cursor:pointer;color:var(--ink)}
+.iv-tog > .ic{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--bw-teal-l);color:light-dark(#0c4a50,#e9f5f5)}
+.iv-tog > .ic svg{width:18px;height:18px}
+.iv-tog b{display:block;font:800 14px/1.2 var(--bw-head)}
+.iv-tog small{display:block;font-size:13px;line-height:1.25;color:var(--mute);margin-top:2px}
+.iv-tog[aria-pressed=true]{background:var(--bw-pick);color:var(--bw-pick-ink);box-shadow:0 2px 0 var(--bw-pick-edge)}
+.iv-tog[aria-pressed=true] small{color:inherit;opacity:.85}
+.iv-tog[aria-pressed=true] > .ic{background:#ffffff2e;color:inherit}
+.iv-sw{display:none}
+.iv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.iv-act{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border:0;border-radius:99px;background:var(--tile);box-shadow:0 2px 0 var(--tile-edge);
+  font:800 14px var(--bw-head);color:var(--bw-link)!important;cursor:pointer}
+.iv-act .ic svg{width:18px;height:18px}
+.iv-act.danger{color:light-dark(#b42318,#ffb3ab)!important;margin-left:auto}
+.iv-act:disabled{opacity:.45;cursor:default}
+.iv-addsheet h2,.iv-groups h2{margin:4px 0 0;font:900 22px var(--bw-head);outline:none}
+.iv-addf{display:flex;gap:8px;margin:14px 0 0!important;flex-wrap:wrap}
+.iv-addf input{flex:1 1 100%;height:52px!important;font-size:18px!important}
+.iv-addf select{flex:1;height:48px}
+.iv-addprev{display:flex;align-items:center;gap:12px;margin-top:12px;min-height:72px;color:var(--mute);font-size:14px}
+.iv-addprev:empty{min-height:0}
+.iv-addprev .iv-art{width:64px;height:64px;flex:none;border-radius:16px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--frame);padding:8px}
+.iv-glist{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.iv-glist button{width:100%;min-height:96px;border:0;border-radius:16px;background:var(--tile);box-shadow:inset 0 0 0 1.5px var(--frame),0 2px 0 var(--tile-edge);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px 4px;cursor:pointer;color:var(--ink)}
+.iv-glist .iv-gart{width:40px;height:40px}
+.iv-glist b{font:800 14px/1.15 var(--bw-head)} .iv-glist small{font-size:13px;color:var(--mute)}
+.iv-glist button[aria-current=true]{box-shadow:inset 0 0 0 2.5px var(--bw-pick),0 2px 0 var(--tile-edge)}
+.iv-selbar{position:fixed;left:12px;right:12px;bottom:calc(98px + env(safe-area-inset-bottom));z-index:45;max-width:520px;margin:0 auto;display:flex;gap:8px;padding:8px;border-radius:99px;
+  background:var(--bw-sheet);box-shadow:0 6px 20px rgb(0 0 0 / .25),0 0 0 1.5px var(--frame)}
+.iv-selbar .iv-act{flex:1;justify-content:center;margin:0}
+.inv.selecting .iv-well{padding-bottom:72px}
+
+/* the day-pack editor (#pkd, the app's own sheet): a stage with the bag on its shelf, and labels for the patch and canvas rows */
+html[data-inv] #pkd .iv-pkprev{display:flex;align-items:center;gap:16px;margin:0 0 2px}
+html[data-inv] #pkd .iv-pkstage{--bagw:96px;position:relative;overflow:hidden;flex:none;width:136px;height:140px;border-radius:8px;display:grid;place-items:end center;padding-bottom:14px;
+  background:linear-gradient(180deg,rgb(40 18 0 / .36),#0000 26px),linear-gradient(90deg,rgb(40 18 0 / .2),#0000 14px),radial-gradient(90% 70% at 50% 80%,light-dark(#c9955f,#6b4a30),#0000),light-dark(#a87648,#44301d);
+  box-shadow:inset 0 0 0 1px rgb(60 30 5 / .35),0 0 0 8px light-dark(#dfb87f,#7b5834),0 0 0 9px rgb(120 76 30 / .4),0 6px 0 8px light-dark(#a8763f,#2e1e0f)}
+html[data-inv] #pkd .iv-pkstage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(180deg,light-dark(#e6bd83,#90693f),light-dark(#cc9d65,#70502f));box-shadow:inset 0 1px 0 rgb(255 240 200 / .55)}
+html[data-inv] #pkd .iv-pkstage .iv-bag{position:relative;z-index:1}
+html[data-inv] #pkd .iv-bag.big{width:var(--bagw);animation:iv-bob .5s var(--bw-spring)}
+@keyframes iv-bob{0%{translate:0 -6px}60%{translate:0 1px}100%{translate:0 0}}
+html[data-inv] #pkd .iv-pkcount b{display:block;font:900 32px/1 var(--bw-head);color:var(--bw-cink)}
+html[data-inv] #pkd .iv-pkcount small{font-size:14px;color:var(--bw-cmute)}
+html[data-inv] #pkd .iv-pklab{margin:6px 0 -4px}
+html[data-inv] #pkd .pkic button{width:44px;height:44px;border-radius:50%}
+html[data-inv] #pkd .pkcol{gap:8px}
+html[data-inv] #pkd .pkcol button{width:36px;height:36px}
+html[data-inv] #pkd input.pkn{font:900 28px/1.15 var(--bw-head)}
+
+@media (prefers-reduced-motion: reduce){.inv *,.inv *::before,html[data-inv] #pkd *{animation:none!important;transition:none!important}}
+
+/* ================= A · Refined tiles: the individual tiles stay, built from one white shape with a single soft shadow; larger drawings ================= */
+html[data-inv=a] .inv{--surface:light-dark(#f3e6c6,#0f3538)}
+html[data-inv=a] .iv-grid{--gap:10px}
+html[data-inv=a] .iv-item{height:100%;min-height:120px;padding:8px 6px 8px;border-radius:18px;background:var(--tile);
+  box-shadow:0 1px 1px rgb(74 47 28 / .1),0 3px 8px -4px rgb(74 47 28 / .3);transition:scale var(--bw-t-press)}
+html[data-inv=a] .iv-item:active{scale:.97}
+html[data-inv=a] .iv-art{width:76px;height:74px;margin-bottom:3px}
+html[data-inv=a] .iv-art > .il{width:74px;height:74px}
+html[data-inv=a] .iv-nm{max-width:100%}
+html[data-inv=a] .iv-chips{top:6px;right:6px;flex-direction:column}
+html[data-inv=a] .iv-chip{box-shadow:0 0 0 2px var(--tile)}
+html[data-inv=a] .iv-item .iv-buy{top:9px;left:-4px;border-radius:2px 6px 6px 2px}
+html[data-inv=a] .iv-check{top:7px;left:7px}
+html[data-inv=a] .iv-cell2.on .iv-item{box-shadow:inset 0 0 0 3px var(--bw-pick),0 3px 8px -4px rgb(74 47 28 / .3)}
+html[data-inv=a] .iv-cell2.iv-addcell .iv-item{background:none;box-shadow:inset 0 0 0 2px light-dark(#dccdaa,#285956);justify-content:center;gap:2px}
+html[data-inv=a] .iv-cell2.iv-addcell .iv-art{height:44px;margin:0}
+html[data-inv=a] .iv-dart{width:104px;height:104px;border-radius:24px;padding:10px;background:var(--tile);box-shadow:0 1px 1px rgb(74 47 28 / .1),0 4px 10px -5px rgb(74 47 28 / .35)}
+html[data-inv=a] .iv-addprev .iv-art{border-radius:16px;background:var(--tile);box-shadow:0 1px 1px rgb(74 47 28 / .1),0 3px 8px -4px rgb(74 47 28 / .3)}
+
+/* ================= B · Open collection: no cards. Objects stand directly on the shared surface on soft contact shadows; the label does the organising ================= */
+html[data-inv=b] .iv-grid{--gap:12px 6px}
+html[data-inv=b] .iv-body{padding:12px 8px 16px}
+html[data-inv=b] .iv-item{padding:4px 2px 6px;border-radius:16px;transition:background-color var(--bw-t-ui)}
+html[data-inv=b] .iv-art{width:92px;height:84px;margin-bottom:2px}
+html[data-inv=b] .iv-art > .il{width:86px;height:86px;margin-top:-2px}
+html[data-inv=b] .il .gs{opacity:.2}
+html[data-inv=b] .iv-item:active{background:color-mix(in srgb,var(--bw-pick) 10%,transparent)}
+html[data-inv=b] .iv-chips{top:2px;right:2px}
+html[data-inv=b] .iv-item .iv-buy{top:2px;left:50%;margin-left:-48px;rotate:-5deg}
+html[data-inv=b] .iv-check{top:4px;right:4px}
+html[data-inv=b] .iv-cell2.on .iv-item{background:color-mix(in srgb,var(--bw-pick) 13%,transparent);box-shadow:inset 0 0 0 2.5px var(--bw-pick)}
+html[data-inv=b] .iv-cell2.iv-addcell .iv-art{width:72px;height:72px;margin:10px 0 8px;border-radius:50%;box-shadow:inset 0 0 0 2px light-dark(#d9c9a4,#285956);border:0}
+html[data-inv=b] .iv-dart{width:136px;height:128px;border-radius:0;background:none;box-shadow:none;padding:0}
+html[data-inv=b] .il .gs{filter:url(#iv-soft)}
+html[data-inv=b] .iv-addprev .iv-art{width:72px;height:64px;background:none;box-shadow:none;padding:0}
+
+/* ================= C · Collectible objects: each belonging sits on a soft round platform, like a keepsake on a display dish ================= */
+html[data-inv=c] .inv{--plat:light-dark(#fffaf0,#327571);--plat-d:light-dark(#efdfba,#1f5653)}
+html[data-inv=c] .iv-grid{--gap:10px 6px}
+html[data-inv=c] .iv-body{padding:12px 8px 16px}
+html[data-inv=c] .iv-item{padding:2px 2px 6px;border-radius:16px}
+html[data-inv=c] .iv-art{width:92px;height:88px;margin-bottom:3px;place-items:end center}
+html[data-inv=c] .iv-art::before{content:"";position:absolute;left:50%;bottom:0;width:86px;height:86px;translate:-50% 0;border-radius:50%;
+  background:radial-gradient(circle at 50% 30%,var(--plat) 45%,var(--plat-d) 100%);box-shadow:inset 0 -3px 0 rgb(120 80 30 / .1),0 2px 0 rgb(255 255 255 / .55);transition:scale var(--bw-t-ui) var(--bw-spring)}
+html[data-inv=c] .iv-art > .il{width:76px;height:76px;margin-bottom:4px}
+html[data-inv=c] .iv-item:active .iv-art::before{scale:.96}
+html[data-inv=c] .iv-chips{top:2px;right:4px}
+html[data-inv=c] .iv-item .iv-buy{top:4px;left:50%;margin-left:-50px;rotate:-5deg}
+html[data-inv=c] .iv-check{top:2px;right:4px}
+html[data-inv=c] .iv-cell2.on .iv-art::before{box-shadow:0 0 0 3.5px var(--bw-pick),0 2px 0 rgb(255 255 255 / .5)}
+html[data-inv=c] .iv-cell2.iv-addcell .iv-art::before{background:none;box-shadow:inset 0 0 0 2px light-dark(#d9c9a4,#285956);border:0}
+html[data-inv=c] .iv-cell2.iv-addcell .iv-art{width:92px;height:88px}
+html[data-inv=c] .iv-cell2.iv-addcell .iv-art .ic{position:relative;margin-bottom:30px}
+html[data-inv=c] .iv-dart{width:132px;height:132px;border-radius:50%;padding:0;background:radial-gradient(circle at 50% 30%,var(--plat) 45%,var(--plat-d) 100%);box-shadow:inset 0 -4px 0 rgb(120 80 30 / .1),0 3px 0 rgb(255 255 255 / .5)}
+html[data-inv=c] .iv-dart .il{width:100px;height:100px;margin-top:8px}
+html[data-inv=c] .iv-addprev .iv-art{width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 50% 30%,var(--plat) 45%,var(--plat-d) 100%);box-shadow:none;padding:6px}

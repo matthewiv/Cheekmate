@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Closet items · three presentations</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="shared/illus.css">
+<style>
+:root{--teal:#13656d;--teal-d:#0c4a50;--cream:#fff8ea;--card:#fff;--ink:#123a3f;--mute:#4f6b6e;--gold:#ffb84e;--gold-d:#d98a1c;--brown:#3b2412;--sand:#e3ddcf;--line:#e7dcc4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.5 'Nunito Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Nunito',system-ui,sans-serif;line-height:1.15;margin:0}
+h1{font-weight:900;font-size:32px}h2{font-weight:900;font-size:28px;margin-bottom:10px}h3{font-weight:800;font-size:18px}
+a{color:var(--teal-d);font-weight:700}
+.top{background:var(--teal);color:var(--cream);padding:36px 24px 30px}
+.top .in,.wrap{max-width:1180px;margin:0 auto}
+.top p{margin:8px 0 0;max-width:72ch;color:#d4ecea}
+.badge{display:inline-block;font:800 13px 'Nunito';background:#ffffff26;border-radius:99px;padding:4px 10px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 20px;border-radius:99px;background:var(--gold);color:var(--brown);font:900 16px 'Nunito';text-decoration:none;box-shadow:0 3px 0 var(--gold-d);margin-top:16px}
+.wrap{padding:28px 24px 60px}
+section{margin:0 0 44px}
+.card{background:var(--card);border-radius:20px;padding:18px 20px;box-shadow:0 3px 0 var(--sand)}
+.card ul{margin:8px 0 0;padding-left:20px}.card li{margin:4px 0}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:start;border-radius:24px;padding:22px 24px}
+.rec .mark{width:56px;height:56px;border-radius:16px;background:var(--gold);color:var(--brown);display:grid;place-items:center;font:900 28px 'Nunito';box-shadow:0 3px 0 var(--gold-d)}
+.rec p{margin:6px 0 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.note{font-size:14px;color:var(--mute);margin:4px 0 0}
+table{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 3px 0 var(--sand);font-size:15px}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:800 14px 'Nunito';color:var(--mute);background:#fbf3e2}
+tr:last-child td{border-bottom:0}
+td.best{background:#fff4dc;font-weight:700}
+.k{font:900 14px 'Nunito';background:var(--ink);color:#fff;border-radius:8px;padding:3px 9px}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.cmp .hd{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.cmp .hd small{display:block;width:100%;color:var(--mute);font-size:14px}
+.cmp figure{margin:0}
+.cmp img{width:100%;border-radius:18px;display:block;box-shadow:0 3px 0 var(--sand);background:#ddd;aspect-ratio:390/844}
+.cmp figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+.state{margin-top:30px}
+.state>h3{margin-bottom:2px}
+.ill{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:14px;background:#f8eed6;border-radius:20px;padding:14px}
+.ill div{padding:6px 2px 4px;text-align:center;font-size:13px;color:var(--mute)}
+.ill span{display:block;width:64px;height:64px;margin:0 auto 4px}
+.flat .il .obj{filter:none}.flat .il .o{stroke:#4a2f1c;stroke-width:2.2}.flat .il .l{stroke:#4a2f1c;stroke-width:1.6}.flat .il .s{opacity:.16}.flat .il .h{opacity:.6;stroke-width:2.2}.flat .il .gc{display:none}
+.seg{display:flex;gap:6px;margin:10px 0 0}
+.seg button{min-height:44px;padding:0 16px;border-radius:99px;border:0;background:var(--card);box-shadow:0 2px 0 var(--sand);font:800 15px 'Nunito';color:var(--teal-d);cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff;box-shadow:0 2px 0 var(--teal-d)}
+@media (max-width:900px){.two,.cmp{grid-template-columns:1fr}.cmp{grid-auto-flow:row}}
+@media (max-width:760px){.cmp{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;scroll-snap-type:x mandatory}.cmp>div{scroll-snap-align:center}}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+  <span class="badge">Preview only · production Closet unchanged until you approve</span>
+  <h1>Closet items: three presentations</h1>
+  <p>The approved Closet navigation (icon-only tabs joined to a coloured category header) with three ways to present a belonging. Same belongings, groups, day packs, cubby, frame and 390 × 844 screen in all three; only the items differ. The Pocket Camp inventory is the inspiration for the simplicity and colour blocking, not something copied.</p>
+  <a class="btn" href="live.html">Open the live side-by-side demos</a>
+</div></header>
+<main class="wrap">
+
+<section>
+  <div class="card rec"><div class="mark">B</div><div>
+    <h2>Recommendation: B, Open collection</h2>
+    <p>B is the simplest of the three and the closest to the reference: the objects stand directly on one cream surface and the label does the organising. It removes the most framing, gives the drawings the most room (86px against 58px before, and 74 to 76px in A and C), and still shows six belongings above the fold. Colour comes from the category band and the drawings alone, which is the colour blocking you asked for.</p>
+    <p>C is the one to choose if the final Higgsfield art turns out uneven in size, weight or contrast: the round platform gives every object the same stage, makes dark objects readable on the dark theme, and has a built-in selected state. A is the most conservative and the best for scanning a very large closet.</p>
+  </div></div>
+</section>
+
+<section>
+  <h2>Side by side</h2>
+  <div class="cmp" role="list">
+    <div role="listitem"><div class="hd"><span class="k">A</span><h3>Refined tiles</h3><small>One white shape per belonging, a single soft shadow, no inner border or disc, larger drawings.</small></div></div>
+    <div role="listitem"><div class="hd"><span class="k">B</span><h3>Open collection</h3><small>No cards. Objects on the surface, seated on a shared baseline with a soft contact shadow.</small></div></div>
+    <div role="listitem"><div class="hd"><span class="k">C</span><h3>Collectible objects</h3><small>Each object on a quiet round platform, like a keepsake on a display dish.</small></div></div>
+  </div>
+  <div id="states"></div>
+</section>
+
+<section>
+  <h2>How they compare</h2>
+  <table>
+    <thead><tr><th></th><th>A · Refined tiles</th><th>B · Open collection</th><th>C · Collectible objects</th></tr></thead>
+    <tbody>
+      <tr><td>Drawing size (was 58px)</td><td>74px</td><td class="best">86px</td><td>76px on an 86px platform</td></tr>
+      <tr><td>Belongings above the fold (33)</td><td>6</td><td>6</td><td>6</td></tr>
+      <tr><td>Page length, 33 belongings</td><td>2,335px</td><td class="best">2,276px</td><td>2,286px</td></tr>
+      <tr><td>Page length, 96 belongings</td><td>5,126px</td><td class="best">5,012px</td><td>5,043px</td></tr>
+      <tr><td>Containers per belonging</td><td>1 (tile)</td><td class="best">0</td><td>1 (soft disc)</td></tr>
+      <tr><td>Simplicity, closeness to the reference</td><td>Medium</td><td class="best">Highest</td><td>High</td></tr>
+      <tr><td>Cozy-game "possession" feel</td><td>Lowest</td><td>High</td><td class="best">Highest</td></tr>
+      <tr><td>Holds up to uneven final art</td><td>Good (tile frames it)</td><td>Fair (silhouettes show)</td><td class="best">Best (platform evens it out)</td></tr>
+      <tr><td>Dark theme legibility of dark objects</td><td>Good</td><td>Good (thin warm rim)</td><td class="best">Best</td></tr>
+      <tr><td>Tap target</td><td>106 × 140</td><td>110 × 143</td><td>110 × 146</td></tr>
+    </tbody>
+  </table>
+  <p class="note">All three: every control at least 44px; axe (WCAG 2 A/AA and best practice) finds nothing in light or dark across home, item panel, groups, select, add, to buy and empty states; 20 real-tap checks per variation pass. Heading text on the category band has at least 6.3:1 contrast in all 15 groups, light and dark.</p>
+</section>
+
+<section>
+  <h2>What is shared by all three</h2>
+  <div class="two">
+    <div class="card"><h3>Navigation and framing</h3><ul>
+      <li><b>Preserved:</b> the icon-only category tabs and the coloured category header.</li>
+      <li><b>Stronger connection:</b> the chosen tab is taller than the rest, shares the band's exact colour, and flows into it with concave corners and no seam. The rail takes a trace of the same colour. The band has a thin darker edge so the colour block reads as one shape.</li>
+      <li><b>One surface instead of two:</b> the cream tray around the inventory is gone. The "My belongings" bar sits on the page, and the rail, band and grid are a single rounded surface.</li>
+      <li>Search, select and + stay in the bar; sort stays on the band.</li>
+    </ul></div>
+    <div class="card"><h3>Long names</h3><ul>
+      <li>The tile shows the part of the name that identifies the thing: "Ava’s purple unicorn water bottle with the spare lid" shows as "Ava’s purple unicorn water bottle". The full name stays in the item panel and in the accessible label.</li>
+      <li>Names wrap balanced (no one-word last lines), up to three lines, then end in an ellipsis. Rows only grow when a name needs it.</li>
+      <li>Type stays on the project scale: 13px labels, 14px band count.</li>
+    </ul></div>
+    <div class="card"><h3>Cubby</h3><ul>
+      <li>Lighter natural oak, lit from the top left: a bright top edge, a darker underside, a warm side highlight, and a brown bottom edge instead of the page's teal one.</li>
+      <li>Back panels are warm mid-brown with a shadow under the shelf above, a shadow at the left, and a pool of light behind the pack, so the bag colours show. The old near-black is gone.</li>
+      <li>Each pack stands on a lighter wood floor, and its name is on an ivory tag (readable in both themes).</li>
+      <li>Slightly shorter (108px against 112px); day packs keep the same position, size order and tap targets.</li>
+    </ul></div>
+    <div class="card"><h3>Background (switch it off with the Background control)</h3><ul>
+      <li>A tone-on-tone board-and-batten wall behind the heading and cubby, a pool of lamp light behind the cubby, a baseboard at its feet, and a slightly darker floor under the inventory.</li>
+      <li>Only teal, white and the existing cream are used, at low strength. "Plain" restores the flat teal page. The treatment is two pseudo-elements and can be removed without touching anything else.</li>
+    </ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Illustrations as small physical objects</h2>
+  <p>The drawings are the same 73 originals, still placeholders for the final art, but now lit as objects: a soft form shading from the top left, a small highlight, a thinner warm outline, a contact shadow under each, and every object seated on one baseline so a ticket and a bottle stand on the same ground. The effect is one shared SVG filter, so custom belongings that fall back to a group drawing get it too, and so would final art if you want the same look.</p>
+  <div class="seg" id="lit" role="group" aria-label="Illustration treatment"><button data-v="lit" aria-pressed="true">Lit objects</button><button data-v="flat" aria-pressed="false">Before: flat icons</button></div>
+  <div class="ill" id="ill"></div>
+</section>
+
+<section>
+  <h2>Notes and open decisions</h2>
+  <div class="two">
+    <div class="card"><h3>For your approval</h3><ul>
+      <li>Which presentation goes forward (B recommended, C as the fallback).</li>
+      <li>The room background, or plain teal. It is optional and independent of the item choice.</li>
+      <li>Shortening long names on the tile (full name kept elsewhere).</li>
+    </ul></div>
+    <div class="card"><h3>To be aware of</h3><ul>
+      <li>The lighting is a live SVG filter on each drawing. It looked smooth on a 96-belonging closet here, but if it ever costs frames on an older phone the same shading can be baked into the final art instead.</li>
+      <li>On the dark theme the warm outline disappears, so drawings get a thin warm rim.</li>
+      <li>All earlier carry-overs still apply: custom categories do not exist in the app, Move to group and multi-select are new, and the previous Closet's Expand all is gone.</li>
+      <li>Nothing here changes the production app, <code>skin.css</code> or the data model. Integration would move the layer into <code>closetHTML()</code> and its CSS into the skin.</li>
+    </ul></div>
+  </div>
+</section>
+</main>
+<script src="shared/illus.js"></script>
+<script>
+const NAMES={a:'Refined tiles',b:'Open collection',c:'Collectible objects'};
+const ST=[['1-home','Closet, all belongings'],['2-category','Kids tab, with the long name'],['3-empty','Empty group (Outdoors)'],['4-detail','Item panel, long name'],['5-daypack','Day-pack editor'],['6-add-custom','Adding a custom belonging (gets its group picture)'],['7-select','Select several, Move or Delete'],['8-dark','Dark theme, Beach tab (sunglasses)'],['9-large-dark','Large closet (96 belongings), dark'],['10-detail-dark','Item panel, dark'],['11-plain','Same screen with the Background set to Plain']];
+document.getElementById('states').innerHTML=ST.map(([f,c])=>`<div class="state"><h3>${c}</h3><div class="cmp">${['a','b','c'].map(v=>`<figure><a href="shots/${v}-${f}.webp"><img loading="lazy" src="shots/${v}-${f}.webp" alt="${NAMES[v]}: ${c}" width="390" height="844"></a><figcaption><span class="k">${v.toUpperCase()}</span> ${NAMES[v]}</figcaption></figure>`).join('')}</div></div>`).join('');
+document.getElementById('ill').innerHTML=ILL.keys.map(k=>`<div><span>${ILL.draw(k)}</span>${k}</div>`).join('');
+document.getElementById('lit').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;b.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('ill').classList.toggle('flat',b.dataset.v==='flat')});
+</script>
+</body>
+</html>

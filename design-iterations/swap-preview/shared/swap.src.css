@@ -1,0 +1,38 @@
+/* Swap preview rules. Everything is scoped to html.sw-on (set only by the generated preview page); nothing here is loaded by the production app.
+   Trip: the Pinboard keeps its oak mount; the drawers' place is taken by the Closet's tab rail + category band over the app's own checklist.
+   Closet: the dresser (production styles, re-scoped above) sits under the day-pack Cubby, one drawer per group, each opening onto the Open collection grid. */
+
+/* ================= Trip ================= */
+html.sw-on body[data-view=trip] #app .v-board.sw-pinmount{min-height:0!important;padding-bottom:14px;background-image:none}
+html.sw-on body[data-view=trip] #app .sw-pinmount .sw-foot{height:0}
+html.sw-on body[data-view=trip] #app .sw-trip.dr-board{background:none;background-image:none;padding:16px 12px 8px;--pad:0}
+html.sw-on .sw-surface{--tw:54px;--th:50px;--ti:40px;--tr:14px;--rp:6px;--tg:2px;--hh:46px;--hf:22px;--hdk:34%;--hdd:42%;
+  --surface:light-dark(#f8eed6,#123c40);--well:light-dark(#f4ead3,#0e3134);--tab-off:light-dark(#e9dcbf,#0a2a2d);--tile:var(--bw-tile);--tile-edge:light-dark(#e2d6bb,#082426);
+  --frame:light-dark(#efe4cb,#285956);--ink:var(--bw-cink);--mute:var(--bw-cmute);color:var(--ink);font-family:var(--bw-body)}
+html.sw-on .sw-trip .sw-panel{background:var(--surface);padding:8px 10px 14px;--paper:var(--surface)}
+html.sw-on .sw-trip .sw-panel > .list,html.sw-on .sw-trip .sw-panel > ul{background:none;box-shadow:none;border-radius:0;overflow:visible;margin:0;padding:0}
+html.sw-on .sw-trip .sw-panel > .note{margin:4px 4px 8px;padding:0;background:none;box-shadow:none;border:0;color:var(--dr-mute)}
+html.sw-on .sw-trip .sw-panel .copy{color:var(--dr-link)}
+html.sw-on .sw-trip .sw-panel > form.add{margin:12px 0 0}
+html.sw-on .sw-trip .sw-kith{display:flex;align-items:center;gap:8px;margin:12px 4px 2px;font:800 16px/1.2 var(--bw-head);color:var(--ink)}
+html.sw-on .sw-trip .sw-kith:first-child{margin-top:4px}
+html.sw-on .sw-trip .sw-kith .cnt{margin-left:auto}
+html.sw-on .sw-trip .sw-rest{margin-top:14px}
+
+/* ================= Closet ================= */
+html.sw-on body[data-view=closet] #app .sw-closet.dr-board{margin-top:-2px}
+html.sw-on .sw-closet .cl-tools{display:grid;gap:10px}
+html.sw-on .sw-closet .cl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px}
+html.sw-on .sw-closet .cl-title{margin:0;display:flex;align-items:center;gap:8px;font:900 22px/1.15 var(--bw-head);color:#fff3da}
+html.sw-on .sw-closet .cl-n{font:800 14px/1 var(--bw-head);padding:5px 9px;border-radius:99px;background:rgb(255 243 218 / .16);color:#fff3da}
+html.sw-on .sw-closet .iv-tools{margin-left:auto}
+html.sw-on .sw-closet .iv-search{margin:0}
+html.sw-on .sw-closet .iv-nomatch{padding:18px 6px;color:#fff3da;text-align:center}
+html.sw-on .sw-closet .iv-nomatch h3{margin:0 0 4px;font:800 18px var(--bw-head)}
+html.sw-on .sw-closet .iv-nomatch p{margin:0}
+/* a drawer's badge carries the group's own icon in the group's own colour */
+html.sw-on .sw-closet details.iv-drawer > summary .badge{color:var(--k)}
+html.sw-on .sw-closet details.iv-drawer > summary .badge svg{width:24px;height:24px}
+/* the Open collection grid inside a drawer */
+html.sw-on .sw-closet details.iv-drawer > ul.iv-grid{--surface:light-dark(#f8eed6,#123c40);--ink:var(--bw-cink);--mute:var(--bw-cmute);--frame:light-dark(#efe4cb,#285956);--tile:var(--bw-tile);--tile-edge:light-dark(#e2d6bb,#082426);color:var(--ink);font-family:var(--bw-body)}
+html.sw-on .sw-closet .iv-grid .iv-empty{grid-column:1/-1}

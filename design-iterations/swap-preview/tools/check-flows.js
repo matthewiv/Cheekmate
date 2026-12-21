@@ -1,0 +1,91 @@
+/* Swap preview flow checks (390x844, light). Serve the repo root first: python3 -m http.server 8765
+   node design-iterations/swap-preview/tools/check-flows.js [port]
+   Trip: tabs, switching, packing from a tab, Add an item, Pinboard filter, section fall-back. Closet: drawers (animated and reduced motion), open state kept across renders,
+   item panel + toggles, move, delete with undo, search, choose several, All groups, day-pack editor. */
+const { chromium } = require('playwright');
+const port = process.argv[2] || 8765, URL = `http://localhost:${port}/design-iterations/swap-preview/app/index.html?inv=default`;
+let fails = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
+(async () => {
+  const b = await chromium.launch();
+  const mk = async (hash, rm = 'reduce') => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, reducedMotion: rm, hasTouch: true, isMobile: true });
+    const p = await c.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message)); await p.goto(URL + '#' + hash); await p.waitForTimeout(2200); p.errs = errs; return p; };
+  const W = p => p.waitForTimeout(550);
+  /* ---------------- Trip ---------------- */
+  let p = await mk('trip');
+  const tabs = () => p.$$eval('.sw-nav [role=tab]', a => a.map(x => x.getAttribute('aria-label')));
+  const tl = await tabs(); console.log('  tabs:', tl.join(' | '));
+  ok(tl.length >= 5 && /To pack/.test(tl.join()) && /Pack last/.test(tl.join()) && /Packed/.test(tl.join()), 'Trip has icon tabs for its own sections');
+  ok(await p.$('.sw-trip details.sec.dr-drawer') === null && await p.$('.dr-rail') === null && await p.$('.dr-plinth') === null, 'no dresser drawers, rail or plinth on the Trip');
+  ok(!!(await p.$('.pb-hero')) && !!(await p.$('.pb-holes')) && !!(await p.$('.scenebar')), 'Pinboard, progress holes and cage are still there');
+  const rowsAll = await p.$$eval('.sw-panel li.it[data-id]', a => a.length);
+  const packedBefore = await p.$eval('.pb-cap', e => e.textContent);
+  await p.click('.sw-panel li.it[data-id] [data-act=adv]'); await W(p);
+  const packedAfter = await p.$eval('.pb-cap', e => e.textContent);
+  ok(packedBefore !== packedAfter, 'checking an item off from the tab list updates the Pinboard progress (' + packedBefore.trim() + ' -> ' + packedAfter.trim() + ')');
+  ok((await p.$$eval('.sw-panel li.it[data-id]', a => a.length)) === rowsAll - 1, 'the packed item leaves the To pack list');
+  await p.click('.sw-nav [aria-label^="Packed"]'); await W(p);
+  ok(await p.$eval('.iv-catname', e => e.textContent) === 'Packed' && (await p.$$eval('.sw-panel li.it.done', a => a.length)) >= 1, 'Packed tab shows the packed items, band says Packed');
+  await p.click('.sw-nav [aria-label^="Kids"]'); await W(p);
+  ok(await p.$eval('.iv-catname', e => e.textContent) === 'Kids' && (await p.$$eval('.sw-panel li.it[data-id]', a => a.length)) === 5 && !!(await p.$('.sw-panel form.add')), 'a kit tab shows only that kit (5 items) and keeps Add an item');
+  await p.fill('#ai-name', 'Swim diaper'); await p.selectOption('#ai-kit', 'Kids'); await p.press('#ai-name', 'Enter'); await W(p);
+  ok((await p.$$eval('.sw-panel li.it[data-id]', a => a.length)) === 6, 'Add an item from a kit tab works');
+  await p.click('.sw-nav [aria-label^="To pack"]'); await W(p);
+  ok((await p.$$eval('.sw-panel .sw-kith', a => a.length)) >= 4, 'To pack keeps the kit groups as labelled lists');
+  await p.click('.sw-panel li.it[data-id]:not([data-ids]) .main'); await W(p);
+  ok(!!(await p.$('#ctx .dim')), 'tapping a row still opens the app\'s item menu'); await p.click('#ctx .dim', { position: { x: 5, y: 5 } }); await W(p);
+  await p.click('.pb-tabs button:has-text("Matt")'); await W(p);
+  ok(await p.$eval('.pb-tabs button[aria-pressed=true]', e => e.textContent.includes('Matt')) , 'traveller tabs (Pinboard) still filter');
+  ok(p.errs.length === 0, 'Trip: no page errors ' + p.errs.join(';'));
+  await p.keyboard.press('Escape');
+  /* ---------------- Closet ---------------- */
+  p = await mk('closet');
+  const drawers = () => p.$$eval('.sw-closet details.iv-drawer', a => a.map(d => d.dataset.g + (d.open ? '*' : '')));
+  console.log('  drawers:', (await drawers()).join(' | '));
+  ok((await drawers()).length >= 9 && !(await drawers()).some(x => x.endsWith('*')), 'Closet shows one closed drawer per group (+ To buy)');
+  ok(!!(await p.$('.iv-cubby .iv-pack')) && (await p.evaluate(() => document.querySelector('.iv-cubby').compareDocumentPosition(document.querySelector('.sw-closet')) & 4)) > 0, 'day-pack Cubby is above the dresser');
+  ok(!(await p.$('.iv-tabs')), 'the Closet category tabs are gone');
+  await p.click('details[data-g=Kids] > summary'); await W(p);
+  ok((await drawers()).includes('Kids*') && (await p.$$eval('details[data-g=Kids] .iv-cell2[data-cid]', a => a.length)) === 7, 'opening Kids shows its 7 belongings in the grid');
+  await p.click('details[data-g=Clothes] > summary'); await W(p);
+  ok((await drawers()).filter(x => x.endsWith('*')).length === 2, 'more than one drawer can be open');
+  await p.click('details[data-g=Kids] .iv-cell2[data-cid] .iv-item'); await W(p);
+  ok(!!(await p.$('.iv-detail')) && (await drawers()).includes('Kids*'), 'tapping a belonging opens the panel and the drawer stays open after the re-render');
+  const before = await p.$eval('.iv-detail [data-act=clast]', e => e.getAttribute('aria-pressed'));
+  await p.click('.iv-detail [data-act=clast]'); await W(p);
+  ok(await p.$eval('.iv-detail [data-act=clast]', e => e.getAttribute('aria-pressed')) !== before, 'Pack last toggle works');
+  await p.click('.iv-detail [data-inv=move]'); await W(p); await p.click('.iv-groups [data-inv=moveto][data-v=Toiletries]'); await W(p);
+  ok(await p.$eval('.iv-detail .iv-kit', e => e.textContent.includes('Toiletries')), 'Move to another group works');
+  await p.click('.iv-detail .iv-x'); await W(p);
+  ok(!(await p.$('.iv-detail')), 'panel closes');
+  await p.click('.iv-detail [data-act=rmc]').catch(() => {});
+  const nBefore = await p.$$eval('details[data-g=Kids] .iv-cell2[data-cid]', a => a.length);
+  await p.click('details[data-g=Kids] .iv-cell2[data-cid] .iv-item'); await W(p); await p.click('.iv-detail [data-act=rmc]'); await W(p);
+  ok((await p.$$eval('details[data-g=Kids] .iv-cell2[data-cid]', a => a.length)) === nBefore - 1, 'Delete removes it'); 
+  await p.click('#toast button').catch(() => {}); await W(p);
+  ok((await p.$$eval('details[data-g=Kids] .iv-cell2[data-cid]', a => a.length)) === nBefore, 'Undo brings it back');
+  await p.click('[data-inv=search]'); await p.fill('#inv-q', 'sun'); await W(p);
+  const found = await p.$$eval('.sw-closet details.iv-drawer', a => a.map(d => d.dataset.g + ':' + d.open));
+  ok(found.length >= 1 && found.every(x => x.endsWith('true')) && await p.evaluate(() => document.activeElement.id === 'inv-q'), 'search narrows to drawers with matches, opens them, and keeps focus in the field (' + found.join() + ')');
+  await p.click('[data-inv=search]'); await W(p);
+  await p.click('[data-inv=sel]'); await p.click('details[data-g=Kids] .iv-cell2[data-cid] .iv-item'); await W(p);
+  ok(await p.$eval('.cl-title', e => /chosen/.test(e.textContent)) && !!(await p.$('.iv-selbar')), 'choose several works across the dresser');
+  await p.click('[data-inv=seldone]'); await W(p);
+  await p.click('[data-inv=groups]'); await W(p); await p.click('.iv-groups [data-inv=cat][data-v=Outdoors]'); await W(p);
+  ok((await drawers()).some(x => x === 'Outdoors*') && await p.$('details[data-g=Outdoors] .iv-empty') !== null, 'All groups opens an empty group as a drawer with its empty state');
+  await p.click('[data-inv=add]'); await W(p); await p.fill('#c-name', 'Fishing rod'); await p.selectOption('#c-kit', 'Outdoors'); await p.click('.iv-addf .addgo'); await W(p);
+  ok(await p.$('details[data-g=Outdoors] .iv-cell2[data-cid]') !== null, 'Add a belonging lands in its drawer');
+  await p.click('.iv-addsheet .iv-x'); await W(p);
+  await p.click('.iv-pack:not(.new)'); await W(p);
+  ok(!!(await p.$('#pkd[open]')) && !!(await p.$('#pkd .iv-pkprev')), 'day-pack editor opens with the bag preview');
+  ok(p.errs.length === 0, 'Closet: no page errors ' + p.errs.join(';'));
+  /* animated drawers (motion allowed): the open set survives the app re-rendering */
+  p = await mk('closet', 'no-preference');
+  await p.click('details[data-g=Beach] > summary'); await p.waitForTimeout(900);
+  ok((await p.$eval('details[data-g=Beach]', d => d.open)) , 'animated drawer opens (WAAPI)');
+  await p.click('details[data-g=Beach] .iv-cell2[data-cid] .iv-item'); await p.waitForTimeout(700); await p.click('.iv-detail .iv-x'); await p.waitForTimeout(700);
+  ok(await p.$eval('details[data-g=Beach]', d => d.open), 'drawer stays open after an item panel closes');
+  await p.click('details[data-g=Beach] > summary'); await p.waitForTimeout(900);
+  ok(!(await p.$eval('details[data-g=Beach]', d => d.open)), 'animated drawer shuts');
+  ok(p.errs.length === 0, 'animated: no page errors');
+  await b.close(); console.log(fails ? fails + ' FAILED' : 'ALL PASSED'); process.exit(fails ? 1 : 0);
+})();

@@ -2275,7 +2275,40 @@ html body[data-view=trip] #app > .empty:first-child { margin-top: clamp(48px, 16
 html body #leave ul li button > .ic { color: light-dark(var(--bw-teal), var(--bw-on)); }
 /* bottom bar: the current tab is the same sage as the Trip category strip, so the two navigation levels read as one family */
 #tabs.tabs button[aria-current=page] { background: var(--bw-sage); color: light-dark(var(--bw-edge), var(--bw-on)); box-shadow: none; }
+/* the sage box alone marks the current tab (reference); no orange underline */
+html #tabs.tabs > button[aria-current=page]::after { content: none; display: none; }
 /* Trip: the trip card, weather card and category panel run the full screen width (corners stay rounded); text keeps the 16 margin */
 html body[data-view=trip] #app .v-board .hero.v-quest { margin-inline: -16px; padding-inline: 16px; }
 html body[data-view=trip] #app .v-board .wxp { margin-inline: -16px; padding-inline: 16px; }
+/* no white surfaces: tiles, cards and chips are the app's tans and creams (reference: flat tan panels on cream). Check boxes keep their own light fill. */
+:root, html:root[data-type], html body { --bw-card: light-dark(#f7edd5, #15403f); --bw-tile: light-dark(#f7edd5, #1b4a48); --bw-float: #fbf1d9; --bw-sand: light-dark(#dccfae, #0a2c2f); }
+html body :is(#tpick.tpick, #tpick.tpick button, .pf button[aria-pressed=true], #pip-say.v-bubble, .v-prop.v-postcard, .v-prop.v-cal, .v-meter, .v-meter > div) { background-color: var(--bw-float); }
+html body #appr-btn.round { background: var(--bw-float); }
+html body:is([data-view=closet], [data-view=history]) #appr-btn { background: light-dark(var(--bw-float), #0f3f45); }
+/* Add an item: the add button is always the orange action, not only once something is typed */
+html body form.add .addgo, html body .add .addgo { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
+/* Trip: the trip card is flush under Pip; the curved top of the foreground card is the card's own colour, so they read as one */
+html body[data-view=trip] #app .scenebar.v-room::after { background-color: var(--bw-teal-d); }
+html body[data-view=trip] #app .v-board { padding-top: 0; }
+html body[data-view=trip] #app .v-board .hero.v-quest { border-radius: 0; padding-top: 4px; }
+/* Menus and dialogs, as in the reference: one frame for every modal. A sage title bar, a cream message well, and a sage action tray.
+   Dismiss sits on the left in dark teal (neutral actions are always dark teal), the one committing action sits on the right in the action colour. */
+html body dialog.asheet { width: min(calc(100% - 32px), 360px); margin: auto; padding: 0; gap: 0; border-radius: var(--v-r-xl); background: transparent; }
+html body dialog.asheet .asbox { padding: 0; gap: 0; overflow: hidden; background: var(--bw-cream); border-radius: var(--v-r-xl); box-shadow: none; text-align: center; }
+html body dialog.asheet .ashead { background: var(--bw-sage); padding: 14px 16px; }
+html body dialog.asheet .ashead b { font: 900 var(--v-t18)/1.2 var(--bw-head); color: light-dark(var(--bw-edge), var(--bw-on)); letter-spacing: 0; }
+html body dialog.asheet .asmsg { background: var(--bw-cream); padding: 22px 20px; border: 0; }
+html body dialog.asheet .asmsg p { font: 600 var(--v-t16)/1.45 var(--bw-body); color: var(--bw-cink); margin: 0; }
+html body dialog.asheet .astray { display: flex; gap: 10px; padding: 12px; background: var(--bw-sage); }
+html body dialog.asheet .astray button { flex: 1; width: auto; min-height: 52px; border-radius: 16px !important; font: 900 var(--v-t16) var(--bw-head) !important; }
+html body dialog.asheet .ascancel { background: var(--bw-teal-d); color: var(--bw-on); box-shadow: 0 3px 0 rgb(0 0 0 / .28); }
+html body dialog.asheet .asgo { background: var(--bw-danger); color: light-dark(#fff, #3b0906); box-shadow: 0 3px 0 var(--bw-danger-d); }
+html body dialog.asheet .ascancel:active, html body dialog.asheet .asgo:active { transform: translateY(2px); box-shadow: 0 1px 0 rgb(0 0 0 / .28); }
+/* sheets: the same sage title bar */
+html dialog .sheet > h2, html dialog .shead { background: var(--bw-sage); color: light-dark(var(--bw-edge), var(--bw-on)); }
+html dialog .shead h2 { color: light-dark(var(--bw-edge), var(--bw-on)); }
+html dialog .shead .round, html body #setd .sclose { background: var(--bw-float); color: var(--bw-teal-d); }
+/* item options menu: one cream panel, neutral rows, the destructive action last */
+html body #ctx .menu { background: var(--bw-cream); }
+html body #toast button { color: light-dark(var(--bw-teal-d), var(--bw-gold)); }
 /* <<< final polish layer <<< */

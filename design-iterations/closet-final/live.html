@@ -41,7 +41,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="grp" id="gw" role="group" aria-label="Background"><h2>Background</h2><button data-v="on" aria-pressed="true">Room</button><button data-v="plain" aria-pressed="false">Plain</button></div>
     <div class="grp" id="gs" role="group" aria-label="Closet size"><h2>Closet</h2><button data-v="default" aria-pressed="true">Family · 33</button><button data-v="large" aria-pressed="false">Large · 100</button><button data-v="fresh" aria-pressed="false">New user · 6</button></div>
     <div class="grp" id="st" role="group" aria-label="Show"><h2>Show</h2></div>
-    <p class="note">Changing the closet size starts the demo fresh. Scroll the page inside the phone to see the category rail pin under the header. Motion respects your reduced-motion setting.</p>
+    <p class="note">Changing the closet size starts the demo fresh. Scroll the page inside the phone to see the category rail pin under the header. Motion respects your reduced-motion setting. Build <code id="bld">e49e990c</code>.</p>
   </div>
   <div class="box" id="box"><div class="frame"><iframe id="f" title="Closet, final"></iframe></div></div>
 </main>
@@ -54,7 +54,7 @@ const STATES = [['All belongings',{inv:'home'}],['Kids tab',{inv:'cat',v:'Kids'}
 let theme='light', scen='default', wall='on';
 const f=document.getElementById('f'), st=document.getElementById('st');
 st.insertAdjacentHTML('beforeend', STATES.map((s,n)=>`<button data-s="${n}" aria-pressed="${n===0}">${s[0]}</button>`).join(''));
-const load=()=>{ f.src=`${P}app/index.html?inv=${scen}&theme=${theme}&wall=${wall}#inv=${scen}&theme=${theme}&wall=${wall}`; };
+const load=()=>{ f.src=`${P}app/index.html?inv=${scen}&theme=${theme}&wall=${wall}&_=${Date.now()}#inv=${scen}&theme=${theme}&wall=${wall}`; };
 const send=m=>{ try{ f.contentWindow.postMessage(m,'*'); }catch(e){} };
 const pick=(g,b)=>g.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
 const fit=()=>{ const b=document.getElementById('box'); b.firstElementChild.style.transform=`scale(${Math.min(1,b.clientWidth/414)})`; };

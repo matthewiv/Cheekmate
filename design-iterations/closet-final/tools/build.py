@@ -33,6 +33,9 @@ def url(svg):
 css = (D / 'shared/inventory.src.css').read_text()
 (D / 'shared/inventory.css').write_text('/* GENERATED from inventory.src.css by tools/build.py. Do not edit. */\n' + re.sub(r'tex\((\w+)\)', lambda m: url(TEX[m.group(1)]), css))
 
+import hashlib
+VER = hashlib.sha1(b''.join((D / 'shared' / f).read_bytes() for f in ('illus.js', 'illus.css', 'inventory.js', 'inventory.css', 'seed.js'))).hexdigest()[:8]   # cache-busting query so a stale copy is never served
+
 def build(v='app'):
     h = SRC
     def sub(old, new):
@@ -42,16 +45,20 @@ def build(v='app'):
     sub('<html lang="en" data-type="flight">', '<html lang="en" data-type="flight" class="inv-on">')
     sub('<head>', '<head>\n<base href="../../../">\n'
         f'<script src="design-iterations/arena-trip/shared/arena.js" data-concept="closet-final"></script>\n'
-        '<script src="design-iterations/closet-final/shared/seed.js"></script>')
+        '<script src="design-iterations/closet-final/shared/seed.js?v={VER}"></script>')
     sub('<link rel="stylesheet" href="burrow.css">',
-        '<link rel="stylesheet" href="burrow.css">\n<link rel="stylesheet" href="design-iterations/closet-final/shared/inventory.css">')
-    sub('<script>\nif(/iPhone|iPad|iPod/', '<script src="design-iterations/closet-final/shared/illus.js"></script>\n'
-        '<script src="design-iterations/closet-final/shared/inventory.js"></script>\n<script>\nif(/iPhone|iPad|iPod/')
+        '<link rel="stylesheet" href="burrow.css">\n<link rel="stylesheet" href="design-iterations/closet-final/shared/inventory.css?v={VER}">')
+    sub('<script>\nif(/iPhone|iPad|iPod/', '<script src="design-iterations/closet-final/shared/illus.js?v={VER}"></script>\n'
+        '<script src="design-iterations/closet-final/shared/inventory.js?v={VER}"></script>\n<script>\nif(/iPhone|iPad|iPod/')
     sub("if('serviceWorker' in navigator&&", "if(false&&")
     sub('\nrender();boot();\n', '\n' + HOOK + 'render();boot();\n')
     h = h.replace('<title>', '<title>Closet final · Open collection · ', 1)
+    h = h.replace('{VER}', VER)
     (D / v).mkdir(exist_ok=True)
     (D / v / 'index.html').write_text(h)
     print('built', v)
 
 build()
+
+import re as _re
+_l = D / 'live.html'; _l.write_text(_re.sub(r'(id="bld">)[0-9a-f]{8}', r'\g<1>' + VER, _l.read_text()))

@@ -2374,6 +2374,20 @@ html #tabs.tabs { padding: 8px 16px calc(12px + env(safe-area-inset-bottom)); ga
 html #tabs.tabs > button { min-height: 64px; border-radius: 18px; }
 /* Closet: the dresser is already full width (-16px margin, 12px padding), so the plinth and floor only reach back by the padding. Reaching 16px made the page 4px wider than the screen, which zoomed the viewport out and pushed the bottom bar below the screen edge. */
 html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-plinth, html.sw-on body[data-view=closet] #app .sw-closet.dr-board .dr-floor { margin-inline: -12px; }
-/* Trip: nothing pins under Pip. The trip card, weather card and the category tabs scroll as one stack and slide up behind the room, so the content simply disappears under Pip (no strip left sitting under him). */
-html body[data-view=trip] .sw-nav.iv-pin { position: relative; top: auto; z-index: auto; }
+/* Trip: the category strip pins directly under the condensed trip card (never higher than the trip details). */
+html body[data-view=trip] .sw-nav.iv-pin { position: sticky; top: calc(var(--v-rmin) + var(--v-safe-t) + 50px); z-index: 28; }
+/* Trip: condensed trip card. Once the full card has scrolled behind Pip, a slim copy (title row and meter) slides down from under him; scrolling back up hands over to the full card. The category tabs snap just below it. */
+html body .qbar { display: none; }
+html body[data-view=trip] .qbar { display: block; position: fixed; left: 0; right: 0; z-index: 29; top: calc(var(--v-rmax) - (var(--v-rmax) - var(--v-rmin)) * var(--v-k, 1) + var(--v-safe-t) - 14px); height: 66px; box-sizing: border-box; padding: 16px 16px 10px; background: var(--bw-teal-d); color: #fff; border-radius: 0 0 18px 18px; transform: translateY(-110%); opacity: 0; pointer-events: none; transition: transform var(--bw-t-ui) var(--bw-ease), opacity var(--bw-t-ui) var(--bw-ease); }
+html body.qpast[data-view=trip] .qbar { transform: none; opacity: 1; }
+html body .qbar-in { display: flex; align-items: center; gap: 10px; min-height: 40px; }
+html body .qbar .v-quest-top { flex: 1 1 auto; min-width: 0; gap: 10px; }
+html body .qbar .v-quest-top .v-seed { width: 32px; height: 32px; }
+html body .qbar .v-quest-top > span:last-child { min-width: 0; }
+html body .qbar .v-quest-top b { font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body .qbar .v-quest-top small { display: none; }
+html body .qbar .v-meter { flex: 0 0 96px; margin: 0; }
+@media (prefers-reduced-motion: reduce) { html body[data-view=trip] .qbar { transition: none; } }
+html:has(body[data-view=trip]) { scroll-snap-type: y proximity; }
+html body[data-view=trip] .sw-nav { scroll-snap-align: start; scroll-margin-top: calc(var(--v-rmin) + var(--v-safe-t) + 50px); }
 /* <<< final polish layer <<< */

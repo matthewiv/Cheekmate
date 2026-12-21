@@ -2431,11 +2431,24 @@ document.addEventListener('keydown', e => {
 let tabX = 0;
 document.addEventListener('scroll', e => { const t = e.target; if (t.classList && t.classList.contains('iv-tabs') && t.closest('.sw-nav')){ tabX = t.scrollLeft; edge(t); } }, true);
 function edge(t){ const w = t.parentNode; w.classList.toggle('at-l', t.scrollLeft < 4); w.classList.toggle('at-r', t.scrollLeft + t.clientWidth > t.scrollWidth - 4); }
+/* condensed trip card: a fixed copy of the trip card's title row and meter that slides in under Pip once the full card has scrolled behind him, and slides away again when it scrolls back into view */
+function qbar(){
+  let bar = document.getElementById('qbar'); const q = document.querySelector('.v-board .v-quest');
+  if (!q || document.body.dataset.view !== 'trip'){ if (bar) bar.remove(); return; }
+  if (!bar){ bar = document.createElement('div'); bar.id = 'qbar'; bar.className = 'qbar'; bar.setAttribute('aria-hidden', 'true'); document.body.append(bar); }
+  const top = q.querySelector('.v-quest-top'), m = q.querySelector('.v-meter'), sig = (top ? top.innerHTML : '') + (m ? m.innerHTML + m.getAttribute('aria-valuenow') : '');
+  if (bar._sig === sig) return; bar._sig = sig; bar.replaceChildren();
+  const wrap = document.createElement('div'); wrap.className = 'qbar-in';
+  if (top) wrap.append(top.cloneNode(true));
+  if (m){ const c = m.cloneNode(true); c.removeAttribute('role'); c.removeAttribute('aria-label'); const sp = c.querySelector('span'), mm = sp && /^(\d+ \/ \d+) in /.exec(sp.textContent); if (mm) sp.textContent = mm[1]; wrap.append(c); }
+  bar.append(wrap);
+}
 let pinTop = 60;
 function pinIsStuck(){ const p = document.querySelector('.sw-nav'); return !!p && p.classList.contains('stuck'); }
-function stuck(){ const q = document.querySelector('.v-board .v-quest'), rm = document.querySelector('.scenebar.v-room'); document.body.classList.toggle('qpast', !!(q && rm && q.getBoundingClientRect().bottom <= rm.getBoundingClientRect().bottom)); const p = document.querySelector('.sw-nav'); if (!p) return; const r = p.getBoundingClientRect(), sf = p.parentNode.getBoundingClientRect();
+function stuck(){ qbar(); if (window.__vsync) window.__vsync(); const q = document.querySelector('.v-board .v-quest'), rm = document.querySelector('.scenebar.v-room'); document.body.classList.toggle('qpast', !!(q && rm && q.getBoundingClientRect().bottom <= rm.getBoundingClientRect().bottom)); const p = document.querySelector('.sw-nav'); if (!p) return; const r = p.getBoundingClientRect(), sf = p.parentNode.getBoundingClientRect();
   p.classList.toggle('stuck', r.top <= pinTop + 0.5 && sf.top < pinTop - 1 && sf.bottom > pinTop + p.offsetHeight + 40); }
 let raf = 0; addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; stuck(); }); }, { passive: true });
+addEventListener('scrollend', stuck, { passive: true });
 function after(){
   const nav = document.querySelector('.sw-nav'); if (!nav) return;
   const hd = document.querySelector('header.top'); let ph = hd ? hd.getBoundingClientRect().height : 60;

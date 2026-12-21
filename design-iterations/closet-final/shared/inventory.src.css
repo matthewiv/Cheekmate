@@ -342,16 +342,16 @@ html.inv-on #pkd input.pkn{font:900 28px/1.15 var(--bw-head)}
 .iv-pin .iv-search:focus-within{box-shadow:inset 0 0 0 2.5px var(--bw-pick)}
 
 /* ---- icons: the app's flat single-colour glyphs, in each group's colour, no container ---- */
-.il.gl{fill:currentColor;overflow:visible;color:light-dark(color-mix(in srgb,var(--k,#4a6a6e) 80%,#10282b),color-mix(in srgb,var(--k,#9ccbd0) 52%,#fff))}
-.iv-art > .il.gl{width:62px;height:62px}
-.iv-dart .il.gl{width:96px;height:96px}
-.iv-addprev .iv-art > .il.gl{width:48px;height:48px}
-.iv-eart .gl{width:72px;height:72px;margin:8px auto 0;display:block}
+.il.gly{fill:currentColor;overflow:visible;color:light-dark(color-mix(in srgb,var(--k,#4a6a6e) 80%,#10282b),color-mix(in srgb,var(--k,#9ccbd0) 52%,#fff))}
+.iv-art > .il.gly{width:62px;height:62px}
+.iv-dart .il.gly{width:96px;height:96px}
+.iv-addprev .iv-art > .il.gly{width:48px;height:48px}
+.iv-eart .gly{width:72px;height:72px;margin:8px auto 0;display:block}
 .iv-tart{display:grid;place-items:center}
-.iv-tart .gl{width:30px;height:30px}
+.iv-tart .gly{width:30px;height:30px}
 .iv-kit .iv-kart,.iv-glist .iv-gart{display:grid;place-items:center}
-.iv-kit .iv-kart .gl{width:22px;height:22px}
-.iv-glist .iv-gart .gl{width:32px;height:32px}
-.il.gl{transition:translate .2s var(--bw-spring),scale .2s var(--bw-spring)}
-.iv-item:active .il.gl,.iv-cell2.opened .il.gl,.iv-cell2.on .il.gl{translate:0 -3px;scale:1.04}
-@media (hover:hover){.iv-item:hover .il.gl{translate:0 -2px}}
+.iv-kit .iv-kart .gly{width:22px;height:22px}
+.iv-glist .iv-gart .gly{width:32px;height:32px}
+.il.gly{transition:translate .2s var(--bw-spring),scale .2s var(--bw-spring)}
+.iv-item:active .il.gly,.iv-cell2.opened .il.gly,.iv-cell2.on .il.gly{translate:0 -3px;scale:1.04}
+@media (hover:hover){.iv-item:hover .il.gly{translate:0 -2px}}

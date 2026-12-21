@@ -32,7 +32,7 @@ const DRAWN = {
 /* ---------- icons: the app's own flat glyphs (sprite media/icons.svg, chosen by the app's iconFor) ----------
    GLYPHS=false switches to the drawn set in illus.js (kept for reference). Final icons from Higgsfield replace this one place. */
 const GLYPHS = true;
-const GL = id => `<svg class="il gl" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#m-${id}"/></svg>`;
+const GL = id => `<svg class="il gly" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#m-${id}"/></svg>`;
 const GLYPH = GLYPHS ? { all: GL('checkroom'), buy: GL('sell'), more: GL('more_horiz') } : DRAWN;
 const itemArt = (name, kit) => { if (!GLYPHS) return ILL.svg(name, kit); const id = A.iconFor(kit, name); return { svg: GL(id), fallback: id === A.iconFor(kit, '') }; };
 
@@ -359,6 +359,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
   </defs></svg>`;
   const add = () => document.body.appendChild(d); if (document.body) add(); else document.addEventListener('DOMContentLoaded', add); })();
 
+/* PREVIEW-BEGIN: commands from a parent page (live.html only; removed when integrated) */
 /* commands from a parent page (live.html drives A, B and C together). Only the frame's own parent is obeyed, and only these named commands. */
 function closeAll(){ st.add = false; st.groups = false; st.moveFor = null; st.sel = null; st.search = false; st.q = ''; A.setOpen(null);
   const d = document.getElementById('pkd'); if (d && d.open) d.close(); }
@@ -380,6 +381,7 @@ addEventListener('message', e => {
   rer();
 });
 
+/* PREVIEW-END */
 window.INV = {
   st,
   wrap(orig, api){ A = api; const f = function(){ return screen(); }; f.orig = orig; return f; },

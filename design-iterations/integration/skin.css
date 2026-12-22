@@ -2229,3 +2229,13 @@ html body #app .v-quest .ti-switch .ic { flex: none; width: 26px; height: 26px; 
 /* the floor of the cage comes up by what the top gained, so the cards under it get that room */
 :root { --v-rmax: 362px; }
 /* <<< clear top <<< */
+
+/* >>> onboarding cage (same placement as the Trip's: top rail 4px under the top edge, floor up 18px; remove this layer to revert) >>> */
+.v-onb { --rh: calc(var(--v-onb-room) - 18px + var(--v-safe-t)); }
+.v-onb.v-s-hello { --rh: calc(var(--v-hello-room) - 18px + var(--v-safe-t)); }
+html body #app .v-onb .v-room { height: var(--rh); }
+/* --iw is the artwork's width: tall enough for the rail to sit at the top, and never narrower than the screen */
+html body #app .v-onb .v-room :is(.v-scene, .v-scene-front) { --iw: max(100vw, calc((var(--rh) - var(--v-safe-t) - 4px) * 1.4109)); background-size: var(--iw) auto; background-position: 50% calc(var(--v-safe-t) + 4px - var(--iw) * .04125); }
+/* iOS takes the status strip's colour from something fixed at the top; without it, it blurs the page there. This strip is never seen (its colour is clipped to text it does not have) */
+body:is(.onbo, .wel)::before { content: ""; position: fixed; top: 0; left: 0; right: 0; height: 11px; z-index: 60; pointer-events: none; background-color: #f8faec; -webkit-background-clip: text; background-clip: text; }
+/* <<< onboarding cage <<< */

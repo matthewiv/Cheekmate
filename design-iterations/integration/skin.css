@@ -2246,3 +2246,13 @@ body:is(.onbo, .wel) #onbtop.sc { background-image: none; } /* scrolled: a plain
 /* the bunting hangs just below that strip */
 html body #app .v-onb .v-bunting { top: calc(16px + var(--v-safe-t)); }
 /* <<< onboarding cage <<< */
+
+/* >>> review back button (in the list's title band) >>> */
+html.sw-on .sw-nav .iv-cathead .sw-back { margin-left: auto; flex: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; gap: 4px; }
+html.sw-on .sw-nav .iv-cathead .sw-back .mi { width: 18px; height: 18px; position: static; }
+html.sw-on .sw-nav .iv-cathead .sw-back .ic { display: inline-flex; }
+html.sw-on .sw-nav .iv-cathead:has(.sw-back) .iv-catname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.sw-on .sw-nav .iv-cathead .sw-back + .pull-btn { margin-left: 0; }
+/* small phones: beside a long title with its count, the arrow alone */
+@media (max-width: 389px) { html.sw-on .sw-nav .iv-cathead:has(.iv-catn) .sw-back { width: 44px; padding: 0; justify-content: center; } html.sw-on .sw-nav .iv-cathead:has(.iv-catn) .sw-back .lbl { display: none; } }
+/* <<< review back button <<< */

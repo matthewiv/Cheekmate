@@ -2405,7 +2405,7 @@ function trip(rest, a){
       <span class="iv-tart">${GL(t.icon)}</span></button>`; };
   const nav = DZ.el(`<div class="iv-pin inv sw-nav"><div class="iv-tabs-wrap"><div class="iv-tabs"><div class="iv-tlist" role="tablist" aria-label="Packing lists">${tabs.map(tab).join('')}</div></div>
       <span class="iv-fade l" aria-hidden="true"></span><span class="iv-fade r" aria-hidden="true"></span></div>
-    <div class="iv-cathead" style="--k:${cur.col}"><h2 class="iv-catname" id="sw-cat-h">${esc(cur.label)}</h2>${cur.n ? `<span class="iv-catn">${cur.n}<span class="iv-vh"> ${/^(pack|get|last|kit:)/.test(cur.key) ? 'to go' : cur.n === 1 ? 'item' : 'items'}</span></span>` : ''}</div></div>`);
+    <div class="iv-cathead" style="--k:${cur.col}"><h2 class="iv-catname" id="sw-cat-h">${esc(cur.label)}</h2>${cur.n ? `<span class="iv-catn">${cur.n}<span class="iv-vh"> ${/^(pack|get|last|kit:)/.test(cur.key) ? 'to go' : cur.n === 1 ? 'item' : 'items'}</span></span>` : ''}${tabs.some(t => t.key === 'rv-items') ? '<button type="button" class="iv-txt sw-back" data-act="phase" data-v="pack" aria-label="Back to packing"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-arrow_back"/></svg></span><span class="lbl">Packing</span></button>' : ''}</div></div>`);
   const wrap = DZ.el(`<section class="sw-trip dr-board dr-v-d dr-craft" aria-label="Packing"><div class="iv-surface sw-surface" style="--kk:${cur.col}"></div></section>`);
   const surf = wrap.firstChild; surf.append(nav, panel);
   /* whatever the app rendered that is not a section (quick-turnaround note, install card) stays where it was, under the lists */
@@ -2418,6 +2418,8 @@ function trip(rest, a){
 }
 
 /* ---- events and after-render care (preview state only) ---- */
+/* Back to packing (Review): land on the main trip screen, on To pack with Pip showing */
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.sw-back')){ state.tab = null; if (window.PULL) PULL.top(); } }, true);
 document.addEventListener('click', e => {
   const b = e.target.closest && e.target.closest('[data-sw=tab]'); if (!b || !api) return;
   const y = scrollY, pinned = pinIsStuck(); state.tab = b.dataset.v; const de = document.documentElement; de.dataset.swfade = '1'; clearTimeout(de._swf); de._swf = setTimeout(() => delete de.dataset.swfade, 220); api.render();
@@ -2501,7 +2503,7 @@ window.SWAP = { trip, state };
     if (e.target.closest && e.target.closest('.pull-btn')) set(!pulled);
   }, true);
   /* tabs and title band: touch and mouse */
-  document.addEventListener('pointerdown', e => { if (e.isPrimary && e.button === 0 && e.target.closest && e.target.closest('.sw-still + .sw-trip .sw-nav') && !e.target.closest('.pull-btn')) begin(e.clientX, e.clientY); });
+  document.addEventListener('pointerdown', e => { if (e.isPrimary && e.button === 0 && e.target.closest && e.target.closest('.sw-still + .sw-trip .sw-nav') && !e.target.closest('.pull-btn, .sw-back')) begin(e.clientX, e.clientY); });
   document.addEventListener('pointermove', e => { if (drag && !drag.list) move(e.clientX, e.clientY); });
   document.addEventListener('pointerup', () => { if (drag && !drag.list) end(); });
   document.addEventListener('pointercancel', () => { if (drag && !drag.list) end(); });

@@ -2109,40 +2109,56 @@ html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .v-quest
 html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .v-quest-top small { display: block; font: 700 var(--v-t13)/1.3 var(--bw-body); color: rgb(255 255 255 / .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 1; }
 /* the bottom edge stays where the line sits (tucked 22px under the categories); the top goes to where the pulled-up categories stop, under the trip name and settings */
 html.ti-open body[data-view=trip] #app .v-board.sw-still .hero.v-quest { top: var(--pull-up); height: calc(var(--v-rmax) + var(--v-safe-t) + 76px - var(--pull-up)); }
-html body[data-view=trip] #app .v-quest .ti-scroll { position: absolute; left: 0; right: 0; top: 70px; bottom: 22px; display: flex; flex-direction: column; overflow: hidden; color: #fff; text-align: left; visibility: hidden; transition: visibility 0s .34s; }
-html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-quest .ti-scroll { visibility: visible; transition: none; }
-/* what is there spreads over the height, so a trip with less to say does not huddle at the top */
-html body #app .v-quest .ti-in { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px; padding: 0 16px 4px; }
+html body[data-view=trip] #app .v-quest .ti-scroll { position: absolute; left: 0; right: 0; top: 22px; bottom: 22px; display: flex; flex-direction: column; overflow: hidden; color: #fff; text-align: left; visibility: hidden; opacity: 0; transition: opacity .2s, visibility 0s .34s; }
+html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-quest .ti-scroll { visibility: visible; opacity: 1; transition: opacity .2s; }
+/* the trip line gives way to the card's own title while it is open */
+html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .hero.v-quest > :is(.v-quest-top, .v-meter) { visibility: hidden; }
+html.ti-open body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open { height: 112px; }
+html body #app .v-quest .ti-in { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 2px 16px 6px; }
 html body #app .v-quest .ti-in > * { flex: none; }
-html body #app .v-quest .ti-in .v-meter { display: block; width: 100%; height: 32px; min-width: 0; margin: 0; }
-html body #app .v-quest .ti-in .v-meter.v-none { display: none; }
-html body #app .v-quest .ti-in .v-meter span { line-height: 32px; font-size: var(--v-t16); }
-html body #app .v-quest .ti-in .v-meter .vm-rest { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-style: normal; }
-html body #app .v-quest .ti-pack { display: flex; list-style: none; margin: 0; padding: 5px 4px; text-align: center; background: rgb(255 255 255 / .09); border-radius: var(--v-r-m); }
-html body #app .v-quest .ti-pack li { flex: 1 1 0; min-width: 0; padding: 0 4px; }
-html body #app .v-quest .ti-pack span { display: block; font: 700 var(--v-t13)/1.3 var(--bw-body); color: rgb(255 255 255 / .76); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html body #app .v-quest .ti-pack b { display: block; font: 900 var(--v-t14)/1.35 var(--bw-head); color: #fff; white-space: nowrap; }
-html body #app .v-quest .ti-in .wxl { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 0; font: 800 var(--v-t16) var(--bw-head); color: #fff; opacity: 1; }
-html body #app .v-quest .ti-wx > .wxl:last-child { margin: 0; }
-html body #app .v-quest .ti-in .wxl .ic { width: 22px; height: 22px; color: #fff; }
+html body #app .v-quest :is(.ti-head, .ti-title p, .ti-title h2, .ti-fields, .ti-fields dt, .ti-fields dd, .ti-count p) { margin: 0; padding: 0; }
+html body #app .v-quest .ti-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+html body #app .v-quest .ti-title { min-width: 0; }
+html body #app .v-quest .ti-title p:not(.wxl) { font: 800 var(--v-t13)/1.3 var(--bw-head); letter-spacing: .09em; text-transform: uppercase; color: rgb(255 255 255 / .74); }
+html body #app .v-quest .ti-title h2 { font: 900 var(--v-t28)/1.15 var(--bw-head); letter-spacing: -.01em; text-align: left; color: #fff; background: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #app .v-quest .ti-title .wxl { display: flex; align-items: center; gap: 6px; margin: 2px 0 0; padding: 0; font: 700 var(--v-t14)/1.3 var(--bw-body); color: rgb(255 255 255 / .9); opacity: 1; }
+html body #app .v-quest .ti-title .wxl .ic { width: 18px; height: 18px; color: #fff; }
+/* share and edit sit above the drag handle so they can be tapped */
+html body #app .v-quest .ti-tools { position: relative; z-index: 2; display: flex; gap: 8px; flex: none; }
+html body #app .v-quest .ti-tools button { width: 44px; height: 44px; min-height: 0; margin: 0; padding: 0; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 50%; background: rgb(255 255 255 / .15); box-shadow: none; color: #fff; cursor: pointer; }
+html body #app .v-quest .ti-tools .ic { width: 22px; height: 22px; color: #fff; }
+html body #app .v-quest .ti-fields { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+html body #app .v-quest .ti-fields dt { font: 800 var(--v-t13)/1.3 var(--bw-head); letter-spacing: .07em; text-transform: uppercase; color: rgb(255 255 255 / .7); white-space: nowrap; }
+html body #app .v-quest .ti-fields dd { font: 900 var(--v-t18)/1.3 var(--bw-head); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #app .v-quest .ti-bar { height: 8px; border-radius: 99px; background: rgb(255 255 255 / .2); overflow: hidden; }
+html body #app .v-quest .ti-bar i { display: block; height: 100%; border-radius: 99px; background: var(--bw-gold); }
+html body #app .v-quest .ti-count { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin-top: 4px; }
+html body #app .v-quest .ti-count p { font: 700 var(--v-t16)/1.3 var(--bw-body); color: #fff; }
+html body #app .v-quest .ti-count p b { font-weight: 900; }
+html body #app .v-quest .ti-count .phase { display: flex; flex: none; gap: 2px; margin: 0; padding: 2px; border-radius: 13px; background: rgb(255 255 255 / .15); }
+html body #app .v-quest .ti-count .phase button { min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: 11px; background: none; box-shadow: none; color: #fff; font: 800 var(--v-t14) var(--bw-head); }
+html body #app .v-quest .ti-count .phase button[aria-pressed=true] { background: var(--bw-cream); color: var(--bw-cink); }
+html body #app .v-quest .ti-count > button { display: flex; align-items: center; gap: 6px; flex: none; min-height: 44px; margin: 0; padding: 0 12px; border: 0; border-radius: var(--v-r-s); background: var(--bw-gold); color: var(--bw-brown); font: 800 var(--v-t14) var(--bw-head); box-shadow: 0 3px 0 var(--bw-gold-d); }
+html body #app .v-quest .ti-count > button .ic { width: 18px; height: 18px; color: var(--bw-brown); }
+html body #app .v-quest .ti-in .awayb { display: flex; gap: 8px; margin: 0; }
+html body #app .v-quest .ti-in .awayb button { flex: 1 1 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: var(--bw-ctl-h); margin: 0; padding: 0 8px; border: 0; border-radius: 99px; background: var(--bw-tile); color: var(--bw-cink); opacity: 1; font: 800 var(--v-t14) var(--bw-head); white-space: nowrap; box-shadow: 0 3px 0 rgb(0 0 0 / .28); }
+html body #app .v-quest .ti-in .awayb .ic { width: 20px; height: 20px; color: var(--bw-cink); }
+/* weather picks: one row that slides sideways, Add all first */
 html body #app .v-quest .ti-in .wxp { margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; color: #fff; }
-html body #app .v-quest .ti-in .wxp > p { margin: 0 0 8px; color: #fff; font-size: var(--v-t14); }
-html body #app .v-quest .ti-in .wxl + .wxp > p { display: none; }
-html body #app .v-quest .ti-in .wxp .wxb { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
-html body #app .v-quest .ti-in .wxp .wxb button { min-height: 44px; white-space: nowrap; }
+html body #app .v-quest .ti-in .wxp > p { display: none; }
+html body #app .v-quest .ti-in .wxp .wxb { display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; margin: 0 -16px; padding: 0 16px 4px; scrollbar-width: none; }
+html body #app .v-quest .ti-in .wxp .wxb::-webkit-scrollbar { display: none; }
+html body #app .v-quest .ti-in .wxp .wxb button { flex: none; min-height: 44px; white-space: nowrap; }
+html body #app .v-quest .ti-in .wxp .wxb button[data-v="*"] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
 html body #app .v-quest .ti-in .wxp .wxb button:not([data-v="*"]):not([data-act=wxno]) { background: var(--bw-tile); color: var(--bw-cink); box-shadow: 0 3px 0 rgb(0 0 0 / .28); }
 html body #app .v-quest .ti-in .wxp .wxb button:not([data-v="*"]):not([data-act=wxno]) .ic { color: var(--bw-cink); }
-html body #app .v-quest .ti-in .wxp .wxb button[data-v="*"] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
 html body #app .v-quest .ti-in .wxp.wxp.wxp .wxb button[data-act=wxno] { background: none; border: 0; box-shadow: none; color: #fff; }
-/* reminder and Heading out sit clear of the bottom edge */
+/* reminder and Heading out stay at the bottom, clear of the edge */
 html body #app .v-quest .ti-acts { flex: none; display: flex; align-items: stretch; gap: 8px; margin: 0 16px 20px; }
-html body #app .v-quest .ti-acts:empty { display: none; }
+html body #app .v-quest .ti-acts:empty { margin-bottom: 14px; }
 html body #app .v-quest .ti-acts > * { flex: 1 1 0; min-width: 0; }
-html body #app .v-quest .ti-acts .stubrow { display: flex; align-items: center; margin: 0; padding: 0; border: 0; }
-html body #app .v-quest .ti-acts .stubrow::before, html body #app .v-quest .ti-acts .stubrow::after { content: none; }
-html body #app .v-quest .ti-acts .stubrow > * { flex: 1; }
-html body #app .v-quest .ti-acts .stubrow button { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: var(--bw-ctl-h); margin: 0; padding: 4px 8px; border: 0; border-radius: var(--v-r-s); background: rgb(255 255 255 / .14); color: #fff; font: 800 var(--v-t14)/1.15 var(--bw-head); white-space: normal; text-align: center; box-shadow: 0 3px 0 rgb(0 0 0 / .25); }
-html body #app .v-quest .ti-acts .stubrow .ic { flex: none; width: 20px; height: 20px; color: #fff; }
+html body #app .v-quest .ti-acts button.remind { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--bw-ctl-h); margin: 0; padding: 4px 8px; border: 0; border-radius: var(--v-r-s); background: rgb(255 255 255 / .14); color: #fff; font: 800 var(--v-t14)/1.15 var(--bw-head); white-space: normal; text-align: center; box-shadow: 0 3px 0 rgb(0 0 0 / .25); }
+html body #app .v-quest .ti-acts button.remind .ic { flex: none; width: 20px; height: 20px; color: #fff; }
 html body #app .v-quest .ti-acts .remind.on { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 var(--v-t13)/1.25 var(--bw-body); color: #fff; }
 html body #app .v-quest .ti-leave { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; min-height: var(--bw-ctl-h); }
 @media (prefers-reduced-motion: reduce) { html body[data-view=trip] #app .v-board.sw-still .hero.v-quest { transition: none; } }

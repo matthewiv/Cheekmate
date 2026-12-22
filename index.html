@@ -3957,7 +3957,7 @@ function ckItems(t){const today=ymd(new Date());
   return L.map(n=>({id:n,name:n,kit:ckMode==='day'?'Other':'Other',done:st.includes(n)}))}
 function openCk(mode,who,from){const t=cur();if(!t)return;ckMode=mode;ckWho=who||null;ckOpener=from||document.activeElement;drawCk(true);ck.hidden=false;document.body.classList.add('ckon');$('header').inert=true;$('main').inert=true;$('#tabs').inert=true;setTimeout(()=>{const h=ck.querySelector('h2');if(h){h.tabIndex=-1;h.focus()}},30)}
 function closeCk(){const m=ckMode,w=ckWho;ck.hidden=true;ck.innerHTML='';document.body.classList.remove('ckon');$('header').inert=false;$('main').inert=false;$('#tabs').inert=false;ckMode=null;render();
-  const back=m==='kid'?$(`#app [data-act=kidmode][data-v="${CSS.escape(w||'')}"]`):$(`#app [data-act=${m==='day'?'ckday':'cksweep'}]`);(back||(ckOpener&&document.contains(ckOpener)?ckOpener:$('#app h1'))).focus({preventScroll:true})}
+  const back=m==='kid'?$(`#app [data-act=kidmode][data-v="${CSS.escape(w||'')}"]`):$(`#app [data-act=${m==='day'?'ckday':'cksweep'}]`);(back&&back.closest('.ti-scroll')?$('#app .sw-open'):back||(ckOpener&&document.contains(ckOpener)?ckOpener:$('#app h1'))).focus({preventScroll:true})}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!ck.hidden){e.preventDefault();closeCk()}});
 function drawCk(first){const t=cur();if(!t||!ckMode)return;const it=ckItems(t),k=it.filter(x=>x.done).length,n=it.length,all=n&&k===n,c=n?k/n:0;
   const who=ckMode==='kid'?pName(t,ckWho):'';const title=ckMode==='kid'?`${esc(who)}’s list`:ckMode==='day'?'Day bag':'Checkout sweep';
@@ -4145,23 +4145,26 @@ const DZ={
 function tripInfo(P, card){
   const t = P.t, ty = t.type || 'flight', day = ty === 'day', d = daysTo(t.start), over = d + (+t.nights || 0) < 0;
   const when = d > 1 ? 'In ' + d + ' days' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today' : over ? 'Back home' : 'Away';
-  const from = TRIP_TYPES[ty] && TRIP_TYPES[ty].fromWord && (t.from || S.prefs.home);
+  /* the open card: destination and weather, departs / nights / setting off, the bar and count, then the stage's own controls, with Heading out at the bottom */
   const items = t.items.filter(i => !i.last && i.stage !== 'get');   /* the same count as the trip line */
-  const count = l => l.filter(i => i.stage === 'packed').length + ' of ' + l.length;
-  const ps = people(t), shared = items.filter(i => !i.who);
-  /* the total is on the trip line already, so this row is who has packed what */
-  const rows = ps.length > 1 ? [...ps.map(p => [p.name, items.filter(i => i.who === p.id)]), ...(shared.length ? [['Shared', shared]] : [])].filter(r => r[1].length) : [];
-  /* the open card reads like the earlier full trip card: two-line title, the cheeks bar, who has packed what, then the weather */
-  const small = P.q.querySelector('.v-quest-top small');
-  if (small) small.textContent = [d === 0 || d === 1 ? (day ? fmt(t.start) : fmtRange(t.start, tripEnd(t))) : when, day ? 'Day trip' : (+t.nights || 0) + (+t.nights === 1 ? ' night' : ' nights'), from ? TRIP_TYPES[ty].fromWord + from : tOf(t).n].join(' · ');
+  const n = items.length, k = items.filter(i => i.stage === 'packed').length, unused = t.phase === 'review' ? t.items.filter(i => i.verdict === 'no').length : 0;
+  const fields = [[day ? 'Date' : 'Departs', fmt(t.start)], day ? ['Packs', (t.packs || []).length || 'None'] : ['Nights', +t.nights || 0], [over ? 'Ended' : TRIP_TYPES[ty].go, over ? fmt(tripEnd(t)) : when]];
+  const act = (a, icon, label) => `<button type="button" data-act="${a}" aria-label="${label}">${DZ.icon(icon, '')}</button>`;
   const box = DZ.el(`<div class="ti-scroll"><div class="ti-in">
-    ${rows.length ? `<ul class="ti-pack">${rows.map(([n, l]) => `<li><span>${esc(n)}</span><b>${count(l)}</b></li>`).join('')}</ul>` : ''}
+    <div class="ti-head"><div class="ti-title"><p>${day ? 'Day trip to' : 'Trip to'}</p><h2>${esc(t.name)}</h2></div><div class="ti-tools">${act('share', 'ios_share', 'Share packing list')}${act('edit', 'edit', 'Edit trip')}</div></div>
+    <dl class="ti-fields">${fields.map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
+    <div class="ti-prog"><div class="ti-bar" role="progressbar" aria-label="Packed" aria-valuenow="${k}" aria-valuemin="0" aria-valuemax="${n}"><i style="width:${n ? Math.round(k / n * 100) : 0}%"></i></div>
+      <div class="ti-count"><p>${unused ? `<b>${unused}</b> unused` : n ? `<b>${k} of ${n}</b> items packed` : 'Nothing on the list yet'}</p></div></div>
   </div><div class="ti-acts"></div></div>`);
   const inner = box.firstElementChild, acts = box.lastElementChild;
-  const meter = P.q.querySelector('.v-meter'); if (meter) inner.prepend(meter.cloneNode(true));
-  const wx = P.q.querySelector('.wxl');
-  if (wx || P.wxp){ const w = document.createElement('div'); w.className = 'ti-wx'; if (wx) w.append(wx); if (P.wxp) w.append(P.wxp); inner.append(w); }
-  if (card){ const ppl = card.querySelector('.ppl'); if (ppl) ppl.remove(); if (card.textContent.trim()) acts.append(card); else card.remove(); }
+  const wx = P.q.querySelector('.wxl'); if (wx) inner.querySelector('.ti-title').append(wx);
+  if (card){
+    card.querySelector('.ppl')?.remove();
+    const stage = card.querySelector('.phase') || card.querySelector('[data-act=phase]'); if (stage) inner.querySelector('.ti-count').append(stage);
+    const away = card.querySelector('.awayb'); if (away) inner.append(away);
+  }
+  if (P.wxp){ const all = P.wxp.querySelector('.wxb [data-v="*"]'); if (all) all.parentNode.prepend(all); inner.append(P.wxp); }   /* Add all first: the picks slide sideways */
+  if (card){ const rem = card.querySelector('.remind'); if (rem) acts.append(rem); card.remove(); }
   if (P.vleave){ P.vleave.className = 'pri ti-leave'; acts.append(P.vleave); }
   return box;
 }
@@ -4185,7 +4188,7 @@ window.TRIPPANEL = TRIPPANEL;
   document.addEventListener('click', e => {
     const t = e.target.closest ? e.target : null; if (!t) return;
     if (t.closest('[data-act=tripinfo]')){ if (!swiped) TRIPPANEL.set(!TRIPPANEL.on()); swiped = false; return; }
-    if (TRIPPANEL.on() && t.closest('[data-act=leave],button[data-view],#tpick')) TRIPPANEL.set(false);
+    if (TRIPPANEL.on() && t.closest('[data-act=leave],[data-act=ckday],[data-act=cksweep],button[data-view],#tpick')) TRIPPANEL.set(false);
   }, true);
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && TRIPPANEL.on() && !document.querySelector('dialog[open]')){ TRIPPANEL.set(false); const b = document.querySelector('#app .sw-open'); if (b) b.focus(); } });
   document.addEventListener('scroll', e => { const w = e.target; if (w && w.classList && w.classList.contains('ti-in')) TRIPPANEL.y = w.scrollTop; }, true);
@@ -4284,13 +4287,10 @@ const dresserTrip = orig => function(){ const h = orig(); return DZ.dom(h, R => 
       B.after(sw); B.classList.add('sw-still');
       /* under the cage only the trip line and the tabs stand still; everything else the card carried scrolls below the list */
       const more = document.createElement('div'); more.className = 'sw-more';
-      /* the weather line and reminder keep the card's styling by travelling in a card-classed wrapper */
-      /* the trip-stage controls (Packing / Review) stay under the list; the weather, reminder and Heading out go to the trip details pop-up */
-      const card = P.q.querySelector('.stubrow'), stage = card && card.querySelector('[data-act=phase]');
-      let qm = null; if (stage){ qm = document.createElement('div'); qm.className = 'hero v-quest sw-quest-more'; qm.append(card); }
-      [P.pf, sw.querySelector(':scope > .sw-rest:first-child'), qm].forEach(n => { if (n) more.append(n); });
+      /* the card's own controls (stage, Day bag, sweep, weather, reminder, Heading out) go into the card that grows */
+      [P.pf, sw.querySelector(':scope > .sw-rest:first-child')].forEach(n => { if (n) more.append(n); });
       sw.querySelector('.sw-surface').append(more);
-      const info = tripInfo(P, stage ? null : card);
+      const info = tripInfo(P, P.q.querySelector('.stubrow'));
       P.q.insertAdjacentHTML('beforeend', '<button type="button" class="sw-open" data-act="tripinfo" aria-expanded="false" aria-label="Trip details for ' + esc(P.t.name) + '"></button>');
       P.q.append(info);
     } else B.append(rest);

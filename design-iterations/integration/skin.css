@@ -2207,3 +2207,25 @@ html body[data-view=trip] header.top { top: calc(8px + env(safe-area-inset-top, 
 html body:is([data-view=closet], [data-view=history]) header.top { padding-top: max(14px, calc(env(safe-area-inset-top, 0px) + var(--v-top-gap))); }
 html body[data-view=trip] #app #pip-say.v-bubble { top: calc(64px + var(--v-safe-t) + var(--v-top-gap)); }
 /* <<< clear of the status bar <<< */
+
+/* >>> clear top (approved: no top buttons, raised cage, cards stop level with the cage top; remove this layer and the code noted in CLAUDE.md to revert) >>> */
+html body #tpick { display: none; }
+html body[data-view=trip] header.top { display: none; }
+/* Closet and Past trips: nothing at the top until the page title has scrolled away */
+html body:is([data-view=closet], [data-view=history]) header.top { position: fixed; top: 0; left: 0; right: 0; visibility: hidden; }
+html body:is([data-view=closet], [data-view=history]) header.top.titled { visibility: visible; }
+html body:is([data-view=closet], [data-view=history]) main.band { padding-top: calc(env(safe-area-inset-top, 0px) + 14px); }
+/* the cage: its top rail sits 4px under the top edge, and the whole artwork fits down to the floor */
+html body[data-view=trip] #app .scenebar.v-room { background-color: #f8faec; }
+html body[data-view=trip] #app .scenebar.v-room .art, html body[data-view=trip] #app .scenebar.v-room .art.wp { --aw: max(100vw, calc((var(--v-rmax) - 4px) / .945 * 1.3333)); top: calc(var(--v-safe-t) + 4px - var(--aw) * .04125); }
+/* the open trip card and the pulled-up list stop level with the cage top */
+:root { --pull-up: calc(var(--v-safe-t) + 5px); }
+/* the trip name is the trip switcher */
+html body #app .v-quest .ti-title h2 { overflow: visible; }
+html body #app .v-quest .ti-switch { position: relative; z-index: 2; display: flex; align-items: center; gap: 4px; max-width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; font: inherit; letter-spacing: inherit; color: inherit; cursor: pointer; }
+html body #app .v-quest .ti-switch::after { content: ""; position: absolute; inset: -6px 0; }
+html body #app .v-quest .ti-switch > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html body #app .v-quest .ti-switch .ic { flex: none; width: 26px; height: 26px; color: #fff; }
+/* the floor of the cage comes up by what the top gained, so the cards under it get that room */
+:root { --v-rmax: 362px; }
+/* <<< clear top <<< */

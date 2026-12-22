@@ -11,7 +11,6 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pipsqueak">
 <style>
 @font-face{font-family:'Fraunces';src:url(media/fraunces.woff2) format('woff2');font-weight:100 900;font-display:swap}
@@ -1679,7 +1678,6 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 <header class="top band">
   <div class="wrap">
     <div class="brand"><span class="bmark"></span><span>Pipsqueak</span></div>
-    <button class="round" id="appr-btn" aria-label="Settings"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-settings"/></svg></span></button>
     <span class="ctitle" id="ctitle" aria-hidden="true"></span>
     <button class="tpick" id="tpick" data-act="trips" aria-haspopup="dialog" aria-expanded="false" hidden><span class="tp-dot" aria-hidden="true"></span><svg class="tp-ham" viewBox="8 14 104 92" aria-hidden="true"></svg><span class="tp-n"></span><span class="tp-c" aria-hidden="true"></span><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-expand_more"/></svg></span></button>
     <button class="round" id="new-btn" data-act="new" aria-label="New trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span></button>
@@ -1694,6 +1692,7 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
   <button id="tab-trip" data-view="trip"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-luggage"/></svg></span><span>Trip</span></button>
   <button id="tab-closet" data-view="closet"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-apparel"/></svg></span><span>Closet</span></button>
   <button id="tab-history" data-view="history"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Past trips</span></button>
+  <button id="set-tab" type="button" aria-haspopup="dialog"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-settings"/></svg></span><span>Settings</span></button>
   <span class="tpip" aria-hidden="true"><span class="tpw"><img src="media/face.webp" alt="" width="80" height="41"></span><img class="tpaw l" src="media/paw.webp" alt=""><img class="tpaw r" src="media/paw.webp" alt=""></span>
 </nav>
 
@@ -3835,7 +3834,7 @@ function applyTheme(){themeBar();if(themePref==='auto'){if(origTheme)root.datase
 addEventListener('keydown',()=>{window.__kbd=true},true);addEventListener('pointerdown',()=>{window.__kbd=false},true);
 $('#tripsd').addEventListener('click',e=>{if(e.target.id==='tripsd'||e.target.closest('.tl-new'))$('#tripsd').close()});$('#tripsd').addEventListener('close',()=>$('#tpick').setAttribute('aria-expanded','false'));
 const appr=$('#appr');
-$('#appr-btn').addEventListener('click',()=>openSettings());
+$('#set-tab').addEventListener('click',()=>openSettings());
 const syncModes=()=>document.querySelectorAll('#s-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===themePref));
 const syncSnd=()=>document.querySelectorAll('#s-sound [data-snd]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.snd==='on')===sndOn));syncSnd();
 let tiltOn=false;try{tiltOn=localStorage.getItem('pw:tilt')==='on'}catch(x){}
@@ -3850,7 +3849,7 @@ document.addEventListener('click',e=>{const g=e.target.closest('.hero svg.ham .s
 $('#s-modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setTheme(b.dataset.mode);syncModes()});
 $('#appr-done').addEventListener('click',()=>appr.close());
 appr.addEventListener('click',e=>{if(e.target===appr)appr.close()});
-appr.addEventListener('close',()=>$('#appr-btn').focus());
+appr.addEventListener('close',()=>$('#set-tab').focus());
 $('#modes').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;setTheme(b.dataset.mode)});
 const themeObs=new MutationObserver(()=>{if(themePref!=='auto'&&(root.dataset.theme!==themePref||root.style.colorScheme!==themePref))applyTheme()});themeObs.observe(root,{attributes:true,attributeFilter:['data-theme','style','class']});
 /* also keep the choice with the rest of the app's data, so it survives where browser storage doesn't */
@@ -3911,7 +3910,7 @@ function shareTrip(t){const ps=people(t),nm=t.name,lines=[`${nm} · ${fmt(t.star
   (navigator.clipboard?navigator.clipboard.writeText(text):Promise.reject()).then(()=>toast('List copied'),()=>toast('Couldn’t copy the list'))}
 /* compact title in the top bar once the big title scrolls away */
 (()=>{const hd=$('header.top'),ct=$('#ctitle');let q=0;
-  const upd=()=>{q=0;const y=scrollY,big=$('#app .thead h1')||$('#app .hero .plank'),hb=hd.offsetHeight;
+  const upd=()=>{q=0;const y=scrollY,big=$('#app .thead h1')||$('#app .hero .plank'),cs=getComputedStyle(hd),hb=cs.position==='fixed'?parseFloat(cs.paddingTop)||0:hd.offsetHeight;   /* the floating title bar waits until the big title has left the screen */
     hd.classList.toggle('stuck',y>4);
     const show=!!big&&big.getBoundingClientRect().bottom<hb+2&&lv.hidden;
     if(show&&ct.textContent!==big.textContent)ct.textContent=big.textContent;hd.classList.toggle('titled',show)};
@@ -4020,8 +4019,8 @@ function ctxMenu(r){hideToast();{const rr=r.getBoundingClientRect();const hd=doc
   if(below)m.style.top=(rect.bottom+10)+'px';else{m.classList.add('up');m.style.top=Math.max(16,rect.top-10-mh)+'px'}
   $('header').inert=true;$('main').inert=true;m.querySelector('button').focus({preventScroll:true})}
 function closeCtx(){if(ctx.hidden)return;const wasApm=!!ctx.querySelector('.apm'),k=ctxRow;ctx.hidden=true;ctx.innerHTML='';$('header').inert=false;$('main').inert=false;
-  const f=wasApm?$('#appr-btn'):k&&(document.querySelector(rowSel(k)+' .more')||document.querySelector(rowSel(k)+' .main'));if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
-ctx.addEventListener('click',e=>{if(e.target.closest('button[data-set]')){closeCtx();openSettings();return}const mb=e.target.closest('button[data-mode]');if(mb){setTheme(mb.dataset.mode);closeCtx();$('#appr-btn').focus({preventScroll:true});return}
+  const f=wasApm?$('#set-tab'):k&&(document.querySelector(rowSel(k)+' .more')||document.querySelector(rowSel(k)+' .main'));if(f&&document.activeElement===document.body)f.focus({preventScroll:true})}
+ctx.addEventListener('click',e=>{if(e.target.closest('button[data-set]')){closeCtx();openSettings();return}const mb=e.target.closest('button[data-mode]');if(mb){setTheme(mb.dataset.mode);closeCtx();$('#set-tab').focus({preventScroll:true});return}
   const b=e.target.closest('button[data-n]');const k=ctxRow;if(!b){closeCtx();return}closeCtx();if(!k)return;
   const key=k.id||k.cid;openId=key;render();if(b.dataset.n==='more')return;
   const nr=document.querySelector(rowSel(k)),opts=nr?[...nr.querySelectorAll('.opts button')].filter(x=>!x.closest('.stepper')):[],tb=opts[+b.dataset.n];
@@ -4151,7 +4150,7 @@ function tripInfo(P, card){
   const fields = [[day ? 'Date' : 'Departs', fmt(t.start)], day ? ['Packs', (t.packs || []).length || 'None'] : ['Nights', +t.nights || 0], [over ? 'Ended' : TRIP_TYPES[ty].go, over ? fmt(tripEnd(t)) : when]];
   const act = (a, icon, label) => `<button type="button" data-act="${a}" aria-label="${label}">${DZ.icon(icon, '')}</button>`;
   const box = DZ.el(`<div class="ti-scroll"><div class="ti-in">
-    <div class="ti-head"><div class="ti-title"><p>${day ? 'Day trip to' : 'Trip to'}</p><h2>${esc(t.name)}</h2></div><div class="ti-tools">${act('share', 'ios_share', 'Share packing list')}${act('edit', 'edit', 'Edit trip')}</div></div>
+    <div class="ti-head"><div class="ti-title"><p>${day ? 'Day trip to' : 'Trip to'}</p><h2><button type="button" class="ti-switch" data-act="trips" aria-haspopup="dialog" aria-label="${esc(t.name)}, switch trip or start a new one"><span>${esc(t.name)}</span>${DZ.icon('expand_more', '')}</button></h2></div><div class="ti-tools">${act('share', 'ios_share', 'Share packing list')}${act('edit', 'edit', 'Edit trip')}</div></div>
     <dl class="ti-fields">${fields.map(([l, v]) => `<div><dt>${esc(l)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     <div class="ti-prog"><div class="ti-bar" role="progressbar" aria-label="Packed" aria-valuenow="${k}" aria-valuemin="0" aria-valuemax="${n}"><i style="width:${n ? Math.round(k / n * 100) : 0}%"></i></div>
       <div class="ti-count"><p>${unused ? `<b>${unused}</b> unused` : n ? `<b>${k} of ${n}</b> items packed` : 'Nothing on the list yet'}</p></div></div>

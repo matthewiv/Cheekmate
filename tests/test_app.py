@@ -204,7 +204,9 @@ async def edge_cases(b):
     check(await pg.evaluate("document.documentElement.dataset.theme") == 'light', 'a phone in dark mode still opens Pipsqueak in light mode')
     # a trip that starts the day another ends is not an overlap
     pg = await page(b, seeded(start=3, nights=4))
-    await pg.click('#tpick')
+    await pg.click('.sw-open')
+    await pg.wait_for_timeout(500)
+    await pg.click('.ti-switch')
     await pg.click('.tl-new[data-act=new]')
     await pg.wait_for_timeout(300)
     await pg.fill('#f-start', day(7))
@@ -230,7 +232,9 @@ async def data_safety(b):
     # a trip that can't be saved keeps the banner up, and is never listed as saved
     pg = await page(b, seeded())
     await pg.evaluate("()=>{const o=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(/^pw:trip_/.test(k)&&k!=='pw:trip_t1')throw new Error('full');return o.call(this,k,v)}}")
-    await pg.click('#tpick')
+    await pg.click('.sw-open')
+    await pg.wait_for_timeout(500)
+    await pg.click('.ti-switch')
     await pg.click('.tl-new[data-act=new]')
     await pg.wait_for_timeout(300)
     await pg.fill('#f-name', 'Denver')
@@ -255,7 +259,9 @@ async def data_safety(b):
     check('Chicago' in await pg.inner_text('#app'), 'trips are found even if the key list is lost')
     # editing: adding a baby adds baby things; camping adds outdoor gear; names can't repeat
     pg = await page(b, seeded())
-    await pg.click('#tpick')
+    await pg.click('.sw-open')
+    await pg.wait_for_timeout(500)
+    await pg.click('.ti-switch')
     await pg.click('#tripsd [data-act=edit]')
     await pg.wait_for_timeout(300)
     await pg.fill('#f-pname', 'Matt')
@@ -271,7 +277,9 @@ async def data_safety(b):
     check('Tent' in txt or 'Sleeping bag' in txt, 'switching to camping adds outdoor gear')
     # day trips are built from day packs
     pg = await page(b, seeded())
-    await pg.click('#tpick')
+    await pg.click('.sw-open')
+    await pg.wait_for_timeout(500)
+    await pg.click('.ti-switch')
     await pg.click('.tl-new[data-act=new]')
     await pg.wait_for_timeout(300)
     check(await pg.locator('#f-type [data-type=park]').count() == 0, 'theme park is no longer a trip type')

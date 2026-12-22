@@ -2094,41 +2094,48 @@ html body[data-view=trip] #app .v-board.sw-still + .sw-trip { bottom: calc(var(-
 /* <<< tab bar height and iOS Home Screen bottom gap <<< */
 
 /* >>> trip line panel (grows straight up from where it sits, dark green throughout; remove with the code of the same name in index.html) >>> */
-html body[data-view=trip] #app .v-board.sw-still { transition: z-index 0s .34s, background-color 0s .34s; }
-html body[data-view=trip] #app .v-board.sw-still .hero.v-quest { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; grid-template-rows: 32px; align-content: start; align-items: center; padding: 0 16px; overflow: hidden; transition: top .34s cubic-bezier(.32, .72, 0, 1), height .34s cubic-bezier(.32, .72, 0, 1), padding .34s cubic-bezier(.32, .72, 0, 1), border-radius .34s, z-index 0s .34s; }
-html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open { position: absolute; z-index: 1; inset: 0 0 auto; height: 54px; width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: pointer; touch-action: none; }
+/* the card starts 22px higher than the line did and covers the cage's rounded cap, so it can carry its own grab line like the card below it */
+html body[data-view=trip] #app .v-board.sw-still { z-index: 31; background: transparent; }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: 32px; align-content: start; align-items: center; z-index: 31; top: calc(var(--v-rmax) + var(--v-safe-t) - 22px); height: 98px; padding: 22px 16px 0; border-radius: 22px 22px 0 0; overflow: hidden; transition: top .34s cubic-bezier(.32, .72, 0, 1), height .34s cubic-bezier(.32, .72, 0, 1), grid-template-rows .34s; }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest::before { content: ""; position: absolute; top: 8px; left: 50%; translate: -50% 0; width: 36px; height: 4px; border-radius: 2px; background: rgb(255 255 255 / .4); }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open { position: absolute; z-index: 1; inset: 0 0 auto; height: 76px; width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: pointer; touch-action: none; }
 html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open:active { background: rgb(255 255 255 / .08); }
 html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
-html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-chev { width: 22px; height: 22px; margin: 0 -6px 0 -4px; color: #fff; rotate: -90deg; transition: rotate .2s; }
-html.ti-open body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-chev { rotate: 90deg; }
-html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still { z-index: 31; background: transparent; transition: none; }
-html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .hero.v-quest { z-index: 31; padding-top: 11px; border-radius: 22px 22px 0 0; box-shadow: 0 -6px 20px rgb(0 0 0 / .22); }
+html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .hero.v-quest { grid-template-columns: minmax(0, 1fr); grid-template-rows: 40px; box-shadow: 0 -6px 20px rgb(0 0 0 / .22); }
 html.ti-drag body[data-view=trip] #app .v-board.sw-still .hero.v-quest { transition: none; }
+html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .hero.v-quest > .v-meter { display: none; }
+html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .v-quest-top .v-seed { width: 40px; height: 40px; }
+html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .v-quest-top b { display: block; font-size: var(--v-t18); line-height: 1.2; }
+html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-board.sw-still .v-quest-top small { display: block; font: 700 var(--v-t13)/1.3 var(--bw-body); color: rgb(255 255 255 / .8); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 1; }
 /* the bottom edge stays where the line sits (tucked 22px under the categories); the top goes to where the pulled-up categories stop, under the trip name and settings */
-html.ti-open body[data-view=trip] #app .v-board.sw-still .hero.v-quest { top: var(--pull-up); height: calc(var(--v-rmax) + var(--v-safe-t) + 75px - var(--pull-up)); }
-html body[data-view=trip] #app .v-quest .ti-scroll { position: absolute; left: 0; right: 0; top: 54px; bottom: 22px; display: flex; flex-direction: column; overflow: hidden; color: #fff; text-align: left; visibility: hidden; transition: visibility 0s .34s; }
+html.ti-open body[data-view=trip] #app .v-board.sw-still .hero.v-quest { top: var(--pull-up); height: calc(var(--v-rmax) + var(--v-safe-t) + 76px - var(--pull-up)); }
+html body[data-view=trip] #app .v-quest .ti-scroll { position: absolute; left: 0; right: 0; top: 70px; bottom: 22px; display: flex; flex-direction: column; overflow: hidden; color: #fff; text-align: left; visibility: hidden; transition: visibility 0s .34s; }
 html:is(.ti-open, .ti-drag) body[data-view=trip] #app .v-quest .ti-scroll { visibility: visible; transition: none; }
-html body #app .v-quest .ti-in { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 6px; padding: 2px 16px 4px; }
+/* what is there spreads over the height, so a trip with less to say does not huddle at the top */
+html body #app .v-quest .ti-in { flex: 1 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px; padding: 0 16px 4px; }
 html body #app .v-quest .ti-in > * { flex: none; }
-html body #app .v-quest :is(.ti-facts, .ti-pack, .ti-facts dd, .ti-facts dt) { margin: 0; padding: 0; }
-html body #app .v-quest :is(.ti-facts, .ti-pack, .ti-wx) { background: rgb(255 255 255 / .09); border-radius: var(--v-r-m); }
-html body #app .v-quest :is(.ti-facts, .ti-pack) { display: flex; list-style: none; padding: 5px 4px; text-align: center; }
-html body #app .v-quest :is(.ti-facts > div, .ti-pack li) { flex: 1 1 0; min-width: 0; padding: 0 4px; }
-html body #app .v-quest :is(.ti-facts dt, .ti-pack span) { display: block; font: 700 var(--v-t13)/1.3 var(--bw-body); color: rgb(255 255 255 / .76); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html body #app .v-quest :is(.ti-facts dd, .ti-pack b) { display: block; font: 900 var(--v-t14)/1.35 var(--bw-head); color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-html body #app .v-quest .ti-wx { padding: 8px 12px 10px; }
-html body #app .v-quest .ti-in .wxl { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0; font: 800 var(--v-t14) var(--bw-head); color: #fff; opacity: 1; }
-html body #app .v-quest .ti-in .wxl .ic { width: 20px; height: 20px; color: #fff; }
+html body #app .v-quest .ti-in .v-meter { display: block; width: 100%; height: 32px; min-width: 0; margin: 0; }
+html body #app .v-quest .ti-in .v-meter.v-none { display: none; }
+html body #app .v-quest .ti-in .v-meter span { line-height: 32px; font-size: var(--v-t16); }
+html body #app .v-quest .ti-in .v-meter .vm-rest { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-style: normal; }
+html body #app .v-quest .ti-pack { display: flex; list-style: none; margin: 0; padding: 5px 4px; text-align: center; background: rgb(255 255 255 / .09); border-radius: var(--v-r-m); }
+html body #app .v-quest .ti-pack li { flex: 1 1 0; min-width: 0; padding: 0 4px; }
+html body #app .v-quest .ti-pack span { display: block; font: 700 var(--v-t13)/1.3 var(--bw-body); color: rgb(255 255 255 / .76); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+html body #app .v-quest .ti-pack b { display: block; font: 900 var(--v-t14)/1.35 var(--bw-head); color: #fff; white-space: nowrap; }
+html body #app .v-quest .ti-in .wxl { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 0; font: 800 var(--v-t16) var(--bw-head); color: #fff; opacity: 1; }
+html body #app .v-quest .ti-wx > .wxl:last-child { margin: 0; }
+html body #app .v-quest .ti-in .wxl .ic { width: 22px; height: 22px; color: #fff; }
 html body #app .v-quest .ti-in .wxp { margin: 0; padding: 0; background: none; border-radius: 0; box-shadow: none; color: #fff; }
 html body #app .v-quest .ti-in .wxp > p { margin: 0 0 8px; color: #fff; font-size: var(--v-t14); }
 html body #app .v-quest .ti-in .wxl + .wxp > p { display: none; }
-html body #app .v-quest .ti-in .wxp .wxb { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 0; padding: 0; }
+html body #app .v-quest .ti-in .wxp .wxb { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; }
 html body #app .v-quest .ti-in .wxp .wxb button { min-height: 44px; white-space: nowrap; }
 html body #app .v-quest .ti-in .wxp .wxb button:not([data-v="*"]):not([data-act=wxno]) { background: var(--bw-tile); color: var(--bw-cink); box-shadow: 0 3px 0 rgb(0 0 0 / .28); }
 html body #app .v-quest .ti-in .wxp .wxb button:not([data-v="*"]):not([data-act=wxno]) .ic { color: var(--bw-cink); }
 html body #app .v-quest .ti-in .wxp .wxb button[data-v="*"] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
 html body #app .v-quest .ti-in .wxp.wxp.wxp .wxb button[data-act=wxno] { background: none; border: 0; box-shadow: none; color: #fff; }
-html body #app .v-quest .ti-acts { flex: none; display: flex; align-items: stretch; gap: 8px; margin: 0 16px 8px; }
+/* reminder and Heading out sit clear of the bottom edge */
+html body #app .v-quest .ti-acts { flex: none; display: flex; align-items: stretch; gap: 8px; margin: 0 16px 20px; }
 html body #app .v-quest .ti-acts:empty { display: none; }
 html body #app .v-quest .ti-acts > * { flex: 1 1 0; min-width: 0; }
 html body #app .v-quest .ti-acts .stubrow { display: flex; align-items: center; margin: 0; padding: 0; border: 0; }
@@ -2138,7 +2145,7 @@ html body #app .v-quest .ti-acts .stubrow button { display: flex; align-items: c
 html body #app .v-quest .ti-acts .stubrow .ic { flex: none; width: 20px; height: 20px; color: #fff; }
 html body #app .v-quest .ti-acts .remind.on { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 var(--v-t13)/1.25 var(--bw-body); color: #fff; }
 html body #app .v-quest .ti-leave { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0; min-height: var(--bw-ctl-h); }
-@media (prefers-reduced-motion: reduce) { html body[data-view=trip] #app .v-board.sw-still .hero.v-quest, html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-chev { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html body[data-view=trip] #app .v-board.sw-still .hero.v-quest { transition: none; } }
 /* <<< trip line panel <<< */
 /* >>> category tabs take the bottom bar's colouring: cream strip, the chosen tab and its title band in the lighter green >>> */
 html.sw-on .sw-nav .iv-tab, html.sw-on .sw-nav .iv-cathead { --hd: var(--bw-sage); }

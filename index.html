@@ -4151,12 +4151,14 @@ function tripInfo(P, card){
   const ps = people(t), shared = items.filter(i => !i.who);
   /* the total is on the trip line already, so this row is who has packed what */
   const rows = ps.length > 1 ? [...ps.map(p => [p.name, items.filter(i => i.who === p.id)]), ...(shared.length ? [['Shared', shared]] : [])].filter(r => r[1].length) : [];
-  const facts = [[day ? 'Date' : 'Dates', day ? fmt(t.start) : fmtRange(t.start, tripEnd(t))], ...(day ? [] : [['Nights', +t.nights || 0]]), ['When', when], ...(from ? [[TRIP_TYPES[ty].fromWord.trim().replace(/^./, c => c.toUpperCase()), from]] : [])];
+  /* the open card reads like the earlier full trip card: two-line title, the cheeks bar, who has packed what, then the weather */
+  const small = P.q.querySelector('.v-quest-top small');
+  if (small) small.textContent = [d === 0 || d === 1 ? (day ? fmt(t.start) : fmtRange(t.start, tripEnd(t))) : when, day ? 'Day trip' : (+t.nights || 0) + (+t.nights === 1 ? ' night' : ' nights'), from ? TRIP_TYPES[ty].fromWord + from : tOf(t).n].join(' · ');
   const box = DZ.el(`<div class="ti-scroll"><div class="ti-in">
-    <dl class="ti-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${rows.length ? `<ul class="ti-pack">${rows.map(([n, l]) => `<li><span>${esc(n)}</span><b>${count(l)}</b></li>`).join('')}</ul>` : ''}
   </div><div class="ti-acts"></div></div>`);
   const inner = box.firstElementChild, acts = box.lastElementChild;
+  const meter = P.q.querySelector('.v-meter'); if (meter) inner.prepend(meter.cloneNode(true));
   const wx = P.q.querySelector('.wxl');
   if (wx || P.wxp){ const w = document.createElement('div'); w.className = 'ti-wx'; if (wx) w.append(wx); if (P.wxp) w.append(P.wxp); inner.append(w); }
   if (card){ const ppl = card.querySelector('.ppl'); if (ppl) ppl.remove(); if (card.textContent.trim()) acts.append(card); else card.remove(); }
@@ -4289,7 +4291,7 @@ const dresserTrip = orig => function(){ const h = orig(); return DZ.dom(h, R => 
       [P.pf, sw.querySelector(':scope > .sw-rest:first-child'), qm].forEach(n => { if (n) more.append(n); });
       sw.querySelector('.sw-surface').append(more);
       const info = tripInfo(P, stage ? null : card);
-      P.q.insertAdjacentHTML('beforeend', DZ.icon('chevron_right', 'sw-chev') + '<button type="button" class="sw-open" data-act="tripinfo" aria-expanded="false" aria-label="Trip details for ' + esc(P.t.name) + '"></button>');
+      P.q.insertAdjacentHTML('beforeend', '<button type="button" class="sw-open" data-act="tripinfo" aria-expanded="false" aria-label="Trip details for ' + esc(P.t.name) + '"></button>');
       P.q.append(info);
     } else B.append(rest);
     /* ---- Foley for item ticks ---- */

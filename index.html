@@ -3094,8 +3094,8 @@ async function pipArrive(sb){if(pipRM()||PIP.greeted)return;PIP.greeted=1;await 
 ['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,()=>{PIP.user=performance.now()},{passive:true}));
 document.addEventListener('click',e=>{const el=e.target.closest('.scenebar .piprig');if(!el)return;const n=performance.now();if(n<(window._pipCool||0))return;
   window._pipTaps=(window._pipTaps||[]).filter(x=>n-x<2000).concat(n);const c=window._pipTaps.length,R=pipRig(el.closest('.scenebar'));PIP.user=n;
-  if(c>=5){window._pipCool=n+10000;window._pipTaps=[];if(R&&!pipRM())pipTap(R,'huff');return}
-  squeak('cheek',{up:c>=3?4:0});tap();if(R&&!pipRM())pipTap(R)});
+  if(c>=5){window._pipCool=n+10000;window._pipTaps=[];if(R&&!pipRM())pipTap(R,'huff');if(window.PIPTALK)PIPTALK.tap(true);return}
+  squeak('cheek',{up:c>=3?4:0});tap();if(R&&!pipRM())pipTap(R);if(window.PIPTALK)PIPTALK.tap()});
 function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   syncMe();restoreUI();
   {const ct=cur();document.documentElement.dataset.type=(ct&&ct.type)||'flight'}
@@ -4141,7 +4141,7 @@ const DZ={
       [...sec.childNodes].forEach(n => { if (n.nodeName !== 'SUMMARY') d.append(n); }); sec.replaceWith(d); return d; },
     el(html){ const tp = document.createElement('template'); tp.innerHTML = html.trim(); return tp.content.firstElementChild; }
 };
-/* >>> trip line panel: the line under the cage slides up to under the settings button, with the trip's details below it (remove with the CSS layer of the same name) >>> */
+/* >>> trip line panel: the line under the cage grows straight up, its bottom staying put, to show the trip's details (remove with the CSS layer of the same name) >>> */
 function tripInfo(P, card){
   const t = P.t, ty = t.type || 'flight', day = ty === 'day', d = daysTo(t.start), over = d + (+t.nights || 0) < 0;
   const when = d > 1 ? 'In ' + d + ' days' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today' : over ? 'Back home' : 'Away';
@@ -4149,17 +4149,18 @@ function tripInfo(P, card){
   const items = t.items.filter(i => !i.last && i.stage !== 'get');   /* the same count as the trip line */
   const count = l => l.filter(i => i.stage === 'packed').length + ' of ' + l.length;
   const ps = people(t), shared = items.filter(i => !i.who);
-  const rows = [['Packed', items], ...(ps.length > 1 ? [...ps.map(p => [p.name, items.filter(i => i.who === p.id)]), ...(shared.length ? [['Shared', shared]] : [])] : [])].filter(r => r[1].length);
+  /* the total is on the trip line already, so this row is who has packed what */
+  const rows = ps.length > 1 ? [...ps.map(p => [p.name, items.filter(i => i.who === p.id)]), ...(shared.length ? [['Shared', shared]] : [])].filter(r => r[1].length) : [];
+  const facts = [[day ? 'Date' : 'Dates', day ? fmt(t.start) : fmtRange(t.start, tripEnd(t))], ...(day ? [] : [['Nights', +t.nights || 0]]), ['When', when], ...(from ? [[TRIP_TYPES[ty].fromWord.trim().replace(/^./, c => c.toUpperCase()), from]] : [])];
   const box = DZ.el(`<div class="ti-scroll"><div class="ti-in">
-    <p class="ti-sub">${esc(tOf(t).n)}${from ? ' · ' + esc(TRIP_TYPES[ty].fromWord) + esc(from) : ''}</p>
-    <dl class="ti-facts"><div><dt>${day ? 'Date' : 'Dates'}</dt><dd>${esc(day ? fmt(t.start) : fmtRange(t.start, tripEnd(t)))}</dd></div>${day ? '' : `<div><dt>Nights</dt><dd>${+t.nights || 0}</dd></div>`}<div><dt>When</dt><dd>${when}</dd></div></dl>
+    <dl class="ti-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
     ${rows.length ? `<ul class="ti-pack">${rows.map(([n, l]) => `<li><span>${esc(n)}</span><b>${count(l)}</b></li>`).join('')}</ul>` : ''}
-  </div></div>`);
-  const inner = box.firstElementChild;
-  const wx = P.q.querySelector('.wxl'); if (wx) inner.append(wx);
-  if (P.wxp) inner.append(P.wxp);
-  if (card){ const ppl = card.querySelector('.ppl'); if (ppl) ppl.remove(); if (card.textContent.trim()) inner.append(card); else card.remove(); }
-  if (P.vleave){ P.vleave.className = 'pri ti-leave'; box.append(P.vleave); }
+  </div><div class="ti-acts"></div></div>`);
+  const inner = box.firstElementChild, acts = box.lastElementChild;
+  const wx = P.q.querySelector('.wxl');
+  if (wx || P.wxp){ const w = document.createElement('div'); w.className = 'ti-wx'; if (wx) w.append(wx); if (P.wxp) w.append(P.wxp); inner.append(w); }
+  if (card){ const ppl = card.querySelector('.ppl'); if (ppl) ppl.remove(); if (card.textContent.trim()) acts.append(card); else card.remove(); }
+  if (P.vleave){ P.vleave.className = 'pri ti-leave'; acts.append(P.vleave); }
   return box;
 }
 /* open/closed lives on <html>, so a re-render (adding a weather pick, setting the reminder) draws the panel as it was */
@@ -4167,8 +4168,7 @@ const TRIPPANEL = {
   id: null, y: 0,
   on: () => document.documentElement.classList.contains('ti-open'),
   set(v){ const c = document.documentElement.classList; if (v){ this.id = S.prefs.cur; this.y = 0; const b = document.querySelector('#app .ti-in'); if (b) b.scrollTop = 0; } c.toggle('ti-open', v); this.sync(); },
-  sync(){ const on = this.on(), b = document.querySelector('#app .sw-open'), list = document.querySelector('#app .v-board.sw-still + .sw-trip');
-    if (b) b.setAttribute('aria-expanded', on); if (list) list.inert = on; },
+  sync(){ const b = document.querySelector('#app .sw-open'); if (b) b.setAttribute('aria-expanded', this.on()); },
   /* after render(): close if this is another screen or another trip */
   fill(){ const box = document.querySelector('#app .v-board.sw-still .ti-in');
     if (this.on() && (!box || this.id !== S.prefs.cur)) document.documentElement.classList.remove('ti-open');
@@ -4178,6 +4178,8 @@ window.TRIPPANEL = TRIPPANEL;
 (() => {
   let g = null, swiped = false, sy = null;
   const root = document.documentElement;
+  /* pulling the list up puts the details away, so they are not left open behind it */
+  new MutationObserver(() => { if (root.classList.contains('pulled') && TRIPPANEL.on()) TRIPPANEL.set(false); }).observe(root, { attributes: true, attributeFilter: ['class'] });
   document.addEventListener('click', e => {
     const t = e.target.closest ? e.target : null; if (!t) return;
     if (t.closest('[data-act=tripinfo]')){ if (!swiped) TRIPPANEL.set(!TRIPPANEL.on()); swiped = false; return; }
@@ -4238,7 +4240,16 @@ const PIPTALK = (() => {
     if (packed.length && roll < .7) return fresh('safe', any(packed));
     return status;
   };
+  const TAP = ['Squeak!', 'That tickles.', 'Hi! Are we packing?', 'Careful, full cheeks.', 'I can fit one more.', 'Snack break?', 'Wheel later. Bags first.', 'Ready when you are.', '{trip}, here we come!', 'You pack. I’ll hold it.'];
+  const HUFF = ['Okay, okay!', 'Hey. Easy on the cheeks.', 'I need a minute.'];
   return {
+    /* he answers a tap: mostly chat, sometimes something about the list */
+    tap(huff){
+      const t = cur(); if (!t || !bubble()) return;
+      const chat = () => any(TAP.map(x => x.replace('{trip}', t.name)).filter(x => x !== line));
+      const next = huff ? any(HUFF) : Math.random() < .25 ? idle() : chat();
+      say(next && next !== line ? next : chat());
+    },
     /* after render(): notice what changed on this trip since the last draw */
     sync(){
       const t = cur(), b = bubble(); if (!t || !b) return;

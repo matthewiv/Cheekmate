@@ -1673,6 +1673,8 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
 <link rel="stylesheet" href="burrow.css">
 </head>
 <body>
+<div id="onbtop" aria-hidden="true"></div>
+<script>addEventListener('scroll',()=>document.getElementById('onbtop').classList.toggle('sc',scrollY>4),{passive:true})</script>
 <span id="msprite-slot" hidden></span><script>fetch('media/icons.svg').then(r=>r.ok?r.text():Promise.reject()).then(t=>{const s=document.getElementById('msprite-slot');s.outerHTML=t}).catch(()=>{})</script>
 
 <header class="top band">

@@ -2256,3 +2256,8 @@ html.sw-on .sw-nav .iv-cathead .sw-back + .pull-btn { margin-left: 0; }
 /* small phones: beside a long title with its count, the arrow alone */
 @media (max-width: 389px) { html.sw-on .sw-nav .iv-cathead:has(.iv-catn) .sw-back { width: 44px; padding: 0; justify-content: center; } html.sw-on .sw-nav .iv-cathead:has(.iv-catn) .sw-back .lbl { display: none; } }
 /* <<< review back button <<< */
+
+/* >>> review rows: "Didn't use it" goes under the item, not beside it (beside it, the name was squeezed to nothing) >>> */
+html body[data-view=trip] #app .dr-drawer .list .it:has(> .pvd) { flex-wrap: wrap; }
+html body[data-view=trip] #app .dr-drawer .list .it:has(> .pvd) > .main { flex: 1 1 100%; }
+/* <<< review rows <<< */

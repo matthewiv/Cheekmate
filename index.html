@@ -1740,6 +1740,7 @@ details.sec>summary .st,.kh .khn,.hero .fields b,h1{font-weight:700;letter-spaci
   <div class="sgrp sabout"><b>About</b><p class="note">Pipsqueak 1.2. Your trips and items stay on this device. Nothing is sent anywhere unless you save a backup yourself.</p><button type="button" id="s-older" hidden><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-history"/></svg></span><span>Get back an older copy</span></button><button type="button" id="s-report"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Report a problem</button></div>
 </div></dialog>
 <dialog id="tripsd" aria-label="Upcoming trips"><div class="sheet" tabindex="-1" autofocus><div class="grab" aria-hidden="true"></div><ul class="tlist" id="tlist"></ul><button class="tl-new" data-act="edit"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-edit"/></svg></span>Edit trip</button><button class="tl-new" data-act="share"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-ios_share"/></svg></span>Share packing list</button><button class="tl-new" data-act="new"><span class="ic ms" aria-hidden="true"><svg class="mi"><use href="#m-add"/></svg></span>New trip</button></div></dialog>
+<dialog id="tripinfo" aria-labelledby="ti-h"><div class="sheet" tabindex="-1" autofocus><div class="grab" aria-hidden="true"></div><h2 id="ti-h">Trip details</h2><div class="ti-body"></div><div class="btns"><button type="button" id="ti-done">Done</button></div></div></dialog>
 <dialog id="appr" aria-labelledby="appr-h"><div class="sheet"><div class="grab" aria-hidden="true"></div><h2 id="appr-h" tabindex="-1" autofocus>Appearance</h2>
   <div><b>Mode</b><div class="seg" id="modes" role="group" aria-label="Mode" style="margin-top:8px"><button data-mode="auto">Auto</button><button data-mode="light">Light</button><button data-mode="dark">Dark</button></div></div>
     <div class="btns"><button class="pri" id="appr-done">Done</button></div></div></dialog>
@@ -2839,7 +2840,7 @@ function welcomeBack(fromHidden,ts){let u=null;try{u=JSON.parse(localStorage.get
   const when=d>1?'leaving in '+d+' days':d===1?'leaving tomorrow':d===0?'leaving today':'away';
   const hi='Welcome back'+(S.prefs.name?', '+S.prefs.name:'');
   if(!left)return toast(hi+' · all packed');
-  toast(hi+' · '+left+' left',null,(d===0||d===1)&&lastLeft?{label:'Heading out',fn:()=>{const b=$('#app [data-act=leave]');if(b)b.click()}}:null)}
+  toast(hi+' · '+left+' left',null,(d===0||d===1)&&lastLeft?{label:'Heading out',fn:()=>{const b=$('#app [data-act=leave],#tripinfo [data-act=leave]');if(b)b.click()}}:null)}
 function syncFold(){const fa=document.querySelector('#app .foldall[data-v=trip]');if(!fa)return;const ds=[...document.querySelectorAll('#app details.sec')];fa.hidden=ds.length<2;fa.textContent=ds.some(d=>d.open)?'Collapse all':'Expand all'}
 document.addEventListener('toggle',e=>{if(e.target.matches&&e.target.matches('#app details.sec'))syncFold()},true);
 function setName(v){v=(v||'').trim().slice(0,20);S.prefs.name=v||undefined;if(!v)delete S.prefs.name;const nm=v||'Me';
@@ -3116,6 +3117,7 @@ function render(){try{if(themePref!=='auto')applyTheme()}catch(x){}
   if(window.PULL)PULL.keep();
   app.innerHTML=view==='closet'?closetHTML():view==='history'?historyHTML():tripHTML();
   if(window.PULL)PULL.dress();
+  if(window.TRIPINFO)TRIPINFO.fill();
   {const nSB=app.querySelector('.scenebar');if(oldSB&&nSB&&oldSB.dataset.trip===nSB.dataset.trip){oldSB.classList.toggle('slim',nSB.classList.contains('slim'));oldSB.querySelectorAll('.v-bubble,.v-mini,.v-prop').forEach(e=>e.remove());const nb=nSB.querySelector('.v-bubble'),nc=nSB.querySelector('.cage');if(nb)oldSB.appendChild(nb);nSB.querySelectorAll('.v-mini').forEach(e=>oldSB.appendChild(e));nSB.querySelectorAll('.v-prop').forEach(e=>oldSB.querySelector('.cage').appendChild(e));nSB.replaceWith(oldSB)}else if(nSB)pipArrive(nSB)}
   {const sc=app.querySelector('.scenebar');if(sc){pipWatch(sc);if(!(sc._feed>performance.now()))pfCheeks(sc,cur())}}
   for(const k in keep){if(k.startsWith('kit:')){const x=app.querySelector(`#st-kits input[value="${CSS.escape(k.slice(4))}"]`);if(x)x.checked=keep[k]}else{const x=document.getElementById(k);if(x&&app.contains(x)&&x.tagName==='INPUT'){if(x.type==='checkbox')x.checked=keep[k];else if(keep[k])x.value=keep[k]}}}
@@ -4138,6 +4140,47 @@ const DZ={
       [...sec.childNodes].forEach(n => { if (n.nodeName !== 'SUMMARY') d.append(n); }); sec.replaceWith(d); return d; },
     el(html){ const tp = document.createElement('template'); tp.innerHTML = html.trim(); return tp.content.firstElementChild; }
 };
+/* what the trip details pop-up shows: the facts, who has packed what, then the card's own weather, reminder and Heading out nodes */
+function tripInfo(P, card){
+  const t = P.t, ty = t.type || 'flight', day = ty === 'day', d = daysTo(t.start), over = d + (+t.nights || 0) < 0;
+  const when = d > 1 ? 'In ' + d + ' days' : d === 1 ? 'Tomorrow' : d === 0 ? 'Today' : over ? 'Back home' : 'Away';
+  const from = TRIP_TYPES[ty] && TRIP_TYPES[ty].fromWord && (t.from || S.prefs.home);
+  const items = t.items.filter(i => !i.last && i.stage !== 'get');   /* the same count as the trip line */
+  const count = l => l.filter(i => i.stage === 'packed').length + ' of ' + l.length;
+  const ps = people(t), shared = items.filter(i => !i.who);
+  const rows = [['Packed', items], ...(ps.length > 1 ? [...ps.map(p => [p.name, items.filter(i => i.who === p.id)]), ...(shared.length ? [['Shared', shared]] : [])] : [])].filter(r => r[1].length);
+  const box = DZ.el(`<div class="sw-info" hidden data-title="${esc(t.name)}"><div class="ti-in">
+    <p class="ti-sub">${esc(tOf(t).n)}${from ? ' · ' + esc(TRIP_TYPES[ty].fromWord) + esc(from) : ''}</p>
+    <dl class="ti-facts"><div><dt>${day ? 'Date' : 'Dates'}</dt><dd>${esc(day ? fmt(t.start) : fmtRange(t.start, tripEnd(t)))}</dd></div>${day ? '' : `<div><dt>Nights</dt><dd>${+t.nights || 0}</dd></div>`}<div><dt>When</dt><dd>${when}</dd></div></dl>
+    ${rows.length ? `<ul class="ti-pack">${rows.map(([n, l]) => `<li><span>${esc(n)}</span><b>${count(l)}</b></li>`).join('')}</ul>` : ''}
+  </div></div>`);
+  const inner = box.firstElementChild;
+  const wx = P.q.querySelector('.wxl'); if (wx) inner.append(wx);
+  if (P.wxp) inner.append(P.wxp);
+  if (card){ const ppl = card.querySelector('.ppl'); if (ppl) ppl.remove(); if (card.textContent.trim()) inner.append(card); else card.remove(); }
+  if (P.vleave){ P.vleave.className = 'pri ti-leave'; box.append(P.vleave); }
+  return box;
+}
+/* the pop-up is a normal sheet; render() hands it the fresh nodes each time, so it stays up to date while open */
+const TRIPINFO = {
+  d: () => document.getElementById('tripinfo'),
+  fill(){ const d = this.d(), src = document.querySelector('#app .sw-info'), body = d.querySelector('.ti-body'), tray = d.querySelector('.btns');
+    tray.querySelectorAll('.ti-leave').forEach(n => n.remove());
+    if (!src){ body.replaceChildren(); if (d.open) d.close(); return; }
+    d.querySelector('h2').textContent = src.dataset.title;
+    body.replaceChildren(...src.querySelector('.ti-in').childNodes);
+    const go = src.querySelector('.ti-leave'); if (go) tray.append(go);
+    src.remove();
+    if (d.open && !d.contains(document.activeElement)) d.querySelector('.sheet').focus({ preventScroll: true }); },
+  open(){ const d = this.d(); d.showModal ? d.showModal() : d.setAttribute('open', ''); d.scrollTop = 0; d.querySelector('.sheet').focus({ preventScroll: true }); }
+};
+window.TRIPINFO = TRIPINFO;
+document.addEventListener('click', e => {
+  const d = TRIPINFO.d(), t = e.target.closest ? e.target : null; if (!t) return;
+  if (t.closest('[data-act=tripinfo]')){ TRIPINFO.open(); return; }
+  /* Heading out, editing and the stage switch take over the screen, so the pop-up gets out of the way first */
+  if (d.open && (t === d || t.closest('#ti-done') || t.closest('#tripinfo [data-act=leave]'))) d.close();
+}, true);
 const dresserTrip = orig => function(){ const h = orig(); return DZ.dom(h, R => {
     const P = DZ.split(R); if (!P.B || !P.q) return;
     const B = P.B;
@@ -4152,11 +4195,13 @@ const dresserTrip = orig => function(){ const h = orig(); return DZ.dom(h, R => 
       /* under the cage only the trip line and the tabs stand still; everything else the card carried scrolls below the list */
       const more = document.createElement('div'); more.className = 'sw-more';
       /* the weather line and reminder keep the card's styling by travelling in a card-classed wrapper */
-      const qm = document.createElement('div'); qm.className = 'hero v-quest sw-quest-more';
-      [P.q.querySelector('.wxl'), P.q.querySelector('.stubrow')].forEach(n => { if (n) qm.append(n); });
-      [P.pf, sw.querySelector(':scope > .sw-rest:first-child'), qm.childNodes.length ? qm : null, P.wxp].forEach(n => { if (n) more.append(n); });
-      if (P.vleave){ const lw = document.createElement('div'); lw.className = 'sw-leave'; lw.append(P.vleave); more.append(lw); }
+      /* the trip-stage controls (Packing / Review) stay under the list; the weather, reminder and Heading out go to the trip details pop-up */
+      const card = P.q.querySelector('.stubrow'), stage = card && card.querySelector('[data-act=phase]');
+      let qm = null; if (stage){ qm = document.createElement('div'); qm.className = 'hero v-quest sw-quest-more'; qm.append(card); }
+      [P.pf, sw.querySelector(':scope > .sw-rest:first-child'), qm].forEach(n => { if (n) more.append(n); });
       sw.querySelector('.sw-surface').append(more);
+      sw.append(tripInfo(P, stage ? null : card));
+      P.q.insertAdjacentHTML('beforeend', DZ.icon('chevron_right', 'sw-chev') + '<button type="button" class="sw-open" data-act="tripinfo" aria-haspopup="dialog" aria-label="Trip details for ' + esc(P.t.name) + '"></button>');
     } else B.append(rest);
     /* ---- Foley for item ticks ---- */
     if (!window.__drMotion){ window.__drMotion = 1;

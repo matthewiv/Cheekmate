@@ -2092,3 +2092,33 @@ html body[data-view=trip] #app .v-board.sw-still + .sw-trip { bottom: calc(var(-
    (WebKit bug 301108). 100vh is still the whole screen there; dvh and % are not, so the root is sized with it. */
 @media (display-mode: standalone) { html.ios, html.ios body { min-height: 100vh; } }
 /* <<< tab bar height and iOS Home Screen bottom gap <<< */
+
+/* >>> trip details pop-up (the trip line opens it; remove with the tripInfo / TRIPINFO code in index.html) >>> */
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open { position: absolute; z-index: 1; inset: 0 0 22px; width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; cursor: pointer; }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open:active { background: rgb(255 255 255 / .08); }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-open:focus-visible { outline: 3px solid #fff; outline-offset: -4px; }
+html body[data-view=trip] #app .v-board.sw-still .hero.v-quest .sw-chev { flex: none; width: 22px; height: 22px; margin: 0 -6px 0 -4px; color: #fff; }
+html body #tripinfo .ti-body { display: grid; gap: 12px; color: var(--bw-cink); }
+html body #tripinfo :is(.ti-sub, .ti-facts, .ti-pack, .ti-facts dd, .ti-facts dt) { margin: 0; padding: 0; }
+html body #tripinfo .ti-sub { text-align: center; font: 700 var(--v-t16) var(--bw-body); color: var(--bw-cmute); }
+html body #tripinfo .ti-facts { display: flex; background: var(--bw-tile); border-radius: var(--v-r-m); padding: 12px 6px; text-align: center; }
+html body #tripinfo .ti-facts > div { flex: 1; }
+html body #tripinfo .ti-facts dt { font: 700 var(--v-t13) var(--bw-body); color: var(--bw-cmute); }
+html body #tripinfo .ti-facts dd { font: 900 var(--v-t16) var(--bw-head); white-space: nowrap; }
+html body #tripinfo .ti-pack { list-style: none; background: var(--bw-tile); border-radius: var(--v-r-m); padding: 4px 16px; }
+html body #tripinfo .ti-pack li { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; font: 700 var(--v-t16) var(--bw-body); }
+html body #tripinfo .ti-pack li + li { border-top: 1px solid var(--bw-sand); }
+html body #tripinfo .ti-pack b { font: 900 var(--v-t16) var(--bw-head); }
+html body #tripinfo .wxl { display: flex; align-items: center; gap: 8px; margin: 0; font: 800 var(--v-t16) var(--bw-head); color: var(--bw-cink); }
+html body #tripinfo .wxl .ic { width: 22px; height: 22px; color: var(--bw-teal); }
+html body #tripinfo .wxp { margin: 0; background: var(--bw-tile); border-radius: var(--v-r-m); box-shadow: none; }
+html body #tripinfo .wxp > p { margin: 0 0 10px; color: var(--bw-cink); }
+html body #tripinfo .wxp .wxb button:not([data-v="*"]) { background: var(--bw-sheet); box-shadow: 0 3px 0 var(--bw-sand); }
+html body #tripinfo .wxp .wxb button[data-v="*"] { background: var(--bw-gold); color: var(--bw-brown); box-shadow: 0 3px 0 var(--bw-gold-d); }
+html body #tripinfo :is(.wxp .ic, .wxl .ic, .stubrow button .ic) { color: var(--bw-cink); }
+html body #tripinfo .stubrow { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+html body #tripinfo .stubrow::before, html body #tripinfo .stubrow::after { content: none; }
+html body #tripinfo .stubrow button { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: var(--bw-ctl-h); margin: 0; padding: 0 14px; border: 0; border-radius: var(--v-r-s); background: var(--bw-tile); color: var(--bw-cink); font: 800 var(--v-t16) var(--bw-head); box-shadow: 0 3px 0 var(--bw-sand); }
+html body #tripinfo .stubrow button .ic { width: 20px; height: 20px; color: var(--bw-teal); }
+html body #tripinfo .remind.on { display: flex; gap: 8px; margin: 0; font: 600 var(--v-t14) var(--bw-body); color: var(--bw-cmute); }
+/* <<< trip details pop-up <<< */
